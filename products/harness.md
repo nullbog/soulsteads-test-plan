@@ -13,7 +13,9 @@ Inspectable agent sessions, tools, journal, goal status.
 
 
 
-## HARNESS-01: Inspectable agent session
+## PRODUCT-HARNESS-HARNESS-01: Inspectable agent session
+
+**Related journey:** [HARNESS-01](../tests/HARNESS-01.md) (same user capability, independently scoped product check).
 
 **User job:** Run agent and review what happened.
 

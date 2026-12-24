@@ -13,7 +13,9 @@ Scheduled/on-demand workflows, runs, schedules, evidence.
 
 
 
-## FORGE-01: First workflow run
+## PRODUCT-FORGE-FORGE-01: First workflow run
+
+**Related journey:** [FORGE-01](../tests/FORGE-01.md) (same user capability, independently scoped product check).
 
 **User job:** Run release-readiness workflow.
 
@@ -46,7 +48,9 @@ Scheduled/on-demand workflows, runs, schedules, evidence.
 - Evidence:
 - Notes:
 
-## FORGE-02: Schedule lifecycle
+## PRODUCT-FORGE-FORGE-02: Schedule lifecycle
+
+**Related journey:** [FORGE-02](../tests/FORGE-02.md) (same user capability, independently scoped product check).
 
 **User job:** Automate recurring readiness.
 
@@ -76,7 +80,9 @@ Scheduled/on-demand workflows, runs, schedules, evidence.
 - Evidence:
 - Notes:
 
-## FORGE-03: Operator surfaces
+## PRODUCT-FORGE-FORGE-03: Operator surfaces
+
+**Related journey:** [FORGE-03](../tests/FORGE-03.md) (same user capability, independently scoped product check).
 
 **User job:** Configure providers/runners/plugins/settings safely.
 

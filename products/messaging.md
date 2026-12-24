@@ -13,7 +13,9 @@ Private Workspace/chat access to backend agents.
 
 
 
-## MSG-01: First agent reply
+## PRODUCT-MESSAGING-MSG-01: First agent reply
+
+**Related journey:** [MSG-01](../tests/MSG-01.md) (same user capability, independently scoped product check).
 
 **User job:** Talk to the team agent.
 
@@ -45,7 +47,9 @@ Private Workspace/chat access to backend agents.
 - Evidence:
 - Notes:
 
-## MSG-02: Stop, approval, and attention
+## PRODUCT-MESSAGING-MSG-02: Stop, approval, and attention
+
+**Related journey:** [MSG-02](../tests/MSG-02.md) (same user capability, independently scoped product check).
 
 **User job:** Interrupt or approve agent action safely.
 
@@ -76,7 +80,9 @@ Private Workspace/chat access to backend agents.
 - Evidence:
 - Notes:
 
-## MSG-03: Connector configuration
+## PRODUCT-MESSAGING-MSG-03: Connector configuration
+
+**Related journey:** [MSG-03](../tests/MSG-03.md) (same user capability, independently scoped product check).
 
 **User job:** Connect Telegram/Slack/Discord/Matrix/Mattermost/WhatsApp/web.
 

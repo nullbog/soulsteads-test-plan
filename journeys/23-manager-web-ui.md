@@ -13,19 +13,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Enter console safely
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Fresh and enrolled accounts, released access-key and source owner-code paths; separate browser profiles.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Test owner enrollment, username/password, legacy access key, wrong credentials, expired code
-2. Reload/new tab/sign-out
+1. Open exact running login screen, record title, supported methods and help location; distinguish release Access key from source owner enrollment.
+2. Use documented host-local disposable proof; complete supported enrollment or legacy sign-in, then verify first account screen.
+3. Enter an incorrect test credential, observe specific recoverable feedback, then correct it without exposing the value.
+4. For source owner mode, verify reissue or expired/replayed fixture code via ordinary supported UI, then normal sign-in; do not reset existing account.
+5. Reload and open another tab, sign out and reopen; verify documented session lifetime, no stale private state, and normal relogin.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Key/code help and recovery clear
-- Session lifetime clear
+- Correct prompt for version and role; proof/code vs access key clearly distinguished.
+- Wrong input feedback is recoverable; no account reset, legacy path retained as documented.
+- Session lifecycle and signed-out state visible; actual account usable after reload/relogin.
 
 ### Fail criteria
 
-- Vocabulary blur or wrong-key dead end
+- Unclear credential origin, wrong prompt for release, retained private state after sign-out, or enrollment replay represented as success.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Blank enrollment/login, invalid input with no secret, first signed-in Overview, logout and relogin; exact build provenance.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -39,20 +71,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Find next action
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Local-only console and seeded three-resource fleet with one known finding and fixture task requiring attention.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Count nav destinations
-2. Create findings/approvals/failures
-3. Find attention from Overview/mobile
+1. Open Overview from fresh sign-in, identify primary navigation, current scope and first actionable finding.
+2. Seed one supported stale resource or test failure, refresh and compare badges with actual native source status.
+3. Open attention item through navigation, follow exact resource and reason; resolve only the disposable finding using documented action.
+4. Return to Overview, verify associated status/badge update and no disappearance of an unresolved item.
+5. Repeat phone menu and keyboard navigation; record clicks/time to find item and return.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Grouped nav with badges
-- Primary action visible
+- Next action visible without reading raw config, badge count matches observed supported items.
+- Manager-only vs linked native-product attention is labeled; item destination and owner clear.
+- Mobile menu and keyboard can reach item, resolution updates without stale badge.
 
 ### Fail criteria
 
-- Fourteen destinations no priority
+- Badge claims universal queue unsupported, item hidden or points to wrong resource, nav leaves user without next action.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Overview before/after, item detail and linked native state, click count, mobile menu.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -66,20 +129,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Understand fleet state
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Separate fresh local-only and seeded reporting/unavailable test fleet, no automatic enrollment.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Fresh local-only Overview
-2. Populated suite Overview
-3. Filter/search/clear
+1. Sign in to fresh Overview and identify local console and empty inventory explanation.
+2. Find first-tool/setup action and follow it to expected wizard or documented guide; cancel with no inventory mutation.
+3. On seeded fixture, compare reporting machine, unavailable machine and missing path metrics with actual enrolled records.
+4. Apply filter yielding one row then no match; clear it and confirm prior records remain.
+5. Refresh, fix fixture path via supported setup, observe changed metric and timestamp, reload.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- First-team-tool CTA when empty
-- Metrics/findings explain fix
+- Fresh empty state explains that Manager is running but no agents are enrolled.
+- Overview metrics are truthful and meaningful, findings name concrete next action.
+- Filter and recovery preserve inventory and update status.
 
 ### Fail criteria
 
-- Filters dominate or false green
+- False green, empty-state dead end, filters dominate, resource totals contradict source or filters look like missing data.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Empty and populated Overview, filter/no-match and resolved finding screens.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -93,20 +187,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** See agent dependencies
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Two named test profiles on distinct machines with one shared enrolled test service.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Open worker/reviewer/team agents
-2. Inspect resources across machines
-3. Check shared gateway impact
+1. Open Agents and locate each known profile; verify name, kind, machine and observed/control state.
+2. Inspect first profile’s resource groups and the shared service; compare second profile’s resources.
+3. Follow one missing-path finding to the exact machine/resource and documented repair guidance.
+4. Open shared service action and cancel; verify impact context is sufficient and service unchanged.
+5. Refresh and return after fixture repair, ensuring resource identity/finding still matches.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Logical agent vs native identity clear
-- Dependencies grouped
+- Logical agent vs service/native identity clear; correct grouping and shared impact visible.
+- Finding can be traced to exact resource, owner and next action.
+- Cancel and refresh preserve correct profile identities and no accidental control.
 
 ### Fail criteria
 
-- Path findings disappear or identity guessed
+- Resources assigned to wrong agent/machine, finding disappears without repair, or user cannot tell shared service impact.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Agent detail for both profiles, shared resource ID, cancel and updated finding.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -120,20 +245,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Know machine reachability
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Local and authorized remote test machine enrolled using supported host identity; one disconnected fixture.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Local/SSH/offline/stale machines
-2. Refresh/repair
-3. Add machine entry
+1. Open Machines; compare local/remote names, reported address, last observed time and status.
+2. Select Add machine; enter harmless test host via supported UI and inspect required owner/identity fields and validation.
+3. With fixture authorization enroll and refresh; verify stable machine record, independent of hostname display.
+4. Disconnect test machine normally, wait documented refresh interval, verify stale vs unavailable state and reason.
+5. Reconnect and refresh; confirm same record returns reporting, no duplicate or false ready.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Reporting/stale/offline distinct
-- Fix path clear
+- Machine identity/last-known state and next repair step clear.
+- Successful supported enrollment visible and remote status agrees with actual fixture.
+- Disconnect/reconnect preserves stable record; absent observation not labeled healthy.
 
 ### Fail criteria
 
-- Unavailable unexplained
+- Unexplained offline state, wrong target, duplicate machine, unsupported enrollment guessed, or stale reported as fresh.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Machine rows before/after enroll, disconnected reason, timestamps and recovery.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -147,19 +303,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Inspect storage safely
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Test machine with one owned existing path, one harmless missing path and empty storage configuration.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Open Storage empty/populated
-2. Filter/search
-3. Follow finding
+1. Open Storage with empty fixture and identify how to register a supported resource.
+2. On populated fixture verify machine, path, existence/free-space observation and scope labels against known test values.
+3. Search existing path and missing path; no-match clear action restores records.
+4. Follow missing path finding to exact resource and safe fix guidance; do not create arbitrary host paths.
+5. Correct the fixture through documented registration or local owner action and refresh, compare status and timestamp.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Plain-language capacity/path state
+- Capacity/path observations clear, machine and status distinguished from control.
+- Filters/empty state actionable; missing path has concrete next step.
+- Fix updates the exact resource without affecting other records.
 
 ### Fail criteria
 
-- Raw paths without action
+- Raw path with no next action, conflated missing/unobserved, empty data mistaken for zero capacity, or secrets in path evidence.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Empty view, known resource/path existence, filter and repaired status.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -173,20 +361,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Observe/control enrolled containers
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Rootless supported test container runtime, one enrolled read-only fixture and one controlled disposable container where explicitly permitted.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Open Containers empty/enrolled
-2. Inspect/control with permission
-3. Deny unsafe action
+1. Open empty Containers view, identify how it is populated and whether observation/control are available.
+2. Open read-only enrolled container and compare status with actual fixture engine; verify no mutation control offered.
+3. For explicitly controlled test container, open supported lifecycle action; inspect exact name/machine/effect, cancel and verify no change.
+4. If authorized, perform harmless lifecycle operation on test container and confirm actual engine state, not dashboard prediction.
+5. Refresh after container is stopped or unavailable and recover; record status freshness and explanation.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Control boundary explicit
-- Confirmation exact
+- Observed vs controlled containers distinguished; exact resource confirmation and cancellation clear.
+- Authorized fixture action reflected by actual runtime state and Manager observation.
+- Missing runtime/registration labeled, not claimed empty fleet.
 
 ### Fail criteria
 
-- Observation implied control
+- Observe-only control exposed, wrong target ambiguous, cancel changes state, or healthy status contradicts actual engine.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Container list/detail, role distinction, cancel and authorized fixture outcome, engine-state receipt.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -200,20 +419,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Understand running vs enrolled services
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- One real enrolled Linux user service with control enabled, one observational resource, and foreground/non-enrolled app.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Foreground, systemd, missing, failed services
-2. Restart enrolled service
-3. Verify native app
+1. Open Services and compare supported resource type, service name/machine and observation state with actual service manager.
+2. Locate foreground or non-enrolled app in applicable view; confirm zero service rows is not treated as no running processes.
+3. Open controlled fixture restart dialog, inspect exact target and shared dependencies, cancel and confirm no change.
+4. With permission restart only test service and verify actual service status then native app first operation.
+5. Stop or disconnect fixture and refresh state; restore and confirm same enrollment.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Reachable/unmanaged/enrolled distinct
-- Restart consequence clear
+- Enrolled/observed/reachable/controlled and foreground distinctions clear.
+- Cancel is no-op, approved restart exact and native app responds after it.
+- Failed/stale state visible without false green.
 
 ### Fail criteria
 
-- Zero counts imply nothing running
+- Wrong service selected, unexplained zero count, restart advertised without permission, or process status mistaken for app health.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Service list/detail, exact target and cancel receipt, service status and native app response.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -227,20 +477,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Open native apps confidently
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Actual registered Workboard, Messaging and optional native dashboards at supported private endpoints; one unavailable fixture and one expired test login.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Open Workboard/Messaging/Forge/Gateway/Skillstore/Router
-2. Expired native sign-in
-3. Embedded/new-tab behavior
+1. Open Applications; compare selected machine/app identity and URL with actual registered record.
+2. Select working app; check launch target, sign-in mode and origin; open actual native UI, sign in using its documented credential.
+3. Repeat from approved remote/tailnet device using supported route and verify remote URL is not client-local localhost.
+4. Expire/sign out native session, reopen through Manager; show exact native auth/manual recovery or supported explicit Vault handoff.
+5. Stop one disposable app and refresh; check unavailable state, restore, reopen same object.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Native sign-in warning
-- Origin/loading/failure clear
+- Correct app/host and account; native sign-in/SSO distinction honest.
+- Remote target works through documented private access; expired session clear.
+- App unavailable state agrees with observed resource; recovery works.
 
 ### Fail criteria
 
-- Green app masks path finding
+- Wrong host/identity, dead remote localhost URL, green despite unavailable service, silent credential reuse or hidden native sign-in.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Application row and destination identity, local/remote target screenshots, native login and stale/recovery.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -254,20 +535,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Install/configure/verify products
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Exact released vs source Manager; owner-staged supported Linux artifact with manifest and checksum, another missing/unsupported product.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Browse Software one/multiple machines
-2. Check local install
-3. Stage/install/configure/start/verify
+1. Open Software catalog (or legacy Setup), note local/selected machine, product status and release/source maturity.
+2. Select supported staged release, inspect version/platform/path, preview exact package, cancel and verify no installation receipt.
+3. After explicit fixture consent apply package install; compare actual installed executable/digest and record receipt.
+4. Open installed product; follow real configure/start/sign-in and first-use steps; record manual setup vs Manager action separately.
+5. Select unsupported platform/missing artifact and verify actionable refusal; repeat check on existing install without duplicate mutation.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Catalog/staged/configured/running/verified distinct
-- Default machine/prereq clear
+- Catalog, staged, installed, configured, running and first use separately observable.
+- Receipt version/digest/target matches actual artifact, user sees prerequisites and next step.
+- Unsupported or missing package explicit; cancel no-op, existing install not overwritten silently.
 
 ### Fail criteria
 
-- Disabled check unexplained or staged claimed ready
+- Installed falsely ready, wrong host/asset/version, no prerequisite, unexplained disable or unauthorized acquisition.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Software catalog, preview/cancel, verified receipt, actual app first result, unsupported reason.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -281,20 +593,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Enroll MCP servers
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Local registered fixture MCP server using supported documented transport; separate port-only resource; no external tool effect.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Empty registry
-2. Enroll Workboard/Forge/Skillstore MCP
-3. Verify protocol vs port observation
+1. Open empty MCP Registry; identify enrollment action or explicit documentation.
+2. Register approved local test server with correct resource type, inspect validation and exact scoped identity.
+3. Open registry detail and compare observed port and documented protocol verification, record tools only if app explicitly verifies them.
+4. Stop fixture server and refresh; distinguish unavailable from missing/unknown verification.
+5. Restore server and confirm observed status with a harmless supported capability check, not just port reachability.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Enrollment next step
-- Protocol verification labeled
+- Empty state points to a supported enrollment route; server identity and transport clear.
+- Port reachability is not claimed protocol/tool readiness without actual proof.
+- Failure and recovery status match known fixture.
 
 ### Fail criteria
 
-- Port observation claimed MCP ready
+- Registry dead end, port status mislabeled MCP ready, wrong host/transport, or stale proof displayed as fresh.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Empty view, registration preview, protocol/port distinction, stopped/recovered resource state.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -308,21 +651,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Enroll Hermes profiles
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Supported enrolled Hermes fixture profile and shared gateway; actual version and available plugin operations documented.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Discover profiles
-2. Add manually
-3. Install/update guidance
-4. Plugin view/disable where supported
+1. Open Hermes view empty, identify manual enrollment/discovery instructions before any action.
+2. Enroll an explicitly selected fixture profile via supported path, compare reported identity and service dependencies.
+3. Inspect plugins list and available lifecycle controls; distinguish installed, enabled configuration and actually loaded runtime state.
+4. For fixture-only supported plugin control, preview exact plugin/impact; cancel; if permission granted, apply and verify separate runtime restart if documentation requires.
+5. Refresh profile and shared gateway status; compare source state and no unintended changes to unrelated agents.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Discovery approval boundary clear
-- Shared gateway impact visible
+- Profile and shared dependencies clear; discovery/enrollment explicitly approved.
+- Plugin configuration vs active runtime truth distinct; unsupported removal/disable not implied.
+- Cancel no-op and approved change scoped to fixture, user knows restart requirement.
 
 ### Fail criteria
 
-- Jargon empty state
+- Jargon empty state, invisible shared impact, unverified plugin status or change without explicit target.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Hermes profile and resource screenshots, plugin status and actual supported control outcome.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -336,19 +709,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Enroll OpenClaw safely
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- One supported non-production OpenClaw profile/service and one unregistered fixture; release/source capability recorded.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Empty/populated OpenClaw
-2. Inspect profile/service
-3. Follow fix
+1. Open empty OpenClaw view, identify docs/first enrollment action; no phantom discovery.
+2. Enroll supported selected fixture profile and record id, host and service evidence.
+3. Inspect profile details and service status, compare actual process/reporting, follow known warning repair link.
+4. Stop/restart only disposable service using appropriate authorized path; verify status then actual agent readiness separately if supported.
+5. Refresh, filter and reopen profile; verify status and record remain stable.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Next action plain
+- Empty state and next action clear; profile/service ownership visible.
+- Observed state matches fixture and readiness is not inferred solely from process.
+- Repair, refresh and record identity preserved.
 
 ### Fail criteria
 
-- No entries dead end
+- No enrollment guidance, aliases mistaken for real profiles, false ready or hidden warning.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Empty/populated view, profile ID, actual service and repair result.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -362,20 +767,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Audit Manager actions
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Seed Manager fixture operations: one success, cancel, failure and unresolved external/native item.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Filter outcomes
-2. Inspect operation detail
-3. Export/redact if supported
+1. Open Activity and identify Manager-only versus other linked product evidence scope.
+2. Perform a benign documented fixture operation; record exact object/actor and success receipt.
+3. Cancel a preview and observe no mutation; record whether cancel is auditable per build.
+4. Filter outcome/time/machine, open exact failure detail and correlate to known fixture reason.
+5. Refresh/export if supported, inspect redacted outcome and reopen link; verify no raw secret and scope label.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Manager-only vs suite-wide labeled
-- Outcome terms explained
+- Actor, target, outcome, time and scope understandable for each supported record.
+- Filter and drilldown match actual fixture operations; cancellation not represented success.
+- Export if provided preserves meaning and redaction.
 
 ### Fail criteria
 
-- Jargon audit
+- Jargon/ambiguous scope, success without operation receipt, hidden failure, secret in view/export.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Activity records and exact fixture receipts, filter/empty state, sanitized export if supported.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -389,22 +825,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Store credentials safely
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Fresh disposable Vault, separate dummy credential record and supported explicitly bound native dashboard; no raw secret capture.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Create vault passphrase
-2. Confirm/loss warning
-3. Unlock/lock/refresh
-4. Use credential launch binding
+1. Open Vault empty, identify create/unlock and recovery limitations; choose fixture passphrase and confirm through normal UI.
+2. Lock/unlock, refresh, verify lock state and that protected details are not shown while locked.
+3. Add a labeled dummy credential with explicit resource binding and supported role; inspect confirmation without exposing value.
+4. Launch supported fixture app using documented bound credential flow, verify correct native identity; unsupported app shows manual/missing state.
+5. Lock or sign out of Vault, reopen app and Manager; verify documented session boundary and no unintended credential reuse.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Confirm passphrase
-- Lock state clear
-- Secrets redacted
+- Passphrase confirmation/loss warning and lock state understandable.
+- Explicit binding names correct app/resource and supported sign-in result; secrets redacted.
+- Lock/unlock and refresh preserve state, without silent credential selection.
 
 ### Fail criteria
 
-- No confirm or secret exposure
+- Missing confirmation, credential visible, wrong target/login, lock ignored, or unsupported launch called SSO.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Blank Vault screen, locked/unlocked state and redacted binding/status, actual supported native login.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -418,21 +883,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Generate valid setup
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Fresh local fixture and supported profile/application kinds; one invalid harmless port/path value.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Register machine/component/app
-2. Try unsupported kinds/path/port/URL
-3. Preview/validate/apply
+1. Open Setup and choose a specific user job, machine and supported component. Inspect defaults and labels.
+2. Enter invalid test path/port or unsupported kind only through ordinary form; verify clear field error and no applied config.
+3. Correct details and inspect generated preview/diff; validate using documented operation. Cancel once and compare prior inventory.
+4. Approve validated fixture-only change, then reload records and verify exact new enrollment matches preview.
+5. Open target app/service and check actual first operation independently; distinguish policy accepted from running.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Only valid kinds
-- URL normalization
-- Diff/validation
+- Form offers supported kinds, exact target, normalized URL and actionable field errors.
+- Generated policy accepted; preview/cancel/apply and validation explicit.
+- Resulting resource matches intended fixture, actual service/app result separate.
 
 ### Fail criteria
 
-- Invalid policy generation
+- Invalid policy generated, hidden apply, incorrect defaults/target, cancel changes state, or accepted policy called usable app.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Setup options, invalid form, diff/validation/cancel/apply receipts, resultant resource.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -446,20 +941,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Trust status across pages
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- One enrolled fixture with actual working state, then known missing path or stopped service; multiple relevant Manager views.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Break path/port/service/app
-2. Compare Overview/Agents/Services/Applications
-3. Repair
+1. Open Overview, Agents, Machines, Services and Applications for exact fixture identity; capture state and timestamps.
+2. Introduce harmless fixture failure by stopping test service or using documented missing path state.
+3. Refresh relevant views, compare expected observed/unavailable/stale reason and ensure path finding stays linked to exact record.
+4. Repair via documented authorized fixture step, independently check native response.
+5. Refresh all views after repair; verify each status describes its scope/freshness and no unresolved finding lost.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Same truth everywhere
-- Cause/fix named
+- Consistent identity across pages, status scoped to observation/control/readiness and timestamp.
+- Cause and next action describe actual failure; repair independently verified.
+- No contradictory green without reason; historical finding remains traceable where supported.
 
 ### Fail criteria
 
-- Overview red Applications green unexplained
+- Overview red and Applications green with no explanation, generic error, unobserved labeled ready, or hidden unresolved finding.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Same resource before/broken/repaired across views, corroborating native response and times.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -473,20 +999,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Find resources at scale
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Seed 12 fixture resources on two named machines; one distinctive match, one no-match query.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Many resources/machines/agents
-2. Search/filter/clear/save scope
-3. Filtered-empty state
+1. Open unfiltered view, record total and known resource ID.
+2. Search distinctive term, verify expected count/resource, then apply specific machine/status filter.
+3. Search no-match, confirm empty copy distinguishes filters from no inventory and offers clear/reset.
+4. Clear filters, confirm initial resource and count restored; if supported save/restore scope.
+5. Reload/back or open detail and return, check retained scope as documented; repeat mobile filters.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Active filters visible
-- Clear action
+- Visible active criteria, result counts and clear/reset; known record never disappears from underlying inventory.
+- Scope persistence explained and correct, back/detail navigation not misleading.
+- Mobile filter controls reachable.
 
 ### Fail criteria
 
-- Filter-no-match looks data loss
+- No-match looks data loss, filters invisible, wrong machine filter, unexpected reset or blocked clear action.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Unfiltered/match/no-match/cleared views, resource ID, mobile filters.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -500,20 +1057,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Avoid destructive mistakes
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- One disposable controlled service and documented supported configuration operation; other resources read-only.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Restart service, disable plugin, apply policy, delete/revoke
-2. Cancel and confirm
+1. Open a supported fixture action, inspect dialog name, exact target, impact and cancel control.
+2. Cancel using visible control, confirm no receipt of mutation and focused control returns.
+3. Use keyboard Escape if supported, repeat confirmation and verify dialog can be reviewed at compact viewport.
+4. With explicit fixture consent apply only the benign selected action; compare actual state and Manager receipt.
+5. On a read-only resource check visible disabled/unavailable explanation; refresh and ensure no misleading pending state.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Exact consequence
-- Cancel visible no-op
-- Focus return
+- Exact effect/target/approval visible and accessible; cancel no-op.
+- Approved test operation outcome independently confirmed and audit understandable.
+- Focus restored and unsupported actions clear.
 
 ### Fail criteria
 
-- Native/vague confirmation
+- Vague native dialog, accidental mutation on cancel, duplicate action, wrong target, or unavailable control with no explanation.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Dialog and focus before/cancel/approved, actual fixture state and Activity receipt.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -527,19 +1115,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Know freshness
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Actual running Manager and one disposable reporting resource; controlled test network/service outage only.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Throttle/stop Manager APIs
-2. Refresh
-3. Restore
+1. Open known working state, note last successful observation and fixture baseline.
+2. Refresh during deliberately slow fixture response and observe loading state without claiming empty/healthy.
+3. Stop or disconnect only fixture remote resource, wait normal observation interval, record unavailable/stale message and timestamp.
+4. Restore connection and refresh; confirm fresh observation of same record; no duplicate status or blank view.
+5. Repeat a failed Manager-side read using approved local fixture or ordinary network disconnect; recover and inspect prior draft/session policy.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Loading/stale/disconnected distinct
+- Loading, filtered-empty, stale and unavailable clearly distinct.
+- Old data carrying age never treated as fresh; retry/repair path visible.
+- Recovery preserves records and communicates session/draft behavior.
 
 ### Fail criteria
 
-- Stale looks fresh
+- Unexplained white screen, stale looks current, loading presented as zero, recovery duplicates records or silently loses draft.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Timed baseline/loading/stale/offline/recovered capture, observed fixture condition.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -553,19 +1173,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Decide/repair from phone
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Actual running console, desktop and emulated 390x844, 411x814, 749x654; physical phone separately over authorized remote route.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. 390x844 Overview/Agents/Applications/Setup/Vault
-2. Open menu/filters/dialogs
+1. Sign in on desktop and compact viewport, confirm visible Overview and menu without clipped primary controls.
+2. Open Agents, Applications, Setup and Vault; inspect filters/tabs/dialogs and reach primary action for each.
+3. Complete harmless supported fixture setup/review task, then cancel another dialog; check keyboard open and touch target usability.
+4. Rotate/resize or unfold, verify current page and draft remain according to documented contract.
+5. On actual phone over authorized private path repeat primary navigation and one action; label physical vs emulated result.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- No horizontal overflow
-- Primary action reachable
+- No document-level overflow hides controls, touch menu/actions reachable.
+- Focus and draft behavior clear after resize/keyboard, supported primary operation succeeds.
+- Physical device proof separate from simulated viewport.
 
 ### Fail criteria
 
-- Menu pushes action away
+- Menu shifts action off-screen, keyboard hides submit, unintended action, lost input, or emulated screenshot claimed physical.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Desktop/three emulated viewports, actual phone screenshot if available, device/keyboard state and action result.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -579,21 +1231,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Operate without mouse/vision
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Actual console and fixture form/dialog/status with keyboard and assistive technology where available.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Keyboard nav/dialogs/forms
-2. Screen reader labels/status
-3. Focus after rerender
+1. Start sign-in via keyboard only; verify focus visibility and meaningful field names.
+2. Tab through Overview navigation to selected resource detail; record order and contextual button labels.
+3. Open fixture confirmation dialog, Tab across controls, Escape/cancel; verify focus returns to invoking control.
+4. Trigger benign validation error/status update, inspect visible and screen-reader announcement once; correct and submit test form.
+5. Refresh/re-render while control is focused, verify predictable focus and continued keyboard task completion.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Contextual names
-- Visible focus
-- Status announced once
+- Primary task keyboard-completable; names convey exact role/resource and no focus trap.
+- Error/status changes readable and announced where tested, focus remains visible.
+- Cancel restores meaningful focus; rerender stable.
 
 ### Fail criteria
 
-- Duplicate Inspect/Configure/Save
+- Unlabeled duplicate controls, unreachable action, focus loss/trap, status only color or repeated announcements.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Keyboard path, focus screenshots, accessibility observations, labeled dialog and status.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -607,19 +1289,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Use in dark/light/forced colors
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Actual running console, supported theme(s), OS reduced-motion/forced-colors modes and known state chips.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Toggle theme/OS modes
-2. Check chips/focus/disabled/charts
+1. Capture default theme Overview and detail with health chips; inspect text contrast and focus.
+2. Switch supported theme or OS preference, compare same fixture state; record unsupported theme honestly.
+3. Check enabled/disabled buttons, input errors, chart/status legend and color-independent text.
+4. Enable reduced motion and forced-colors/high-contrast if supported, repeat keyboard and dialog action.
+5. Zoom browser to 200%, verify content/main action reflows and status remains readable.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Contrast passes
-- Status not color-only
+- Text, focus and status readable in supported modes; no color-only meaning.
+- Reduced-motion/forced-color and zoom do not hide required operations.
+- Actual screenshots compared against same fixture/build, not mockups.
 
 ### Fail criteria
 
-- Focus/status disappears
+- Focus disappears, disabled state indistinguishable, contradictory colors, unreadable labels, action lost on zoom.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Same-screen captures by theme/mode, contrast and focus observations, zoom action.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
@@ -633,20 +1347,51 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **User job:** Scan real fleet data
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- At least 100 disposable enrolled resource records using documented fixture setup, long Unicode names, paths and URLs.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Long names/paths/URLs
-2. 100+ resources
-3. Tables/cards/mobile
+1. Open main list at baseline and seeded scale; record count and visible first action.
+2. Find long name/path record by exact search and machine filter, confirm stable identity and copyable ID.
+3. Inspect table/detail at desktop width; ensure truncated text has readable detail without swallowing action.
+4. Repeat compact/mobile menu/filter and scroll; verify intended scroll region and accessible action.
+5. Open record, return, clear filters, refresh data; confirm known records remain and timestamps clear.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Copyable IDs
-- Actions visible
+- Records discoverable under realistic density; long content readable through accessible details and stable IDs.
+- No document-level overflow hides key controls; filters and scroll behave predictably.
+- Returning/refreshing preserves or explicitly resets scope without record loss.
 
 ### Fail criteria
 
-- Overflow hides action
+- Long labels obscure controls, wrong result, impossible copy/inspect, misleading pagination/no-match or overflow.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Seed counts, long-name record ID, desktop/mobile list and detail, filter and clear capture.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 

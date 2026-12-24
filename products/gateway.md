@@ -13,7 +13,9 @@ Scoped external operations, approvals, audit.
 
 
 
-## GATE-01: First scoped key
+## PRODUCT-GATEWAY-GATE-01: First scoped key
+
+**Related journey:** [GATE-01](../tests/GATE-01.md) (same user capability, independently scoped product check).
 
 **User job:** Let worker check external service without provider key.
 
@@ -43,7 +45,9 @@ Scoped external operations, approvals, audit.
 - Evidence:
 - Notes:
 
-## GATE-02: Exact approval
+## PRODUCT-GATEWAY-GATE-02: Exact approval
+
+**Related journey:** [GATE-02](../tests/GATE-02.md) (same user capability, independently scoped product check).
 
 **User job:** Approve one external action safely.
 
@@ -79,7 +83,9 @@ Scoped external operations, approvals, audit.
 - Evidence:
 - Notes:
 
-## GATE-03: Deny, expiry, revoke, upstream failure
+## PRODUCT-GATEWAY-GATE-03: Deny, expiry, revoke, upstream failure
+
+**Related journey:** [GATE-03](../tests/GATE-03.md) (same user capability, independently scoped product check).
 
 **User job:** Recover from unsafe or failed operation.
 

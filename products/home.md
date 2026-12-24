@@ -13,7 +13,9 @@ Portable editable agent identity and skills.
 
 
 
-## HOME-01: Create worker and reviewer Homes
+## PRODUCT-HOME-HOME-01: Create worker and reviewer Homes
+
+**Related journey:** [HOME-01](../tests/HOME-01.md) (same user capability, independently scoped product check).
 
 **User job:** Define portable agent identities.
 
@@ -44,7 +46,9 @@ Portable editable agent identity and skills.
 - Evidence:
 - Notes:
 
-## SKILL-02: Approve and install into Home
+## PRODUCT-HOME-SKILL-02: Approve and install into Home
+
+**Related journey:** [SKILL-02](../tests/SKILL-02.md) (same user capability, independently scoped product check).
 
 **User job:** Adopt reviewed skill safely.
 

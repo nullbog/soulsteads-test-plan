@@ -13,7 +13,9 @@ Persistent Linux workspace and browser preview/control.
 
 
 
-## COMP-01: Prerequisite guidance
+## PRODUCT-COMPUTER-COMP-01: Prerequisite guidance
+
+**Related journey:** [COMP-01](../tests/COMP-01.md) (same user capability, independently scoped product check).
 
 **User job:** Start persistent agent workspace.
 
@@ -41,7 +43,9 @@ Persistent Linux workspace and browser preview/control.
 - Evidence:
 - Notes:
 
-## COMP-02: Report survives chat
+## PRODUCT-COMPUTER-COMP-02: Report survives chat
+
+**Related journey:** [COMP-02](../tests/COMP-02.md) (same user capability, independently scoped product check).
 
 **User job:** Agent creates report; human retrieves tomorrow.
 

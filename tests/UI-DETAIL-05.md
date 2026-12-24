@@ -9,8 +9,8 @@ x-soulsteads-source: "journeys/27-detailed-ui-state-matrix.md"
 x-soulsteads-phase: "27-detailed-ui-state-matrix"
 x-soulsteads-order: 176
 x-soulsteads-automation-class: "browser"
-x-soulsteads-human-gate: false
-x-soulsteads-depends-on: ["UI-DETAIL-04"]
+x-soulsteads-human-gate: true
+x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
@@ -19,32 +19,53 @@ x-soulsteads-result-schema: "templates/harness-test-task.md"
 
 Source: [journeys/27-detailed-ui-state-matrix.md](../journeys/27-detailed-ui-state-matrix.md)
 
-Depends on: [UI-DETAIL-04](UI-DETAIL-04.md)
-
 **User job:** Share exact state
+
+**Role / build:** Fixture owner/authorized role using actual running product, not mock; compare exact release/source and recorded viewport. Human approval for any real external account or consequential test operation.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
 
 ### Preconditions / fixtures
 
-- Disposable state, recorded builds, worker/reviewer/observer/outsider identities where relevant.
-- Evidence directory and cleanup plan named before execution.
+- Actual seeded issue/run/skill/app resource, distinct test owner and supported read-only role; no secrets in URL.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
 
 ### Steps
 
-1. Deep-link issue/run/skill/app
-2. Sign out/in
-3. Open as observer/outsider
+1. Open known object through app list; capture documented deep link and identity.
+2. Open link in new authorized tab, confirm same item and expected login-or-landing state.
+3. Sign out then revisit via normal navigation; sign in as same authorized user and confirm item lands appropriately.
+4. Open ordinary supported separate read-only identity; verify allowed view and actions correctly labeled.
+5. Delete/archive only benign fixture via explicit owner approval or use nonexistent fixture ID supported by UI; verify not-found/recovery and back navigation.
 
 ### Negative / recovery cases
 
-- Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Permission-aware landing
+- Deep link points at exact object, app identity and authorization boundary clear.
+- Signed-out/role-dependent views behave as documented; no secret-bearing URL.
+- Missing object has meaningful recovery; normal back/navigation maintains scope.
 
 ### Fail criteria
 
-- Wrong identity/state
+- Wrong object or origin, private content after sign-out, unauthorized role mislabeled or dead-end missing item.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Object ID, redacted URL, authorized and role-specific view, not-found and recovery.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 

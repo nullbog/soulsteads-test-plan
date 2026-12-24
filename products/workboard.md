@@ -13,7 +13,9 @@ Shared projects, issues, claims, evidence, review, Done.
 
 
 
-## BOARD-01: Create team workspace
+## PRODUCT-WORKBOARD-BOARD-01: Create team workspace
+
+**Related journey:** [BOARD-01](../tests/BOARD-01.md) (same user capability, independently scoped product check).
 
 **User job:** Set up shared work.
 
@@ -44,7 +46,9 @@ Shared projects, issues, claims, evidence, review, Done.
 - Evidence:
 - Notes:
 
-## BOARD-02: Create actionable issue
+## PRODUCT-WORKBOARD-BOARD-02: Create actionable issue
+
+**Related journey:** [BOARD-02](../tests/BOARD-02.md) (same user capability, independently scoped product check).
 
 **User job:** Give worker enough context to succeed.
 
@@ -74,7 +78,9 @@ Shared projects, issues, claims, evidence, review, Done.
 - Evidence:
 - Notes:
 
-## BOARD-03: Claim, work, evidence, review, Done
+## PRODUCT-WORKBOARD-BOARD-03: Claim, work, evidence, review, Done
+
+**Related journey:** [BOARD-03](../tests/BOARD-03.md) (same user capability, independently scoped product check).
 
 **User job:** Complete shared job with independent review.
 
@@ -112,7 +118,9 @@ Shared projects, issues, claims, evidence, review, Done.
 - Evidence:
 - Notes:
 
-## BOARD-04: Evidence validation trap
+## PRODUCT-WORKBOARD-BOARD-04: Evidence validation trap
+
+**Related journey:** [BOARD-04](../tests/BOARD-04.md) (same user capability, independently scoped product check).
 
 **User job:** Submit evidence without losing work.
 
@@ -140,7 +148,9 @@ Shared projects, issues, claims, evidence, review, Done.
 - Evidence:
 - Notes:
 
-## BOARD-05: Board scale and mobile
+## PRODUCT-WORKBOARD-BOARD-05: Board scale and mobile
+
+**Related journey:** [BOARD-05](../tests/BOARD-05.md) (same user capability, independently scoped product check).
 
 **User job:** Scan many issues and act from phone.
 

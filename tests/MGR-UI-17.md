@@ -9,8 +9,8 @@ x-soulsteads-source: "journeys/23-manager-web-ui.md"
 x-soulsteads-phase: "manager"
 x-soulsteads-order: 141
 x-soulsteads-automation-class: "browser"
-x-soulsteads-human-gate: false
-x-soulsteads-depends-on: ["MGR-UI-16"]
+x-soulsteads-human-gate: true
+x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
@@ -19,24 +19,53 @@ x-soulsteads-result-schema: "templates/harness-test-task.md"
 
 Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 
-Depends on: [MGR-UI-16](MGR-UI-16.md)
-
 **User job:** Trust status across pages
+
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- One enrolled fixture with actual working state, then known missing path or stopped service; multiple relevant Manager views.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
 
 ### Steps
 
-1. Break path/port/service/app
-2. Compare Overview/Agents/Services/Applications
-3. Repair
+1. Open Overview, Agents, Machines, Services and Applications for exact fixture identity; capture state and timestamps.
+2. Introduce harmless fixture failure by stopping test service or using documented missing path state.
+3. Refresh relevant views, compare expected observed/unavailable/stale reason and ensure path finding stays linked to exact record.
+4. Repair via documented authorized fixture step, independently check native response.
+5. Refresh all views after repair; verify each status describes its scope/freshness and no unresolved finding lost.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Same truth everywhere
-- Cause/fix named
+- Consistent identity across pages, status scoped to observation/control/readiness and timestamp.
+- Cause and next action describe actual failure; repair independently verified.
+- No contradictory green without reason; historical finding remains traceable where supported.
 
 ### Fail criteria
 
-- Overview red Applications green unexplained
+- Overview red and Applications green with no explanation, generic error, unobserved labeled ready, or hidden unresolved finding.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Same resource before/broken/repaired across views, corroborating native response and times.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 

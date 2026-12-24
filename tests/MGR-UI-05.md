@@ -9,8 +9,8 @@ x-soulsteads-source: "journeys/23-manager-web-ui.md"
 x-soulsteads-phase: "manager"
 x-soulsteads-order: 129
 x-soulsteads-automation-class: "browser"
-x-soulsteads-human-gate: false
-x-soulsteads-depends-on: ["MGR-UI-04"]
+x-soulsteads-human-gate: true
+x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
@@ -19,24 +19,53 @@ x-soulsteads-result-schema: "templates/harness-test-task.md"
 
 Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 
-Depends on: [MGR-UI-04](MGR-UI-04.md)
-
 **User job:** Know machine reachability
+
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Local and authorized remote test machine enrolled using supported host identity; one disconnected fixture.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
 
 ### Steps
 
-1. Local/SSH/offline/stale machines
-2. Refresh/repair
-3. Add machine entry
+1. Open Machines; compare local/remote names, reported address, last observed time and status.
+2. Select Add machine; enter harmless test host via supported UI and inspect required owner/identity fields and validation.
+3. With fixture authorization enroll and refresh; verify stable machine record, independent of hostname display.
+4. Disconnect test machine normally, wait documented refresh interval, verify stale vs unavailable state and reason.
+5. Reconnect and refresh; confirm same record returns reporting, no duplicate or false ready.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Reporting/stale/offline distinct
-- Fix path clear
+- Machine identity/last-known state and next repair step clear.
+- Successful supported enrollment visible and remote status agrees with actual fixture.
+- Disconnect/reconnect preserves stable record; absent observation not labeled healthy.
 
 ### Fail criteria
 
-- Unavailable unexplained
+- Unexplained offline state, wrong target, duplicate machine, unsupported enrollment guessed, or stale reported as fresh.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Machine rows before/after enroll, disconnected reason, timestamps and recovery.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 

@@ -10,7 +10,7 @@ x-soulsteads-phase: "27-detailed-ui-state-matrix"
 x-soulsteads-order: 173
 x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
-x-soulsteads-depends-on: ["UI-DETAIL-01"]
+x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
@@ -19,32 +19,53 @@ x-soulsteads-result-schema: "templates/harness-test-task.md"
 
 Source: [journeys/27-detailed-ui-state-matrix.md](../journeys/27-detailed-ui-state-matrix.md)
 
-Depends on: [UI-DETAIL-01](UI-DETAIL-01.md)
-
 **User job:** Work at scale
+
+**Role / build:** Fixture owner/authorized role using actual running product, not mock; compare exact release/source and recorded viewport. Human approval for any real external account or consequential test operation.
+
+**Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
 
 ### Preconditions / fixtures
 
-- Disposable state, recorded builds, worker/reviewer/observer/outsider identities where relevant.
-- Evidence directory and cleanup plan named before execution.
+- Representative 100 harmless records, long Unicode/Markdown paths and labels, small and big viewport.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
 
 ### Steps
 
-1. Seed long names/issues/skills/runs
-2. Search/filter/paginate
-3. Resize/mobile
+1. Seed known record IDs using supported fixture method; capture initial count.
+2. Search one distinctive long record and filter by role/state; verify count and ID.
+3. Inspect detail, copy ID and read full content through supported control; check table pagination or scroll.
+4. Resize desktop and compact/mobile, ensure same action and details accessible.
+5. Clear query, return/reload and re-open same record; compare preserved state.
 
 ### Negative / recovery cases
 
-- Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- No overlap/data loss
+- Long content readable without clipping actions; copyable stable IDs and useful search.
+- Result counts correct, no-match distinct, no lost record on resize/reload.
+- Primary action reachable under realistic density.
 
 ### Fail criteria
 
-- Truncation hides action
+- Overflow hides action, truncated evidence unreadable, wrong filter result or record lost.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Seed size/IDs, search, no-match, detail, desktop/mobile screenshots.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 

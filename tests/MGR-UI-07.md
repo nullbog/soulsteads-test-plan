@@ -9,8 +9,8 @@ x-soulsteads-source: "journeys/23-manager-web-ui.md"
 x-soulsteads-phase: "manager"
 x-soulsteads-order: 131
 x-soulsteads-automation-class: "browser"
-x-soulsteads-human-gate: false
-x-soulsteads-depends-on: ["MGR-UI-06"]
+x-soulsteads-human-gate: true
+x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
@@ -19,24 +19,53 @@ x-soulsteads-result-schema: "templates/harness-test-task.md"
 
 Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 
-Depends on: [MGR-UI-06](MGR-UI-06.md)
-
 **User job:** Observe/control enrolled containers
+
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Rootless supported test container runtime, one enrolled read-only fixture and one controlled disposable container where explicitly permitted.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
 
 ### Steps
 
-1. Open Containers empty/enrolled
-2. Inspect/control with permission
-3. Deny unsafe action
+1. Open empty Containers view, identify how it is populated and whether observation/control are available.
+2. Open read-only enrolled container and compare status with actual fixture engine; verify no mutation control offered.
+3. For explicitly controlled test container, open supported lifecycle action; inspect exact name/machine/effect, cancel and verify no change.
+4. If authorized, perform harmless lifecycle operation on test container and confirm actual engine state, not dashboard prediction.
+5. Refresh after container is stopped or unavailable and recover; record status freshness and explanation.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Control boundary explicit
-- Confirmation exact
+- Observed vs controlled containers distinguished; exact resource confirmation and cancellation clear.
+- Authorized fixture action reflected by actual runtime state and Manager observation.
+- Missing runtime/registration labeled, not claimed empty fleet.
 
 ### Fail criteria
 
-- Observation implied control
+- Observe-only control exposed, wrong target ambiguous, cancel changes state, or healthy status contradicts actual engine.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Container list/detail, role distinction, cancel and authorized fixture outcome, engine-state receipt.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 
