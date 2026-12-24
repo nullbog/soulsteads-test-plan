@@ -25,3 +25,13 @@
 | Manager-first onboarding | 21 | Website, Manager, Workboard |
 | Manager guided setup | 22 | Entire suite |
 | Manager web UI | 23 | Manager |
+
+## Pass criteria
+
+- Reference is complete, current with named tests, and links resolve.
+- Every entry maps to a test, product, journey, risk, fixture, or pattern with pass/fail criteria.
+
+## Fail criteria
+
+- Entry is orphaned, stale, duplicated, or points to missing criteria.
+- Reference claims coverage that no named test proves.

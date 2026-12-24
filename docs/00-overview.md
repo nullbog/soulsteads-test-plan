@@ -10,3 +10,15 @@ Soulsteads is team agent infrastructure made of composable parts. This plan test
 - Test unhappy paths before happy paths: empty, wrong, expired, revoked, reload, sign-out, deep link.
 - Capture evidence at every decision point.
 - Count sign-ins, keys copied, CLI escapes, and moments the tester asked “what next?”
+
+## Pass criteria
+
+- The behavior described here is proven by linked named tests with evidence on the stated build/baseline.
+- Limits, prerequisites, and failure branches are explicit.
+- A new tester can execute the related tests without inventing steps or criteria.
+
+## Fail criteria
+
+- Described behavior is aspirational but presented as shipped.
+- Related tests are missing, blocked without owner, or fail against the baseline.
+- User must relay context manually, share broad credentials, or guess identity/next actor.

@@ -31,3 +31,15 @@ Chat is the wedge and escalation surface. It should not become the only state/au
 - Bot tokens/user IDs/channel IDs are confusing and secret-bearing.
 - Platform limits differ: threads, buttons, attachments, message edits, rate limits.
 - Private Workspace is one-owner; team chat claims must not overstate it.
+
+## Pass criteria
+
+- The behavior described here is proven by linked named tests with evidence on the stated build/baseline.
+- Limits, prerequisites, and failure branches are explicit.
+- A new tester can execute the related tests without inventing steps or criteria.
+
+## Fail criteria
+
+- Described behavior is aspirational but presented as shipped.
+- Related tests are missing, blocked without owner, or fail against the baseline.
+- User must relay context manually, share broad credentials, or guess identity/next actor.

@@ -14,3 +14,23 @@ Run before demos and after major merges.
 - [ ] JOURNEY-01 First team job end to end
 
 **Pass:** All checked tests pass with evidence. **Fail:** Any P0/P1 failure. **Blocked:** Record prerequisite; do not call the smoke test passed.
+
+## Pass criteria
+
+- Every required checklist item is checked with evidence linked.
+- Any unchecked item is explicitly marked blocked with owner and next step.
+- No P0/P1 failure is hidden by a partial pass.
+
+## Fail criteria
+
+- A required item is unchecked without blocked reason.
+- Evidence is missing, stale, or from a different build/baseline.
+- A known failure is marked pass without retest evidence.
+
+## Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:

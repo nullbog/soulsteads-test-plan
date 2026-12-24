@@ -25,3 +25,15 @@ Use this matrix to avoid testing a product for a job it does not own, and to spo
 - Skillstore owns reviewed skill versions, not agent memory.
 - Manager observes/launches; native apps own their sessions unless explicitly integrated.
 - Messaging escalates decisions; it should not become the only audit trail.
+
+## Pass criteria
+
+- The behavior described here is proven by linked named tests with evidence on the stated build/baseline.
+- Limits, prerequisites, and failure branches are explicit.
+- A new tester can execute the related tests without inventing steps or criteria.
+
+## Fail criteria
+
+- Described behavior is aspirational but presented as shipped.
+- Related tests are missing, blocked without owner, or fail against the baseline.
+- User must relay context manually, share broad credentials, or guess identity/next actor.

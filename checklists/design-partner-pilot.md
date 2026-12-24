@@ -11,3 +11,23 @@ Goal: prove a real team job, not collect compliments.
 - [ ] Failure/recovery exercised
 - [ ] Partner repeats job in week two
 - [ ] Verbatim friction captured with test IDs
+
+## Pass criteria
+
+- Every required checklist item is checked with evidence linked.
+- Any unchecked item is explicitly marked blocked with owner and next step.
+- No P0/P1 failure is hidden by a partial pass.
+
+## Fail criteria
+
+- A required item is unchecked without blocked reason.
+- Evidence is missing, stale, or from a different build/baseline.
+- A known failure is marked pass without retest evidence.
+
+## Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:

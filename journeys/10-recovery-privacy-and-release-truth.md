@@ -39,6 +39,8 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 ## JOURNEY-02: Reviewed skill used in work
 
+**User job:** Use a reviewed skill in real team work.
+
 ### Steps
 
 1. Submit/approve skill.
@@ -64,6 +66,8 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 - Notes:
 
 ## JOURNEY-04: Broken suite recovery
+
+**User job:** Recover when suite pieces break.
 
 ### Steps
 
@@ -92,6 +96,8 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 ## JOURNEY-05: Release truth
 
+**User job:** Trust release/website/catalog/main claims.
+
 ### Steps
 
 1. Run JOURNEY-01 on published releases.
@@ -118,6 +124,8 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 ## MOB-01: Mobile primary flows
 
+**User job:** Complete primary decisions from a phone.
+
 ### Steps
 
 1. Sign in and complete primary action in every console at 390x844.
@@ -140,6 +148,8 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 - Notes:
 
 ## SEC-01: Secret handling
+
+**User job:** Handle secrets without leaking them.
 
 ### Steps
 

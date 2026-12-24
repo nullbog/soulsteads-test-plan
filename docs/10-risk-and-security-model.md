@@ -25,3 +25,15 @@ Soulsteads should be tested as team infrastructure, not as a toy chat app.
 - Audit export with actor, decision, destination, time, result.
 - Secret redaction in UI/logs/evidence.
 - Clear single-operator vs team-ready labels.
+
+## Pass criteria
+
+- The behavior described here is proven by linked named tests with evidence on the stated build/baseline.
+- Limits, prerequisites, and failure branches are explicit.
+- A new tester can execute the related tests without inventing steps or criteria.
+
+## Fail criteria
+
+- Described behavior is aspirational but presented as shipped.
+- Related tests are missing, blocked without owner, or fail against the baseline.
+- User must relay context manually, share broad credentials, or guess identity/next actor.

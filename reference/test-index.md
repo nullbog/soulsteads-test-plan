@@ -150,3 +150,13 @@
 | MGR-UI-22 | Keyboard and screen reader |
 | MGR-UI-23 | Theme contrast motion |
 | MGR-UI-24 | Long content and many rows |
+
+## Pass criteria
+
+- Reference is complete, current with named tests, and links resolve.
+- Every entry maps to a test, product, journey, risk, fixture, or pattern with pass/fail criteria.
+
+## Fail criteria
+
+- Entry is orphaned, stale, duplicated, or points to missing criteria.
+- Reference claims coverage that no named test proves.

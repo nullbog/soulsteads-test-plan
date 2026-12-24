@@ -24,3 +24,15 @@ Soulsteads UI should feel like one team system, not thirteen operator consoles.
 - Table row: human name first, ID copyable, contextual action names.
 - Dialog: exact request, consequence, cancel leaves visible no-op status.
 - Toast/banner: result, next step, undo/retry when safe.
+
+## Pass criteria
+
+- The behavior described here is proven by linked named tests with evidence on the stated build/baseline.
+- Limits, prerequisites, and failure branches are explicit.
+- A new tester can execute the related tests without inventing steps or criteria.
+
+## Fail criteria
+
+- Described behavior is aspirational but presented as shipped.
+- Related tests are missing, blocked without owner, or fail against the baseline.
+- User must relay context manually, share broad credentials, or guess identity/next actor.

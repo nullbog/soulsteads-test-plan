@@ -99,6 +99,8 @@ Forge schedule → workflow run → evidence → Workboard/Gateway follow-up.
 
 ## JOURNEY-03: Scheduled readiness with approval
 
+**User job:** Run scheduled readiness with approval and evidence.
+
 ### Steps
 
 1. Forge schedule triggers readiness workflow.

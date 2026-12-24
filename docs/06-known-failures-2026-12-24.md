@@ -88,3 +88,15 @@ Important: “Expected fail” does not mean acceptable forever. It means a test
 3. If a known-fail test passes, record **Pass — baseline improved** and update this file.
 4. If an expected-pass test fails, treat it as regression until proven otherwise.
 5. Do not close a known failure from a local fix alone; close it when the tested release/main build passes.
+
+## Pass criteria
+
+- The behavior described here is proven by linked named tests with evidence on the stated build/baseline.
+- Limits, prerequisites, and failure branches are explicit.
+- A new tester can execute the related tests without inventing steps or criteria.
+
+## Fail criteria
+
+- Described behavior is aspirational but presented as shipped.
+- Related tests are missing, blocked without owner, or fail against the baseline.
+- User must relay context manually, share broad credentials, or guess identity/next actor.

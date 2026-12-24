@@ -10,3 +10,13 @@
 | Skill governance | JOB-07, SKILL-01..02 | Skillstore, Home | SKILL-01, SKILL-02 |
 | Operate suite | JOB-13, MGR-01..05 | Manager | MGR-02, MGR-03, MGR-04 |
 | Admin lifecycle | JOB-14, JOB-15, ADMIN-01..04 | Entire suite | JOURNEY-05 |
+
+## Pass criteria
+
+- Reference is complete, current with named tests, and links resolve.
+- Every entry maps to a test, product, journey, risk, fixture, or pattern with pass/fail criteria.
+
+## Fail criteria
+
+- Entry is orphaned, stale, duplicated, or points to missing criteria.
+- Reference claims coverage that no named test proves.

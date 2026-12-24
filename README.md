@@ -76,3 +76,17 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 ## Result rule
 
 **Pass** means the user completes the job and understands identity, state, next action, evidence, and recovery without reading source code. **Fail** means the job cannot complete, the primary action is hidden, state is misleading, credential/recovery is unclear, generated config is invalid, an approval target is ambiguous, work is lost, or website/live behavior disagree. **Blocked** means a prerequisite is unavailable; blocked is not pass.
+
+## Validation
+
+Run `python3 scripts/validate_pass_fail.py` to verify every Markdown file and named test has pass/fail criteria.
+
+## Pass criteria
+
+- Repository structure, links, test index, and coverage matrix are complete and current.
+- Every named test/checklist/doc/template/reference file contains pass and fail criteria.
+
+## Fail criteria
+
+- Any file lacks pass/fail criteria, links break, or index/coverage omits named tests.
+- Known failures are presented as passes without retest evidence.

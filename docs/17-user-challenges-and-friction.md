@@ -25,3 +25,15 @@
 - Operator: wants health/audit; fears false green and orphan keys.
 - Support lead: wants drafts; fears customer-facing mistakes.
 - Admin: wants invite/remove/backup; fears state loss.
+
+## Pass criteria
+
+- The behavior described here is proven by linked named tests with evidence on the stated build/baseline.
+- Limits, prerequisites, and failure branches are explicit.
+- A new tester can execute the related tests without inventing steps or criteria.
+
+## Fail criteria
+
+- Described behavior is aspirational but presented as shipped.
+- Related tests are missing, blocked without owner, or fail against the baseline.
+- User must relay context manually, share broad credentials, or guess identity/next actor.

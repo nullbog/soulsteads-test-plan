@@ -10,3 +10,13 @@
 | Evidence trap | P1 | BOARD-04 | Inline validation |
 | Identity fragmentation | P1 | ID-01, ID-02, JOB-14 | Unified identity model/labels |
 | Computer prerequisite surprise | P1 | COMP-01, JOB-12 | Doctor next steps |
+
+## Pass criteria
+
+- Reference is complete, current with named tests, and links resolve.
+- Every entry maps to a test, product, journey, risk, fixture, or pattern with pass/fail criteria.
+
+## Fail criteria
+
+- Entry is orphaned, stale, duplicated, or points to missing criteria.
+- Reference claims coverage that no named test proves.

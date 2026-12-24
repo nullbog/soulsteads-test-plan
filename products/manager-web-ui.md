@@ -15,3 +15,13 @@ Manager web UI should be tested as the suite control plane: sign-in/enrollment, 
 - Activity states Manager-only vs suite-wide audit scope.
 - Mobile supports approve/review/status/repair decisions.
 - Keyboard/screen reader names contextual; focus returns after dialogs/rerenders.
+
+## Pass criteria
+
+- Repository structure, links, test index, and coverage matrix are complete and current.
+- Every named test/checklist/doc/template/reference file contains pass and fail criteria.
+
+## Fail criteria
+
+- Any file lacks pass/fail criteria, links break, or index/coverage omits named tests.
+- Known failures are presented as passes without retest evidence.

@@ -18,3 +18,15 @@ A prerequisite is unavailable, such as Podman/image/PostgreSQL/model/public DNS.
 - **P1:** Hidden primary action, unclear identity/role, missing recovery, misleading next actor, session loss without warning.
 - **P2:** Extra steps, stale status, timezone confusion, duplicate labels, dense operator page, weak empty state.
 - **P3:** Polish, wording, spacing, minor inconsistency.
+
+## Pass criteria
+
+- The behavior described here is proven by linked named tests with evidence on the stated build/baseline.
+- Limits, prerequisites, and failure branches are explicit.
+- A new tester can execute the related tests without inventing steps or criteria.
+
+## Fail criteria
+
+- Described behavior is aspirational but presented as shipped.
+- Related tests are missing, blocked without owner, or fail against the baseline.
+- User must relay context manually, share broad credentials, or guess identity/next actor.

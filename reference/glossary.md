@@ -7,3 +7,13 @@
 - **Exact approval:** Gateway approval bound to one specific request; altered resubmission must fail.
 - **Reachable / observed / controlled / needs setup:** Manager health states that must not be collapsed into one green/red label.
 - **CLI escape:** Moment a UI journey requires terminal/source knowledge to continue.
+
+## Pass criteria
+
+- Reference is complete, current with named tests, and links resolve.
+- Every entry maps to a test, product, journey, risk, fixture, or pattern with pass/fail criteria.
+
+## Fail criteria
+
+- Entry is orphaned, stale, duplicated, or points to missing criteria.
+- Reference claims coverage that no named test proves.

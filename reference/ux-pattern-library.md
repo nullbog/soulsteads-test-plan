@@ -10,3 +10,13 @@
 | Evidence panel | Completed work | Criteria, output, tests, approvals, receipts |
 | Fit check | Before install | Platform, prereqs, maturity, limits |
 | Release label | Claims/screenshots | Version, date, source/release, maturity |
+
+## Pass criteria
+
+- Reference is complete, current with named tests, and links resolve.
+- Every entry maps to a test, product, journey, risk, fixture, or pattern with pass/fail criteria.
+
+## Fail criteria
+
+- Entry is orphaned, stale, duplicated, or points to missing criteria.
+- Reference claims coverage that no named test proves.
