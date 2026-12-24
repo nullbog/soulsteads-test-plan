@@ -11,6 +11,7 @@ def classify(test_id,path):
     if test_id.startswith(('SEC-','GATE-','BOARD-','SKILL-','FORGE-','ROUTER-')): return 'api'
     return 'journey'
 for path in sorted(root.rglob('*.md')):
+    if 'tests' in path.parts: continue
     text=path.read_text()
     for m in re.finditer(r'^## ([A-Z][A-Z0-9-]*-\d+): (.+)$',text,re.M):
         start=m.end(); nxt=re.search(r'^## [A-Z][A-Z0-9-]*-\d+:',text[start:],re.M)

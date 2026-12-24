@@ -34,6 +34,7 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 19. [Manager-first onboarding journey](docs/18-manager-first-onboarding-journey.md)
 20. [Agent Manager as onboarding control plane](docs/19-manager-as-onboarding-control-plane.md)
 21. [Run the entire test plan with Agent Harness](docs/20-run-entire-test-plan-with-harness.md)
+22. [OKF executable test flow](docs/21-okf-executable-test-flow.md)
 
 ## User journeys
 
