@@ -7,7 +7,7 @@ timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "WEB-01"
 x-soulsteads-source: "products/website.md"
 x-soulsteads-phase: "discovery"
-x-soulsteads-order: 181
+x-soulsteads-order: 207
 x-soulsteads-automation-class: "static"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []

@@ -7,7 +7,7 @@ timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "SKILL-02"
 x-soulsteads-source: "products/home.md"
 x-soulsteads-phase: "home"
-x-soulsteads-order: 168
+x-soulsteads-order: 194
 x-soulsteads-automation-class: "api"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["HOME-01"]

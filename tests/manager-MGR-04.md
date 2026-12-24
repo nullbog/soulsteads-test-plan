@@ -7,7 +7,7 @@ timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "MGR-04"
 x-soulsteads-source: "products/manager.md"
 x-soulsteads-phase: "manager"
-x-soulsteads-order: 172
+x-soulsteads-order: 198
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["MGR-03"]

@@ -7,7 +7,7 @@ timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "ACP-01"
 x-soulsteads-source: "products/acp.md"
 x-soulsteads-phase: "acp"
-x-soulsteads-order: 156
+x-soulsteads-order: 182
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []

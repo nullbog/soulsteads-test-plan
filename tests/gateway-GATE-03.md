@@ -7,7 +7,7 @@ timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "GATE-03"
 x-soulsteads-source: "products/gateway.md"
 x-soulsteads-phase: "gateway"
-x-soulsteads-order: 165
+x-soulsteads-order: 191
 x-soulsteads-automation-class: "api"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["GATE-02"]

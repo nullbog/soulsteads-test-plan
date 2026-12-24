@@ -7,7 +7,7 @@ timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "COMP-01"
 x-soulsteads-source: "products/computer.md"
 x-soulsteads-phase: "computer"
-x-soulsteads-order: 158
+x-soulsteads-order: 184
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []

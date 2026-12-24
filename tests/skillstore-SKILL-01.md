@@ -7,7 +7,7 @@ timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "SKILL-01"
 x-soulsteads-source: "products/skillstore.md"
 x-soulsteads-phase: "skillstore"
-x-soulsteads-order: 179
+x-soulsteads-order: 205
 x-soulsteads-automation-class: "api"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []

@@ -7,7 +7,7 @@ timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "HOME-01"
 x-soulsteads-source: "products/home.md"
 x-soulsteads-phase: "home"
-x-soulsteads-order: 167
+x-soulsteads-order: 193
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []

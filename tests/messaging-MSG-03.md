@@ -7,7 +7,7 @@ timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "MSG-03"
 x-soulsteads-source: "products/messaging.md"
 x-soulsteads-phase: "messaging"
-x-soulsteads-order: 176
+x-soulsteads-order: 202
 x-soulsteads-automation-class: "chat"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["MSG-02"]

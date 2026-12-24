@@ -7,7 +7,7 @@ timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "ROUTER-01"
 x-soulsteads-source: "products/model-router.md"
 x-soulsteads-phase: "model-router"
-x-soulsteads-order: 177
+x-soulsteads-order: 203
 x-soulsteads-automation-class: "api"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []

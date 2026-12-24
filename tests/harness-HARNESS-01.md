@@ -7,7 +7,7 @@ timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "HARNESS-01"
 x-soulsteads-source: "products/harness.md"
 x-soulsteads-phase: "harness"
-x-soulsteads-order: 166
+x-soulsteads-order: 192
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []

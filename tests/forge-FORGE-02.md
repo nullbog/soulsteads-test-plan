@@ -7,7 +7,7 @@ timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "FORGE-02"
 x-soulsteads-source: "products/forge.md"
 x-soulsteads-phase: "forge"
-x-soulsteads-order: 161
+x-soulsteads-order: 187
 x-soulsteads-automation-class: "api"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["FORGE-01"]

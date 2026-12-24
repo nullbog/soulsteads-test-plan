@@ -7,7 +7,7 @@ timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "BOARD-04"
 x-soulsteads-source: "products/workboard.md"
 x-soulsteads-phase: "workboard"
-x-soulsteads-order: 187
+x-soulsteads-order: 213
 x-soulsteads-automation-class: "api"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["BOARD-03"]

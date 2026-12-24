@@ -7,7 +7,7 @@ timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "CHAT-01"
 x-soulsteads-source: "products/chat-connector.md"
 x-soulsteads-phase: "chat-connector"
-x-soulsteads-order: 157
+x-soulsteads-order: 183
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []

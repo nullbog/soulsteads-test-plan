@@ -35,6 +35,7 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 20. [Agent Manager as onboarding control plane](docs/19-manager-as-onboarding-control-plane.md)
 21. [Run the entire test plan with Agent Harness](docs/20-run-entire-test-plan-with-harness.md)
 22. [OKF executable test flow](docs/21-okf-executable-test-flow.md)
+23. [Detailed test quality standard](docs/22-detailed-test-quality-standard.md)
 
 ## User journeys
 
@@ -62,6 +63,10 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 - [Manager guided setup](journeys/22-manager-guided-setup.md)
 - [Agent Manager web UI](journeys/23-manager-web-ui.md)
 - [Harness test runner](journeys/24-harness-test-runner.md)
+- [Contracts and protocols](journeys/25-contracts-and-protocols.md)
+- [Upgrade backup observability](journeys/26-upgrade-backup-observability.md)
+- [Detailed UI state matrix](journeys/27-detailed-ui-state-matrix.md)
+- [Docs examples and support](journeys/28-docs-examples-and-support.md)
 
 ## Product test pages
 
