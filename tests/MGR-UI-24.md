@@ -10,7 +10,7 @@ x-soulsteads-phase: "manager"
 x-soulsteads-order: 148
 x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
-x-soulsteads-depends-on: ["MGR-UI-23"]
+x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
@@ -19,24 +19,53 @@ x-soulsteads-result-schema: "templates/harness-test-task.md"
 
 Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 
-Depends on: [MGR-UI-23](MGR-UI-23.md)
-
 **User job:** Scan real fleet data
+
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- At least 100 disposable enrolled resource records using documented fixture setup, long Unicode names, paths and URLs.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
 
 ### Steps
 
-1. Long names/paths/URLs
-2. 100+ resources
-3. Tables/cards/mobile
+1. Open main list at baseline and seeded scale; record count and visible first action.
+2. Find long name/path record by exact search and machine filter, confirm stable identity and copyable ID.
+3. Inspect table/detail at desktop width; ensure truncated text has readable detail without swallowing action.
+4. Repeat compact/mobile menu/filter and scroll; verify intended scroll region and accessible action.
+5. Open record, return, clear filters, refresh data; confirm known records remain and timestamps clear.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Copyable IDs
-- Actions visible
+- Records discoverable under realistic density; long content readable through accessible details and stable IDs.
+- No document-level overflow hides key controls; filters and scroll behave predictably.
+- Returning/refreshing preserves or explicitly resets scope without record loss.
 
 ### Fail criteria
 
-- Overflow hides action
+- Long labels obscure controls, wrong result, impossible copy/inspect, misleading pagination/no-match or overflow.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Seed counts, long-name record ID, desktop/mobile list and detail, filter and clear capture.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 

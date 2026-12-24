@@ -13,7 +13,9 @@ Discovery and catalog truth.
 
 
 
-## WEB-01: Five-second category test
+## PRODUCT-WEBSITE-WEB-01: Five-second category test
+
+**Related journey:** [WEB-01](../tests/WEB-01.md) (same user capability, independently scoped product check).
 
 **User job:** A team lead decides whether Soulsteads fits their problem.
 
@@ -41,7 +43,9 @@ Discovery and catalog truth.
 - Evidence:
 - Notes:
 
-## WEB-02: Choose by task
+## PRODUCT-WEBSITE-WEB-02: Choose by task
+
+**Related journey:** [WEB-02](../tests/WEB-02.md) (same user capability, independently scoped product check).
 
 **User job:** Find the right tool for chat, shared work, approvals, skills,
 
@@ -71,7 +75,9 @@ Discovery and catalog truth.
 - Evidence:
 - Notes:
 
-## WEB-03: Mobile discovery
+## PRODUCT-WEBSITE-WEB-03: Mobile discovery
+
+**Related journey:** [WEB-03](../tests/WEB-03.md) (same user capability, independently scoped product check).
 
 **User job:** Evaluate Soulsteads from phone.
 

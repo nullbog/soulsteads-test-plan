@@ -21,19 +21,51 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 
 **User job:** Enter console safely
 
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Fresh and enrolled accounts, released access-key and source owner-code paths; separate browser profiles.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
+
 ### Steps
 
-1. Test owner enrollment, username/password, legacy access key, wrong credentials, expired code
-2. Reload/new tab/sign-out
+1. Open exact running login screen, record title, supported methods and help location; distinguish release Access key from source owner enrollment.
+2. Use documented host-local disposable proof; complete supported enrollment or legacy sign-in, then verify first account screen.
+3. Enter an incorrect test credential, observe specific recoverable feedback, then correct it without exposing the value.
+4. For source owner mode, verify reissue or expired/replayed fixture code via ordinary supported UI, then normal sign-in; do not reset existing account.
+5. Reload and open another tab, sign out and reopen; verify documented session lifetime, no stale private state, and normal relogin.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Key/code help and recovery clear
-- Session lifetime clear
+- Correct prompt for version and role; proof/code vs access key clearly distinguished.
+- Wrong input feedback is recoverable; no account reset, legacy path retained as documented.
+- Session lifecycle and signed-out state visible; actual account usable after reload/relogin.
 
 ### Fail criteria
 
-- Vocabulary blur or wrong-key dead end
+- Unclear credential origin, wrong prompt for release, retained private state after sign-out, or enrollment replay represented as success.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Blank enrollment/login, invalid input with no secret, first signed-in Overview, logout and relogin; exact build provenance.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 

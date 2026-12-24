@@ -13,7 +13,9 @@ Protocol/client building block for agent hosts.
 
 
 
-## ACP-01: ACP workspace boundary
+## PRODUCT-ACP-ACP-01: ACP workspace boundary
+
+**Related journey:** [ACP-01](../tests/ACP-01.md) (same user capability, independently scoped product check).
 
 **User job:** Developer connects editor/app to Harness.
 

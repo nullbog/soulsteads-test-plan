@@ -13,7 +13,7 @@ Use OKF as the executable graph, not just documentation formatting.
 
 ## Core idea
 
-- One OKF concept per named test: `tests/<TEST-ID>.md`.
+- One OKF concept per named test: `tests/<TEST-ID>.md`. Canonical journey IDs stay stable; independently scoped product variants use `PRODUCT-<PRODUCT>-<ID>` and link to their canonical journey. A variant is not another result for the same ID.
 - Journey/product/checklist files remain human-readable grouping concepts.
 - Frontmatter extension keys carry machine-readable execution metadata.
 - Markdown body carries user job, steps, pass criteria, fail criteria, evidence, result.

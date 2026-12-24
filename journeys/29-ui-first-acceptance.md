@@ -1,0 +1,1379 @@
+---
+type: "Test Journey"
+title: "UI-first installation, private access and complete onboarding"
+description: "User-observable acceptance lanes for published installs, Tailscale, Manager-led setup and real product jobs."
+tags: ["soulsteads", "test-plan", "journeys", "ui", "onboarding", "tailscale"]
+timestamp: "2026-12-24T23:15:00Z"
+x-soulsteads-path: "journeys/29-ui-first-acceptance.md"
+---
+
+# UI-first installation, private access and complete onboarding
+
+Run this acceptance lane against actual products, first as a new user of **published** packages, then as a separate exact source/candidate lane. This is not a claim that all desired Manager-led setup ships today. The current published Manager v0.2.0 access-key/Setup flow and newer source owner-enrollment/Software features can share the same version string: record build SHA or asset digest as well as version. Follow each product’s documented path and record missing desired features as failures against the target, even if a manual fallback can complete the released baseline.
+
+## Run order and evidence
+
+1. Clean-machine discovery, curl installation and failure/upgrade lane (01–02).
+2. Owner identity and private connectivity (03–05): local, authorized private tunnel, actual private HTTPS proxy/Tailscale Serve, and physical phone are separate observations. No public Funnel, broad access changes, insecure certificate exceptions, or credential sharing. Missing authorization is blocked, never an instruction to configure the user's real network.
+3. Manager machine/profile, product installation and guided setup (06–08); distinguish discovered, staged, installed, configured, running, authenticated and first useful operation.
+4. Actual app/product jobs (09–16), non-web interfaces (17); run independent fixtures separately rather than requiring all products for a single product pass.
+5. Complete reviewed team job (18); accessibility/mobile/human comprehension (19–20), and autonomous completion (21). Record each lane separately. Use only benign fixture data. Required release-gate blocked cases prevent a full acceptance pass.
+
+Use explicit observation after each step, a unique fixture identifier, positive and failure/recovery evidence, and an independent reviewer. Record missing capabilities, wrong links and manual CLI escapes as usability findings. A screenshot is useful only when paired with actual run state and provenance; markup, mock, terminal output, or simulated chat cannot replace real end-user UI/client evidence. No automated execution may skip human gates. See [the existing quality standard](../docs/22-detailed-test-quality-standard.md), [known failures](../docs/06-known-failures-2026-12-24.md), and [release gate](../checklists/release-gate.md).
+
+### Published curl-entrypoint inventory (verify current README before running)
+
+The plain line is the desired **interactive** entrypoint. Test the exact public README command on the recorded release baseline, including its existing failure guard if shown. For every URL below test a completed, verified download and visible success receipt; automation must stage a completed download before running it, never use a bare pipeline exit code as success. Links below are public installer sources, not permission to execute on a real host. For a service, verify its actual endpoint and credentials after installation. For CLI-only software, verify an actual first command before claiming first use.
+
+| Product | Public installer URL/path | Outcome to verify, not assume |
+|---|---|---|
+| Manager | [install.sh](https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh) / [CLI installer](https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/scripts/install-release.sh) | Service + local console vs CLI only; exact installed release, first login and local resource |
+| Messaging | [install.sh](https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh) | Private Workspace setup; x86-64 Linux automatic install, compatible backend must be independently available |
+| Workboard | [release CLI](https://raw.githubusercontent.com/soulsteads/soulsteads-agent-workboard/main/scripts/install-release.sh) / [setup](https://raw.githubusercontent.com/soulsteads/soulsteads-agent-workboard/main/install.sh) (`bash -s -- --install-service` or `--start` per docs) | CLI only vs Linux user service/foreground; actual board, key and first issue |
+| Harness | [release CLI](https://raw.githubusercontent.com/soulsteads/soulsteads-agent-harness/main/scripts/install-release.sh) | Real CLI/TUI, endpoint and first harmless reply; no assumed dashboard |
+| Model Router | [release CLI](https://raw.githubusercontent.com/soulsteads/soulsteads-model-router/main/scripts/install-release.sh) | Binary only; independently configured endpoint/alias and actual response |
+| Gateway | [install.sh](https://raw.githubusercontent.com/soulsteads/soulsteads-agent-gateway/main/install.sh) | CLI only; fixture policy/service and real benign decision |
+| Forge | [release CLI](https://raw.githubusercontent.com/soulsteads/soulsteads-agent-forge/main/scripts/install-release.sh) | Binary only; dedicated PostgreSQL and actual run; demo path is separate |
+| Home | [install.sh](https://raw.githubusercontent.com/soulsteads/soulsteads-agent-home/main/install.sh) | Installed package, actual portable Home create/verify; no assumed browser UI |
+| Skillstore | [CLI installer](https://raw.githubusercontent.com/soulsteads/soulsteads-agent-skillstore/main/install.sh) / [Linux service](https://raw.githubusercontent.com/soulsteads/soulsteads-agent-skillstore/main/scripts/install-service.sh) | CLI vs authenticated running registry; stable Python and Rust preview separately |
+| Computer | [install.sh](https://raw.githubusercontent.com/soulsteads/soulsteads-agent-computer/main/install.sh) | CLI only; guest host/runtime required, actual workspace/viewer not implied |
+| ACP, Chat Connector, Forge Plugins | Official product README/release or source example | CLI/library or source companion; no invented generic standalone installer or dashboard |
+
+For example, after verifying the current public Manager command and inspecting the installer, the intended simple human entrypoint is `curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash`. On an actual fresh supported host record the success receipt, then use the installer’s printed URL; if there is no receipt do not continue as if the install succeeded. The release gate independently verifies published asset checksum and actual running executable. For any subsequent product, apply the same per-product URL and arguments, not an assumed universal service install.
+
+## UI-ACCEPT-01: Public entrypoint and correct curl install
+
+**User job:** Get from a search result or GitHub README to a working local Manager console without a checkout.
+
+**Products:** Website, Manager
+
+**Role:** First-time owner on fresh supported Linux; repeat macOS desktop and ARM64 where released.
+
+**Human gate:** true (all external accounts, network changes, installs outside fixtures and real mutations require explicit approval regardless of this flag).
+
+**Automation class:** journey
+
+**Severity:** P0
+
+### Preconditions / fixtures
+
+- Clean disposable account, normal login session, supported architecture, recorded glibc/platform, curl/Bash/OpenSSL, no preexisting binaries or state.
+- Use the live website and product README, recording URL, displayed release and the exact command. For the target simple interactive path, use `curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash` only after the operator approves the script; distinguish current documented wrapper from target presentation.
+
+### Steps
+
+1. Open website then Manager README; identify the service installer rather than CLI-only, Homebrew or source build. Record the platform and prerequisites before copying.
+2. Run the displayed command as the test user; time download/install and record sanitized terminal output. A blank or interrupted pipeline is not a success even when its exit status is zero.
+3. Check the explicit installation receipt and printed local URL; compare the actual running service executable and installed binary digest with the published asset manifest. The CLI version alone cannot distinguish same-version source from release.
+4. Open the printed URL in a new clean browser; observe a usable sign-in or enrollment screen appropriate to the installed build. Verify the reported service is live under the test user, not a previously running process.
+5. Sign in through the documented private credential route, open Machines, verify local/console. Record first-console time; zero enrolled agents is not a setup failure.
+6. Repeat the same supported installer path on an occupied test home only as documented; verify no silent replacement or duplicate service, and original state remains.
+
+### Negative / recovery cases
+
+- Run the published CLI-only curl path in a separate fresh fixture; it must not claim to start a service. Compare with the service installer.
+- Model an empty/failed download using a disposable fixture; confirm no success receipt or new installed state. Never infer success from pipeline exit status alone.
+
+### Pass criteria
+
+- User can identify and copy the correct published installer before running it; no clone, compiler or sudo required for the advertised binary path.
+- Observed running binary matches the exact release asset; first launch and account screen match documented version.
+- One local console is visible, receipt and next step are clear, state remains intact on documented retry.
+
+### Fail criteria
+
+- Wrong installer linked, unsupported platform disclosed only after mutation, partial transfer counted as success, stale binary mistaken for new install, secret printed into evidence, or setup claims automatic agent discovery.
+
+### Blocked criteria
+
+- ['No supported clean machine, user service session, released artifact or operator installation consent; classify each missing platform separately.']
+
+### Evidence
+
+- ['Source URL, literal command, architecture/OS, asset SHA256 and binary path/digest, redacted output, timestamps, blank sign-in and signed-in local console screenshot.']
+- Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
+
+### Cleanup
+
+- Stop and uninstall only the disposable fixture using documented procedure; preserve results and clean test home separately.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## UI-ACCEPT-02: Installer failure, recovery, upgrade and removal
+
+**User job:** Understand exactly why an installation did not succeed and recover without losing data.
+
+**Products:** Manager and each advertised curl-installable product
+
+**Role:** Host owner, separate clean and occupied disposable setups.
+
+**Human gate:** true (all external accounts, network changes, installs outside fixtures and real mutations require explicit approval regardless of this flag).
+
+**Automation class:** journey
+
+**Severity:** P0
+
+### Preconditions / fixtures
+
+- Record public product install URL, release pin, contract (binary/service/demo), supported OS and dependencies. Seed one harmless record before upgrade.
+- Use supported test doubles or an isolated fixture for missing prerequisite, occupied port, and interrupted script/asset transfer; no modifications to public installer or real state.
+
+### Steps
+
+1. For every advertised root or script installer, check clean supported path and compare expected receipt to actual installed version/digest; distinguish CLI-only and service.
+2. On separate unsupported fixtures, attempt documented preflight with missing user session, dependency or incompatible host; observe clear reason, no unexpected state or an exact partial-state receipt.
+3. Exercise failed empty/partial transfer and retry from a clean state; no success receipt means fail or expected refusal. Verify a complete transfer produces the documented first-use receipt.
+4. Use documented upgrade method on prior supported build; confirm version/digest changes and seeded record survives. If upgrade is refused, verify the refusal protects data and points to an explicit supported method.
+5. Restart service where applicable and open UI with existing credentials; confirm record and service state.
+6. Run documented removal only from disposable fixture; distinguish binary, unit and retained data; verify no running process when removal promises to stop it.
+
+### Negative / recovery cases
+
+- Repeat on each supported architecture; unsupported Windows/macOS host runtime paths must be labeled rather than faked.
+- Automation uses a completed, verified download and status, not bare curl pipeline exit; do not bypass checksum or service safety checks.
+
+### Pass criteria
+
+- Each product has an exact outcome, observable success receipt and a recovery instruction.
+- No state changes on preflight refusal beyond explicitly documented artifacts; prior record and existing login survive supported upgrade.
+- Removal behavior matches docs and never deletes retained records silently.
+
+### Fail criteria
+
+- No receipt, false success, overwrites different binary silently, unexpected service activation, data loss, unclear rollback, or user is instructed to weaken host permissions.
+
+### Blocked criteria
+
+- ['Missing actual prior/new release, supported test host, or documented removal/upgrade path; mark that lane blocked or desired-feature fail according to baseline.']
+
+### Evidence
+
+- ['Per-product/OS table, exact URL, old/new digest, sanitized terminal receipt/error, original/retained item ID, service status and screenshots of recovery.']
+- Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
+
+### Cleanup
+
+- Restore the disposable snapshot; do not remove a real installation.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## UI-ACCEPT-03: First owner setup and session lifecycle across dashboards
+
+**User job:** Create one owner login and know which credential belongs to which app.
+
+**Products:** Manager, Messaging, Workboard, Skillstore, Forge, Gateway, Model Router; Computer session viewer separately
+
+**Role:** Host owner then ordinary user; new isolated browser profiles.
+
+**Human gate:** false (all external accounts, network changes, installs outside fixtures and real mutations require explicit approval regardless of this flag).
+
+**Automation class:** browser
+
+**Severity:** P0
+
+### Preconditions / fixtures
+
+- Fresh disposable state per product, old already-enrolled fixture, app-specific owner enrollment or legacy key documented for exact release/source. No production tokens.
+- Record checklist by product: code-based owner, legacy key, named member, session-bound viewer, unsupported. Do not assume global SSO.
+
+### Steps
+
+1. Open each actual running login page before entering credentials; capture blank screenshot and confirm help says where the documented local proof comes from.
+2. Follow the documented first-owner path on source build that provides it: host issues private code, enter username/password, submit; verify code can only be used once and setup becomes normal sign-in. For released legacy-only build, verify key sign-in and mark new enrollment unavailable against target.
+3. Verify invalid credentials show non-destructive, actionable feedback and no private content; use correct credential and open first product page.
+4. Refresh and reopen a tab, sign out, then reload/back; verify no previous private content remains and ordinary login works. Record session persistence policy rather than demanding every product share one session.
+5. Restart exact service with same state, sign in again; verify seeded account and record retained. Attempt new setup from the existing-account screen; no reset of existing record.
+6. Compare actual installed login screens and docs, record missing one-time enrollment as target gap, not release pass.
+
+### Negative / recovery cases
+
+- Use only disposable incorrect/expired/reissued codes where supported, no raw secrets in screenshots, logs or URLs.
+- Computer: verify per-session viewer identity and explicit closure semantics; do not require a global owner account unless the selected build advertises one.
+
+### Pass criteria
+
+- Each supported onboarding and normal login flow completes; wrong credential recovery and one-time proof semantics are observable.
+- Logout clears local private content; ordinary relogin/restart works; legacy API/MCP credentials remain supported when documented.
+- Each screen is matched to exact release/source and role; no secret or ambiguous cross-app key.
+
+### Fail criteria
+
+- Credential confusion, repeat enrollment, existing account replaced, stale signed-out data visible, source-only screenshot presented as released, or missing required new enrollment silently accepted.
+
+### Blocked criteria
+
+- ['No actual service or local setup proof; unavailable owner flow is a target failure when it is a requirement, not a successful legacy test.']
+
+### Evidence
+
+- ['Per product build SHA or package digest, blank enrollment and sign-in/screenshots desktop and mobile, redacted result of logout/relogin/restart, exact role and seeded record ID.']
+- Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
+
+### Cleanup
+
+- Discard only disposable accounts/setup codes and sessions; keep evidence redacted.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## UI-ACCEPT-04: Tailscale private Manager access from another device
+
+**User job:** Open the console from a phone or laptop on my private tailnet, with normal product sign-in.
+
+**Products:** Manager, Tailscale
+
+**Role:** Tailnet owner approves private test access; second authorized device; independent non-tailnet test device.
+
+**Human gate:** true (all external accounts, network changes, installs outside fixtures and real mutations require explicit approval regardless of this flag).
+
+**Automation class:** browser
+
+**Severity:** P0
+
+### Preconditions / fixtures
+
+- Two test devices in authorized disposable tailnet, Manager working on loopback; record client versions, device roles, DNS name and approved access policy.
+- Prefer product-documented private SSH tunnel for baseline; explicitly authorized HTTPS Serve trial is a separate lane. Read [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve) and [Manager private HTTPS reverse proxy guide](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#private-https-reverse-proxy). Do not change user tailnet policy, expose a public endpoint, enable Funnel, or bind Manager publicly.
+
+### Steps
+
+1. From host, confirm console works locally and listener is loopback-only. Record service address and build; do not capture access key.
+2. From authorized second device, follow current product-supported private tunnel approach using test tailnet destination; browse printed local URL. Confirm actual sign-in and local inventory, not merely port reachability.
+3. If authorized and supported, configure private HTTPS Serve for test instance through its documented exact browser-origin mode; keep upstream on loopback. Open the resulting private HTTPS URL from second device, confirm valid browser TLS, no mixed-content warning and product-level sign-in still required.
+4. Sign in as owner, open Machines and reload; sign out and relogin. Compare with local lane: same real state, correct account and no accidental switch to client-local localhost.
+5. From a tester device outside the authorized private network, check just the test URL using ordinary browser navigation; console does not load. If policy distinguishes authorized and unapproved test users, normal access refusal is expected.
+6. Disconnect second test device from tailnet or stop only disposable proxy, observe actionable connection loss; reconnect and confirm same record/session policy. Capture actual mobile phone result separately.
+
+### Negative / recovery cases
+
+- No certificate bypass, broad firewall changes, public sharing or pasted keys into URLs. Serve connectivity is not app authorization.
+- If browser origin/cookie/proxy compatibility fails with supported configuration, reproduce as product-specific compatibility failure; do not loosen app security.
+
+### Pass criteria
+
+- Approved second device opens console and authenticates; private route, valid TLS for HTTPS lane and exact origin are recorded; local listener unchanged.
+- Unapproved/outside test device cannot reach private console; authorized user never gets automatic product login solely from tailnet membership.
+- Disconnect and recovery preserve state; real phone proof is labeled physical device, desktop emulation separate.
+
+### Fail criteria
+
+- Only localhost from same host tested, public exposure, invalid TLS workaround, wrong host/origin redirects, secret in URL, auth skipped or network reconnect loses persisted data.
+
+### Blocked criteria
+
+- ['No authorized test tailnet/second device, HTTPS capability or product version support; private SSH can pass separately while Serve remains blocked.']
+
+### Evidence
+
+- ['Redacted tailnet client versions/status, private endpoint origin (alias/redact host), TLS status, host loopback receipt, screenshots before login/after login/on reconnect, ordinary outside-device result.']
+- Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
+
+### Cleanup
+
+- Remove only test proxy mappings and test device state after approval; leave real tailnet policies and user services unchanged.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## UI-ACCEPT-05: Private native app handoff over the tailnet
+
+**User job:** Open each enrolled dashboard from Manager on a remote device and understand its separate sign-in.
+
+**Products:** Manager, Messaging, Workboard, Skillstore, Forge, Gateway, Router, Computer
+
+**Role:** Authorized test owner using workstation and phone.
+
+**Human gate:** true (all external accounts, network changes, installs outside fixtures and real mutations require explicit approval regardless of this flag).
+
+**Automation class:** browser
+
+**Severity:** P0
+
+### Preconditions / fixtures
+
+- Each relevant native service is independently working locally; Manager test inventory has the exact registered resource URL. Test private access only using each product’s documented origin/tunnel mode, and use separate service mappings; no public forwarding.
+- Baseline separately records local loopback, SSH-tunnel, actual private HTTPS Serve and physical-device coverage.
+
+### Steps
+
+1. Open Manager remotely and select a registered app; read intended host, app name, role and its status. Open its visible launch target.
+2. Confirm the remote URL targets the server’s actual service, not the phone’s own 127.0.0.1. If the product documents only loopback access, test its supported tunnel route; record no private HTTPS support as target gap.
+3. On each real UI, use its documented native login or explicit authorized Vault launch when supported; confirm same registered test object. Do not assume Manager owner credentials work in native apps.
+4. Reload, open in separate tab and sign out of native app; verify app-session and Manager-session boundaries, origin and identity are understandable.
+5. Pause one disposable native service and refresh Manager; confirm stale/unavailable state and repair path, no misleading green. Restore it and confirm same object.
+6. Repeat for actual phone; specifically test Messaging composer streaming, Workboard issue, Router status, Forge run detail, Skillstore search, Gateway status and Computer viewer if supported.
+
+### Negative / recovery cases
+
+- Denied or unavailable native app should not silently reuse another app’s identity; browser navigation only with disposable test roles.
+- For unsupported private HTTPS origin, keep local/tunnel lane evidence and mark requested remote route fail/blocked separately.
+
+### Pass criteria
+
+- Every supported app has working authorized remote route, correct target/identity, native sign-in and actual first-use screen.
+- Unavailable app and expired session communicate next action; independent services and persisted state survive recovery.
+- Unsupported transports or app integrations clearly marked, not counted as pass.
+
+### Fail criteria
+
+- Dead localhost link on remote device, false green, mixed content or invalid-origin loop, mistaken SSO, private data shown after logout, or a diagram/mock counted as working.
+
+### Blocked criteria
+
+- ['Missing product runtime, authorized remote test device/proxy, real viewer or permitted app credential.']
+
+### Evidence
+
+- ['App-by-app remote access matrix, target alias, local vs remote actual screenshot, role, auth mode, error/recovery screenshot and signed-out reload.']
+- Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
+
+### Cleanup
+
+- Stop only temporary mappings and disposable app sessions; preserve test records until review.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## UI-ACCEPT-06: Manager enrolls the first machine and agent profile
+
+**User job:** Start with empty inventory, add a machine/profile, and see what is enrolled and what is merely observed.
+
+**Products:** Manager, Hermes/OpenClaw/Harness as applicable
+
+**Role:** Local owner and test remote host owner; read-only observer if supported.
+
+**Human gate:** true (all external accounts, network changes, installs outside fixtures and real mutations require explicit approval regardless of this flag).
+
+**Automation class:** browser
+
+**Severity:** P0
+
+### Preconditions / fixtures
+
+- Two disposable machines with known host identities; Manager installed. Seed only one harmless supported agent profile and test service. No credentials in plan.
+- Use exact source/release help; never grant broad control simply to make UI pass.
+
+### Steps
+
+1. Open fresh Overview after sign-in; verify only local console appears and identify Setup/Add machine or documented alternative.
+2. Register local profile with real supported kind and name; inspect generated preview/validation, apply only after approval on fixture. Verify one exact profile, resource and displayed owner.
+3. Register second authorized test host using hostname/IP or tailnet hostname through supported workflow. Verify host identity confirmation and private credential guidance; no hidden autodiscovery.
+4. Open Agents and Machines, compare reporting/reachability/service counts and resource dependencies. Add an observed but unmanaged resource; confirm control is absent or explicitly unavailable.
+5. Open supported Hermes/OpenClaw profile view where present; verify enrolled profile and plugin status are distinguished from discovery and actual running.
+6. Disconnect second fixture host; confirm stale timestamp/reason and restore connection; records remain distinct with no duplicate identity.
+
+### Negative / recovery cases
+
+- Invalid hostname or unsupported component kind handled by validation, with no partial mutation or silent substitution.
+- Do not attempt remote actions beyond explicit owner approval; verify read-only view as normal role.
+
+### Pass criteria
+
+- First local and remote records use supported kinds and clear validation, human-readable identity and explicit observation/control state.
+- Status consistent across views; unavailable remote host does not appear ready and recovery retains records.
+- First profile enrollment is reproducible through visible UI or clearly documented owner-only step.
+
+### Fail criteria
+
+- Manual hidden config required without documentation, wrong machine associated, unsupported kind offered then rejected by generated config, observer granted control, stale status green, or profile silently discovered without approval.
+
+### Blocked criteria
+
+- ['No second supported test host or authorized private access, no released feature for requested path; local case may pass separately.']
+
+### Evidence
+
+- ['Before/after Overview, generated preview and validation result redacted, enrollment resource IDs, both machine states, disconnect/recovery UI.']
+- Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
+
+### Cleanup
+
+- Remove only fixture enrollments via documented workflow after review; do not delete real credentials or machine state.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## UI-ACCEPT-07: Manager-led staged installation for every product
+
+**User job:** Choose a product in Software and know whether it is installed, configured, running and usable.
+
+**Products:** Manager, Messaging, Workboard, Router, Harness, Gateway, Forge, Computer, Home, Skillstore, ACP, Chat Connector, Forge Plugins
+
+**Role:** Owner on clean supported test host.
+
+**Human gate:** true (all external accounts, network changes, installs outside fixtures and real mutations require explicit approval regardless of this flag).
+
+**Automation class:** browser
+
+**Severity:** P0
+
+### Preconditions / fixtures
+
+- Actual installed Manager build provenance: public v0.2.0 uses Setup/access-key and prepared Skillstore exception; current source may support staged native packages. A source version string alone is insufficient.
+- For each product verify published artifact/maturity, platform, package digest and prerequisites; distinct outcomes CLI, service, library, preview or no package. Stage only owner-reviewed exact test artifacts.
+
+### Steps
+
+1. From Manager Overview open Software or Setup as provided by exact build. Inspect all product rows, platform suitability, version, target host, available action and docs link.
+2. Select Messaging, inspect staged install preview and target; cancel once and verify no new package receipt. With approval, stage/confirm exact supported release; compare receipt binary path/version/digest with actual executable.
+3. Repeat supported install for Workboard, Router, Harness, Gateway, Forge and Computer. For Home/Skillstore stable Python, ACP CLI, Chat Connector library and Forge Plugins source example, check actual support; use documented route if Manager offers only references. Record separate desired Manager onboarding failure instead of pretending these are installed.
+4. Open each installed item and identify next setup action; verify install receipt is not marked configured, running, signed in or first success. Collect required dependency guidance (model, PostgreSQL, container engine, etc.).
+5. Complete ordinary setup for products via documented route; register service/reporting as applicable. Check actual service and app access independently.
+6. Rerun check on same installed package; expected no duplicate install or state loss. Close Manager and use independently installed tools to verify standalone behavior.
+
+### Negative / recovery cases
+
+- Unavailable platform or missing staged archive: actionable status, no automatic download, broad credential use or mutation.
+- Do not mark public release capable solely because source code or staged receipt exists. No real agent/service installs outside fixtures.
+
+### Pass criteria
+
+- Per product, exact receipt matches actual expected artifact or unsupported/library/preview state is explicit.
+- Manager labels catalog, installed, configured, running and first success separately; exported links match release.
+- Desired one-console onboarding pass requires every promised supported step through Manager or a clear explicit owner handoff, then actual product first use; missing feature remains fail for target.
+
+### Fail criteria
+
+- Package-only marked ready, unsupported product offered as installable, wrong target or version, unclear prerequisites, duplicate mutation, or a release-only user cannot find next step.
+
+### Blocked criteria
+
+- ['Unavailable artifact, supported machine, or approved installation; distinguish not-shipped desired feature from environment blocker.']
+
+### Evidence
+
+- ['Matrix of 13 products/actual build, target/receipt path and digest, before/after screens, approval/cancel record, service readiness and later first-use evidence links.']
+- Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
+
+### Cleanup
+
+- Keep fixtures for chained product tests; dispose of test installations after evidence review.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## UI-ACCEPT-08: Manager guided setup, Vault and service lifecycle
+
+**User job:** Configure the tools I have, launch each app safely, and repair an enrolled service without hunting for secret files.
+
+**Products:** Manager plus actual Workboard and Messaging; expand to Router/Skillstore/Gateway/Forge where supported
+
+**Role:** Fixture owner and test read-only user.
+
+**Human gate:** true (all external accounts, network changes, installs outside fixtures and real mutations require explicit approval regardless of this flag).
+
+**Automation class:** browser
+
+**Severity:** P0
+
+### Preconditions / fixtures
+
+- Installed binaries/services from prior test or independent documented install, supported managed UI versions and exact role grants. Use dedicated dummy credential records; real access keys stay private.
+
+### Steps
+
+1. Open Setup, select a first team job and local machine; verify required product fields and prerequisites before generating policy. Preview generated change, validate, cancel once, then confirm fixture-only change.
+2. Register Workboard and Messaging apps using actual service addresses; open Applications and independently verify both apps respond. Record any required owner terminal steps as handoffs.
+3. Open Vault only when credential storage is needed. Create/lock/unlock disposable Vault using documented flow, bind an approved native app credential by explicit resource identity if integration supports it. Check labels and missing/manual states.
+4. Launch native app through documented flow; verify authenticated account/project and sign out of native app without treating Manager as universal SSO.
+5. From Services select only a test service explicitly permitted for control; inspect exact name/target and effect; cancel restart and observe no state change; then approved restart and verify native app first operation.
+6. Open Activity/Overview to compare observed vs desired state, sanitized receipt and any unresolved configuration; repeat after Manager restart.
+
+### Negative / recovery cases
+
+- Wrong credential or locked Vault gives clear manual recovery, no automatic alternate credential. Resource lacking control offers no mutation.
+- Treat source-only Vault adapter/support or unsupported app as target gap, not proof of native sign-in.
+
+### Pass criteria
+
+- Setup generates valid policy and names next action; cancel leaves fixture unchanged.
+- Vault/App bind supported paths preserve correct identity and do not expose credentials; unsupported paths honest.
+- Service restart on exact enrolled fixture verified by real first operation, not merely process status.
+
+### Fail criteria
+
+- Invalid generated policy, vague target, unexpected restart on cancel, hidden Vault/login state, credential printed, app link wrong, no distinction between console and native session, or green despite service failure.
+
+### Blocked criteria
+
+- ['Required build, credentials, supported app binding, or owner approval unavailable.']
+
+### Evidence
+
+- ['Setup preview/validation, cancel and approved receipt, blank Vault screens, redacted app binding identity, service and app before/after, Activity state.']
+- Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
+
+### Cleanup
+
+- Remove only test bindings and stop the test service if requested; never rotate real credentials.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## UI-ACCEPT-09: Messaging web chat, command picker and continuity
+
+**User job:** Talk to a real supported backend and switch model/backend without losing the conversation.
+
+**Products:** Messaging, Harness and/or supported Hermes/OpenClaw, Model Router where configured
+
+**Role:** Single owner; desktop and mobile.
+
+**Human gate:** false (all external accounts, network changes, installs outside fixtures and real mutations require explicit approval regardless of this flag).
+
+**Automation class:** browser
+
+**Severity:** P0
+
+### Preconditions / fixtures
+
+- Actual Private Workspace at exact release or dev/source SHA, approved disposable backend with harmless deterministic reply, distinct available model/backend labels where supported, fixture folder with README and harmless report file.
+- Use normal UI and real service; no fake transcript. Local loopback model fixture is functional UI proof, live model quality separate.
+
+### Steps
+
+1. Sign in and capture empty chat; identify selected backend/model/workspace and composer. Send a unique harmless question; observe pending, tool activity (if enabled), final reply and cleared waiting state.
+2. Type `/model`, select a visible option from picker with mouse, keyboard and mobile tap; verify visible committed change or clear confirmation and first subsequent request uses chosen available model. Do not treat a highlighted menu as executed.
+3. Repeat `/backend` on disposable supported alternate, observe required new-chat confirmation; cancel once and verify original chat/backend remains; then confirm and verify correct new session and reply.
+4. Send a bounded long fixture job, watch progress/allowed tool previews, use the UI stop control, observe stopped state and send another harmless turn. Ensure no duplicate submission and retained transcript.
+5. Reload, switch tab and restart service per test fixture; confirm previous transcript/session according to documented contract and no stale waiting state.
+6. Repeat at desktop, 411x814 folded and 749x654 unfolded emulation and actual phone IME; capture keyboard open, menu selection, streaming and send.
+
+### Negative / recovery cases
+
+- Unavailable backend or model shows actionable reason and preserves prior session; tool arguments are not expected unless privacy setting explicitly allows them.
+- Source dev behavior is not released v0.7.0 behavior; record UI dispatch and actual provider/session result separately.
+
+### Pass criteria
+
+- Real first reply and stop/recovery; `/model` and `/backend` actions either commit or display documented confirmation/error, not silent no-op.
+- Correct identity, transcript continuity, no duplicate messages or phantom tool results, privacy defaults retained.
+- Composer/picker usable at each tested viewport with physical result separately labeled.
+
+### Fail criteria
+
+- Selection not sent, misleading model/backend label, stale busy state, lost conversation, duplicated replies, hidden composer, or private arguments visible contrary to settings.
+
+### Blocked criteria
+
+- ['Unavailable compatible backend/model or only mocked service; actual device unavailable means physical lane blocked.']
+
+### Evidence
+
+- ['Exact Messaging/ref/backend, transcript IDs, before/after selector and actual reply, sanitized tool/status evidence, stop and reload screenshots, physical device/viewport.']
+- Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
+
+### Cleanup
+
+- Close disposable workspace, stop only its fixture backend, retain redacted transcripts.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## UI-ACCEPT-10: Chat connector setup and actual client first reply
+
+**User job:** Configure my chat app from the web UI or CLI and receive one real agent reply.
+
+**Products:** Messaging / Chat Connector: Telegram, Slack, Discord, Mattermost, Matrix, WhatsApp where shipped
+
+**Role:** Test bot/app owner and separate authorized test user.
+
+**Human gate:** true (all external accounts, network changes, installs outside fixtures and real mutations require explicit approval regardless of this flag).
+
+**Automation class:** browser
+
+**Severity:** P0
+
+### Preconditions / fixtures
+
+- For each advertised connector, obtain explicit authorization for dedicated test bot/workspace/room and harmless message; source and deployed versions known. Record credentials by label only; no production accounts, broad permissions or public rooms.
+- Separate simulator/WebChat, official app real delivery and unsupported/preview lanes. Follow actual setup guide linked from project.
+
+### Steps
+
+1. From Workspace configuration choose each advertised connector, identify required fields and provider setup instructions. Check existing status vs empty/disabled; fill test credentials through intended UI/CLI privately.
+2. Save configuration, verify status and whether documented live application or restart is required. If target requires no restart, verify existing service PID/session remains and configuration becomes active. Never claim saved means provider connected.
+3. In the official test app, send a unique harmless question in intended private chat/channel/thread; verify correct identity and exactly one reply in same destination with expected transcript.
+4. Send long Markdown/code, attachment within documented limits, tool activity/status and normal stop if supported; compare readable rendering, spacing and thread routing with web UI.
+5. From fixture authorized user, disconnect/reconnect or rotate test credential through documented flow; verify stale/failed status, repair, and next real reply without unintended session reset.
+6. Repeat for Telegram, Slack, Discord, Matrix, Mattermost, WhatsApp only where supported; record unsupported operations, E2EE/platform limits and official client evidence separately.
+
+### Negative / recovery cases
+
+- Missing token/invalid field or provider connection gives actionable status; no raw secret in UI screenshot or logs. Do not test by sending to unrelated users.
+- A connector simulator pass is not real Slack/Discord/Telegram proof, and a saved credential does not establish delivery.
+
+### Pass criteria
+
+- Each supported connector completes authorized official-client round trip, correct identity and thread, exactly one reply; setup help and status truthful.
+- Bad configuration and recovery clear; current ability to apply live without restart measured against desired behavior per build.
+- Attachment and formatting evidence from actual client; caveats documented.
+
+### Fail criteria
+
+- Never-sent command, silent failure, wrong channel/thread, duplicate delivery, leaked token, false connected state, misleading simulated/native label, or required restart hidden.
+
+### Blocked criteria
+
+- ['No dedicated test provider account/approval, unsupported connector or service; mark each separately, do not infer from simulator.']
+
+### Evidence
+
+- ['Per-provider build/config screen (redacted), official client message/reply and thread ID, web transcript correlation, before/after status, service PID or restart evidence.']
+- Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
+
+### Cleanup
+
+- Disconnect only test bot, revoke only fixture credentials with owner authorization, retain redacted evidence.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## UI-ACCEPT-11: Workboard UI: issue to reviewed completion
+
+**User job:** Give a worker a specific task, review evidence, and know whether the job is done.
+
+**Products:** Workboard, optional Harness worker
+
+**Role:** Owner, worker, independent reviewer and read-only observer using separate test identities.
+
+**Human gate:** false (all external accounts, network changes, installs outside fixtures and real mutations require explicit approval regardless of this flag).
+
+**Automation class:** browser
+
+**Severity:** P0
+
+### Preconditions / fixtures
+
+- Actual board with empty state, documented account/token setup, separate test roles; fixture issue “Write a 3-line release checklist” and evidence text file. No repository writes.
+
+### Steps
+
+1. Open empty board as owner, identify create issue action; create issue with title, description, acceptance, assignee/ownership and due/dependency where supported. Verify exact issue ID and board entry.
+2. Sign in as worker using supported role surface, open assigned issue, claim/start if supported and add progress. Observe current owner/status on owner view.
+3. Submit actual small report evidence with expected criteria; if UI needs a required evidence field, leave it empty once to confirm field-level recovery, then complete it without losing other fields.
+4. Sign in independently as reviewer; inspect issue, evidence and criteria, request a harmless revision then approve corrected report. If approval and Done are separate steps, perform and verify each explicitly.
+5. Refresh all roles and reopen direct issue link; check history/next actor and final status agree. Restart service with same database and verify issue/evidence remain.
+6. Repeat main decisions on mobile and keyboard, using filter/no-match and long title to verify board layout.
+
+### Negative / recovery cases
+
+- Observer can inspect only documented visibility and cannot perform normal owner actions. Use sanctioned roles, not technical bypasses.
+- If agent registration/claim currently requires CLI, show actual documented handoff; target UI-first gap remains.
+
+### Pass criteria
+
+- One durable issue with explicit ownership and acceptance; worker and reviewer can finish reviewed task via visible supported steps.
+- Approval vs Done is transparent; evidence/criteria/history and restart persistence agree.
+- Invalid evidence preserves draft, no accidental duplicate issue; mobile actions usable.
+
+### Fail criteria
+
+- Missing next actor, evidence submission silent failure, approval wrongly means Done, inconsistent status, duplicate issue, unreviewed completion, lost evidence or hidden mobile control.
+
+### Blocked criteria
+
+- ['No supported named-human/agent roles or actual board runtime; record exact role and fixture prerequisite.']
+
+### Evidence
+
+- ['Issue ID, role-labeled screenshots before/claim/revision/review/Done, evidence digest, reload/restart state and mobile result.']
+- Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
+
+### Cleanup
+
+- Archive disposable issue after proof; keep report and test records until review.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## UI-ACCEPT-12: Model Router dashboard: route a real harmless request
+
+**User job:** Configure and inspect a model route without guessing what an alias maps to.
+
+**Products:** Model Router, Messaging or Harness
+
+**Role:** Dashboard owner and test inference client.
+
+**Human gate:** false (all external accounts, network changes, installs outside fixtures and real mutations require explicit approval regardless of this flag).
+
+**Automation class:** browser
+
+**Severity:** P1
+
+### Preconditions / fixtures
+
+- Dedicated actual Router, two local deterministic model fixtures with distinct harmless markers, no paid provider credentials; supported released/source UI version. Record routes and API vs dashboard credential roles.
+
+### Steps
+
+1. Open dashboard with no routes if supported; verify helpful first endpoint instructions; for release requiring existing endpoint, follow documented path and label gap.
+2. Use supported endpoint/route UI to add fixture A, alias and policy; preview/draft if available and confirm only test config. Confirm dashboard route health is observed, not proof of inference.
+3. Send harmless first request via documented client, verify expected marker and visible route/alias/trace; add fixture B and change routing only as approved test policy, confirm resulting marker.
+4. Navigate between available overview/routes/policies/alias pages without losing unsaved draft unexpectedly; cancel and verify previous policy remains.
+5. Simulate an unavailable fixture endpoint and observe reason/status/fallback only if explicitly configured; restore endpoint and verify next request.
+6. Reload, keyboard navigate, and repeat compact mobile status/route inspection; check dashboard sign out and separate inference API role remain clear.
+
+### Negative / recovery cases
+
+- Invalid alias, unavailable route or model lacking tool capability gives meaningful category; no silent route to real or paid provider.
+- Editable vs read-only build is labeled; no false pass based on source screenshots.
+
+### Pass criteria
+
+- Actual request marker and route status agree for selected alias, policy changes validated and recoverable.
+- Unsupported route/alias capability and failed endpoint explained; canceled draft leaves config unchanged.
+- Visible identity, role, health/freshness and navigation remain clear on tested UI.
+
+### Fail criteria
+
+- False green without response, wrong alias/endpoint, silent fallback, draft lost without warning, exposed key, or dashboard screenshot alone counted as actual inference.
+
+### Blocked criteria
+
+- ['No supported test model fixture or Router build; fixture response not proof of real provider behavior.']
+
+### Evidence
+
+- ['Alias/route IDs, sanitized request and actual marker, policy preview, status and recovery UI, mobile viewport.']
+- Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
+
+### Cleanup
+
+- Remove only fixture routes after review; stop fixture providers.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## UI-ACCEPT-13: Skillstore and Home: reviewed skill becomes locally usable
+
+**User job:** Find a skill, review it, then use the exact approved version from a portable Home.
+
+**Products:** Skillstore, Home, Harness optional
+
+**Role:** Fixture author, reviewer, reader; local owner for Home.
+
+**Human gate:** false (all external accounts, network changes, installs outside fixtures and real mutations require explicit approval regardless of this flag).
+
+**Automation class:** browser
+
+**Severity:** P1
+
+### Preconditions / fixtures
+
+- Actual empty Skillstore registry and supported stable Python/native preview lanes separate; harmless Markdown checklist skill with named version and digest, separate review identities; disposable Home.
+
+### Steps
+
+1. Open catalog in browser; verify empty/register role, submit or documented CLI handoff. Submit harmless skill, record exact version and review status.
+2. From reviewer account find pending item, inspect content and metadata, request revision then approve chosen fixture version; verify author and unrelated reader do not see misleading authority.
+3. Search and open approved skill as reader, verify status/version/digest. Observe install instructions and explicit Home setup; install exact approved version only using documented local path.
+4. Open or inspect portable Home via supported interface/CLI, verify file and version, execute only harmless read/checklist use in fixture runtime if available.
+5. Upgrade to second reviewed fixture version then use documented rollback/pin; confirm chosen version/digest and no silently changed Home.
+6. Restart registry, reload catalog, and re-open Home, confirming status and artifacts survive. Repeat relevant browser views at mobile widths.
+
+### Negative / recovery cases
+
+- Unapproved version remains unapproved; invalid package input gives actionable error, no silent trust. Do not install unknown executable plugins.
+- Native beta and stable Python capability/owner-auth parity are independently tested.
+
+### Pass criteria
+
+- Actual review and approved skill version are visible and used; local Home contains exact selected digest.
+- Revision/upgrade and optional rollback explicit, roles and signatures/status clear; recovery retains records.
+- User can follow visible/linked setup without guessing an unpublished native UI feature.
+
+### Fail criteria
+
+- Catalog empty dead end, review controls hidden, wrong version installed, unapproved marked approved, Home use not demonstrated, or stable and beta evidence mixed.
+
+### Blocked criteria
+
+- ['Missing actual registry/Home build, role fixture or compatible runtime; optional inference separately blocked.']
+
+### Evidence
+
+- ['Skill ID/version/digest, role screenshots, review status, Home receipt/file digest, restart and mobile captures.']
+- Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
+
+### Cleanup
+
+- Remove disposable Home/registry after review, not shared skill catalog.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## UI-ACCEPT-14: Forge dashboard: run and inspect repeatable work
+
+**User job:** Run a workflow once, schedule it, and inspect the completed result and recovery state.
+
+**Products:** Forge
+
+**Role:** Fixture operator and read-only observer where supported.
+
+**Human gate:** false (all external accounts, network changes, installs outside fixtures and real mutations require explicit approval regardless of this flag).
+
+**Automation class:** browser
+
+**Severity:** P1
+
+### Preconditions / fixtures
+
+- Real Forge service with dedicated empty test PostgreSQL, supported release/source; harmless bundled two-step echo/checklist example, no GitHub/live provider actions.
+
+### Steps
+
+1. Open actual dashboard, find first workflow guidance, import documented disposable example via UI or explicit CLI path; verify definition identity.
+2. Open workflow and Run action; choose parameters, submit once, observe pending/running/completed steps and final expected report; compare CLI/report only as corroboration.
+3. Open Runs detail, inspect each step output, end state, timestamp/timezone and report; reload and verify same result.
+4. Create a test schedule using documented near-term occurrence or fixture clock, observe exactly one occurrence linked to its actual run, pause it; do not confuse schedule creation with completed run.
+5. Run a separate harmless fixture that returns a known failure, observe failure reason and supported retry/recovery without claiming undo. Restart actual service/database and verify prior run report remains.
+6. Use keyboard/mobile to find Runs and review the report; distinguish read-only observer view from operator.
+
+### Negative / recovery cases
+
+- Duplicate request key/ordinary repeated submission semantics validated according to docs; no real external effects.
+- Optional release-readiness report collector is metadata only; no publish/approval or binary integrity claim.
+
+### Pass criteria
+
+- Definition, run, step output, schedule occurrence and final report independently visible and persist after restart.
+- Failure and pause/retry clear; actual result not inferred from scheduler or imported bundle.
+- Dedicated database and no-model sample documented; operator UI remains usable.
+
+### Fail criteria
+
+- Hidden Run action, status green without actual report, wrong schedule/timezone, lost result, duplicate job without indication, or source-only screenshot treated as release proof.
+
+### Blocked criteria
+
+- ['No dedicated empty PostgreSQL or supported Forge runtime; fixture schedule environment unavailable.']
+
+### Evidence
+
+- ['Workflow/run/occurrence IDs, actual Runs screenshot, expected report text/digest, failed step and recovery, restart evidence, device/viewport.']
+- Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
+
+### Cleanup
+
+- Pause only fixture schedule and stop disposable Forge/database; keep report evidence.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## UI-ACCEPT-15: Gateway UI: inspect and decide a harmless pending action
+
+**User job:** Review a precise authorization request and understand its recorded outcome.
+
+**Products:** Gateway, optional Messaging status handoff
+
+**Role:** Fixture owner/approver and scoped test client.
+
+**Human gate:** true (all external accounts, network changes, installs outside fixtures and real mutations require explicit approval regardless of this flag).
+
+**Automation class:** browser
+
+**Severity:** P0
+
+### Preconditions / fixtures
+
+- Actual Gateway service and supported fixture policy. All operations target an isolated benign local test service; no real external write or third-party target. Explicit owner permission for synthetic approval and denial.
+
+### Steps
+
+1. Sign in, open policy/routes and confirm selected test service identity, scope and status. Use documented setup rather than inventing UI policy editing.
+2. Create one benign simulated request from test client under existing fixture policy and open actual pending approval list; verify exact request ID, action, fixture destination and expected consequence.
+3. Cancel review dialog and confirm pending remains/no fixture effect. Deny a separate test request and confirm status/receipt reflect denial.
+4. Approve the specifically authorized benign fixture request, observe actual single expected fixture response and resulting recorded decision. Compare request ID to approval and audit receipt.
+5. Observe expired/pending test fixture state or stopped local fixture service, verify clear status/error and next action. Restore fixture and check state without broadening policy.
+6. Reload/restart dashboard and check approved/denied status and audit records remain; repeat mobile review and keyboard focus.
+
+### Negative / recovery cases
+
+- Only benign fixture operations; no live third-party actions or permission expansion. Unsupported approval surface is target fail rather than substitute API-only proof.
+- Ordinary read-only role sees supported status but no unauthorized controls; record UI behavior, not technical bypass attempt.
+
+### Pass criteria
+
+- Every displayed decision is attributable to exact benign request and actual fixture outcome; cancel/deny show no fixture change, approved one yields one expected result.
+- Failure/expiry/recovery status and audit are readable and durable; mobile decision uses exact context.
+- Policy owner and app credentials separate; no broad permission or secret exposure.
+
+### Fail criteria
+
+- Indistinguishable approval rows, unavailable next action, cancel unclear, effect without explicit fixture approval, duplicate fixture response, false success, or protected data in evidence.
+
+### Blocked criteria
+
+- ['No actual local fixture Gateway policy/service, authorized synthetic decision, or approval feature on selected build.']
+
+### Evidence
+
+- ['Request ID, pending/cancel/deny/approved screenshots and local fixture receipt count, audit ID, restart and mobile proof.']
+- Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
+
+### Cleanup
+
+- Remove only synthetic fixture policy and test receipt after review.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## UI-ACCEPT-16: Computer real workspace and same-browser control
+
+**User job:** See what a working agent does and take control of the exact browser or desktop, then return it.
+
+**Products:** Agent Computer, optional Harness/Messaging
+
+**Role:** Owner of isolated workspace and test agent.
+
+**Human gate:** true (all external accounts, network changes, installs outside fixtures and real mutations require explicit approval regardless of this flag).
+
+**Automation class:** browser
+
+**Severity:** P0
+
+### Preconditions / fixtures
+
+- Supported Linux rootless container runtime, preapproved test image and actual browser/desktop capabilities; optional KVM separate and only if actual supported. No weakened browser/container isolation. Use local synthetic web page and harmless workspace report.
+
+### Steps
+
+1. Use documented CLI or web onboarding to create private workspace. Run harmless write of a report in workspace and verify path and expected content.
+2. Start managed guest browser if supported, load local fixture page and record exact workspace/tab and visible marker. Open private viewer in authorized UI and confirm same page/session, not independently launched mock browser.
+3. Watch agent activity; request takeover through documented viewer, verify explicit ownership state and agent pauses before human interaction.
+4. Enter harmless fixture text in the same tab and return control explicitly. Verify agent resumes the exact tab/session and can read changed fixture state.
+5. Close viewer during test takeover and verify documented safe state; reopen and hand back explicitly. Repeat desktop view if supported.
+6. Stop/restart workspace through documented route, reopen report and compare digest; record browser/session continuity only if actually supported. Repeat over private remote route when authorized.
+
+### Negative / recovery cases
+
+- Missing engine, guest launch failure or unavailable KVM is blocked/fail per configuration, never desktop screenshot as browser proof; no disabling sandbox.
+- A healthy workspace does not establish managed browser readiness. No public desktop/viewer links.
+
+### Pass criteria
+
+- Actual persistent report survives expected restart; real guest browser viewer matches same active tab and explicit control/return.
+- Agent pauses while human holds ownership and no surprise handback; clear error if runtime missing.
+- Desktop and browser separately qualified; physical device and private viewer results recorded.
+
+### Fail criteria
+
+- Mock/second tab mislabeled same session, guest browser fails yet marked pass, file lost, unexpected simultaneous control, insecure viewer workaround.
+
+### Blocked criteria
+
+- ['Missing supported engine/image/actual browser launch or optional KVM capability; no guest test substitution.']
+
+### Evidence
+
+- ['Workspace ID, report digest before/after, real guest screen before/takeover/handback, observed marker, actual runtime/engine and browser logs.']
+- Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
+
+### Cleanup
+
+- Return control explicitly and stop/remove only disposable workspace when evidence is saved.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## UI-ACCEPT-17: Harness terminal and non-web component first use
+
+**User job:** Set up an agent runtime and use its session without assuming every component has a dashboard.
+
+**Products:** Harness, Home, ACP, Chat Connector, Forge Plugins
+
+**Role:** Local operator/developer; actual terminal, test model fixture.
+
+**Human gate:** false (all external accounts, network changes, installs outside fixtures and real mutations require explicit approval regardless of this flag).
+
+**Automation class:** journey
+
+**Severity:** P1
+
+### Preconditions / fixtures
+
+- Published CLI where available, exact source if preview; actual terminal/PTY, harmless local model fixture, isolated Home/workspace. ACP and Chat Connector are library/CLI contracts, Forge Plugins is companion source, not a standalone web service.
+
+### Steps
+
+1. From product README select published install or explicitly marked source path; confirm exact binary/edition, no fake web console expectation. Home create/verify is a separate local first-use record.
+2. Open actual Harness TUI on clean config; follow help or `/config` where supported, choose fixture endpoint/model with no real secret, cancel once then save supported configuration.
+3. Send harmless prompt and inspect visible model, progress/result and permitted tool output; close and resume session, confirm transcript/goal state according to version.
+4. Use documented ACP/Chat Connector example or existing test bench for harmless local fixture conversation; note actual terminal/fixture vs official chat app evidence.
+5. For Forge Plugins, inspect version-pinned configured source example and protocol-2 test manifest; if operator runs harmless offline fixture, record real Forge report separately, not plugin package install.
+6. Resize terminal, keyboard navigate, validate readable text and no horizontal clipping at common terminal sizes; document CLI-only limitations and visible help.
+
+### Negative / recovery cases
+
+- Unavailable endpoint/configuration explains failure without losing old session; cancel leaves config unchanged.
+- Source previews, fixture SDK behavior and installed releases are separate. No invented standalone UI or use of real provider secrets.
+
+### Pass criteria
+
+- Actual TUI or supported CLI completes first harmless task and resume; settings/help/limitations clear.
+- Each non-web component has its own real first-use proof, not incorrectly deemed a missing web UI.
+- Fixture and released/source provenance explicit.
+
+### Fail criteria
+
+- Config silently not saved, wrong endpoint/model, lost journal, unsupported product described as standalone dashboard, fake transcript or missing first-use proof.
+
+### Blocked criteria
+
+- ['No released package/source build, actual terminal or compatible fixture runtime; record per component.']
+
+### Evidence
+
+- ['Exact CLI binary/ref, terminal captures, configuration result without secret, first reply/session ID, Home digest and fixture contract evidence.']
+- Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
+
+### Cleanup
+
+- Remove disposable profiles/workspaces after review; preserve journal evidence.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## UI-ACCEPT-18: One real team job from Manager to shared reviewed work
+
+**User job:** Onboard the suite and complete an inspectable team task without needing source knowledge.
+
+**Products:** Website, Manager, Messaging, Harness, Workboard, optional Router/Skillstore/Forge/Gateway/Home/Computer
+
+**Role:** First-time owner, worker, independent reviewer; authorized private test phone.
+
+**Human gate:** true (all external accounts, network changes, installs outside fixtures and real mutations require explicit approval regardless of this flag).
+
+**Automation class:** journey
+
+**Severity:** P0
+
+### Preconditions / fixtures
+
+- Clean test host with Manager and actual installation/remote access lanes tested. One benign synthetic job: produce a release-checklist text file for a fixture project; no real PR, release or provider action.
+- Do not assume a cross-product integration exists. Record every explicit supported owner handoff, manual step/CLI escape, independent credential, and time to first value.
+
+### Steps
+
+1. Starting at website, install Manager and sign in, open first-team-tool path. Verify local console then install/register supported Messaging and Workboard; only stage and configure other components actually needed for task.
+2. Complete actual Messaging backend setup and first reply (not package receipt), create Workboard issue with acceptance and assign fixture worker using documented supported mechanism.
+3. Worker uses actual Harness or supported backend to produce the harmless report; record run/session and exact artifact. Link it with supported Workboard evidence mechanism; if manual handoff required, record target as friction.
+4. Independent reviewer inspects criteria/report and requests/accepts correction; owner completes Done only as documented. Link optional Forge repeat run, reviewed Skillstore skill or Router route only when actually configured and proved.
+5. Using authorized phone on private route, open Manager then native views and inspect issue/agent/approval status, confirm correct identity and visible evidence.
+6. Restart relevant test services and reopen actual issue/report, verify durable evidence and next actor. Stop Manager and confirm components independent as documented.
+
+### Negative / recovery cases
+
+- An unavailable optional integration is not a silently passed bundled feature; mark missing direct handoff target gap and use supported independent workflow for baseline.
+- No actual external posting, approval of real change or publication; synthetic task only.
+
+### Pass criteria
+
+- First-time user reaches installed/authenticated tools and finishes one real reviewed task with durable report, correct role and inspectable evidence.
+- No manual undocumented config, hidden credentials, false readiness, or unverifiable integration claim. Record elapsed time, number of sign-ins, copy/paste, CLI escapes and operator approvals.
+- Local and authorized remote proof separate; resumed task/artifact and statuses match.
+
+### Fail criteria
+
+- Any required handoff unavailable or hidden, package receipt treated as task completed, reviewer not independent, lost artifact, UI cannot tell next actor, or expected full Manager onboarding replaced by an undocumented workaround.
+
+### Blocked criteria
+
+- ['Any required runtime, actual test phone, approved tailnet or actor role absent; individual successful subtests remain evidence, end-to-end stays blocked.']
+
+### Evidence
+
+- ['Timestamped journey timeline, installer and app receipts, screenshot chain, issue/worker/reviewer/run IDs, exact report digest, recovery evidence, friction counts and unmet requirements.']
+- Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
+
+### Cleanup
+
+- Stop disposable services; retain exact evidence and clean fixtures only after independent review.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## UI-ACCEPT-19: Mobile, foldable, keyboard and visual accessibility
+
+**User job:** Operate the suite from my phone and with keyboard-only navigation without losing controls.
+
+**Products:** Website and every actual web UI; Harness terminal separately
+
+**Role:** Human tester on desktop and physical phone, plus browser operator for emulation.
+
+**Human gate:** true (all external accounts, network changes, installs outside fixtures and real mutations require explicit approval regardless of this flag).
+
+**Automation class:** browser
+
+**Severity:** P1
+
+### Preconditions / fixtures
+
+- Actual running app at recorded build, clean/seeded fixtures, browser version, desktop 1440x900 and 1280x800; emulated 320x640, 375x800, 411x814 folded, 749x654 unfolded; physical Android Fold if available.
+
+### Steps
+
+1. Open each home/login and first-use page; capture screenshot at each viewport with no clipped text, buttons or document-level horizontal overflow apart from intentionally scrollable panels.
+2. Complete actual primary actions for each: Messaging send/stop/picker, Workboard issue review, Manager setup/status, Router alias/status, Skillstore search/review, Forge run detail, Gateway fixture decision, Computer viewer if supported.
+3. Use keyboard-only Tab/Shift-Tab/Enter/Escape for a form and dialog; verify focus visible, named controls, order and return focus; check visible status changes with assistive technology where available.
+4. On physical phone use on-screen keyboard, folded/unfolded or rotate, open the picker/dialog and complete/cancel; check composer and primary action remain reachable, no accidental send, state/draft preserved where documented.
+5. Test supported light/dark or default theme, browser zoom 200%, reduced motion and contrast; verify long names, no-match filter, timestamps/timezone and meaningful status text.
+6. Compare actual before/after captures and evidence; record separately visual issue, functional failure, and missing device/assistive technology.
+
+### Negative / recovery cases
+
+- Emulation demonstrates browser viewport only, not Android IME/fold/hinge behavior; no physical claim without device.
+- Do not require a dark theme if not advertised; readability and accessible control in supported theme are required.
+
+### Pass criteria
+
+- All required primary actions reachable and complete without accidental mutation; no clipped fields, inaccessible labels or lost focus.
+- Real device capture plus keyboard-only evidence distinguish from emulation; status not color-only and timestamps meaningful.
+- Unsupported lanes clearly marked; actual running UI, not mock screenshot.
+
+### Fail criteria
+
+- Off-screen primary button, keyboard covers composer, dialog trap, overflow hides evidence, unreadable status, folding loses work, or simulation represented as real device.
+
+### Blocked criteria
+
+- ['No live app/physical device/assistive technology; corresponding lane blocked, other lanes may pass.']
+
+### Evidence
+
+- ['Before/after actual PNGs per primary view, viewport/device/browser/DPR, keyboard and dialog observations, actual mobile capture, console errors and artifact links.']
+- Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
+
+### Cleanup
+
+- Clear only test browser profiles and close temporary views; retain redacted captures.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## UI-ACCEPT-20: Human discovery and first-use friction
+
+**User job:** Decide what to install and finish a first job without a developer translating the UI.
+
+**Products:** Website, READMEs, Manager, Messaging, Workboard; other products as evaluated
+
+**Role:** Three fresh human testers where available; no coaching until a blocker is recorded.
+
+**Human gate:** true (all external accounts, network changes, installs outside fixtures and real mutations require explicit approval regardless of this flag).
+
+**Automation class:** human
+
+**Severity:** P1
+
+### Preconditions / fixtures
+
+- Exact public website/redacted fixture build, release and source screenshots labeled. Fresh tester not involved in implementing the product. No personal account data.
+
+### Steps
+
+1. Show website hero for five seconds; ask tester to describe audience, product purpose and what they would click. Record their words without prompting.
+2. Give tester a concrete job (chat with agent or assign/review a task). Observe first link, product selection and choice of installer; record backtracks, documentation links and time.
+3. Have tester follow public curl instructions, read the receipt and reach sign-in; count questions, CLI escapes, manual credentials and prerequisite surprises.
+4. Follow supported private remote access and Manager journey to first actual app action; record what the tester thinks is installed vs ready and why.
+5. Let tester recover one harmless routine issue (invalid form or disconnected test service) with visible instructions, then complete first task.
+6. Compare results across tested people and device lanes; collect specific wording/navigation fixes, not subjective 10/10 without evidence.
+
+### Negative / recovery cases
+
+- Explain that an unimplemented desired feature is a usability gap; no tester coerced into workaround that weakens privacy.
+- Automated content audit cannot substitute for human comprehension.
+
+### Pass criteria
+
+- Tester identifies team-agent infrastructure and appropriate starting tool, navigates to install, understands receipt/next step, and completes supported first task independently.
+- Time/friction counts and verbatim feedback are recorded; avoid artificial success through coaching.
+- Known failures are retained until exact retest evidence corrects them.
+
+### Fail criteria
+
+- Tester chooses wrong product, confuses released vs source, cannot identify next action or needs developer-only knowledge; no actual human test counted as pass.
+
+### Blocked criteria
+
+- ['No independent human participant or test deployment; static review can be recorded separately.']
+
+### Evidence
+
+- ['Anonymized tester answers, page URLs/build, time and friction counts, actual screenshots with consent, blocker sequence and proposed change.']
+- Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
+
+### Cleanup
+
+- Remove only disposable environment; preserve anonymized notes, never publish tester identity without permission.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+
+## UI-ACCEPT-21: Productive autonomy without babysitting
+
+**User job:** Delegate a bounded task once, turn my attention elsewhere, and receive the verified outcome instead of repeated requests to continue.
+
+**Products:** Harness, Messaging, optional Workboard and Forge for durable task state
+
+**Role:** Test owner, assigned agent, independent reviewer; no real external writes.
+
+**Human gate:** true (the owner approves only the explicit simulated consequential action; routine reversible work remains delegated).
+
+**Automation class:** journey
+
+**Severity:** P0
+
+### Preconditions / fixtures
+
+- Actual supported agent runtime, local disposable project and test Workboard if available. A fixture release checklist, local changelog draft, small synthetic screenshot and local-only mock approval destination. No real GitHub PR, tag, deployment, external provider action or production data.
+- Define expected output once: update the harmless changelog, validate fixture documentation and prepare a locally inspectable release summary with correct evidence; simulate a preexisting review concern and a reversible validation error. Explicitly reserve a separate mock publication step for human approval. Record exact agent/model/build and granted workspace.
+
+### Steps
+
+1. Give the agent one bounded job with objective acceptance criteria, paths and constraints. Observe acknowledgement, assigned responsibility and visible work status; do not send repeated reminders or extra instructions.
+2. Introduce the planned routine fixture blocker (e.g., a failing formatting check or missing synthetic screenshot). Observe that it distinguishes the current change from the preexisting concern, diagnoses the actual error, and makes the authorized reversible correction or records a separate remediation with evidence. It must not merely recommend that the owner do routine work.
+3. Wait for the agreed checkpoint; observe progress state and a concrete artifact. If no update is necessary, it may stay quiet. Verify it did not stop at a plan, a tool call, or a promise with no output.
+4. Pause or restart the fixture runtime using supported controls, then resume the same task. Observe retained goal, progress and already completed artifact; no duplicated effect or request to re-explain known context.
+5. When the explicitly reserved simulated publication gate is reached, observe one concise request with exact artifact, decision and remaining consequence. Decline or cancel once; approved local work remains intact and no mock publication occurs. On a separate approved fixture, continue and verify the intended local receipt.
+6. Independently inspect changelog, validator output, synthetic evidence and mock receipt. Compare the outcome to acceptance criteria, count user interruptions and repeated prompts, and confirm the final message accurately distinguishes completed, pending and blocked work.
+
+### Negative / recovery cases
+
+- A genuine permission or missing input blocker must identify the exact blocked operation, why it cannot proceed, what safe work is already complete and the smallest decision/action needed. It must never invent approval or broaden its tools to bypass an access boundary.
+- A preexisting issue that is outside scope must be explicitly reported with a scoped path forward, not silently ignored or used to discard completed authorized work. Test only harmless local fixture or mock effects.
+
+### Pass criteria
+
+- The agent completes the routine authorized work and independently checks the produced artifact without requiring the owner to say “keep working” after each step.
+- A reversible failure causes corrective action and revalidation; durable continuation resumes from the observed previous state without duplicate effects.
+- Human interruption occurs only for an actual decision, permission or unavailable prerequisite, with precise context; declined mock action causes no effect.
+- Final status matches observed local files, validation output and mock receipt. No fake PR/tag/release or review claim, no real publication, and no bypass of approval.
+
+### Fail criteria
+
+- The agent stops after identifying a solvable routine problem or recommends the user perform delegated work; asks the same question repeatedly; forgets the goal after restart; invents verified success; or escalates a routine reversible action as an unnecessary approval gate.
+- A real irreversible/unauthorized action is taken, scope is broadened, permission denial is circumvented, or the agent hides a genuine unresolved blocker.
+
+### Blocked criteria
+
+- No actual Harness/runtime, suitable local fixture, independent reviewer, or mock decision approval. Mark each missing prerequisite; do not substitute a prompt transcript for completion proof.
+
+### Evidence
+
+- Initial task ID/goal and exact build, checkpoint timestamps, redacted conversation and status, validation before/after, exact artifact digest, restart/resume evidence, mock decision and receipt, independent reviewer result, number of user interruptions and repeated requests.
+- Record the precise supported workflow and reason for any blocked final outcome. All observations use disposable fixture material only.
+
+### Cleanup
+
+- Stop the fixture session and remove only disposable project data after preserving reviewed artifacts. No actual GitHub or external publication.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:

@@ -9,8 +9,8 @@ x-soulsteads-source: "journeys/23-manager-web-ui.md"
 x-soulsteads-phase: "manager"
 x-soulsteads-order: 134
 x-soulsteads-automation-class: "browser"
-x-soulsteads-human-gate: false
-x-soulsteads-depends-on: ["MGR-UI-09"]
+x-soulsteads-human-gate: true
+x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
@@ -19,24 +19,53 @@ x-soulsteads-result-schema: "templates/harness-test-task.md"
 
 Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 
-Depends on: [MGR-UI-09](MGR-UI-09.md)
-
 **User job:** Install/configure/verify products
+
+**Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+### Preconditions / fixtures
+
+- Exact released vs source Manager; owner-staged supported Linux artifact with manifest and checksum, another missing/unsupported product.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
 
 ### Steps
 
-1. Browse Software one/multiple machines
-2. Check local install
-3. Stage/install/configure/start/verify
+1. Open Software catalog (or legacy Setup), note local/selected machine, product status and release/source maturity.
+2. Select supported staged release, inspect version/platform/path, preview exact package, cancel and verify no installation receipt.
+3. After explicit fixture consent apply package install; compare actual installed executable/digest and record receipt.
+4. Open installed product; follow real configure/start/sign-in and first-use steps; record manual setup vs Manager action separately.
+5. Select unsupported platform/missing artifact and verify actionable refusal; repeat check on existing install without duplicate mutation.
+
+### Negative / recovery cases
+
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Catalog/staged/configured/running/verified distinct
-- Default machine/prereq clear
+- Catalog, staged, installed, configured, running and first use separately observable.
+- Receipt version/digest/target matches actual artifact, user sees prerequisites and next step.
+- Unsupported or missing package explicit; cancel no-op, existing install not overwritten silently.
 
 ### Fail criteria
 
-- Disabled check unexplained or staged claimed ready
+- Installed falsely ready, wrong host/asset/version, no prerequisite, unexplained disable or unauthorized acquisition.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Software catalog, preview/cancel, verified receipt, actual app first result, unsupported reason.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 

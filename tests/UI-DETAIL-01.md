@@ -21,28 +21,51 @@ Source: [journeys/27-detailed-ui-state-matrix.md](../journeys/27-detailed-ui-sta
 
 **User job:** Understand every screen
 
+**Role / build:** Fixture owner/authorized role using actual running product, not mock; compare exact release/source and recorded viewport. Human approval for any real external account or consequential test operation.
+
+**Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
+
 ### Preconditions / fixtures
 
-- Disposable state, recorded builds, worker/reviewer/observer/outsider identities where relevant.
-- Evidence directory and cleanup plan named before execution.
+- Seven actual dashboards, both empty and seeded fixture records, supported test service pause/restore.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
 
 ### Steps
 
-1. Open each product empty
-2. Force loading/error/success
-3. Recover
+1. Open actual product with empty state; record first action and explanation per screen.
+2. Create one harmless fixture record via supported UI/owner route and confirm populated state.
+3. Use filter with no match and clear it; confirm known record still exists.
+4. Observe legitimate loading from a slow test fixture and stop/disconnect test service; capture unavailable/stale/error and last observed time.
+5. Restore service or retry and confirm exact prior record, correct status and first action.
 
 ### Negative / recovery cases
 
-- Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- Next action in every state
+- Empty, filter-empty, loading, stale/error and populated distinct and actionable.
+- No placeholder is presented as actual data; last observation timestamp and retry visible.
+- Restored state matches fixture and no secret captured.
 
 ### Fail criteria
 
-- Dead-end screen
+- Blank/dead-end screen, stale green, zero count during load, record lost, or no recovery path.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Per app state matrix with live screenshots and fixture state, timestamps, recovery.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 

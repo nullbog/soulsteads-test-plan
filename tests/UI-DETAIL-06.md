@@ -9,8 +9,8 @@ x-soulsteads-source: "journeys/27-detailed-ui-state-matrix.md"
 x-soulsteads-phase: "27-detailed-ui-state-matrix"
 x-soulsteads-order: 177
 x-soulsteads-automation-class: "browser"
-x-soulsteads-human-gate: false
-x-soulsteads-depends-on: ["UI-DETAIL-05"]
+x-soulsteads-human-gate: true
+x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
@@ -19,32 +19,53 @@ x-soulsteads-result-schema: "templates/harness-test-task.md"
 
 Source: [journeys/27-detailed-ui-state-matrix.md](../journeys/27-detailed-ui-state-matrix.md)
 
-Depends on: [UI-DETAIL-05](UI-DETAIL-05.md)
-
 **User job:** Keep UI coherent
+
+**Role / build:** Fixture owner/authorized role using actual running product, not mock; compare exact release/source and recorded viewport. Human approval for any real external account or consequential test operation.
+
+**Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
 
 ### Preconditions / fixtures
 
-- Disposable state, recorded builds, worker/reviewer/observer/outsider identities where relevant.
-- Evidence directory and cleanup plan named before execution.
+- Actual released/source UI captures with consistent fixture and exact build, desktop/mobile/theme lanes.
+- Record exact release asset digest or source SHA, browser/viewport, disposable role and test resource IDs before starting.
 
 ### Steps
 
-1. Capture desktop/mobile/light/dark
-2. Compare baseline
-3. Check focus/contrast
+1. Capture known primary view and form/dialog on desktop, note viewport/DPR, browser, build and role.
+2. Capture same fixture at compact widths and supported theme/OS preferences; compare primary controls and status labels.
+3. Keyboard navigate a dialog/form and inspect focus, form labels, status announcements where available.
+4. Zoom to 200%, reduce motion, and use long content seed; verify reflow, readability and known action.
+5. Run actual primary operation, compare visual before/after and observed state, record new regressions without snapshot-only pass.
 
 ### Negative / recovery cases
 
-- Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.
+- Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
+- Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
 ### Pass criteria
 
-- No regression
+- Primary task still completes; no clipping/action loss, visible focus and color-independent status.
+- Real captures labeled version, role and viewport; actual device separate from emulation.
+- Supported modes remain coherent; unsupported modes honest.
 
 ### Fail criteria
 
-- Unreadable/inconsistent UI
+- Unreadable or inaccessible controls, visual screenshot only used as functional proof, old build shown as current, or theme hides status.
+- Required observed step cannot be completed or evidence does not match exact build/role/fixture.
+
+### Blocked criteria
+
+- Missing actual supported UI/runtime, fixture role, device, consent or required prerequisite. State the exact missing lane.
+
+### Evidence
+
+- Same-fixture actual desktop/mobile screenshots, theme/zoom and keyboard observations, real task outcome.
+- Record timestamps and observed/expected result; redact credentials and personal data.
+
+### Cleanup
+
+- Restore only disposable fixture state after capturing evidence.
 
 ### Result
 

@@ -35,6 +35,11 @@ x-soulsteads-path: "reference/coverage-matrix.md"
 | Manager guided setup | 22 | Entire suite |
 | Manager web UI | 23 | Manager |
 | Harness test runner | 24 | Entire suite |
+| Contracts/protocols | 25 | ACP, Chat Connector and integration boundaries |
+| Upgrade/backup/observability | 26 | Entire suite |
+| Detailed UI states | 27 | Actual web UIs |
+| Docs/examples/support | 28 | Entire suite |
+| UI-first install, Tailscale, full Manager onboarding and real user tasks | [29](../journeys/29-ui-first-acceptance.md) | All supported web products; CLI/libraries separately |
 
 ## Pass criteria
 

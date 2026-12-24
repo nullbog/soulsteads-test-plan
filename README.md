@@ -67,6 +67,7 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 - [Upgrade backup observability](journeys/26-upgrade-backup-observability.md)
 - [Detailed UI state matrix](journeys/27-detailed-ui-state-matrix.md)
 - [Docs examples and support](journeys/28-docs-examples-and-support.md)
+- **[UI-first acceptance: curl, Tailscale, Manager and real product jobs](journeys/29-ui-first-acceptance.md)**
 
 ## Product test pages
 

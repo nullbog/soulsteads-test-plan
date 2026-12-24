@@ -13,7 +13,9 @@ Developer library/fixture for chat providers.
 
 
 
-## CHAT-01: Chat Connector fixture scenarios
+## PRODUCT-CHAT-CONNECTOR-CHAT-01: Chat Connector fixture scenarios
+
+**Related journey:** [CHAT-01](../tests/CHAT-01.md) (same user capability, independently scoped product check).
 
 **User job:** Developer verifies chat provider behavior.
 

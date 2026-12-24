@@ -13,7 +13,9 @@ Alias, route eligibility, capacity, operator dashboard.
 
 
 
-## ROUTER-01: Alias capability failure
+## PRODUCT-MODEL-ROUTER-ROUTER-01: Alias capability failure
+
+**Related journey:** [ROUTER-01](../tests/ROUTER-01.md) (same user capability, independently scoped product check).
 
 **User job:** Route Harness through model alias.
 
@@ -45,7 +47,9 @@ Alias, route eligibility, capacity, operator dashboard.
 - Evidence:
 - Notes:
 
-## ROUTER-02: Credential separation
+## PRODUCT-MODEL-ROUTER-ROUTER-02: Credential separation
+
+**Related journey:** [ROUTER-02](../tests/ROUTER-02.md) (same user capability, independently scoped product check).
 
 **User job:** Operate Router without exposing inference access.
 

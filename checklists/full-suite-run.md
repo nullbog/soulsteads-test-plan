@@ -10,7 +10,7 @@ x-soulsteads-path: "checklists/full-suite-run.md"
 # Full-suite run
 
 1. Record release/main/website versions.
-2. Run journeys 01–10 in order.
+2. Run [UI-first acceptance 29](../journeys/29-ui-first-acceptance.md) on a fresh supported machine and separately on exact source/candidate; then run journeys 01–28 (group by prerequisite, not blindly in file order). Record blocked lanes, fixture-based vs live provider and physical-device evidence.
 3. Run product pages for any product changed since last run.
 4. Repeat primary actions on mobile and keyboard-only.
 5. Complete result summary with time to first reply, time to first Done issue, sign-ins, keys copied, CLI escapes.

@@ -13,7 +13,9 @@ Inventory, health, setup, app links, Software/MCP/Vault.
 
 
 
-## MGR-01: Empty first run
+## PRODUCT-MANAGER-MGR-01: Empty first run
+
+**Related journey:** [MGR-01](../tests/MGR-01.md) (same user capability, independently scoped product check).
 
 **User job:** Add first team tool.
 
@@ -44,7 +46,9 @@ Inventory, health, setup, app links, Software/MCP/Vault.
 - Evidence:
 - Notes:
 
-## MGR-02: Setup generates valid policy
+## PRODUCT-MANAGER-MGR-02: Setup generates valid policy
+
+**Related journey:** [MGR-02](../tests/MGR-02.md) (same user capability, independently scoped product check).
 
 **User job:** Register components without hand-editing invalid TOML.
 
@@ -72,7 +76,9 @@ Inventory, health, setup, app links, Software/MCP/Vault.
 - Evidence:
 - Notes:
 
-## MGR-03: Health truth
+## PRODUCT-MANAGER-MGR-03: Health truth
+
+**Related journey:** [MGR-03](../tests/MGR-03.md) (same user capability, independently scoped product check).
 
 **User job:** Know what is reachable, observed, controlled, needs setup.
 
@@ -103,7 +109,9 @@ Inventory, health, setup, app links, Software/MCP/Vault.
 - Evidence:
 - Notes:
 
-## MGR-04: Native app handoff
+## PRODUCT-MANAGER-MGR-04: Native app handoff
+
+**Related journey:** [MGR-04](../tests/MGR-04.md) (same user capability, independently scoped product check).
 
 **User job:** Open team tools from Manager.
 
@@ -131,7 +139,9 @@ Inventory, health, setup, app links, Software/MCP/Vault.
 - Evidence:
 - Notes:
 
-## MGR-05: Software, MCP, Vault
+## PRODUCT-MANAGER-MGR-05: Software, MCP, Vault
+
+**Related journey:** [MGR-05](../tests/MGR-05.md) (same user capability, independently scoped product check).
 
 **User job:** Install/check tools and store secrets safely.
 

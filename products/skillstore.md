@@ -13,7 +13,9 @@ Reviewed versioned skills, provenance, install receipts.
 
 
 
-## SKILL-01: Submit reviewed skill
+## PRODUCT-SKILLSTORE-SKILL-01: Submit reviewed skill
+
+**Related journey:** [SKILL-01](../tests/SKILL-01.md) (same user capability, independently scoped product check).
 
 **User job:** Share release-checklist skill with team.
 
@@ -45,7 +47,9 @@ Reviewed versioned skills, provenance, install receipts.
 - Evidence:
 - Notes:
 
-## SKILL-02: Approve and install into Home
+## PRODUCT-SKILLSTORE-SKILL-02: Approve and install into Home
+
+**Related journey:** [SKILL-02](../tests/SKILL-02.md) (same user capability, independently scoped product check).
 
 **User job:** Adopt reviewed skill safely.
 
