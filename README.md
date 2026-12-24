@@ -23,6 +23,7 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 17. [Expected features by product](docs/16-expected-features-by-product.md)
 18. [User challenges and friction](docs/17-user-challenges-and-friction.md)
 19. [Manager-first onboarding journey](docs/18-manager-first-onboarding-journey.md)
+20. [Agent Manager as onboarding control plane](docs/19-manager-as-onboarding-control-plane.md)
 
 ## User journeys
 
@@ -47,6 +48,7 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 - [UI experience](journeys/19-ui-experience.md)
 - [Feature expectations](journeys/20-feature-expectations.md)
 - [Manager-first onboarding](journeys/21-manager-first-onboarding.md)
+- [Manager guided setup](journeys/22-manager-guided-setup.md)
 
 ## Product test pages
 

@@ -114,3 +114,15 @@
 | MGR-ONBOARD-10 | Software and Vault setup |
 | MGR-ONBOARD-11 | Remote access |
 | MGR-ONBOARD-12 | Upgrade backup uninstall |
+| MGR-SETUP-01 | Job-first wizard |
+| MGR-SETUP-02 | Read-only detection |
+| MGR-SETUP-03 | Install from Software |
+| MGR-SETUP-04 | Configure policy automatically |
+| MGR-SETUP-05 | Connect chat wedge |
+| MGR-SETUP-06 | Connect team board |
+| MGR-SETUP-07 | Set up scoped actions |
+| MGR-SETUP-08 | Set up skills/workflows/models |
+| MGR-SETUP-09 | Recipe verification |
+| MGR-SETUP-10 | Pause resume repair |
+| MGR-SETUP-11 | Attention and operate |
+| MGR-SETUP-12 | Upgrade backup remove |
