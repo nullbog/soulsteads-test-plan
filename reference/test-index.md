@@ -45,3 +45,12 @@
 | WEB-01 | Five-second category test |
 | WEB-02 | Choose by task |
 | WEB-03 | Mobile discovery |
+| A11Y-01 | Keyboard primary actions |
+| A11Y-02 | Screen reader and status |
+| UI-01 | Empty, filtered-empty, loading, stale, disconnected states |
+| UI-02 | Navigation overload and progressive disclosure |
+| UI-03 | Screenshot, demo, and release truth |
+| UI-04 | Terminology translation |
+| UI-05 | Long content, many rows, and density |
+| UI-06 | Theme, contrast, motion, forced colors |
+| UI-07 | Time, timezone, and freshness |

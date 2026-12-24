@@ -10,6 +10,7 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 4. [Environments and roles](docs/03-environments-and-roles.md)
 5. [Pass/fail and severity](docs/04-pass-fail-and-severity.md)
 6. [Evidence and reporting](docs/05-evidence-and-reporting.md)
+7. [Known failures baseline — December 24, 2026](docs/06-known-failures-2026-12-24.md)
 
 ## User journeys
 
@@ -23,6 +24,7 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 - [Operate the suite](journeys/08-operate-the-suite.md)
 - [Persistent workspace](journeys/09-persistent-workspace.md)
 - [Recovery, privacy, and release truth](journeys/10-recovery-privacy-and-release-truth.md)
+- [UI quality and consistency](journeys/11-ui-quality-and-consistency.md)
 
 ## Product test pages
 

@@ -12,3 +12,4 @@
 | Operations | 08 | Manager, all native apps |
 | Persistent files | 09 | Computer, Harness, Messaging |
 | Recovery/release | 10 | Entire suite |
+| UI quality | 11 | Entire suite |
