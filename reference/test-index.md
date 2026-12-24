@@ -160,3 +160,10 @@
 
 - Entry is orphaned, stale, duplicated, or points to missing criteria.
 - Reference claims coverage that no named test proves.
+| HARNESS-RUN-01 | Manifest completeness |
+| HARNESS-RUN-02 | Scoped Harness profiles |
+| HARNESS-RUN-03 | Per-test session evidence |
+| HARNESS-RUN-04 | Browser UI execution |
+| HARNESS-RUN-05 | Human gates and blocked prereqs |
+| HARNESS-RUN-06 | Independent review |
+| HARNESS-RUN-07 | Full report and known failures |

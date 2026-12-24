@@ -24,6 +24,7 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 18. [User challenges and friction](docs/17-user-challenges-and-friction.md)
 19. [Manager-first onboarding journey](docs/18-manager-first-onboarding-journey.md)
 20. [Agent Manager as onboarding control plane](docs/19-manager-as-onboarding-control-plane.md)
+21. [Run the entire test plan with Agent Harness](docs/20-run-entire-test-plan-with-harness.md)
 
 ## User journeys
 
@@ -50,6 +51,7 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 - [Manager-first onboarding](journeys/21-manager-first-onboarding.md)
 - [Manager guided setup](journeys/22-manager-guided-setup.md)
 - [Agent Manager web UI](journeys/23-manager-web-ui.md)
+- [Harness test runner](journeys/24-harness-test-runner.md)
 
 ## Product test pages
 
