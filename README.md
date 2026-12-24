@@ -22,6 +22,7 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 16. [Install and onboarding funnel](docs/15-install-and-onboarding-funnel.md)
 17. [Expected features by product](docs/16-expected-features-by-product.md)
 18. [User challenges and friction](docs/17-user-challenges-and-friction.md)
+19. [Manager-first onboarding journey](docs/18-manager-first-onboarding-journey.md)
 
 ## User journeys
 
@@ -45,6 +46,7 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 - [Chat app integration](journeys/18-chat-app-integration.md)
 - [UI experience](journeys/19-ui-experience.md)
 - [Feature expectations](journeys/20-feature-expectations.md)
+- [Manager-first onboarding](journeys/21-manager-first-onboarding.md)
 
 ## Product test pages
 

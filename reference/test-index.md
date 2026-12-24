@@ -102,3 +102,15 @@
 | FEATURE-01 | Expected feature truth |
 | FEATURE-02 | Demo-to-real parity |
 | FEATURE-03 | Challenge regression |
+| MGR-ONBOARD-01 | Manager page decision |
+| MGR-ONBOARD-02 | Install path outcomes |
+| MGR-ONBOARD-03 | Preflight fit |
+| MGR-ONBOARD-04 | Service install success |
+| MGR-ONBOARD-05 | Owner enrollment |
+| MGR-ONBOARD-06 | Legacy access-key sign-in |
+| MGR-ONBOARD-07 | Empty console first action |
+| MGR-ONBOARD-08 | Register Workboard |
+| MGR-ONBOARD-09 | Enroll profile or machine |
+| MGR-ONBOARD-10 | Software and Vault setup |
+| MGR-ONBOARD-11 | Remote access |
+| MGR-ONBOARD-12 | Upgrade backup uninstall |

@@ -22,3 +22,4 @@
 | Chat app integration | 18 | Messaging, Chat Connector, ACP |
 | UI experience | 19 | Entire suite |
 | Feature expectations | 20 | Entire suite |
+| Manager-first onboarding | 21 | Website, Manager, Workboard |

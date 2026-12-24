@@ -62,6 +62,10 @@ Important: “Expected fail” does not mean acceptable forever. It means a test
 | UI-05 | Partial fail | P2 | Board overflow, long consoles, raw IDs, dense tables/settings. |
 | UI-06 | Partial fail | P3 | Dark/light and console-shell consistency vary by product. |
 | UI-07 | Fail | P2 | Workboard UTC sync and Forge UTC header make fresh/local state confusing. |
+| MGR-ONBOARD-01/02 | Partial fail | P1 | Website Bash CLI installer, README service installer, Homebrew, and packaged paths can look interchangeable. |
+| MGR-ONBOARD-03 | Fail | P1 | No-systemd/container/SSH evaluation path was not usable in live test. |
+| MGR-ONBOARD-07 | Fail on release; pass with local fix | P1 | Empty console lacked first-team-tool card. |
+| MGR-ONBOARD-08 | Fail on main; pass with local fix | P0 | Setup could generate invalid policy for unsupported kinds. |
 
 ## Tests expected to pass or mostly pass
 
