@@ -13,3 +13,4 @@
 | Persistent files | 09 | Computer, Harness, Messaging |
 | Recovery/release | 10 | Entire suite |
 | UI quality | 11 | Entire suite |
+| Desired team jobs | 12 | Entire suite |

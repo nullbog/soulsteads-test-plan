@@ -54,3 +54,18 @@
 | UI-05 | Long content, many rows, and density |
 | UI-06 | Theme, contrast, motion, forced colors |
 | UI-07 | Time, timezone, and freshness |
+| JOB-01 | Talk to coding agent from chat |
+| JOB-02 | Shared board for team agents |
+| JOB-03 | Autonomous PR reviewer |
+| JOB-04 | Release readiness board |
+| JOB-05 | Issue triage |
+| JOB-06 | Scoped external action |
+| JOB-07 | Shared skill governance |
+| JOB-08 | Scheduled recurring work |
+| JOB-09 | Support draft with human send |
+| JOB-10 | Incident evidence and remediation approval |
+| JOB-11 | Docs/dependency drift checker |
+| JOB-12 | Persistent report workspace |
+| JOB-13 | Operate agents across machines |
+| JOB-14 | Onboard/remove teammate or agent |
+| JOB-15 | Backup, upgrade, restore |
