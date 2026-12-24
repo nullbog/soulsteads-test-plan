@@ -1,0 +1,14 @@
+# Coverage matrix
+
+| Area | Journey | Products |
+|---|---|---|
+| Discovery | 01 | Website |
+| Identity | 02 | Messaging, Workboard, Manager, Skillstore, Router, Gateway, Forge |
+| Talk to agent | 03 | Messaging, Chat Connector, ACP, Harness, Router |
+| Shared work | 04 | Workboard, Harness, Home |
+| Reviewed skills | 05 | Skillstore, Home, Harness |
+| Scheduling | 06 | Forge, Workboard, Gateway |
+| Approvals | 07 | Gateway, Workboard, Forge |
+| Operations | 08 | Manager, all native apps |
+| Persistent files | 09 | Computer, Harness, Messaging |
+| Recovery/release | 10 | Entire suite |

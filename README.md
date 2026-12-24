@@ -1,2 +1,51 @@
-# soulsteads-test-plan
-Guidance on how to test the entire soulsteads suite of software from the users perspective
+# Soulsteads Test Plan
+
+A user-journey test plan for the full Soulsteads suite: how the products interrelate, how teams actually use them, and the pass/fail criteria for discovery, first entry, identity, shared work, reviewed skills, scheduled workflows, sensitive approvals, operations, recovery, accessibility, mobile, and release truth.
+
+## Start here
+
+1. [Overview](docs/00-overview.md)
+2. [How the products interrelate](docs/01-interrelations.md)
+3. [Test method](docs/02-test-method.md)
+4. [Environments and roles](docs/03-environments-and-roles.md)
+5. [Pass/fail and severity](docs/04-pass-fail-and-severity.md)
+6. [Evidence and reporting](docs/05-evidence-and-reporting.md)
+
+## User journeys
+
+- [Discovery and first entry](journeys/01-discovery-and-first-entry.md)
+- [Identity and recovery](journeys/02-identity-and-recovery.md)
+- [Talk to an agent](journeys/03-talk-to-an-agent.md)
+- [Shared team job](journeys/04-shared-team-job.md)
+- [Reviewed skill adoption](journeys/05-reviewed-skill-adoption.md)
+- [Scheduled readiness](journeys/06-scheduled-readiness.md)
+- [Sensitive external action](journeys/07-sensitive-external-action.md)
+- [Operate the suite](journeys/08-operate-the-suite.md)
+- [Persistent workspace](journeys/09-persistent-workspace.md)
+- [Recovery, privacy, and release truth](journeys/10-recovery-privacy-and-release-truth.md)
+
+## Product test pages
+
+- [Website](products/website.md) · [Messaging](products/messaging.md) · [Chat Connector](products/chat-connector.md) · [ACP](products/acp.md)
+- [Harness](products/harness.md) · [Home](products/home.md) · [Model Router](products/model-router.md)
+- [Workboard](products/workboard.md) · [Skillstore](products/skillstore.md) · [Forge](products/forge.md)
+- [Gateway](products/gateway.md) · [Manager](products/manager.md) · [Computer](products/computer.md)
+
+## Run checklists
+
+- [Smoke test](checklists/smoke-test.md)
+- [Full-suite run](checklists/full-suite-run.md)
+- [Release gate](checklists/release-gate.md)
+
+## Reference
+
+- [Test index](reference/test-index.md)
+- [Coverage matrix](reference/coverage-matrix.md)
+- [Glossary](reference/glossary.md)
+- [Test case template](templates/test-case.md)
+- [Defect template](templates/defect.md)
+- [Result summary template](templates/result-summary.md)
+
+## Result rule
+
+**Pass** means the user completes the job and understands identity, state, next action, evidence, and recovery without reading source code. **Fail** means the job cannot complete, the primary action is hidden, state is misleading, credential/recovery is unclear, generated config is invalid, an approval target is ambiguous, work is lost, or website/live behavior disagree. **Blocked** means a prerequisite is unavailable; blocked is not pass.
