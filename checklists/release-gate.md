@@ -1,3 +1,12 @@
+---
+type: "Test Checklist"
+title: "Release gate"
+description: "Soulsteads test plan concept: Release gate."
+tags: ["soulsteads", "test-plan", "checklists"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "checklists/release-gate.md"
+---
+
 # Release gate
 
 Must pass: WEB-01, WEB-02, START-01, ID-01, ID-02, MSG-01, BOARD-03, SKILL-02, FORGE-01, GATE-02, MGR-02, MGR-03, JOURNEY-01, JOURNEY-05, A11Y-01, MOB-01, SEC-01.

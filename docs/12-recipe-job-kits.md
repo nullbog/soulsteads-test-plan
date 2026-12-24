@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "Recipe job kits"
+description: "Soulsteads test plan concept: Recipe job kits."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/12-recipe-job-kits.md"
+---
+
 # Recipe job kits
 
 A recipe is a packaged job on composable infrastructure. Each kit should include trigger, permissions, state, UI, lifecycle, evidence, and stop condition.

@@ -1,3 +1,12 @@
+---
+type: "Test Checklist"
+title: "Launch readiness"
+description: "Soulsteads test plan concept: Launch readiness."
+tags: ["soulsteads", "test-plan", "checklists"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "checklists/launch-readiness.md"
+---
+
 # Launch readiness
 
 - [ ] Hero states team agent infrastructure in five seconds

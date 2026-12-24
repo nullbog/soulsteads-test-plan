@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "Environments and roles"
+description: "Soulsteads test plan concept: Environments and roles."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/03-environments-and-roles.md"
+---
+
 # Environments and roles
 
 ## Environments

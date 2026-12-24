@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "Discovery and first entry"
+description: "Soulsteads test plan concept: Discovery and first entry."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/01-discovery-and-first-entry.md"
+---
+
 # Discovery and first entry
 
 A new team understands the category, chooses the right wedge, installs it, and reaches a first artifact.

@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "Manager-first onboarding"
+description: "Soulsteads test plan concept: Manager-first onboarding."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
+---
+
 # Manager-first onboarding
 
 ## MGR-ONBOARD-01: Manager page decision

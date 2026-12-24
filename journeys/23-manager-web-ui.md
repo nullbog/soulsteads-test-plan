@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "Agent Manager web UI"
+description: "Soulsteads test plan concept: Agent Manager web UI."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/23-manager-web-ui.md"
+---
+
 # Agent Manager web UI
 
 ## MGR-UI-01: Sign-in and enrollment UI

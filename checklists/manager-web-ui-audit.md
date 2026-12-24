@@ -1,3 +1,12 @@
+---
+type: "Test Checklist"
+title: "Manager web UI audit"
+description: "Soulsteads test plan concept: Manager web UI audit."
+tags: ["soulsteads", "test-plan", "checklists"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "checklists/manager-web-ui-audit.md"
+---
+
 # Manager web UI audit
 
 - [ ] Sign-in/enrollment/legacy key/session

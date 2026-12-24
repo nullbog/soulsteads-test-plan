@@ -1,3 +1,12 @@
+---
+type: "Test Checklist"
+title: "Design partner pilot"
+description: "Soulsteads test plan concept: Design partner pilot."
+tags: ["soulsteads", "test-plan", "checklists"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "checklists/design-partner-pilot.md"
+---
+
 # Design partner pilot
 
 Goal: prove a real team job, not collect compliments.

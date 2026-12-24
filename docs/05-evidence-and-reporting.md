@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "Evidence and reporting"
+description: "Soulsteads test plan concept: Evidence and reporting."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/05-evidence-and-reporting.md"
+---
+
 # Evidence and reporting
 
 For every test capture screenshot before/after, URL, role, viewport, exact success/error copy, console errors, reload result, completion time, sign-ins, keys copied, and CLI escapes.

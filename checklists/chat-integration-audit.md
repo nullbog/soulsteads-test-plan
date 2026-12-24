@@ -1,3 +1,12 @@
+---
+type: "Test Checklist"
+title: "Chat integration audit"
+description: "Soulsteads test plan concept: Chat integration audit."
+tags: ["soulsteads", "test-plan", "checklists"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "checklists/chat-integration-audit.md"
+---
+
 # Chat integration audit
 
 - [ ] Bot/app setup guided

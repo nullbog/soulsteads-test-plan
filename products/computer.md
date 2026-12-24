@@ -1,3 +1,12 @@
+---
+type: "Product Test Surface"
+title: "Agent Computer"
+description: "Soulsteads test plan concept: Agent Computer."
+tags: ["soulsteads", "test-plan", "products"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "products/computer.md"
+---
+
 # Agent Computer
 
 Persistent Linux workspace and browser preview/control.

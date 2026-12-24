@@ -1,3 +1,12 @@
+---
+type: "Product Test Surface"
+title: "Chat Connector"
+description: "Soulsteads test plan concept: Chat Connector."
+tags: ["soulsteads", "test-plan", "products"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "products/chat-connector.md"
+---
+
 # Chat Connector
 
 Developer library/fixture for chat providers.

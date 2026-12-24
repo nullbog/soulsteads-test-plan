@@ -1,3 +1,12 @@
+---
+type: "Product Test Surface"
+title: "Agent Home"
+description: "Soulsteads test plan concept: Agent Home."
+tags: ["soulsteads", "test-plan", "products"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "products/home.md"
+---
+
 # Agent Home
 
 Portable editable agent identity and skills.

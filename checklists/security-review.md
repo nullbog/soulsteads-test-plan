@@ -1,3 +1,12 @@
+---
+type: "Test Checklist"
+title: "Security review"
+description: "Soulsteads test plan concept: Security review."
+tags: ["soulsteads", "test-plan", "checklists"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "checklists/security-review.md"
+---
+
 # Security review
 
 - [ ] Threat model reviewed

@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "Manager guided setup"
+description: "Soulsteads test plan concept: Manager guided setup."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/22-manager-guided-setup.md"
+---
+
 # Manager guided setup
 
 ## MGR-SETUP-01: Job-first wizard

@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "Automation strategy"
+description: "Soulsteads test plan concept: Automation strategy."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/09-automation-strategy.md"
+---
+
 # Automation strategy
 
 Automate the boring proof, keep humans for judgment.

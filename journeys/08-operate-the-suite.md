@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "Operate the suite"
+description: "Soulsteads test plan concept: Operate the suite."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/08-operate-the-suite.md"
+---
+
 # Operate the suite
 
 Manager registration, health truth, native app handoff, Software/MCP/Vault.

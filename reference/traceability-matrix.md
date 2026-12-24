@@ -1,3 +1,12 @@
+---
+type: "Test Reference"
+title: "Traceability matrix"
+description: "Soulsteads test plan concept: Traceability matrix."
+tags: ["soulsteads", "test-plan", "reference"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "reference/traceability-matrix.md"
+---
+
 # Traceability matrix
 
 | Desired job | Journey tests | Product tests | Known failures |

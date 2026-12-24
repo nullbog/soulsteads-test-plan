@@ -1,3 +1,12 @@
+---
+type: "Product Test Surface"
+title: "Agent Skillstore"
+description: "Soulsteads test plan concept: Agent Skillstore."
+tags: ["soulsteads", "test-plan", "products"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "products/skillstore.md"
+---
+
 # Agent Skillstore
 
 Reviewed versioned skills, provenance, install receipts.

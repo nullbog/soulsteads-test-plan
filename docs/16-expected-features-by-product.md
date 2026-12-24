@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "Expected features by product"
+description: "Soulsteads test plan concept: Expected features by product."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/16-expected-features-by-product.md"
+---
+
 # Expected features by product
 
 These are user expectations to test, not roadmap promises. Label missing features honestly.

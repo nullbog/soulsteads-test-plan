@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "Install and onboarding"
+description: "Soulsteads test plan concept: Install and onboarding."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/17-install-and-onboarding.md"
+---
+
 # Install and onboarding
 
 ## ONBOARD-01: Five-second wedge choice

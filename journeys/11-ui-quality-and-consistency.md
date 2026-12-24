@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "UI quality and consistency"
+description: "Soulsteads test plan concept: UI quality and consistency."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/11-ui-quality-and-consistency.md"
+---
+
 # UI quality and consistency
 
 These tests cover the UI-specific checks from the December 24, 2026 web UI review and live suite test: first-run guidance, terminology, screenshot/release truth, auth patterns, status language, empty/filter states, navigation overload, duplicate actions, loading/stale/disconnected states, dark/light consistency, and long-content behavior.

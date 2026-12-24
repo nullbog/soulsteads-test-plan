@@ -1,3 +1,12 @@
+---
+type: "Test Template"
+title: "Harness test task template"
+description: "Soulsteads test plan concept: Harness test task template."
+tags: ["soulsteads", "test-plan", "templates"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "templates/harness-test-task.md"
+---
+
 # Harness test task template
 
 Test ID:

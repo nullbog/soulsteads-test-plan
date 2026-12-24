@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "Manager-first onboarding journey"
+description: "Soulsteads test plan concept: Manager-first onboarding journey."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/18-manager-first-onboarding-journey.md"
+---
+
 # Manager-first onboarding journey
 
 This journey starts where a real user may start: the Soulsteads page or Agent Manager repo page, choosing **Install Agent Manager**, then trying to reach a useful private console and first team tool.

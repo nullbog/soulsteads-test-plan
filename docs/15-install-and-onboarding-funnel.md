@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "Install and onboarding funnel"
+description: "Soulsteads test plan concept: Install and onboarding funnel."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/15-install-and-onboarding-funnel.md"
+---
+
 # Install and onboarding funnel
 
 Onboarding is a product feature. Measure it like one.

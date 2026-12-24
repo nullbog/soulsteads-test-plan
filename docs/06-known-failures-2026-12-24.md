@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "Known failures baseline \u2014 December 24, 2026"
+description: "Soulsteads test plan concept: Known failures baseline \u2014 December 24, 2026."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/06-known-failures-2026-12-24.md"
+---
+
 # Known failures baseline — December 24, 2026
 
 This file defines which tests **should actually fail** against the December 24, 2026 baseline, based on the live full-suite UI test, Manager/Workboard release test, web UI review, and assessment. Use it to distinguish expected failures from regressions.

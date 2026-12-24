@@ -1,3 +1,12 @@
+---
+type: "Test Reference"
+title: "Coverage matrix"
+description: "Soulsteads test plan concept: Coverage matrix."
+tags: ["soulsteads", "test-plan", "reference"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "reference/coverage-matrix.md"
+---
+
 # Coverage matrix
 
 | Area | Journey | Products |

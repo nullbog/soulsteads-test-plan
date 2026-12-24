@@ -1,3 +1,12 @@
+---
+type: "Test Reference"
+title: "UX pattern library"
+description: "Soulsteads test plan concept: UX pattern library."
+tags: ["soulsteads", "test-plan", "reference"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "reference/ux-pattern-library.md"
+---
+
 # UX pattern library
 
 | Pattern | Use when | Required elements |

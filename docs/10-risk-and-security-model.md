@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "Risk and security model"
+description: "Soulsteads test plan concept: Risk and security model."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/10-risk-and-security-model.md"
+---
+
 # Risk and security model
 
 Soulsteads should be tested as team infrastructure, not as a toy chat app.

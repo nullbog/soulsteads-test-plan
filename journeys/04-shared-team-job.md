@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "Shared team job"
+description: "Soulsteads test plan concept: Shared team job."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/04-shared-team-job.md"
+---
+
 # Shared team job
 
 Workboard issue → worker → evidence → reviewer → Done.

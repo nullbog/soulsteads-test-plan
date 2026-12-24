@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "Talk to an agent"
+description: "Soulsteads test plan concept: Talk to an agent."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/03-talk-to-an-agent.md"
+---
+
 # Talk to an agent
 
 Website → Messaging → ACP/backend → Harness → Router → Model.

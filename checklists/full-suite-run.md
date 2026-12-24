@@ -1,3 +1,12 @@
+---
+type: "Test Checklist"
+title: "Full-suite run"
+description: "Soulsteads test plan concept: Full-suite run."
+tags: ["soulsteads", "test-plan", "checklists"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "checklists/full-suite-run.md"
+---
+
 # Full-suite run
 
 1. Record release/main/website versions.

@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "Overview"
+description: "Soulsteads test plan concept: Overview."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/00-overview.md"
+---
+
 # Overview
 
 Soulsteads is team agent infrastructure made of composable parts. This plan tests jobs, not pages: discover the right wedge, talk to an agent, coordinate shared work, adopt reviewed skills, schedule readiness, approve sensitive actions, operate the suite, recover from failure, and prove release truth.

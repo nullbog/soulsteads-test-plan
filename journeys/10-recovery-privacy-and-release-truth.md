@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "Recovery, privacy, and release truth"
+description: "Soulsteads test plan concept: Recovery, privacy, and release truth."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/10-recovery-privacy-and-release-truth.md"
+---
+
 # Recovery, privacy, and release truth
 
 Cross-product journeys, accessibility, mobile, security UX, and release truth.

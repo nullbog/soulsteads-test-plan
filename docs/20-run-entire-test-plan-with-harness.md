@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "Run the entire test plan with Agent Harness"
+description: "Soulsteads test plan concept: Run the entire test plan with Agent Harness."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/20-run-entire-test-plan-with-harness.md"
+---
+
 # Run the entire test plan with Agent Harness
 
 Yes — but not as one giant prompt. Run it as a controlled test operation: Harness coordinates agents, each named test becomes a task with evidence, deterministic scripts do repeatable checks, browser automation drives UIs, and an independent reviewer verifies pass/fail.

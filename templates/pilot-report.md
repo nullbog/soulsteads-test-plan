@@ -1,3 +1,12 @@
+---
+type: "Test Template"
+title: "Pilot report"
+description: "Soulsteads test plan concept: Pilot report."
+tags: ["soulsteads", "test-plan", "templates"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "templates/pilot-report.md"
+---
+
 # Pilot report
 
 - Partner/team:

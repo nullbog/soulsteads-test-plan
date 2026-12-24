@@ -1,3 +1,12 @@
+---
+type: "Test Checklist"
+title: "Manager guided setup audit"
+description: "Soulsteads test plan concept: Manager guided setup audit."
+tags: ["soulsteads", "test-plan", "checklists"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "checklists/manager-guided-setup-audit.md"
+---
+
 # Manager guided setup audit
 
 - [ ] Job-first wizard after sign-in

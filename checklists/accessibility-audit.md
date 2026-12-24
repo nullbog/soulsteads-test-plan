@@ -1,3 +1,12 @@
+---
+type: "Test Checklist"
+title: "Accessibility audit"
+description: "Soulsteads test plan concept: Accessibility audit."
+tags: ["soulsteads", "test-plan", "checklists"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "checklists/accessibility-audit.md"
+---
+
 # Accessibility audit
 
 - [ ] Keyboard-only primary flows

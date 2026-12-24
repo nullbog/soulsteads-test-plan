@@ -1,3 +1,12 @@
+---
+type: "Product Test Surface"
+title: "Agent Harness"
+description: "Soulsteads test plan concept: Agent Harness."
+tags: ["soulsteads", "test-plan", "products"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "products/harness.md"
+---
+
 # Agent Harness
 
 Inspectable agent sessions, tools, journal, goal status.

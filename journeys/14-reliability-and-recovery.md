@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "Reliability and recovery"
+description: "Soulsteads test plan concept: Reliability and recovery."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/14-reliability-and-recovery.md"
+---
+
 # Reliability and recovery
 
 ## REL-01: Service down and stale state

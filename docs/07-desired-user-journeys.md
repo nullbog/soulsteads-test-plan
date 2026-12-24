@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "Desired user journeys"
+description: "Soulsteads test plan concept: Desired user journeys."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/07-desired-user-journeys.md"
+---
+
 # Desired user journeys
 
 This document defines how Soulsteads **should** work from the user's point of view. It is not a feature list. Each journey starts with a job a person or team already wants done, then names the ideal flow, the Soulsteads pieces involved, the evidence that proves success, and the gaps that make the journey fail today.

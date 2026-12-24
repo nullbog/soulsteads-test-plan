@@ -1,3 +1,12 @@
+---
+type: "Test Template"
+title: "Result summary"
+description: "Soulsteads test plan concept: Result summary."
+tags: ["soulsteads", "test-plan", "templates"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "templates/result-summary.md"
+---
+
 # Result summary
 
 - Run date:

@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "User challenges and friction"
+description: "Soulsteads test plan concept: User challenges and friction."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/17-user-challenges-and-friction.md"
+---
+
 # User challenges and friction
 
 ## Challenge map

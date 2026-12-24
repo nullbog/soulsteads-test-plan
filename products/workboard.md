@@ -1,3 +1,12 @@
+---
+type: "Product Test Surface"
+title: "Agent Workboard"
+description: "Soulsteads test plan concept: Agent Workboard."
+tags: ["soulsteads", "test-plan", "products"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "products/workboard.md"
+---
+
 # Agent Workboard
 
 Shared projects, issues, claims, evidence, review, Done.

@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "How the products interrelate"
+description: "Soulsteads test plan concept: How the products interrelate."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/01-interrelations.md"
+---
+
 # How the products interrelate
 
 Soulsteads is composable team agent infrastructure. A user enters through one wedge, then adds parts when the job needs shared state, review, scheduling, approvals, model routing, persistent files, or machine visibility.

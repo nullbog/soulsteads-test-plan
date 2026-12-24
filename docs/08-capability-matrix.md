@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "Capability matrix"
+description: "Soulsteads test plan concept: Capability matrix."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/08-capability-matrix.md"
+---
+
 # Capability matrix
 
 Use this matrix to avoid testing a product for a job it does not own, and to spot missing handoffs between products.

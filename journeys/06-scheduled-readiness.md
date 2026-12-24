@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "Scheduled readiness"
+description: "Soulsteads test plan concept: Scheduled readiness."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/06-scheduled-readiness.md"
+---
+
 # Scheduled readiness
 
 Forge schedule → workflow run → evidence → Workboard/Gateway follow-up.

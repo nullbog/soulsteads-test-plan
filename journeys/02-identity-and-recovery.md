@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "Identity and recovery"
+description: "Soulsteads test plan concept: Identity and recovery."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/02-identity-and-recovery.md"
+---
+
 # Identity and recovery
 
 Users know who they are, which credential they hold, what it can do, how long session lasts, and how to recover.

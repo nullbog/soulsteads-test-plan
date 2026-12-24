@@ -1,3 +1,12 @@
+---
+type: "Product Test Surface"
+title: "Agent Gateway"
+description: "Soulsteads test plan concept: Agent Gateway."
+tags: ["soulsteads", "test-plan", "products"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "products/gateway.md"
+---
+
 # Agent Gateway
 
 Scoped external operations, approvals, audit.

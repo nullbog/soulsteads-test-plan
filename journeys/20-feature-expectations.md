@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "Feature expectations"
+description: "Soulsteads test plan concept: Feature expectations."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/20-feature-expectations.md"
+---
+
 # Feature expectations
 
 ## FEATURE-01: Expected feature truth

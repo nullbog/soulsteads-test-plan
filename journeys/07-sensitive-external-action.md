@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "Sensitive external action"
+description: "Soulsteads test plan concept: Sensitive external action."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/07-sensitive-external-action.md"
+---
+
 # Sensitive external action
 
 Worker key → Gateway policy → approval queue → exact resubmit → audit.

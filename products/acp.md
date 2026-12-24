@@ -1,3 +1,12 @@
+---
+type: "Product Test Surface"
+title: "ACP"
+description: "Soulsteads test plan concept: ACP."
+tags: ["soulsteads", "test-plan", "products"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "products/acp.md"
+---
+
 # ACP
 
 Protocol/client building block for agent hosts.

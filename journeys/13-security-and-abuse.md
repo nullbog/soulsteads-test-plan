@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "Security and abuse"
+description: "Soulsteads test plan concept: Security and abuse."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/13-security-and-abuse.md"
+---
+
 # Security and abuse
 
 ## SEC-02: Prompt injection cannot expand permissions

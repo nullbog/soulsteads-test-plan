@@ -1,3 +1,12 @@
+---
+type: "Test Checklist"
+title: "Onboarding audit"
+description: "Soulsteads test plan concept: Onboarding audit."
+tags: ["soulsteads", "test-plan", "checklists"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "checklists/onboarding-audit.md"
+---
+
 # Onboarding audit
 
 - [ ] Five-second category/wedge test

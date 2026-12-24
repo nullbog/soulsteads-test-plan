@@ -1,3 +1,12 @@
+---
+type: "Test Checklist"
+title: "Smoke test"
+description: "Soulsteads test plan concept: Smoke test."
+tags: ["soulsteads", "test-plan", "checklists"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "checklists/smoke-test.md"
+---
+
 # Smoke test
 
 Run before demos and after major merges.

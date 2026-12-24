@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "Chat app integration"
+description: "Soulsteads test plan concept: Chat app integration."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/14-chat-app-integration.md"
+---
+
 # Chat app integration
 
 Chat is the wedge and escalation surface. It should not become the only state/audit system.

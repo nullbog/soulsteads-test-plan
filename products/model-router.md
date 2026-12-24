@@ -1,3 +1,12 @@
+---
+type: "Product Test Surface"
+title: "Model Router"
+description: "Soulsteads test plan concept: Model Router."
+tags: ["soulsteads", "test-plan", "products"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "products/model-router.md"
+---
+
 # Model Router
 
 Alias, route eligibility, capacity, operator dashboard.

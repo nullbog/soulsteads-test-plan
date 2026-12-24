@@ -1,3 +1,12 @@
+---
+type: "Product Test Surface"
+title: "Agent Messaging"
+description: "Soulsteads test plan concept: Agent Messaging."
+tags: ["soulsteads", "test-plan", "products"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "products/messaging.md"
+---
+
 # Agent Messaging
 
 Private Workspace/chat access to backend agents.

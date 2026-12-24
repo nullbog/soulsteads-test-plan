@@ -1,3 +1,12 @@
+---
+type: "Product Test Surface"
+title: "Agent Manager web UI \u2014 focused test surface"
+description: "Soulsteads test plan concept: Agent Manager web UI \u2014 focused test surface."
+tags: ["soulsteads", "test-plan", "products"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "products/manager-web-ui.md"
+---
+
 # Agent Manager web UI — focused test surface
 
 Manager web UI should be tested as the suite control plane: sign-in/enrollment, Overview, Agents, Machines, Storage, Containers, Services, Applications, Software, MCP Registry, Hermes, OpenClaw, Activity, Vault, Setup, native app handoff, mobile, accessibility, and health truth.

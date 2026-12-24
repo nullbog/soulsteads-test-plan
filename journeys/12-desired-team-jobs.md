@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "Desired team jobs"
+description: "Soulsteads test plan concept: Desired team jobs."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/12-desired-team-jobs.md"
+---
+
 # Desired team jobs
 
 Acceptance tests for how Soulsteads should work when a team uses it for real jobs. Each test should fail if the user must relay context manually, share broad credentials, guess identity/next actor, or accept evidence that cannot be inspected.

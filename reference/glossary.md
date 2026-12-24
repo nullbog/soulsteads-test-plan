@@ -1,3 +1,12 @@
+---
+type: "Test Reference"
+title: "Glossary"
+description: "Soulsteads test plan concept: Glossary."
+tags: ["soulsteads", "test-plan", "reference"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "reference/glossary.md"
+---
+
 # Glossary
 
 - **Wedge:** First product a team installs to get value.

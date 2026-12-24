@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "Scale and concurrency"
+description: "Soulsteads test plan concept: Scale and concurrency."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/15-scale-and-concurrency.md"
+---
+
 # Scale and concurrency
 
 ## SCALE-01: Many issues/runs/approvals

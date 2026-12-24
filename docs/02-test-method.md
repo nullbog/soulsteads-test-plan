@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "Test method"
+description: "Soulsteads test plan concept: Test method."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/02-test-method.md"
+---
+
 # Test method
 
 ## Standard scenario

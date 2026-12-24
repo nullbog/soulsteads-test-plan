@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "Reviewed skill adoption"
+description: "Soulsteads test plan concept: Reviewed skill adoption."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/05-reviewed-skill-adoption.md"
+---
+
 # Reviewed skill adoption
 
 Skillstore submit → reviewer approve → stage → Home import → Harness use.

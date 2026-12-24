@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "Chat app integration"
+description: "Soulsteads test plan concept: Chat app integration."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/18-chat-app-integration.md"
+---
+
 # Chat app integration
 
 ## CHATAPP-01: Telegram flagship setup

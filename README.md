@@ -1,3 +1,12 @@
+---
+type: "Test Plan Concept"
+title: "Soulsteads Test Plan"
+description: "Soulsteads test plan concept: Soulsteads Test Plan."
+tags: ["soulsteads", "test-plan", "root"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "README.md"
+---
+
 # Soulsteads Test Plan
 
 A user-journey test plan for the full Soulsteads suite: how the products interrelate, how teams actually use them, and the pass/fail criteria for discovery, first entry, identity, shared work, reviewed skills, scheduled workflows, sensitive approvals, operations, recovery, accessibility, mobile, and release truth.
@@ -81,7 +90,7 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 
 ## Validation
 
-Run `python3 scripts/validate_pass_fail.py` to verify every Markdown file and named test has pass/fail criteria.
+Run `python3 scripts/validate_pass_fail.py` to verify every Markdown file and named test has pass/fail criteria. Run `python3 scripts/validate_okf.py` to verify the OKF bundle root and concept frontmatter.
 
 ## Pass criteria
 

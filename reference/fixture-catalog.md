@@ -1,3 +1,12 @@
+---
+type: "Test Reference"
+title: "Fixture catalog"
+description: "Soulsteads test plan concept: Fixture catalog."
+tags: ["soulsteads", "test-plan", "reference"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "reference/fixture-catalog.md"
+---
+
 # Fixture catalog
 
 | Fixture | Purpose | Must prove |

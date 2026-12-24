@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "Pass/fail and severity"
+description: "Soulsteads test plan concept: Pass/fail and severity."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/04-pass-fail-and-severity.md"
+---
+
 # Pass/fail and severity
 
 ## Pass

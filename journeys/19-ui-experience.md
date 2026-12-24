@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "UI experience"
+description: "Soulsteads test plan concept: UI experience."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/19-ui-experience.md"
+---
+
 # UI experience
 
 ## UX-01: Attention queue

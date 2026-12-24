@@ -1,3 +1,12 @@
+---
+type: "Test Journey"
+title: "Harness test runner"
+description: "Soulsteads test plan concept: Harness test runner."
+tags: ["soulsteads", "test-plan", "journeys"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "journeys/24-harness-test-runner.md"
+---
+
 # Harness test runner
 
 ## HARNESS-RUN-01: Manifest completeness

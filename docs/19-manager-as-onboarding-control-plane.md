@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "Agent Manager as onboarding control plane"
+description: "Soulsteads test plan concept: Agent Manager as onboarding control plane."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/19-manager-as-onboarding-control-plane.md"
+---
+
 # Agent Manager as onboarding control plane
 
 Expectation: if a user installs **soulsteads-agent-manager** first, Manager should help them set up everything else easily. It should not merely show an empty inventory and ask them to hand-edit policy files.

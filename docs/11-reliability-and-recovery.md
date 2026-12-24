@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "Reliability and recovery"
+description: "Soulsteads test plan concept: Reliability and recovery."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/11-reliability-and-recovery.md"
+---
+
 # Reliability and recovery
 
 Test failure as a user journey, not only as an error code.

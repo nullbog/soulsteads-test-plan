@@ -1,3 +1,12 @@
+---
+type: "Product Test Surface"
+title: "Website"
+description: "Soulsteads test plan concept: Website."
+tags: ["soulsteads", "test-plan", "products"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "products/website.md"
+---
+
 # Website
 
 Discovery and catalog truth.

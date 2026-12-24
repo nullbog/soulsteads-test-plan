@@ -1,3 +1,12 @@
+---
+type: "Test Reference"
+title: "Test index"
+description: "Soulsteads test plan concept: Test index."
+tags: ["soulsteads", "test-plan", "reference"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "reference/test-index.md"
+---
+
 # Test index
 
 | ID | Title |

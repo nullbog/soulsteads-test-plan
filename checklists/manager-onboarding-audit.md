@@ -1,3 +1,12 @@
+---
+type: "Test Checklist"
+title: "Manager onboarding audit"
+description: "Soulsteads test plan concept: Manager onboarding audit."
+tags: ["soulsteads", "test-plan", "checklists"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "checklists/manager-onboarding-audit.md"
+---
+
 # Manager onboarding audit
 
 - [ ] Page states purpose, limits, maturity, platform, service need

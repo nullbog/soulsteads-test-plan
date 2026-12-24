@@ -1,3 +1,12 @@
+---
+type: "Test Plan Document"
+title: "UI experience principles"
+description: "Soulsteads test plan concept: UI experience principles."
+tags: ["soulsteads", "test-plan", "docs"]
+timestamp: "2026-12-24T23:02:00Z"
+x-soulsteads-path: "docs/13-ui-experience-principles.md"
+---
+
 # UI experience principles
 
 Soulsteads UI should feel like one team system, not thirteen operator consoles.
