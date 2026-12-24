@@ -12,6 +12,11 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 6. [Evidence and reporting](docs/05-evidence-and-reporting.md)
 7. [Known failures baseline — December 24, 2026](docs/06-known-failures-2026-12-24.md)
 8. [Desired user journeys](docs/07-desired-user-journeys.md)
+9. [Capability matrix](docs/08-capability-matrix.md)
+10. [Automation strategy](docs/09-automation-strategy.md)
+11. [Risk and security model](docs/10-risk-and-security-model.md)
+12. [Reliability and recovery](docs/11-reliability-and-recovery.md)
+13. [Recipe job kits](docs/12-recipe-job-kits.md)
 
 ## User journeys
 
@@ -27,6 +32,10 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 - [Recovery, privacy, and release truth](journeys/10-recovery-privacy-and-release-truth.md)
 - [UI quality and consistency](journeys/11-ui-quality-and-consistency.md)
 - [Desired team jobs](journeys/12-desired-team-jobs.md)
+- [Security and abuse](journeys/13-security-and-abuse.md)
+- [Reliability and recovery](journeys/14-reliability-and-recovery.md)
+- [Scale and concurrency](journeys/15-scale-and-concurrency.md)
+- [Admin lifecycle](journeys/16-admin-lifecycle.md)
 
 ## Product test pages
 

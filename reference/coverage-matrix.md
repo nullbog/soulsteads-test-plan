@@ -14,3 +14,7 @@
 | Recovery/release | 10 | Entire suite |
 | UI quality | 11 | Entire suite |
 | Desired team jobs | 12 | Entire suite |
+| Security/abuse | 13 | Gateway, Workboard, Skillstore, Messaging |
+| Reliability/recovery | 14 | Entire suite |
+| Scale/concurrency | 15 | Workboard, Forge, Gateway, Manager |
+| Admin lifecycle | 16 | Entire suite |

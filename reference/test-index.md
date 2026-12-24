@@ -69,3 +69,18 @@
 | JOB-13 | Operate agents across machines |
 | JOB-14 | Onboard/remove teammate or agent |
 | JOB-15 | Backup, upgrade, restore |
+| SEC-02 | Prompt injection cannot expand permissions |
+| SEC-03 | Approval replay and expiry |
+| SEC-04 | Revocation and offboarding |
+| SEC-05 | Secret redaction |
+| REL-01 | Service down and stale state |
+| REL-02 | Model/tool failure |
+| REL-03 | Claim lease expiry |
+| REL-04 | Duplicate trigger/idempotency |
+| SCALE-01 | Many issues/runs/approvals |
+| SCALE-02 | Long-running job |
+| SCALE-03 | Concurrent editors/agents |
+| ADMIN-01 | Team deployment guide |
+| ADMIN-02 | Backup/restore drill |
+| ADMIN-03 | Upgrade/rollback drill |
+| ADMIN-04 | Audit export |
