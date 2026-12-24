@@ -1,0 +1,17 @@
+# Agent Manager web UI — focused test surface
+
+Manager web UI should be tested as the suite control plane: sign-in/enrollment, Overview, Agents, Machines, Storage, Containers, Services, Applications, Software, MCP Registry, Hermes, OpenClaw, Activity, Vault, Setup, native app handoff, mobile, accessibility, and health truth.
+
+## Core UI contract
+
+- Identity/session/role visible; sign-out and expiry clear.
+- Navigation grouped with attention badges; primary next action not buried.
+- Health states consistent: reachable, observed, controlled, stale, needs setup, unavailable.
+- Findings explain expected marker/path/port/service, cause, fix, retry safety.
+- Setup generates only valid policy/config and previews diff/validation.
+- Software distinguishes catalog, staged, configured, running, verified.
+- Applications warn native sign-in/session remains separate.
+- Vault passphrase creation confirms and warns loss; unlock/lock state clear.
+- Activity states Manager-only vs suite-wide audit scope.
+- Mobile supports approve/review/status/repair decisions.
+- Keyboard/screen reader names contextual; focus returns after dialogs/rerenders.

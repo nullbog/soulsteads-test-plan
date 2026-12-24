@@ -49,6 +49,7 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 - [Feature expectations](journeys/20-feature-expectations.md)
 - [Manager-first onboarding](journeys/21-manager-first-onboarding.md)
 - [Manager guided setup](journeys/22-manager-guided-setup.md)
+- [Agent Manager web UI](journeys/23-manager-web-ui.md)
 
 ## Product test pages
 

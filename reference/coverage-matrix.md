@@ -24,3 +24,4 @@
 | Feature expectations | 20 | Entire suite |
 | Manager-first onboarding | 21 | Website, Manager, Workboard |
 | Manager guided setup | 22 | Entire suite |
+| Manager web UI | 23 | Manager |

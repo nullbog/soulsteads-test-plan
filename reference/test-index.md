@@ -126,3 +126,27 @@
 | MGR-SETUP-10 | Pause resume repair |
 | MGR-SETUP-11 | Attention and operate |
 | MGR-SETUP-12 | Upgrade backup remove |
+| MGR-UI-01 | Sign-in and enrollment UI |
+| MGR-UI-02 | Navigation and attention badges |
+| MGR-UI-03 | Overview empty and populated |
+| MGR-UI-04 | Agents logical grouping |
+| MGR-UI-05 | Machines reporting |
+| MGR-UI-06 | Storage view |
+| MGR-UI-07 | Containers view |
+| MGR-UI-08 | Services view |
+| MGR-UI-09 | Applications handoff |
+| MGR-UI-10 | Software catalog/install |
+| MGR-UI-11 | MCP Registry |
+| MGR-UI-12 | Hermes view/discovery |
+| MGR-UI-13 | OpenClaw view |
+| MGR-UI-14 | Activity scope |
+| MGR-UI-15 | Vault UI |
+| MGR-UI-16 | Setup tasks |
+| MGR-UI-17 | Health consistency |
+| MGR-UI-18 | Filters search saved scopes |
+| MGR-UI-19 | Dialogs confirmations |
+| MGR-UI-20 | Loading stale disconnected |
+| MGR-UI-21 | Mobile Manager |
+| MGR-UI-22 | Keyboard and screen reader |
+| MGR-UI-23 | Theme contrast motion |
+| MGR-UI-24 | Long content and many rows |
