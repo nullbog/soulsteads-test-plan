@@ -84,3 +84,21 @@
 | ADMIN-02 | Backup/restore drill |
 | ADMIN-03 | Upgrade/rollback drill |
 | ADMIN-04 | Audit export |
+| ONBOARD-01 | Five-second wedge choice |
+| ONBOARD-02 | Platform fit before install |
+| ONBOARD-03 | Canonical install path |
+| ONBOARD-04 | First value in one sitting |
+| ONBOARD-05 | Ask your agent to set it up |
+| CHATAPP-01 | Telegram flagship setup |
+| CHATAPP-02 | Slack/Discord team channel |
+| CHATAPP-03 | Matrix/Mattermost self-hosted |
+| CHATAPP-04 | Chat approval and escalation |
+| CHATAPP-05 | Chat failure recovery |
+| UX-01 | Attention queue |
+| UX-02 | Identity and boundary banner |
+| UX-03 | Next-action empty states |
+| UX-04 | Error copy with owner and fix |
+| UX-05 | Consistent console shell |
+| FEATURE-01 | Expected feature truth |
+| FEATURE-02 | Demo-to-real parity |
+| FEATURE-03 | Challenge regression |

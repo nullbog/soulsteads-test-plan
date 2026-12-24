@@ -17,6 +17,11 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 11. [Risk and security model](docs/10-risk-and-security-model.md)
 12. [Reliability and recovery](docs/11-reliability-and-recovery.md)
 13. [Recipe job kits](docs/12-recipe-job-kits.md)
+14. [UI experience principles](docs/13-ui-experience-principles.md)
+15. [Chat app integration](docs/14-chat-app-integration.md)
+16. [Install and onboarding funnel](docs/15-install-and-onboarding-funnel.md)
+17. [Expected features by product](docs/16-expected-features-by-product.md)
+18. [User challenges and friction](docs/17-user-challenges-and-friction.md)
 
 ## User journeys
 
@@ -36,6 +41,10 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 - [Reliability and recovery](journeys/14-reliability-and-recovery.md)
 - [Scale and concurrency](journeys/15-scale-and-concurrency.md)
 - [Admin lifecycle](journeys/16-admin-lifecycle.md)
+- [Install and onboarding](journeys/17-install-and-onboarding.md)
+- [Chat app integration](journeys/18-chat-app-integration.md)
+- [UI experience](journeys/19-ui-experience.md)
+- [Feature expectations](journeys/20-feature-expectations.md)
 
 ## Product test pages
 

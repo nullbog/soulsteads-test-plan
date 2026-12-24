@@ -18,3 +18,7 @@
 | Reliability/recovery | 14 | Entire suite |
 | Scale/concurrency | 15 | Workboard, Forge, Gateway, Manager |
 | Admin lifecycle | 16 | Entire suite |
+| Install/onboarding | 17 | Website, Messaging, Workboard, Manager |
+| Chat app integration | 18 | Messaging, Chat Connector, ACP |
+| UI experience | 19 | Entire suite |
+| Feature expectations | 20 | Entire suite |
