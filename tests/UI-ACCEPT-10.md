@@ -63,11 +63,11 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Blocked criteria
 
-- ['No dedicated test provider account/approval, unsupported connector or service; mark each separately, do not infer from simulator.']
+- No dedicated test provider account/approval, unsupported connector or service; mark each separately, do not infer from simulator.
 
 ### Evidence
 
-- ['Per-provider build/config screen (redacted), official client message/reply and thread ID, web transcript correlation, before/after status, service PID or restart evidence.']
+- Per-provider build/config screen (redacted), official client message/reply and thread ID, web transcript correlation, before/after status, service PID or restart evidence.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup

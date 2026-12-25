@@ -63,11 +63,11 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Blocked criteria
 
-- ['No second supported test host or authorized private access, no released feature for requested path; local case may pass separately.']
+- No second supported test host or authorized private access, no released feature for requested path; local case may pass separately.
 
 ### Evidence
 
-- ['Before/after Overview, generated preview and validation result redacted, enrollment resource IDs, both machine states, disconnect/recovery UI.']
+- Before/after Overview, generated preview and validation result redacted, enrollment resource IDs, both machine states, disconnect/recovery UI.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup

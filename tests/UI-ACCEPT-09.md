@@ -63,11 +63,11 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Blocked criteria
 
-- ['Unavailable compatible backend/model or only mocked service; actual device unavailable means physical lane blocked.']
+- Unavailable compatible backend/model or only mocked service; actual device unavailable means physical lane blocked.
 
 ### Evidence
 
-- ['Exact Messaging/ref/backend, transcript IDs, before/after selector and actual reply, sanitized tool/status evidence, stop and reload screenshots, physical device/viewport.']
+- Exact Messaging/ref/backend, transcript IDs, before/after selector and actual reply, sanitized tool/status evidence, stop and reload screenshots, physical device/viewport.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup

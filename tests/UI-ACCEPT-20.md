@@ -62,11 +62,11 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Blocked criteria
 
-- ['No independent human participant or test deployment; static review can be recorded separately.']
+- No independent human participant or test deployment; static review can be recorded separately.
 
 ### Evidence
 
-- ['Anonymized tester answers, page URLs/build, time and friction counts, actual screenshots with consent, blocker sequence and proposed change.']
+- Anonymized tester answers, page URLs/build, time and friction counts, actual screenshots with consent, blocker sequence and proposed change.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup

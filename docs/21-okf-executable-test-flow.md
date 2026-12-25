@@ -47,7 +47,7 @@ Before dispatch, run `python3 scripts/generate_okf_tests.py` and `python3 script
 
 1. Harness coordinator loads OKF bundle and validates frontmatter/pass-fail.
 2. Coordinator builds graph from `x-soulsteads-depends-on` links/fields.
-3. Ready tests are those with dependencies passed or explicitly waived.
+3. Check the recorded fixture and prerequisite receipts for the exact requested case/build/role/route/device lane, in addition to passed or explicitly waived ordering dependencies and required human approval. An approved gate or empty dependency array never proves fixture readiness.
 4. Coordinator assigns each test to scoped worker/browser/API/chat profile.
 5. Worker executes steps and captures evidence.
 6. Worker writes result concept under `results/<run-id>/<TEST-ID>.md` with OKF frontmatter:
@@ -55,6 +55,36 @@ Before dispatch, run `python3 scripts/generate_okf_tests.py` and `python3 script
 7. Reviewer validates evidence against pass/fail criteria.
 8. Coordinator updates run index/log and release-gate summary.
 9. Known failures are result concepts tagged `known-failure`; regressions are status changes between runs.
+
+## Before assigning a worker: evidence-backed fixture readiness
+
+The graph determines ordering, not whether an environment is capable of executing a case. An empty dependency array allows independent fixtures to be prepared in parallel; it does **not** mean the case can run without prerequisites. Each case needs a reviewed `case-preflight` receipt that checks its narrative prerequisites, platform, exact build, test roles, selected route/device and isolation. Before assignment, compare the requested scope with actual reviewed receipts; if any required preflight, gate, dependency or fixture result is missing, keep that lane blocked and continue unrelated qualified tasks. Do not interpret a waiver or approved human decision as proof that a service, route, account or device actually works.
+
+[`reference/dispatch-prerequisites.json`](../reference/dispatch-prerequisites.json) supplies additional explicit receipt requirements for UI-ACCEPT-05 (actual authorized private Manager route and selected registered native app fixtures) and UI-ACCEPT-18 (qualified install lane, private route, distinct team roles and physical phone). These are *fixture* requirements, not blanket dependencies on every product test. A separately qualified fixture or applicable upstream result can supply a receipt if its exact scope matches and its evidence is reviewed. An install capability preflight may qualify equivalent build/host readiness for a planned fresh fixture; do not substitute an already-installed console for the clean-machine action. For UI-ACCEPT-05 remote desktop and physical phone are separate lanes; don't block a remote desktop observation on an unrelated optional phone/app. For the combined UI-ACCEPT-18 case, an actual physical phone is required; if unavailable, retain any local sub-observations without passing the combined result.
+
+Use the metadata-only reference check:
+
+```bash
+python3 scripts/build_test_manifest.py > /tmp/test-manifest.json
+python3 scripts/check_dispatch_readiness.py /tmp/test-manifest.json /path/to/reviewed-case-request.json
+python3 scripts/test_dispatch_readiness.py
+```
+
+The request is a JSON record containing `test_id`, a `scope` object and `receipts`. The scope is exactly the run/fixture ID, published/source baseline, relevant product build identities, selected route lane (`local`, `private-ssh`, `private-https`, or another applicable documented lane), role identities, and device label (`desktop`, `emulated-phone`, `physical-phone`, etc.). Include every required product build: Manager and the selected native product(s) for case 05; Manager, Messaging, Workboard and the actual selected agent runtime for case 18 (key `agent-runtime`). Each required receipt must have exactly one current matching record; conflicting duplicates block until reconciled. Every receipt repeats the same scoped fields, references actual reviewed evidence, records `reviewed_by`, and its `kind`, `name`, `status`. Kinds are `preflight` (name is case ID, status pass), `human-gate` (case ID, status approved), `ordering-result` (dependency ID, status pass or explicit reviewed waiver) and `fixture` (named receipt, status pass; **no waiver**). The checker compares these declarations only; it does not inspect real devices, authenticate evidence, grant permission, execute tests, dispatch workers, or claim successful runtime integration. Coordinator/reviewer must check actual evidence, not fabricate JSON or infer authorization. Example schema below uses synthetic labels only, not an authorization or observed test result.
+
+```json
+{
+  "test_id": "UI-ACCEPT-05",
+  "scope": {
+    "run_id": "fixture-run", "fixture_id": "planned-fixture", "baseline": "source-exact",
+    "builds": {"manager": "commit-or-digest", "messaging": "commit-or-digest"},
+    "lane": "private-ssh", "roles": {"owner": "fixture-owner"}, "device": "desktop"
+  },
+  "receipts": []
+}
+```
+
+The example is deliberately blocked, not a valid ready run. Synthetic regressions verify approved-but-missing route, exact matching route, unrelated blocked product, wrong build/lane/role/fixture, missing evidence, physical-vs-emulated device and independent team roles. No runtime or network actions occur in those tests.
 
 ## Pass/fail model
 

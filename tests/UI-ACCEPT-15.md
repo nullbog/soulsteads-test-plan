@@ -62,11 +62,11 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Blocked criteria
 
-- ['No actual local fixture Gateway policy/service, authorized synthetic decision, or approval feature on selected build.']
+- No actual local fixture Gateway policy/service, authorized synthetic decision, or approval feature on selected build.
 
 ### Evidence
 
-- ['Request ID, pending/cancel/deny/approved screenshots and local fixture receipt count, audit ID, restart and mobile proof.']
+- Request ID, pending/cancel/deny/approved screenshots and local fixture receipt count, audit ID, restart and mobile proof.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup

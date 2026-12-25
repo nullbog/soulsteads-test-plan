@@ -62,11 +62,11 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Blocked criteria
 
-- ['No released package/source build, actual terminal or compatible fixture runtime; record per component.']
+- No released package/source build, actual terminal or compatible fixture runtime; record per component.
 
 ### Evidence
 
-- ['Exact CLI binary/ref, terminal captures, configuration result without secret, first reply/session ID, Home digest and fixture contract evidence.']
+- Exact CLI binary/ref, terminal captures, configuration result without secret, first reply/session ID, Home digest and fixture contract evidence.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup

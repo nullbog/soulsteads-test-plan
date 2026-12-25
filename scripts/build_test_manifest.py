@@ -4,6 +4,7 @@ from pathlib import Path
 import json, re
 root=Path(__file__).resolve().parents[1]
 items=[]
+fixture_contract=json.loads((root/'reference/dispatch-prerequisites.json').read_text())
 def classify(test_id,path):
     # A real UI journey is not an API substitute; use contract cases for protocol/API evidence.
     if test_id in ('WEB-01','ONBOARD-01','MGR-ONBOARD-01'): return 'human'
@@ -40,7 +41,7 @@ for path in sorted(root.rglob('*.md'), key=lambda p: (p.name == '29-ui-first-acc
         concept_text=concept.read_text()
         deps=re.search(r'^x-soulsteads-depends-on: (\[.*\])$',concept_text,re.M)
         if not deps: raise SystemExit(f'{tid}: missing dependencies metadata')
-        items.append({'test_id':tid,'title':m.group(2),'file':str(path.relative_to(root)),'concept_file':str(concept.relative_to(root)),'user_job':job.group(1) if job else '','preconditions':section('Preconditions / fixtures'),'steps':section('Steps'),'negative_recovery':section('Negative / recovery cases'),'pass_criteria':section('Pass criteria'),'fail_criteria':section('Fail criteria'),'blocked_criteria':section('Blocked criteria'),'evidence':section('Evidence'),'cleanup':section('Cleanup'),'automation_class':cls,'human_gate':gate,'depends_on':json.loads(deps.group(1))})
+        items.append({'test_id':tid,'title':m.group(2),'file':str(path.relative_to(root)),'concept_file':str(concept.relative_to(root)),'user_job':job.group(1) if job else '','preconditions':section('Preconditions / fixtures'),'steps':section('Steps'),'negative_recovery':section('Negative / recovery cases'),'pass_criteria':section('Pass criteria'),'fail_criteria':section('Fail criteria'),'blocked_criteria':section('Blocked criteria'),'evidence':section('Evidence'),'cleanup':section('Cleanup'),'automation_class':cls,'human_gate':gate,'depends_on':json.loads(deps.group(1)),'fixture_preflight_required':True,'fixture_requirements':fixture_contract['cases'].get(tid,{})})
 ids=[item['test_id'] for item in items]
 if len(ids)!=len(set(ids)): raise SystemExit('Duplicate test IDs: resolve names before building manifest')
 print(json.dumps({'count':len(items),'tests':items},indent=2))

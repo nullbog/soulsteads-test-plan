@@ -62,11 +62,11 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Blocked criteria
 
-- ['Required build, credentials, supported app binding, or owner approval unavailable.']
+- Required build, credentials, supported app binding, or owner approval unavailable.
 
 ### Evidence
 
-- ['Setup preview/validation, cancel and approved receipt, blank Vault screens, redacted app binding identity, service and app before/after, Activity state.']
+- Setup preview/validation, cancel and approved receipt, blank Vault screens, redacted app binding identity, service and app before/after, Activity state.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup

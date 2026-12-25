@@ -63,11 +63,11 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Blocked criteria
 
-- ['No actual service or local setup proof; unavailable owner flow is a target failure when it is a requirement, not a successful legacy test.']
+- No actual service or local setup proof; unavailable owner flow is a target failure when it is a requirement, not a successful legacy test.
 
 ### Evidence
 
-- ['Per product build SHA or package digest, blank enrollment and sign-in/screenshots desktop and mobile, redacted result of logout/relogin/restart, exact role and seeded record ID.']
+- Per product build SHA or package digest, blank enrollment and sign-in/screenshots desktop and mobile, redacted result of logout/relogin/restart, exact role and seeded record ID.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup

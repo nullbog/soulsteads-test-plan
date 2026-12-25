@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "required_per_case": "case-preflight",
+  "cases": {
+    "UI-ACCEPT-05": {
+      "allowed_lanes": [
+        "private-ssh",
+        "private-https"
+      ],
+      "required_receipts": [
+        "manager-private-route",
+        "registered-native-services"
+      ],
+      "required_roles": [
+        "owner"
+      ],
+      "physical_phone_required": false,
+      "required_build_keys": [
+        "manager"
+      ],
+      "min_builds": 2
+    },
+    "UI-ACCEPT-18": {
+      "allowed_lanes": [
+        "private-ssh",
+        "private-https"
+      ],
+      "required_receipts": [
+        "install-lane-qualified",
+        "manager-private-route",
+        "team-roles-qualified",
+        "phone-device-qualified"
+      ],
+      "required_roles": [
+        "owner",
+        "worker",
+        "reviewer"
+      ],
+      "physical_phone_required": true,
+      "required_build_keys": [
+        "manager",
+        "messaging",
+        "workboard",
+        "agent-runtime"
+      ],
+      "min_builds": 4
+    }
+  }
+}

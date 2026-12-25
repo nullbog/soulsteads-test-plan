@@ -62,11 +62,11 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Blocked criteria
 
-- ['No dedicated empty PostgreSQL or supported Forge runtime; fixture schedule environment unavailable.']
+- No dedicated empty PostgreSQL or supported Forge runtime; fixture schedule environment unavailable.
 
 ### Evidence
 
-- ['Workflow/run/occurrence IDs, actual Runs screenshot, expected report text/digest, failed step and recovery, restart evidence, device/viewport.']
+- Workflow/run/occurrence IDs, actual Runs screenshot, expected report text/digest, failed step and recovery, restart evidence, device/viewport.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup

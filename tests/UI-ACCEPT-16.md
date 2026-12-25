@@ -62,11 +62,11 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Blocked criteria
 
-- ['Missing supported engine/image/actual browser launch or optional KVM capability; no guest test substitution.']
+- Missing supported engine/image/actual browser launch or optional KVM capability; no guest test substitution.
 
 ### Evidence
 
-- ['Workspace ID, report digest before/after, real guest screen before/takeover/handback, observed marker, actual runtime/engine and browser logs.']
+- Workspace ID, report digest before/after, real guest screen before/takeover/handback, observed marker, actual runtime/engine and browser logs.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup

@@ -62,11 +62,11 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Blocked criteria
 
-- ['No supported named-human/agent roles or actual board runtime; record exact role and fixture prerequisite.']
+- No supported named-human/agent roles or actual board runtime; record exact role and fixture prerequisite.
 
 ### Evidence
 
-- ['Issue ID, role-labeled screenshots before/claim/revision/review/Done, evidence digest, reload/restart state and mobile result.']
+- Issue ID, role-labeled screenshots before/claim/revision/review/Done, evidence digest, reload/restart state and mobile result.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup

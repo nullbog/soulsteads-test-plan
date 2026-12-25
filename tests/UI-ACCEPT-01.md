@@ -63,11 +63,11 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Blocked criteria
 
-- ['No supported clean machine, user service session, released artifact or operator installation consent; classify each missing platform separately.']
+- No supported clean machine, user service session, released artifact or operator installation consent; classify each missing platform separately.
 
 ### Evidence
 
-- ['Source URL, literal command, architecture/OS, asset SHA256 and binary path/digest, redacted output, timestamps, blank sign-in and signed-in local console screenshot.']
+- Source URL, literal command, architecture/OS, asset SHA256 and binary path/digest, redacted output, timestamps, blank sign-in and signed-in local console screenshot.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
