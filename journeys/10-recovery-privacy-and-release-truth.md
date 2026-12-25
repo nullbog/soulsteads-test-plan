@@ -17,6 +17,13 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 **User job:** Team completes release checklist with agents.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Disposable exact-build Home/Router/Harness/Messaging/Workboard/Manager lanes, local deterministic backend and harmless synthetic release checklist issue, distinct worker/reviewer roles; no publishing.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Create worker/reviewer Homes.
@@ -28,6 +35,10 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 7. Mark Done.
 8. Manager links to tools/final state.
 
+### Negative / recovery cases
+
+- Have reviewer request a concrete local revision, preserve first submission/evidence and then verify resubmission and approval. Restart relevant fixture service and reopen same issue; record any manual reconciliation as friction or failure against claimed integration.
+
 ### Pass criteria
 
 - One story across products; identity/state/next actor agree.
@@ -37,6 +48,19 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 - User must relay context between chat, board, and consoles manually.
 - Final state differs across Workboard, Messaging, Manager.
+
+### Blocked criteria
+
+- Block any missing required runtime/model fixture, role separation, actual team board or native handoff; report each standalone success without claiming complete end-to-end.
+
+### Evidence
+
+- Each product/build, worker/reviewer/issue/session IDs, checklist artifact digest and revision history, final state cross-view, native link and count of manual sign-ins/CLI escapes.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Close fixture issue, stop local services and archive redacted evidence, remove only isolated accounts/data.
 
 ### Result
 
@@ -50,6 +74,13 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 **User job:** Use a reviewed skill in real team work.
 
+**Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual local Skillstore, disposable Home and Workboard fixture with separate author/worker/reviewer, benign checklist skill versions with recorded digests and deterministic local runtime.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Submit/approve skill.
@@ -58,6 +89,10 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 4. Evidence cites skill version/digest.
 5. Reviewer verifies provenance and approves.
 
+### Negative / recovery cases
+
+- Submit a second fixture version with one missing required field and observe ordinary validation; retain approved version for successful task, reconcile evidence version/digest against reviewer’s view. If rollback supported, verify previous version separately.
+
 ### Pass criteria
 
 - Skill version/reviewer/digest visible in evidence chain.
@@ -65,6 +100,19 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 ### Fail criteria
 
 - Skill affects work with no provenance or rollback.
+
+### Blocked criteria
+
+- Block missing supported skill review/install flow, actual workboard/run or independent reviewer. No provenance claim from manifest alone.
+
+### Evidence
+
+- Skill version/digest and reviewer receipt, exact Home file/version readback, issue and execution IDs, produced artifact and independent review evidence.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Remove fixture Home/skill/issue after recording evidence; stop local runtime.
 
 ### Result
 
@@ -78,22 +126,51 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 **User job:** Recover when suite pieces break.
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Dedicated isolated full suite fixtures with seeded issue, chat transcript and harmless local run/pending mock decision. All failures scoped to owned disposable services and documented operations.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Stop Workboard, break Manager path, expire Gateway approval,
-   revoke worker key, restart Forge/Router/Messaging.
-2. Reload every UI during work.
-3. Recover each failure.
+1. Record known-good real UI states and IDs, service health versus actual first operation
+2. Stop only disposable Workboard or known fixture service; inspect Manager/native error, stale state and retained last observation. Restore and reopen same issue
+3. Exercise a documented benign invalid Manager resource path and restore prior valid fixture; compare changed finding and real native response
+4. Use ordinary fixture key/approval lifecycle through supported owner UI, observe clear expired/revoked status, follow documented recovery without broadening access
+5. Restart Forge/Router/Messaging test services individually with existing state; reload UI and compare retained records and next action
+6. Retry only safely recoverable fixture operation and count effects/receipts; independently reconcile final job/evidence
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Each UI says what survived, what failed, next recovery step.
-- No silent work loss or duplicate submission.
+- Every failure names affected product/object and recovery, stale vs current clear
+- Existing issue/transcript/run remains or supported retention caveat explicit
+- Recovered actual operation succeeds without duplicate effects or widened authority
 
 ### Fail criteria
 
-- Generic 401/502/invalid policy with no owner/fix.
-- Duplicate evidence/approval/run after retry.
+- Generic error and false green with no next action; missing work silently
+- Duplicate evidence/run/action or recovery requires unauthorized policy/permission change
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Per-failure exact build, before/outage/repair screenshots and same object IDs, scoped receipts and independently observed final result.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 
@@ -107,21 +184,51 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 **User job:** Trust release/website/catalog/main claims.
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Exact published release packages, separate exact current source builds and public catalog/website at recorded timestamp; same benign JOURNEY-01 task and fixtures per lane.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Run JOURNEY-01 on published releases.
-2. Run JOURNEY-01 on main.
-3. Compare website/README/help/UI labels.
+1. Record public README, website claims and released package names/checksum; verify actual installed binaries match assets
+2. Run supported JOURNEY-01 from fresh released setup, record actual first task result and any unmet desired handoff
+3. Repeat same task separately in source build at commit SHA; do not mix identities/state or use source screenshots as release proof
+4. Compare release/source actual UI labels, CLI help and maturity/version claims for each product, including standalone CLI/library outcomes
+5. Check docs links/card text and demo scope against observed differences; classify supported, source-only, missing or blocked with concrete gap
+6. Verify no candidate or preview behavior is attributed to released package in final evidence table
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Differences labeled release/main/catalog with version/date.
-- Website does not undersell or overclaim team features.
+- Published install and observed job tied to exact digest, source separate SHA
+- All claims accurately labeled including actual mismatch/blocked lane
+- Release/source differences and actionable handoffs readable to a first-time user
 
 ### Fail criteria
 
-- User installs release expecting main feature.
-- Help says read-only while UI edits, or vice versa.
+- Source-only feature promised by released install or old capability falsely omitted
+- Version string alone taken as evidence or fixture claimed live official provider
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Release manifest, exact binaries, task timeline/screenshots for each lane and claim-to-proof table.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 
@@ -135,18 +242,51 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 **User job:** Complete primary decisions from a phone.
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Actual signed-in test dashboards and harmless fixture task, emulated 390x844 plus 411x814 folded/749x654 unfolded and physical phone if approved.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Sign in and complete primary action in every console at 390x844.
+1. Open actual login and primary dashboard at each viewport; record controls/overflow and identity
+2. Complete Messaging send/picker/stop; Workboard review; Manager first setup/status using supported test operations
+3. Complete supported compact Router alias/status, Skillstore review/search, Forge run detail, Gateway benign decision and Computer viewer if available
+4. Open/cancel dialogs; activate keyboard, observe composer/primary buttons remain usable; rotate/resize and confirm documented state retention
+5. Repeat representative action on physical phone and distinguish device evidence; use private authorized route if remote
+6. Review each actual outcome and any unsupported deep-configuration path as explicit limitation
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- No horizontal page overflow.
-- Primary action reachable; dialogs readable.
+- Primary supported actions and dialogs usable without horizontal page overflow
+- Keyboard/fold/resize does not hide action or silently lose work; state verified
+- Physical and emulated results separate, unsupported feature lanes explicit
 
 ### Fail criteria
 
-- Board/table/console hides action or requires desktop.
+- Menu/keyboard hides composer or controls; scrolling prevents decision
+- Actual UI unavailable yet passed using screenshot or desktop emulation claimed physical
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Per app viewport/device/browser/DPR, before/during/after screenshots and real action/object result.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 
@@ -160,19 +300,50 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 **User job:** Handle secrets without leaking them.
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Isolated, owner-approved test instances; temporary nonproduction credential labels, test-only Vault, harmless Gateway decision, and private Computer viewer where supported. Capture blank fields only.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Issue keys, create vault, approve Gateway request, open Computer viewer.
-2. Inspect URLs, screenshots, logs, audit, error messages.
+1. Record each exact build and documented credential types (owner, worker, app login and viewer) before setup.
+2. Use ordinary setup screens to establish the temporary owner and worker roles; verify each warning describes its actual authority and whether the value is shown once.
+3. Open the documented Vault and benign Gateway decision UI, inspect role labels and masked fields without recording credentials.
+4. Open the approved private fixture viewer and verify that visible URL and ordinary status information contain no secret material.
+5. After sign-out, inspect sanitized support evidence and record whether credential fields remain masked or appropriately absent.
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Secrets shown once/masked, never in URL/log/screenshot evidence.
-- Owner/bootstrap/vault warnings stronger than worker key warnings.
+- Owner/setup and worker credential purpose and authority distinguishable
+- Ordinary URLs, screenshots and support artifacts contain no secret values
+- Expected owner-only screens maintain role boundaries and explain credential recovery limitations
 
 ### Fail criteria
 
-- Secret in URL, audit, error, or shared evidence.
+- Secret present in shared evidence, visible URL or ordinary diagnostic output
+- Credential purpose misleading or unauthorized viewer/login treated as available
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Role and credential-type table, blank/masked UI captures, redacted diagnostics and viewer status; never include credential values.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

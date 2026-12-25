@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/12-desired-team-jobs.md"
 x-soulsteads-phase: "12-desired-team-jobs"
 x-soulsteads-order: 67
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-14"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,12 +23,23 @@ Depends on: [JOB-14](JOB-14.md)
 
 **User job:** Upgrade without losing team state.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Separate isolated native fixtures for supported Workboard, Forge, Skillstore, Home, Gateway and Manager, known harmless artifact/record and exact versions, verified backups and compatible restore environments.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Record versions/state.
 2. Back up Workboard, Forge, Skillstore, Home, Gateway, Manager.
 3. Upgrade and rerun smoke journey.
 4. Restore/rollback and verify.
+
+### Negative / recovery cases
+
+- Upgrade a supported fixture one product at a time; if compatibility or restore is not established, record the specific blocked product rather than taking a risky action. Run restore on separate disposable state and rerun the same harmless job. Do not treat install receipts alone as restored usability.
 
 ### Pass criteria
 
@@ -37,6 +48,19 @@ Depends on: [JOB-14](JOB-14.md)
 ### Fail criteria
 
 - Release/main truth unclear; restore untested or silent data loss.
+
+### Blocked criteria
+
+- One or more supported products lack actual runtime, compatible version pair, backup/restore path, verified backup, or authority to change fixture. Remaining independent lanes can continue.
+
+### Evidence
+
+- Product-by-product version/digest, backup scope receipts, before/after record IDs, actual smoke job and separate restored readback, unsupported lanes.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Preserve originals and verified backups, stop temporary services, remove only disposable copy after explicit approval.
 
 ### Result
 

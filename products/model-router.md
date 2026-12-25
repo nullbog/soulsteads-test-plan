@@ -19,6 +19,13 @@ Alias, route eligibility, capacity, operator dashboard.
 
 **User job:** Route Harness through model alias.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Model Router and compatible Harness at exact builds, two benign local deterministic fixture endpoints or supported configurable capability fixture; no paid provider credentials. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Create text-only alias/route.
@@ -26,6 +33,10 @@ Alias, route eligibility, capacity, operator dashboard.
 3. Run Harness tool-calling request.
 4. Read error/log/dashboard.
 5. Add tools capability and retry.
+
+### Negative / recovery cases
+
+- For ordinary documented capability mismatch verify visible actionable rejection rather than generic provider failure; adjust only approved fixture route/capability, verify actual tool-capable request result.
 
 ### Pass criteria
 
@@ -38,6 +49,19 @@ Alias, route eligibility, capacity, operator dashboard.
 - Empty/generic provider error.
 - Dashboard hides alias capabilities.
 - Read-only label contradicts draft/apply behavior.
+
+### Blocked criteria
+
+- No supported local model with required capabilities, exact Router UI or compatible Harness; not claim tools worked from text-only fixture.
+
+### Evidence
+
+- Actual alias/route/status, redacted request/response markers, observed reason and corrected request result, exact fixture model/build.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Restore only disposable alias/routing config and stop local providers.
 
 ### Result
 
@@ -53,6 +77,13 @@ Alias, route eligibility, capacity, operator dashboard.
 
 **User job:** Operate Router without exposing inference access.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual isolated Router dashboard, version-appropriate owner enrollment, disposable documented dashboard and inference credential fixtures; no production keys. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Enroll first owner.
@@ -60,6 +91,10 @@ Alias, route eligibility, capacity, operator dashboard.
 3. Try inference key in dashboard.
 4. Try dashboard credential for inference.
 5. Reload/sign out/mobile.
+
+### Negative / recovery cases
+
+- Use normal product sign-in and supported inference test operations with mismatched fixture credential types as ordinary role validation; expect explicit refusal without mutation, recover via appropriate documented sign-in.
 
 ### Pass criteria
 
@@ -70,6 +105,19 @@ Alias, route eligibility, capacity, operator dashboard.
 
 - One credential silently works everywhere.
 - Generated key loss has no recovery guidance.
+
+### Blocked criteria
+
+- Owner setup or separate inference fixture unavailable; source-only auth capability separately marked, no unsupported reset claim.
+
+### Evidence
+
+- Blank auth form and redacted wrong-role status, successful authorized dashboard and inference marker separately, logout/mobile observations; no credential values.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Sign out and remove only disposable fixture credentials after review with owner authorization.
 
 ### Result
 

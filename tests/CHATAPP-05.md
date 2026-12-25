@@ -23,20 +23,49 @@ Depends on: [CHATAPP-04](CHATAPP-04.md)
 
 **User job:** Recover from disconnect/tool failure
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Actual supported connector, ordinary private test conversation, unique fixture prompt and controllable local test backend; no production credential rotation.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Disconnect backend
-2. Send message
-3. Reconnect/retry/cancel
+1. Send baseline harmless message and record exactly one reply and transcript ID
+2. Stop/disconnect only test backend or approved connector fixture; send another unique harmless message
+3. Observe visible status/reason and whether queued, failed or retryable; never infer delivery from client sent indicator
+4. Restore fixture and use documented retry/resume or cancel; compare whether original message is completed or explicitly not delivered
+5. Send new unique question; verify one correct reply, no duplicate replay and original transcript preserved
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Status/retry safe
-- Transcript preserved
+- Connection and backend failure distinction clear, user knows actual retry/cancel behavior
+- Recovery restores actual first reply and prior transcript
+- Duplicate, unknown or undelivered state remains visible rather than silently dropped
 
 ### Fail criteria
 
-- Silent hang/duplicate action
+- Endless waiting, phantom response, duplicate replay or wrong channel after reconnect
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Baseline/outage/recovery official-client and web status, correlation IDs and exact receipt counts.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

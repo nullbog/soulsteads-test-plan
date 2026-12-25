@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/22-manager-guided-setup.md"
 x-soulsteads-phase: "manager"
 x-soulsteads-order: 120
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["MGR-SETUP-07"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,18 +23,49 @@ Depends on: [MGR-SETUP-07](MGR-SETUP-07.md)
 
 **User job:** Configure Skillstore/Forge/Router
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Actual supported Skillstore registry/Home, Forge dedicated PostgreSQL fixture and Router local model fixture; exact versions/maturity.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Install/configure each
-2. Run sample skill/workflow/alias checks
+1. Select recipe and inspect required components, package support and per-product setup prerequisites
+2. Use documented supported install/configure paths; compare receipt with running native registry/workflow/router views
+3. Submit/review harmless skill and verify approved version; install only that fixture version with documented Home path
+4. Import/run benign two-step Forge workflow, inspect actual report and status
+5. Configure fixture alias through supported Router UI, verify a deterministic real request marker; compare Manager inventory and native readiness
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Smoke verification per product
+- All requested component prerequisites and operator handoffs clear
+- Native skill review/version use, real workflow result and actual routed reply demonstrated
+- Manager labels missing integration and unsupported UI honestly
 
 ### Fail criteria
 
-- Port-only readiness
+- Package receipts substitute for real tasks, unapproved skill used, fake run result, wrong route or unsupported integration claimed
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Per-product first-use evidence: skill digest, run report/ID, alias/marker; Manager status.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

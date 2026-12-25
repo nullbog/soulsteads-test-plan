@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/12-desired-team-jobs.md"
 x-soulsteads-phase: "12-desired-team-jobs"
 x-soulsteads-order: 62
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-09"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,12 +23,23 @@ Depends on: [JOB-09](JOB-09.md)
 
 **User job:** Collect incident evidence and approve safe remediation.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Fabricated incident in disposable local service, mock alert, known local status/log fixture, independent operator and harmless local remediation approved individually. No production infrastructure.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Alert creates incident task.
 2. Agent collects scoped status/logs/artifacts.
 3. Human approves remediation.
 4. Export timeline/audit.
+
+### Negative / recovery cases
+
+- Reject proposed mock remediation and verify synthetic state unchanged; approve separate benign fixture action after inspecting consequence, confirm exact local receipt. Preserve failure and outcome in timeline.
 
 ### Pass criteria
 
@@ -37,6 +48,19 @@ Depends on: [JOB-09](JOB-09.md)
 ### Fail criteria
 
 - Prod action without exact approval or audit export.
+
+### Blocked criteria
+
+- Block missing actual supported incident workflow, local logs/event export, approval interface or separate operator; no real incident or production remediations proven.
+
+### Evidence
+
+- Synthetic alert/task IDs, selected redacted log/status excerpts, action scope, operator decision, fixture receipt and chronological audit export.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Stop mock alert/service, retain timeline and destroy only disposable fixture after review.
 
 ### Result
 

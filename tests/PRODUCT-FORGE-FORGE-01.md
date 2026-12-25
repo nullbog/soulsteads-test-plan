@@ -2,16 +2,16 @@
 type: "Soulsteads Test Case"
 title: "PRODUCT-FORGE-FORGE-01: First workflow run"
 description: "Executable Soulsteads test case PRODUCT-FORGE-FORGE-01."
-tags: ["soulsteads", "test-case", "forge", "api"]
+tags: ["soulsteads", "test-case", "forge", "browser"]
 timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "PRODUCT-FORGE-FORGE-01"
 x-soulsteads-source: "products/forge.md"
 x-soulsteads-phase: "forge"
 x-soulsteads-order: 186
-x-soulsteads-automation-class: "api"
+x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []
-x-soulsteads-evidence: ["api-response", "log"]
+x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,6 +23,13 @@ Source: [products/forge.md](../products/forge.md)
 
 **User job:** Run release-readiness workflow.
 
+**Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Forge release/source with dedicated empty test PostgreSQL and documented no-model release-readiness echo/checklist fixture. No live GitHub or other provider. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Initialize Forge/PostgreSQL.
@@ -31,6 +38,10 @@ Source: [products/forge.md](../products/forge.md)
 4. Import release-readiness with dry-run.
 5. Open Workflows and run workflow.
 6. Inspect run detail.
+
+### Negative / recovery cases
+
+- Preview/dry-run bundle, cancel invalid harmless parameter and verify no unexpected run; correct and re-run supported fixture, compare exact final report.
 
 ### Pass criteria
 
@@ -43,6 +54,19 @@ Source: [products/forge.md](../products/forge.md)
 - Create schedule appears before workflow exists as primary path.
 - Run hidden behind workflow name only.
 - Operations raw JSON is the obvious path.
+
+### Blocked criteria
+
+- Dedicated PostgreSQL, supported runtime or example bundle unavailable. Metadata collector separate from binary verification.
+
+### Evidence
+
+- Exact build/database lane, empty Overview, workflow definition and actual run ID, steps/output and terminal report digest.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Stop only disposable Forge/database after preserving run and receipts; no real release actions.
 
 ### Result
 

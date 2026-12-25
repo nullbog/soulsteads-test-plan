@@ -11,7 +11,7 @@ x-soulsteads-order: 59
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["JOB-06"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,12 +23,23 @@ Depends on: [JOB-06](JOB-06.md)
 
 **User job:** Review, version, install, and rollback team skills.
 
+**Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Disposable Skillstore stable release (preview separately labeled), benign two text-only skill versions with known digests, separate author/reviewer, test Home and local deterministic task.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Submit skill.
 2. Reviewer inspects diff/provenance and approves.
 3. Install pinned version into Home.
 4. Use in job; rollback bad version.
+
+### Negative / recovery cases
+
+- Submit ordinary metadata validation failure to observe understandable feedback without replacing approved version; if documented rollback exists restore previously approved version and rerun same fixture, otherwise record unsupported.
 
 ### Pass criteria
 
@@ -37,6 +48,19 @@ Depends on: [JOB-06](JOB-06.md)
 ### Fail criteria
 
 - Skill affects work without provenance or guided install.
+
+### Blocked criteria
+
+- Block missing supported registry, role separation, Home install route or actual runtime; rollback absent on exact build is a separate limitation not an implied pass.
+
+### Evidence
+
+- Version/digests, author/reviewer labels, review receipt, installed artifact readback, observed task and rollback version.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Remove only fixture skill versions, Home and local runtime after archive.
 
 ### Result
 

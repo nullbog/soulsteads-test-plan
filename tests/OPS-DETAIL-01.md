@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/26-upgrade-backup-observability.md"
 x-soulsteads-phase: "26-upgrade-backup-observability"
 x-soulsteads-order: 164
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -20,6 +20,8 @@ x-soulsteads-result-schema: "templates/harness-test-task.md"
 Source: [journeys/26-upgrade-backup-observability.md](../journeys/26-upgrade-backup-observability.md)
 
 **User job:** Upgrade without fear
+
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
 ### Preconditions / fixtures
 
@@ -45,6 +47,19 @@ Source: [journeys/26-upgrade-backup-observability.md](../journeys/26-upgrade-bac
 ### Fail criteria
 
 - Data loss
+
+### Blocked criteria
+
+- Missing suitable prior release/new artifact, no supported transition/rollback method, no verified backup or owner consent to change disposable environment.
+
+### Evidence
+
+- Installed binary path and actual release/commit/digest for each stage, record IDs before/after, upgrade/rollback receipts and smoke result.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Stop the disposable upgraded/restored service; retain backup separately and remove only approved test directories.
 
 ### Result
 

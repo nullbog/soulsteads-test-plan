@@ -9,7 +9,7 @@ x-soulsteads-source: "products/messaging.md"
 x-soulsteads-phase: "messaging"
 x-soulsteads-order: 202
 x-soulsteads-automation-class: "chat"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["PRODUCT-MESSAGING-MSG-02"]
 x-soulsteads-evidence: ["transcript", "screenshot"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
@@ -25,12 +25,23 @@ Depends on: [PRODUCT-MESSAGING-MSG-02](PRODUCT-MESSAGING-MSG-02.md)
 
 **User job:** Connect Telegram/Slack/Discord/Matrix/Mattermost/WhatsApp/web.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Messaging current build and disposable config, one dedicated approved provider test account only if real connector lane authorized; inspect all advertised connector states including limited ones. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Open Configuration.
 2. Inspect each connector state.
 3. Start setup for one connector.
 4. Change backend/model defaults and save.
+
+### Negative / recovery cases
+
+- Use harmless missing/invalid required field and verify actionable refusal/no false connected status; correct fixture privately, verify actual first local or approved official-client reply after save. Distinguish restart vs live apply.
 
 ### Pass criteria
 
@@ -42,6 +53,19 @@ Depends on: [PRODUCT-MESSAGING-MSG-02](PRODUCT-MESSAGING-MSG-02.md)
 
 - Duplicate Configure/Save labels with no context.
 - Saved backend differs from chat header without explanation.
+
+### Blocked criteria
+
+- Dedicated provider approval/account, supported connector or test backend unavailable; configuration/simulator does not prove official delivery.
+
+### Evidence
+
+- Actual config state/screens with credential fields blank/redacted, chosen backend and save receipt, visible active chat identity and actual official-client round trip if authorized.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Disconnect/remove only test configuration with owner consent; never revoke real credentials.
 
 ### Result
 

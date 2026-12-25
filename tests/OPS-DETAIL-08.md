@@ -11,7 +11,7 @@ x-soulsteads-order: 171
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["OPS-DETAIL-07"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,28 +23,50 @@ Depends on: [OPS-DETAIL-07](OPS-DETAIL-07.md)
 
 **User job:** Serve whole team
 
+**Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
 ### Preconditions / fixtures
 
-- Disposable state, recorded builds, worker/reviewer/observer/outsider identities where relevant.
-- Evidence directory and cleanup plan named before execution.
+- Actual supported product dashboards and fixture schedule/run/approval with explicit UTC timestamp and sample dates; desktop, emulated mobile and physical device as available; ordinary locale modes.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
 
 ### Steps
 
-1. Test timezones/locales/keyboard/screen reader/contrast/zoom
-2. Check dates/numbers
+1. Record exact fixture UTC/offset timestamp and product build, locale/timezone/device for a known run/issue/decision.
+2. Compare displayed time and age across relevant header/detail/list/export surfaces; verify displayed zone or documented convention.
+3. Use supported device timezone/locale change in test browser, compare displayed same event with original timestamp; ensure number/date formats readable.
+4. Complete one benign primary action using keyboard only, inspect meaningful focus and controls at zoom and narrow viewport.
+5. Where available use actual assistive technology to observe role/status announcements; label emulation and untested lanes independently.
 
 ### Negative / recovery cases
 
-- Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- No ambiguous times
-- Accessible flows
+- Same underlying event remains identifiable and time convention explicit across locale changes
+- Numbers/date and freshness meaningful without source-code knowledge
+- Primary action keyboard/zoom usable, with actual device/assistive evidence separately labelled
 
 ### Fail criteria
 
-- UTC confusion/inaccessible action
+- Ambiguous/wrong timezone or age implies wrong order/status
+- Focus/zoom hides required action or simulated lane claimed real assistive proof
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Underlying fixture timestamps, locale/device matrix, comparable screenshots, keyboard/focus and actual assistive observations.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

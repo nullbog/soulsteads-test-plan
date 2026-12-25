@@ -23,6 +23,13 @@ Source: [products/messaging.md](../products/messaging.md)
 
 **User job:** Talk to the team agent.
 
+**Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Messaging Private Workspace exact published or source/dev build, owner login, capable fixture Harness or supported backend, harmless project README and deterministic reply. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Start Messaging Private Workspace with Harness backend.
@@ -30,6 +37,10 @@ Source: [products/messaging.md](../products/messaging.md)
 3. Send: "Reply briefly and cite README.md if you read it."
 4. Watch progress and completion.
 5. Reload.
+
+### Negative / recovery cases
+
+- Use a documented unavailable fixture backend/model or cancel ordinary new-chat prompt; preserve transcript/selected identity and correct config through supported UI.
 
 ### Pass criteria
 
@@ -42,6 +53,19 @@ Source: [products/messaging.md](../products/messaging.md)
 - Agent labeled only local with no identity.
 - Tool activity unavailable without explanation.
 - Reload loses conversation/session unexpectedly.
+
+### Blocked criteria
+
+- Compatible test backend/runtime/model not available; deterministic fixture useful but not proof of live provider.
+
+### Evidence
+
+- Actual blank/composer/progress/reply/reload screens, transcript and backend/session IDs, fixture marker and cleared waiting status.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Sign out or close disposable workspace/backend after saving evidence.
 
 ### Result
 

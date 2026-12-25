@@ -11,7 +11,7 @@ x-soulsteads-order: 82
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["ADMIN-03"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,19 +23,50 @@ Depends on: [ADMIN-03](ADMIN-03.md)
 
 **User job:** Answer who approved what
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Actual harmless fixture workflow with known owner, approver/reviewer, decision and timestamp; supported export surface; no real external publish.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Export audit for approval/job
-2. Inspect actor/destination/time/result
-3. Share redacted copy
+1. Create one benign local job and record actual review/decision and result through ordinary UI.
+2. Locate audit/history and any supported export; record available format and scope.
+3. Export into private test evidence location only if supported and compare visible actor, object ID, time, decision and result.
+4. Review output for private fields and retain sanitized copy; compare against native record and note unsupported fields.
+5. Reopen completed job and verify exported evidence can identify it without relying on secret values or unexplained references.
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Export complete and redacted
+- Audit/history attributes exact identity, action, outcome and time
+- Supported export is readable and corresponds to actual record
+- Redacted copy retains useful references without secrets
 
 ### Fail criteria
 
-- Audit trapped in UI or leaks secrets
+- Result or actor ambiguous, export mismatch or missing advertised export
+- Sensitive material retained in shared evidence
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Job/decision ID, history screenshot, local sanitized export and field comparison; no external sending.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

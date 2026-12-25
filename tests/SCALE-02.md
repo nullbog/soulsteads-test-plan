@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/15-scale-and-concurrency.md"
 x-soulsteads-phase: "15-scale-and-concurrency"
 x-soulsteads-order: 77
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["SCALE-01"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,19 +23,50 @@ Depends on: [SCALE-01](SCALE-01.md)
 
 **User job:** Monitor work over hours
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Actual supported agent or Forge workflow using predetermined benign local steps, visible progress and defined bounded test duration; no outside effects.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Start long workflow/agent session
-2. Disconnect/reload/mobile check
-3. Cancel or complete
+1. Start known-duration fixture job and record run/session identity, expected stages and start time.
+2. Observe progress, current owner or known waiting state across multiple intervals without repeatedly prompting.
+3. Close/reload UI or briefly disconnect only test client; reopen same task and verify state continuity or documented recovery.
+4. On separate fixture run use ordinary cancel control with explicit permission; observe final state and determine what completed before cancel.
+5. Allow baseline run to finish and verify actual result, receipt and durable history; repeat phone status view where available.
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Progress/heartbeat/next actor visible
+- Task identity and last update or explicit unknown state visible over duration
+- Reconnect does not duplicate task or lose accessible evidence within documented persistence contract
+- Cancel outcome and completed outcome separately proven, with partial work labelled
 
 ### Fail criteria
 
-- No status or unsafe cancel
+- Stalled task looks complete or no state/recovery shown
+- Unsafe/unexplained cancellation, duplicate job or missing result
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Progress timestamps, run IDs, sample physical/emulated mobile state, reconnect and cancel receipts, final local report.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

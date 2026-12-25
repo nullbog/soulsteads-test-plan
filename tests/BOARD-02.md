@@ -2,16 +2,16 @@
 type: "Soulsteads Test Case"
 title: "BOARD-02: Create actionable issue"
 description: "Executable Soulsteads test case BOARD-02."
-tags: ["soulsteads", "test-case", "04-shared-team-job", "api"]
+tags: ["soulsteads", "test-case", "04-shared-team-job", "browser"]
 timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "BOARD-02"
 x-soulsteads-source: "journeys/04-shared-team-job.md"
 x-soulsteads-phase: "04-shared-team-job"
 x-soulsteads-order: 17
-x-soulsteads-automation-class: "api"
+x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["BOARD-01"]
-x-soulsteads-evidence: ["api-response", "log"]
+x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,23 +23,51 @@ Depends on: [BOARD-01](BOARD-01.md)
 
 **User job:** Give worker enough context to succeed.
 
+**Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Actual Workboard disposable project, sprint and supported role fixture; issue titled QA release checklist, one short observable acceptance criterion.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Create issue with title, description, acceptance criteria, assignee,
-   sprint, priority, labels, estimate, parent.
-2. Save and reopen.
-3. Check card and detail.
+1. Open board as owner and identify create issue action; inspect visible fields and required labels before submitting
+2. Enter title, description, concrete acceptance criterion, supported assignee/sprint/priority/labels/estimate/parent; record unsupported fields honestly
+3. Leave required field incomplete once; verify actionable validation and entered values preserved
+4. Correct and save once; record issue ID, board card, initial state and visible next actor
+5. Open issue detail as supported assigned worker and verify exact criteria/assignee/sprint; refresh and compare persisted values
+6. Filter board to the specified sprint and ensure same record is found
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Core fields visible without opening More details.
-- Criteria/assignee/sprint persist.
-- Next actor clear.
+- Core job instructions and next actor easy to identify
+- Saved fields persist and card/detail agree on exact issue
+- Validation preserves draft and save creates one visible issue
 
 ### Fail criteria
 
-- Acceptance criteria/assignee/sprint buried.
-- Issue starts in unexpected state without explanation.
+- Missing required feedback, criteria/assignee/sprint buried or lost
+- Unexpected initial status or duplicate issue without explanation
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Create form, validation and persisted card/detail screenshots, issue ID/criteria, worker view and filter result.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

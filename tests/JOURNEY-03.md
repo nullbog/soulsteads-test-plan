@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/06-scheduled-readiness.md"
 x-soulsteads-phase: "06-scheduled-readiness"
 x-soulsteads-order: 27
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["FORGE-03"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,6 +23,13 @@ Depends on: [FORGE-03](FORGE-03.md)
 
 **User job:** Run scheduled readiness with approval and evidence.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Forge and dedicated PostgreSQL fixture, Workboard issue, Gateway local benign read-only mock service and human approver, recorded schedule/timezone; no real external request.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Forge schedule triggers readiness workflow.
@@ -31,6 +38,10 @@ Depends on: [FORGE-03](FORGE-03.md)
 4. Forge run completes.
 5. Workboard evidence/issue updated.
 
+### Negative / recovery cases
+
+- Decline a synthetic pending request on an independent fixture run and verify no local receipt and visible incomplete outcome. Approve a separate exact harmless mock read and observe report and Workboard evidence correlate; retain original denial.
+
 ### Pass criteria
 
 - Forge run, Gateway audit, Workboard evidence agree on time/result.
@@ -38,6 +49,19 @@ Depends on: [FORGE-03](FORGE-03.md)
 ### Fail criteria
 
 - Schedule/run/approval states require manual reconciliation.
+
+### Blocked criteria
+
+- Block missing schedule/database, supported approval or issue link, or operator consent; never equate mock response with real external success.
+
+### Evidence
+
+- Schedule/due time, run/step IDs, synthetic request and approval receipt, report digest, actual issue evidence, timestamps and denied control.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Pause fixture schedule and stop mock service, preserve original run/denial/evidence, clean disposable database only.
 
 ### Result
 

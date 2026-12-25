@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/12-desired-team-jobs.md"
 x-soulsteads-phase: "12-desired-team-jobs"
 x-soulsteads-order: 53
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -21,12 +21,23 @@ Source: [journeys/12-desired-team-jobs.md](../journeys/12-desired-team-jobs.md)
 
 **User job:** Start with one agent and get a useful reply.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Disposable released and source Messaging lanes, exact build/document revision, private test Workspace and deterministic local backend reading one harmless fixture file with a unique marker. No external provider identity.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Install Messaging wedge.
 2. Connect existing agent/backend.
 3. Sign in and send a file-aware prompt.
 4. Reload, stop a long turn, handle approval if triggered.
+
+### Negative / recovery cases
+
+- Try a documented unavailable fixture backend or ordinary cancellation of a long harmless turn; check waiting clears with meaningful status, then restore backend and verify earlier transcript and marker-based reply remain. Only exercise supported mock approvals with declared outcome.
 
 ### Pass criteria
 
@@ -36,6 +47,19 @@ Source: [journeys/12-desired-team-jobs.md](../journeys/12-desired-team-jobs.md)
 ### Fail criteria
 
 - Agent identity is only `local`; approval absence unexplained.
+
+### Blocked criteria
+
+- Mark missing actual connector/backend, installation prerequisites, credentials, or unsupported native UI lane blocked separately; a fixture does not establish real provider delivery.
+
+### Evidence
+
+- Installer receipt and actual version, blank sign-in screen, backend/model/workspace identity, redacted message/session IDs, first reply marker, stop/recovery and reload captures.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Stop disposable Workspace/backend, preserve evidence, remove only fixture files and accounts.
 
 ### Result
 

@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/21-manager-first-onboarding.md"
 x-soulsteads-phase: "manager"
 x-soulsteads-order: 104
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["MGR-ONBOARD-03"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,20 +23,49 @@ Depends on: [MGR-ONBOARD-03](MGR-ONBOARD-03.md)
 
 **User job:** Install and start private console
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Fresh ordinary test user on supported release platform, no installed Manager, approved public script and release digests.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Run service installer as own user
-2. Open printed URL
-3. Check service status/state location
+1. Copy exact official curl service command after reviewing script and expected outcome
+2. Run on clean fixture and capture elapsed time plus visible success receipt; absent receipt is not success even if pipeline returns zero
+3. Verify installed executable and running service path/digest against release, state and printed local URL
+4. Open printed URL on actual browser and complete the version-appropriate access-key or owner sign-in
+5. Open Machines and verify local/console. Restart test service through documented owner path and check original state
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Console reachable loopback
-- Next enrollment step printed
+- Exact public release installed without checkout, compiled source or sudo
+- Actual console ready and correct first sign-in; local/console visible, no invented enrolled agents
+- Restart preserves state and exposes clear next steps
 
 ### Fail criteria
 
-- Hunt docs for URL/code/status
+- Wrong release, empty/failed stream counted successful, service not running or credential unavailable, duplicate state
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Redacted command output, installed/running path/digest, blank auth and local-console screenshots, elapsed time.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

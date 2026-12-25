@@ -19,6 +19,13 @@ Shared projects, issues, claims, evidence, review, Done.
 
 **User job:** Set up shared work.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Fresh actual Workboard isolated board, owner setup mode documented for exact build, TEAM project, Launch sprint and separate fixture worker/reviewer accounts. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Sign in as owner.
@@ -26,6 +33,10 @@ Shared projects, issues, claims, evidence, review, Done.
 3. Create Launch sprint.
 4. Register worker/reviewer agents.
 5. Issue separate keys.
+
+### Negative / recovery cases
+
+- Cancel one registration or key issuance preview and confirm no record created; if unsupported UI registration use documented local operator handoff and label it. No owner key reuse.
 
 ### Pass criteria
 
@@ -37,6 +48,19 @@ Shared projects, issues, claims, evidence, review, Done.
 
 - Roster visible but registration/key issuance requires CLI discovery.
 - Local-operator mode must be guessed.
+
+### Blocked criteria
+
+- Required actual Workboard service, supported enrollment or isolated actor roles unavailable; note source vs release gaps.
+
+### Evidence
+
+- Blank setup and project/sprint/roster screens, exact IDs, role-labeled redacted credential receipts and next action.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Remove only test board and identities after evidence, or retain fixture for BOARD-03.
 
 ### Result
 
@@ -52,23 +76,54 @@ Shared projects, issues, claims, evidence, review, Done.
 
 **User job:** Give worker enough context to succeed.
 
+**Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Actual Workboard disposable project, sprint and supported role fixture; issue titled QA release checklist, one short observable acceptance criterion. Independently run the named product in its own isolated state using its actual documented entrypoint, not a previous composite journey result.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Create issue with title, description, acceptance criteria, assignee,
-   sprint, priority, labels, estimate, parent.
-2. Save and reopen.
-3. Check card and detail.
+1. Open board as owner and identify create issue action; inspect visible fields and required labels before submitting
+2. Enter title, description, concrete acceptance criterion, supported assignee/sprint/priority/labels/estimate/parent; record unsupported fields honestly
+3. Leave required field incomplete once; verify actionable validation and entered values preserved
+4. Correct and save once; record issue ID, board card, initial state and visible next actor
+5. Open issue detail as supported assigned worker and verify exact criteria/assignee/sprint; refresh and compare persisted values
+6. Filter board to the specified sprint and ensure same record is found
+7. Repeat or reopen the named product result independently; compare its own status/fixture IDs with evidence and record any integration not provided by this product.
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Core fields visible without opening More details.
-- Criteria/assignee/sprint persist.
-- Next actor clear.
+- Core job instructions and next actor easy to identify
+- Saved fields persist and card/detail agree on exact issue
+- Validation preserves draft and save creates one visible issue
+- Independent product-level outcome and evidence recorded under this variant ID.
 
 ### Fail criteria
 
-- Acceptance criteria/assignee/sprint buried.
-- Issue starts in unexpected state without explanation.
+- Missing required feedback, criteria/assignee/sprint buried or lost
+- Unexpected initial status or duplicate issue without explanation
+- Composite journey result substituted for this product’s own observed outcome.
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Create form, validation and persisted card/detail screenshots, issue ID/criteria, worker view and filter result. Record independent product fixture/run ID.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 
@@ -84,6 +139,13 @@ Shared projects, issues, claims, evidence, review, Done.
 
 **User job:** Complete shared job with independent review.
 
+**Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual isolated Workboard board and supported distinct worker/reviewer roles, issue with test acceptance criteria “report has three rows”; harmless report versions and known digests. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Owner moves issue to Ready.
@@ -94,6 +156,10 @@ Shared projects, issues, claims, evidence, review, Done.
 6. Worker resubmits.
 7. Reviewer approves.
 8. Mark Done.
+
+### Negative / recovery cases
+
+- Reviewer requests specific correction; worker resubmits corrected artifact with original issue ID. Verify previous evidence persists and no duplicate issue or misleading Done state before actual review.
 
 ### Pass criteria
 
@@ -110,6 +176,19 @@ Shared projects, issues, claims, evidence, review, Done.
 - Mark done remains after Done.
 - Metrics count in-review/no-lease as agents at work.
 
+### Blocked criteria
+
+- Separate reviewer/worker identity, actual board, documented claim/review transition or evidence fixture unavailable; unsupported state explicit.
+
+### Evidence
+
+- Role-labeled screenshots at each transition, claim/lease where supported, exact issue and evidence digests, reviewer feedback and final state.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Archive only fixture issue after evidence; retain artifacts and review history until review complete.
+
 ### Result
 
 - [ ] Pass
@@ -124,21 +203,54 @@ Shared projects, issues, claims, evidence, review, Done.
 
 **User job:** Submit evidence without losing work.
 
+**Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Actual isolated Workboard issue In progress; fixture worker role and harmless evidence file with known digest. Independently run the named product in its own isolated state using its actual documented entrypoint, not a previous composite journey result.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Fill summary, evidence reference, evidence summary.
-2. Click Add evidence reference.
-3. Submit with extra row empty.
+1. Open assigned issue and inspect required submission fields and next actor
+2. Enter summary, first evidence reference and description; record values
+3. Add extra evidence row but leave untouched, press submit once; observe either accepted valid payload or explicit field validation
+4. If validation occurs, verify original values intact, correct or remove empty row and submit once
+5. Open issue/reviewer view and compare evidence reference, summary and expected digest; verify workflow state and next actor
+6. Reload issue and check no duplicate evidence or silent lost submission
+7. Repeat or reopen the named product result independently; compare its own status/fixture IDs with evidence and record any integration not provided by this product.
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Untouched extra row ignored or validation focuses it.
-- Filled evidence preserved.
+- Untouched optional blank row ignored or focused actionable validation
+- Previously entered reference and summary survive error
+- Exactly one expected submission and reviewer-visible evidence with correct state
+- Independent product-level outcome and evidence recorded under this variant ID.
 
 ### Fail criteria
 
-- Submit appears to do nothing.
-- Issue stays In progress with no inline error.
+- Silent no-op or issue remains In progress without reason
+- Evidence discarded, duplicate submission or wrong artifact/result
+- Composite journey result substituted for this product’s own observed outcome.
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Before/validation/corrected/reviewer screenshots, issue ID and evidence digest, status after reload. Record independent product fixture/run ID.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 
@@ -154,6 +266,13 @@ Shared projects, issues, claims, evidence, review, Done.
 
 **User job:** Scan many issues and act from phone.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Workboard fixture with at least 20 known harmless issues spanning supported statuses, known agent/sprint labels and long title; desktop and emulated 390x844 plus actual phone if authorized. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Create issues in every status.
@@ -161,6 +280,10 @@ Shared projects, issues, claims, evidence, review, Done.
 3. Jump to Done/In review.
 4. Open issue detail on mobile.
 5. Check last-synced time.
+
+### Negative / recovery cases
+
+- Filter to no match then clear; confirm count and same known issue restored. Resize or fold, check issue action and observed last-sync state; no actual mobile claim from emulation.
 
 ### Pass criteria
 
@@ -172,6 +295,19 @@ Shared projects, issues, claims, evidence, review, Done.
 
 - Columns cut off with no affordance.
 - UTC time makes fresh data look stale.
+
+### Blocked criteria
+
+- Actual running board, supported fixture population, specific filter or physical device unavailable; classify each lane separately.
+
+### Evidence
+
+- Seed counts/IDs, status-column and jump captures, filters cleared/no match, detail on recorded viewport/device, sync timestamp.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Remove only seeded fixture if needed; preserve screenshots and count record.
 
 ### Result
 

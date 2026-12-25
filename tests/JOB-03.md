@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/12-desired-team-jobs.md"
 x-soulsteads-phase: "12-desired-team-jobs"
 x-soulsteads-order: 55
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-02"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,6 +23,13 @@ Depends on: [JOB-02](JOB-02.md)
 
 **User job:** Review PRs with scoped permissions and evidence.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Local synthetic change in a fixture checkout representing a PR; distinct worker/reviewer, Workboard issue, approved review skill, recorded Harness build/model and simulated local review-comment receipt. No real GitHub write or third-party target.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Trigger review from PR event/manual run.
@@ -30,6 +37,10 @@ Depends on: [JOB-02](JOB-02.md)
 3. Run reviewed PR skill through Harness/model.
 4. Post/comment through Gateway-scoped GitHub operations.
 5. Escalate sensitive verdict to human.
+
+### Negative / recovery cases
+
+- Introduce a harmless failing fixture test and verify reviewer reports exact observed line, confidence and reproducible evidence. For a simulated commentary handoff use explicit human gate and compare local receipt, not actual publication. Check documented review role scope via capability UI; do not test intrusion.
 
 ### Pass criteria
 
@@ -41,6 +52,19 @@ Depends on: [JOB-02](JOB-02.md)
 
 - Reviewer inherits broad assistant credentials/memory.
 - Verdict has no structured evidence or audit trail.
+
+### Blocked criteria
+
+- Block absent supported Workboard/Harness/skill/local adapter or independent reviewer; actual PR-event, provider, comment and review delivery claims remain unverified in local fixture lane.
+
+### Evidence
+
+- Fixture commit hash, review skill version/digest, role and scope summary, issue and review IDs, tests and finding line evidence, approval decision and synthetic receipt.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Close fixture review task and local mock service; archive redacted report without external posting.
 
 ### Result
 

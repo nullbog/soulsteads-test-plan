@@ -11,7 +11,7 @@ x-soulsteads-order: 106
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["MGR-ONBOARD-05"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,12 +23,23 @@ Depends on: [MGR-ONBOARD-05](MGR-ONBOARD-05.md)
 
 **User job:** Sign in to older install
 
+**Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual current published legacy-key Manager (record exact asset digest; currently v0.2.0 path) in fresh test state; separate owner-enrolled source fixture only when supported.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Open access-key install
 2. Find key help
 3. Wrong key then correct key
 4. Opt into owner account if offered
+
+### Negative / recovery cases
+
+- Enter incorrect disposable key via normal supported UI, verify reason and where to obtain host proof; retry once with correct key privately. If optional owner migration offered, inspect preview/cancel, no real credential replacement.
 
 ### Pass criteria
 
@@ -38,6 +49,19 @@ Depends on: [MGR-ONBOARD-05](MGR-ONBOARD-05.md)
 ### Fail criteria
 
 - Wrong-key dead end
+
+### Blocked criteria
+
+- Required local owner-issued key or exact legacy build unavailable; owner-code lane is separately qualified and not assumed published.
+
+### Evidence
+
+- Blank login/help, wrong-key feedback without value, signed-in local resource, session behavior, optional migration availability/cancel.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Sign out, stop disposable service and retain screenshot with no secrets.
 
 ### Result
 

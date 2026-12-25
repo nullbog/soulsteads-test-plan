@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/12-desired-team-jobs.md"
 x-soulsteads-phase: "12-desired-team-jobs"
 x-soulsteads-order: 65
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-12"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,12 +23,23 @@ Depends on: [JOB-12](JOB-12.md)
 
 **User job:** See and fix suite health from Manager.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Manager build, authorized disposable local and second fixture host where available, registered harmless native service and matching independently reachable local endpoint; version-specific setup capability recorded.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Register resources/apps.
 2. Break path/service/app URL.
 3. Follow finding to fix.
 4. Open native apps.
+
+### Negative / recovery cases
+
+- Stop one disposable enrolled service using normal documented controls, inspect changed reason/freshness and actual app response; repair/restore within explicit fixture consent then recheck same resource identity.
 
 ### Pass criteria
 
@@ -38,6 +49,19 @@ Depends on: [JOB-12](JOB-12.md)
 ### Fail criteria
 
 - Health pages contradict; setup invalid; sign-in handoff unexplained.
+
+### Blocked criteria
+
+- Block missing second host/private tunnel, documented control grant or native app login; one local host passing is not cross-host proof.
+
+### Evidence
+
+- Host/resource IDs and scope labels, before/after status time, setup validation, actual service/app response, sign-in handoff and repair receipt.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Restore/stop test services, remove test enrollments and credentials using supported path; leave other host state untouched.
 
 ### Result
 

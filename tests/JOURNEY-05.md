@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/10-recovery-privacy-and-release-truth.md"
 x-soulsteads-phase: "10-recovery-privacy-and-release-truth"
 x-soulsteads-order: 41
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOURNEY-04"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,21 +23,51 @@ Depends on: [JOURNEY-04](JOURNEY-04.md)
 
 **User job:** Trust release/website/catalog/main claims.
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Exact published release packages, separate exact current source builds and public catalog/website at recorded timestamp; same benign JOURNEY-01 task and fixtures per lane.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Run JOURNEY-01 on published releases.
-2. Run JOURNEY-01 on main.
-3. Compare website/README/help/UI labels.
+1. Record public README, website claims and released package names/checksum; verify actual installed binaries match assets
+2. Run supported JOURNEY-01 from fresh released setup, record actual first task result and any unmet desired handoff
+3. Repeat same task separately in source build at commit SHA; do not mix identities/state or use source screenshots as release proof
+4. Compare release/source actual UI labels, CLI help and maturity/version claims for each product, including standalone CLI/library outcomes
+5. Check docs links/card text and demo scope against observed differences; classify supported, source-only, missing or blocked with concrete gap
+6. Verify no candidate or preview behavior is attributed to released package in final evidence table
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Differences labeled release/main/catalog with version/date.
-- Website does not undersell or overclaim team features.
+- Published install and observed job tied to exact digest, source separate SHA
+- All claims accurately labeled including actual mismatch/blocked lane
+- Release/source differences and actionable handoffs readable to a first-time user
 
 ### Fail criteria
 
-- User installs release expecting main feature.
-- Help says read-only while UI edits, or vice versa.
+- Source-only feature promised by released install or old capability falsely omitted
+- Version string alone taken as evidence or fixture claimed live official provider
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Release manifest, exact binaries, task timeline/screenshots for each lane and claim-to-proof table.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

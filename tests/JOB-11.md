@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/12-desired-team-jobs.md"
 x-soulsteads-phase: "12-desired-team-jobs"
 x-soulsteads-order: 63
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-10"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,12 +23,23 @@ Depends on: [JOB-10](JOB-10.md)
 
 **User job:** Detect drift and propose reviewed fix.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Local repository fixture containing intentional harmless docs/code version discrepancy, reviewed checker skill, isolated schedule, separate reviewer and mock PR/comment handoff. No external writes.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Scheduled checker compares docs/code/deps.
 2. Creates issue with evidence.
 3. Agent proposes patch; reviewer approves.
 4. PR/comment through scoped Gateway.
+
+### Negative / recovery cases
+
+- Use an unchanged fixture as negative control; verify checker does not invent drift. For detected mismatch, compare exact file and expected value, run local tests, retain reviewer-observed result. Decline mock publication to prove no effect.
 
 ### Pass criteria
 
@@ -37,6 +48,19 @@ Depends on: [JOB-10](JOB-10.md)
 ### Fail criteria
 
 - Checker creates noise without evidence or owner.
+
+### Blocked criteria
+
+- Block absent schedule/reviewer/local test harness or unsupported linked issue; do not assert external PR or comment delivery from mock receipt.
+
+### Evidence
+
+- Fixture revisions, mismatch evidence, issue ID, local diff, actual tests, reviewer decision and mock handoff outcome.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Pause checker, close local issue and mock adapter, archive fixture diff without publishing.
 
 ### Result
 

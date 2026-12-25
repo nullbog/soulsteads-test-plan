@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/12-desired-team-jobs.md"
 x-soulsteads-phase: "12-desired-team-jobs"
 x-soulsteads-order: 60
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-07"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,12 +23,23 @@ Depends on: [JOB-07](JOB-07.md)
 
 **User job:** Run readiness/checker workflows on schedule.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Forge with dedicated empty private PostgreSQL and benign repeatable report workflow; supported timezone, expected next-due instant and local controllable failure fixture.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Choose/create workflow.
 2. Set schedule/timezone and check timing.
 3. Observe run evidence and failure escalation.
 4. Pause/resume/delete.
+
+### Negative / recovery cases
+
+- Observe a known failing scheduled run and status without deleting earlier history; repair fixture and verify next scheduled or documented retried result. Pause and resume with visible next due instant; delete only explicitly approved fixture schedule.
 
 ### Pass criteria
 
@@ -37,6 +48,19 @@ Depends on: [JOB-07](JOB-07.md)
 ### Fail criteria
 
 - First workflow hidden; schedule state/time confusing.
+
+### Blocked criteria
+
+- Block no database, timer, valid local timezone or documented schedule controls; do not mark a manually started run scheduled or infer delivery from next-due display.
+
+### Evidence
+
+- Workflow/run IDs, due/local/UTC time evidence, actual result/digest, failure owner, pause/resume timestamps and approved deletion receipt.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Pause/stop fixture schedule before service teardown; preserve local results, remove only fixture database/schedule.
 
 ### Result
 

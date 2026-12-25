@@ -11,7 +11,7 @@ x-soulsteads-order: 172
 x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []
-x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log"]
+x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 

@@ -21,18 +21,51 @@ Source: [journeys/20-feature-expectations.md](../journeys/20-feature-expectation
 
 **User job:** Trust feature claims
 
+**Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Public site/READMEs and exact released packages; separately selected source/previews; all products recorded by type, no inferred UI.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Compare website/README/help/UI for each product
-2. Mark works/early/source-only/missing
+1. List concrete user-facing claims and first supported action for each product from public copy
+2. Verify released asset/digest and actual installed build or mark library/preview release lane unavailable
+3. Observe actual first action or documented interface using harmless disposable fixture; record unsupported/prerequisite blocked precisely
+4. Compare current source separately and label features only observed there
+5. Cross-check CLI help, live UI, website card and onboarding guide; map each claim to actual evidence
+6. Record supported/early/source-only/missing/blocked matrix and proposed exact correction
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Claims match build
+- Claims match actual build, product type and first useful behavior
+- Released and source-only capabilities distinct, missing lanes explicitly blocked
+- Read-only/editable state tested where applicable rather than inferred
 
 ### Fail criteria
 
-- Read-only/editable/source-only drift
+- Website/readme claims disagree with tested build or category
+- Source-only/screenshot/mock counted as shipped, unsupported capability silently omitted
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Per product claim table, source SHA/package digest, actual action/blocked evidence, exact copy location.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

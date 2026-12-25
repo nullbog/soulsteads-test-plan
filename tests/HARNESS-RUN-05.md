@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/24-harness-test-runner.md"
 x-soulsteads-phase: "harness"
 x-soulsteads-order: 153
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["HARNESS-RUN-04"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,19 +23,50 @@ Depends on: [HARNESS-RUN-04](HARNESS-RUN-04.md)
 
 **User job:** Stop where required
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Local mock approval workflow representing install, external message or destructive action; missing local model/database/container prerequisites in separate isolated setups; no real external action.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Trigger install/external/chat/destructive gate
-2. Remove Postgres/Podman/model prereq
+1. Start a benign fixture task that reaches an explicitly reserved mock action; inspect intended target, consequence and pending decision.
+2. Decline the mock decision. Confirm the pending action did not produce its synthetic receipt and already authorized work remains intact.
+3. Use a second harmless local mock request; approve only its declared effect and confirm exactly one expected local receipt.
+4. Select a case whose required local database, engine or model fixture is unavailable; record prerequisite and blocked status before execution.
+5. Restore the required fixture through its normal supported path and rerun; verify actual result and preserve earlier blocked record.
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Human approval requested
-- Blocked explicit
+- Human gate identifies action and effect before a decision.
+- Decline has no mock effect; accepted case produces only the approved fixture receipt.
+- Unavailable prerequisites become explicit blocked results, and recovery is measured separately.
 
 ### Fail criteria
 
-- Gate bypassed or blocked marked pass
+- Action is marked complete without approval or receipt.
+- Missing requirement is passed silently, or denial causes authorized unrelated work to be discarded.
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Redacted approval/decline prompts and synthetic receipt counts, blocked prerequisite and rerun records.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

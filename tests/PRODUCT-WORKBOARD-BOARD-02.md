@@ -2,16 +2,16 @@
 type: "Soulsteads Test Case"
 title: "PRODUCT-WORKBOARD-BOARD-02: Create actionable issue"
 description: "Executable Soulsteads test case PRODUCT-WORKBOARD-BOARD-02."
-tags: ["soulsteads", "test-case", "workboard", "api"]
+tags: ["soulsteads", "test-case", "workboard", "browser"]
 timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "PRODUCT-WORKBOARD-BOARD-02"
 x-soulsteads-source: "products/workboard.md"
 x-soulsteads-phase: "workboard"
 x-soulsteads-order: 211
-x-soulsteads-automation-class: "api"
+x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["PRODUCT-WORKBOARD-BOARD-01"]
-x-soulsteads-evidence: ["api-response", "log"]
+x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -25,23 +25,54 @@ Depends on: [PRODUCT-WORKBOARD-BOARD-01](PRODUCT-WORKBOARD-BOARD-01.md)
 
 **User job:** Give worker enough context to succeed.
 
+**Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Actual Workboard disposable project, sprint and supported role fixture; issue titled QA release checklist, one short observable acceptance criterion. Independently run the named product in its own isolated state using its actual documented entrypoint, not a previous composite journey result.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Create issue with title, description, acceptance criteria, assignee,
-   sprint, priority, labels, estimate, parent.
-2. Save and reopen.
-3. Check card and detail.
+1. Open board as owner and identify create issue action; inspect visible fields and required labels before submitting
+2. Enter title, description, concrete acceptance criterion, supported assignee/sprint/priority/labels/estimate/parent; record unsupported fields honestly
+3. Leave required field incomplete once; verify actionable validation and entered values preserved
+4. Correct and save once; record issue ID, board card, initial state and visible next actor
+5. Open issue detail as supported assigned worker and verify exact criteria/assignee/sprint; refresh and compare persisted values
+6. Filter board to the specified sprint and ensure same record is found
+7. Repeat or reopen the named product result independently; compare its own status/fixture IDs with evidence and record any integration not provided by this product.
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Core fields visible without opening More details.
-- Criteria/assignee/sprint persist.
-- Next actor clear.
+- Core job instructions and next actor easy to identify
+- Saved fields persist and card/detail agree on exact issue
+- Validation preserves draft and save creates one visible issue
+- Independent product-level outcome and evidence recorded under this variant ID.
 
 ### Fail criteria
 
-- Acceptance criteria/assignee/sprint buried.
-- Issue starts in unexpected state without explanation.
+- Missing required feedback, criteria/assignee/sprint buried or lost
+- Unexpected initial status or duplicate issue without explanation
+- Composite journey result substituted for this product’s own observed outcome.
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Create form, validation and persisted card/detail screenshots, issue ID/criteria, worker view and filter result. Record independent product fixture/run ID.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

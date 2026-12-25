@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/21-manager-first-onboarding.md"
 x-soulsteads-phase: "manager"
 x-soulsteads-order: 110
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["MGR-ONBOARD-09"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,20 +23,49 @@ Depends on: [MGR-ONBOARD-09](MGR-ONBOARD-09.md)
 
 **User job:** Install/browse software and store credentials safely
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Actual source Manager with supported Software staged archive fixture; public release legacy lane separately, dedicated test Vault account and dummy credential.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Open Software with one machine
-2. Check/install staged package where supported
-3. Create/unlock/lock Vault
+1. Open Software or version-appropriate Setup with one local machine; identify supported products and installer limits
+2. Select a staged approved archive, inspect target, checksum, product/version and preview; cancel once
+3. Approve fixture-only install, compare receipt path/digest with actual installed binary; do not yet call it running
+4. Create disposable Vault only when app binding is needed; lock/unlock and bind explicit supported test resource without displaying secret
+5. Launch supported app or follow clearly labeled manual native sign-in and verify a harmless operation
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Prereqs/default machine clear
-- Passphrase confirm/loss warning
+- Catalog/install/state distinctions and supported platform clear
+- Staged receipt matches actual package; no secret sharing and no automatic configuration claim
+- Vault lock/binding and native first use distinct and verifiable
 
 ### Fail criteria
 
-- Disabled checks unexplained or vault trap
+- Unqualified staged package marked ready, unsupported app assumed SSO, credential exposure or duplicate install
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Catalog and preview, exact receipt, blank Vault state, redacted binding, real native first-use result.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

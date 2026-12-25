@@ -2,16 +2,16 @@
 type: "Soulsteads Test Case"
 title: "HARNESS-01: Inspectable agent session"
 description: "Executable Soulsteads test case HARNESS-01."
-tags: ["soulsteads", "test-case", "harness", "journey"]
+tags: ["soulsteads", "test-case", "harness", "cli"]
 timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "HARNESS-01"
 x-soulsteads-source: "journeys/03-talk-to-an-agent.md"
 x-soulsteads-phase: "harness"
 x-soulsteads-order: 13
-x-soulsteads-automation-class: "journey"
+x-soulsteads-automation-class: "cli"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["ACP-01"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["terminal", "log", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,6 +23,13 @@ Depends on: [ACP-01](ACP-01.md)
 
 **User job:** Run agent and review what happened.
 
+**Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual published or exact source Harness CLI/TUI, disposable Home/workspace and deterministic loopback model or approved harmless test alias, separate Router fixture if needed.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Configure Harness through Router alias.
@@ -30,6 +37,10 @@ Depends on: [ACP-01](ACP-01.md)
 3. Open chat; use /help, /status, /session, /skill, /exit.
 4. List sessions and open human summary.
 5. Check goal status for goal and non-goal sessions.
+
+### Negative / recovery cases
+
+- Try documented unavailable fixture alias or invalid config, record plain-language error and session state; correct via supported path and complete harmless prompt, reopen same session.
 
 ### Pass criteria
 
@@ -41,6 +52,19 @@ Depends on: [ACP-01](ACP-01.md)
 
 - First success is only large JSON.
 - TUI/config entry point undiscoverable.
+
+### Blocked criteria
+
+- Compatible model fixture, Router alias, actual PTY/TUI or session feature unavailable; distinguish supported release and source-only commands.
+
+### Evidence
+
+- Binary/package digest or SHA, actual terminal screenshots, redacted config/capability summary, session/goal IDs and harmless reply/resume state.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Stop local model fixture and remove only test profile/workspace after preserving journals.
 
 ### Result
 

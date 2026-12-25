@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/15-scale-and-concurrency.md"
 x-soulsteads-phase: "15-scale-and-concurrency"
 x-soulsteads-order: 78
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["SCALE-02"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,18 +23,50 @@ Depends on: [SCALE-02](SCALE-02.md)
 
 **User job:** Avoid lost updates
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Disposable editable issue/policy/skill where versioned edits or multi-editor behavior actually supported; two explicitly authorized test editors.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Edit same issue/policy/skill concurrently
-2. Submit conflicting changes
+1. Record common initial fixture revision and exact editable fields; open it under both test identities.
+2. Have first editor make a harmless labelled change and verify saved record and resulting revision.
+3. Have second editor use ordinary save workflow from their previously opened form with a separate harmless value.
+4. Inspect whether conflict, refresh requirement or merge behavior is clearly communicated; follow supported correction.
+5. Reopen object and independently compare final values and history against intended agreed changes.
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Conflict detected with recovery
+- Concurrent editing behavior is explicit and attributable
+- Conflict correction or documented merge preserves agreed values without silently discarding prior work
+- Final revision, identity and audit state agree
 
 ### Fail criteria
 
-- Silent overwrite
+- Silent overwrite or unexpected loss of another edit
+- Wrong account attribution, misleading save confirmation or stuck conflict with no guidance
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Initial/final revision IDs, two labelled proposed edits, UI conflict/merge/recovery and final record.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

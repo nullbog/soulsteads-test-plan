@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/26-upgrade-backup-observability.md"
 x-soulsteads-phase: "26-upgrade-backup-observability"
 x-soulsteads-order: 168
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["OPS-DETAIL-04"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,29 +23,50 @@ Depends on: [OPS-DETAIL-04](OPS-DETAIL-04.md)
 
 **User job:** Degrade gracefully
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
 ### Preconditions / fixtures
 
-- Disposable state, recorded builds, worker/reviewer/observer/outsider identities where relevant.
-- Evidence directory and cleanup plan named before execution.
+- Isolated supported suite with one harmless workflow and planned temporary loss of one local fixture dependency at a time; explicit approval for controlled test lifecycle changes.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
 
 ### Steps
 
-1. Kill model/DB/chat/provider
-2. Restart services
-3. Check queues
+1. Establish successful baseline and record fixture task/queue identities and persisted record.
+2. Pause one designated disposable dependency using documented lifecycle controls, not production services.
+3. Observe product status and clear explanation; check unaffected fixture product and record pending work state.
+4. Restore dependency with supported restart, verify documented recovery/queue behavior and compare original object identity.
+5. Complete or explicitly abandon harmless pending fixture according to supported recovery, then repeat independently for another dependency if authorized.
 
 ### Negative / recovery cases
 
-- Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- No silent loss
-- Recovery guidance
+- Partial failure is visible and does not assert healthy/finished state
+- Recovery guidance matches actual supported service contract
+- Recovered or unresolved task and durable evidence accounted for; no silent loss
 
 ### Fail criteria
 
-- Corrupt state
+- Corrupt/missing fixture state or duplicate completion
+- Unsafe recovery instruction or unrelated product state unexpectedly affected
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Per-dependency baseline/outage/recovery timeline, queue and object IDs, harmless result or explicit unresolved state.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

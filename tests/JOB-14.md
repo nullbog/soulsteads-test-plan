@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/12-desired-team-jobs.md"
 x-soulsteads-phase: "12-desired-team-jobs"
 x-soulsteads-order: 66
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-13"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,12 +23,23 @@ Depends on: [JOB-13](JOB-13.md)
 
 **User job:** Grant and revoke access safely.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Separate disposable owner/team-member/agent identities, supported local role/project assignment and one harmless checklist issue; never real owner keys or teammates.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Invite/register human/agent.
 2. Assign role/project/policy and scoped keys.
 3. Complete first job checklist.
 4. Remove/revoke and audit orphan access.
+
+### Negative / recovery cases
+
+- Check normal role and membership display before and after approved removal; verify removed identity is no longer shown active via documented administrative view. Retain issue/evidence and record orphaned entries as unresolved; do not conduct intrusion testing.
 
 ### Pass criteria
 
@@ -37,6 +48,19 @@ Depends on: [JOB-13](JOB-13.md)
 ### Fail criteria
 
 - Shared owner key, orphan keys, unclear removal.
+
+### Blocked criteria
+
+- Block absent supported multiple-user/agent assignment, distinct test identities, auditable revocation or required operator consent.
+
+### Evidence
+
+- Redacted role/project IDs, invitation/registration and first-use receipt, owner decision, removal receipt and final authorized roster/audit.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Revoke/remove disposable credentials and members through normal documented owner path; retain redacted audit.
 
 ### Result
 

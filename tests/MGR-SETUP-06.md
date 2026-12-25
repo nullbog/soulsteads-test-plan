@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/22-manager-guided-setup.md"
 x-soulsteads-phase: "manager"
 x-soulsteads-order: 118
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["MGR-SETUP-05"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,20 +23,49 @@ Depends on: [MGR-SETUP-05](MGR-SETUP-05.md)
 
 **User job:** Set up Workboard identities/job
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Local actual Workboard fixture, supported Manager registration, owner/worker/independent reviewer and one benign checklist task.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Install/register Workboard
-2. Create project/worker/reviewer/keys
-3. Complete sample issue
+1. From selected team-board recipe identify Workboard dependency, installation and configuration status separately
+2. Install or register only via supported path, inspect preview and approved exact resource
+3. Open native Workboard with correct owner login; create project/issue with criteria and explicit role guides
+4. Assign/claim using supported worker path, submit real harmless evidence, reviewer independently reviews and completes documented state
+5. Reload Manager and Workboard, compare linked real issue and actual state; count manual operator handoffs
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Guided identity/key issuance
-- Evidence review Done
+- First board ready via visible steps and correct native login
+- Separate worker/reviewer roles and durable issue/evidence complete
+- Manager accurately references app without claiming universal task state
 
 ### Fail criteria
 
-- CLI-only agent onboarding
+- Package receipt treated board ready, wrong role/key, issue unreviewed marked Done or source-only integration claimed
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Recipe checklist, register and native app receipt, issue/evidence/reviewer IDs, manual bridges.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

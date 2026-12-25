@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/22-manager-guided-setup.md"
 x-soulsteads-phase: "manager"
 x-soulsteads-order: 117
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["MGR-SETUP-04"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,12 +23,23 @@ Depends on: [MGR-SETUP-04](MGR-SETUP-04.md)
 
 **User job:** Set up Messaging/backend/chat app
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Manager selected build and Messaging Private Workspace with compatible test Harness/backend; official chat lane only dedicated preauthorized test bot/account, deterministic loopback path separately.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Install/configure Messaging
 2. Connect backend
 3. Optional Telegram/Slack/Discord
 4. Send first message
+
+### Negative / recovery cases
+
+- Use local fixture missing backend or invalid published field, observe explicit setup status, correct supported config and obtain actual first reply; optional connector unsupported per lane.
 
 ### Pass criteria
 
@@ -38,6 +49,19 @@ Depends on: [MGR-SETUP-04](MGR-SETUP-04.md)
 ### Fail criteria
 
 - Connector archaeology blocks
+
+### Blocked criteria
+
+- Actual service, compatible test backend/model or dedicated approved official chat client unavailable; package receipt not first reply.
+
+### Evidence
+
+- Manager checklist/receipt and actual Messaging backend/model identity, local first transcript ID; if authorized, official-client exact reply and status; error/recovery.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Disconnect only test connector after approved cleanup, stop fixture processes and redact credentials.
 
 ### Result
 
