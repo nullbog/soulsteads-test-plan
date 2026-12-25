@@ -37,6 +37,8 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 - Clean test host with Manager and actual installation/remote access lanes tested. One benign synthetic job: produce a release-checklist text file for a fixture project; no real PR, release or provider action.
 - Do not assume a cross-product integration exists. Record every explicit supported owner handoff, manual step/CLI escape, independent credential, and time to first value.
 
+- Dispatch readiness: a reviewed preflight plus matching passed `install-lane-qualified`, `manager-private-route`, `team-roles-qualified` and `phone-device-qualified` receipts for the requested combined lane. Owner, worker and reviewer must be independently identified. Use an actual physical phone for the combined result; record local/desktop sub-observations separately and block the combined result if a required fixture is missing. The install capability can be qualified on an equivalent disposable build before the fresh-install run; the receipt must explicitly identify the planned fixture, build, role and lane.
+
 ### Steps
 
 1. Starting at website, install Manager and sign in, open first-team-tool path. Verify local console then install/register supported Messaging and Workboard; only stage and configure other components actually needed for task.
@@ -63,11 +65,11 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Blocked criteria
 
-- ['Any required runtime, actual test phone, approved tailnet or actor role absent; individual successful subtests remain evidence, end-to-end stays blocked.']
+- Any required runtime, actual test phone, approved tailnet or actor role absent; individual successful subtests remain evidence, end-to-end stays blocked.
 
 ### Evidence
 
-- ['Timestamped journey timeline, installer and app receipts, screenshot chain, issue/worker/reviewer/run IDs, exact report digest, recovery evidence, friction counts and unmet requirements.']
+- Timestamped journey timeline, installer and app receipts, screenshot chain, issue/worker/reviewer/run IDs, exact report digest, recovery evidence, friction counts and unmet requirements.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup

@@ -62,11 +62,11 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Blocked criteria
 
-- ['No supported test model fixture or Router build; fixture response not proof of real provider behavior.']
+- No supported test model fixture or Router build; fixture response not proof of real provider behavior.
 
 ### Evidence
 
-- ['Alias/route IDs, sanitized request and actual marker, policy preview, status and recovery UI, mobile viewport.']
+- Alias/route IDs, sanitized request and actual marker, policy preview, status and recovery UI, mobile viewport.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup

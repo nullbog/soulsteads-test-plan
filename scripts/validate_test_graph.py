@@ -13,6 +13,15 @@ manifest = json.loads(subprocess.check_output([sys.executable, str(root/'scripts
 audit = json.loads(subprocess.check_output([sys.executable, str(root/'scripts/audit_test_quality.py')], text=True))
 by_id = {item['test_id']: item for item in manifest['tests']}
 errors = []
+contract=json.loads((root/'reference/dispatch-prerequisites.json').read_text())
+if contract.get('version')!=1 or contract.get('required_per_case')!='case-preflight' or set(contract.get('cases',{}))!={'UI-ACCEPT-05','UI-ACCEPT-18'}:
+    errors.append('Invalid fixture prerequisites contract')
+for tid,rule in contract.get('cases',{}).items():
+    if tid not in by_id or not rule.get('allowed_lanes') or not rule.get('required_receipts') or not rule.get('required_roles'):
+        errors.append(f'{tid}: incomplete fixture receipt requirements')
+for tid,item in by_id.items():
+    if item.get('fixture_preflight_required') is not True or item.get('fixture_requirements')!=contract.get('cases',{}).get(tid,{}):
+        errors.append(f'{tid}: manifest fixture prerequisite mismatch')
 if len(by_id) != manifest['count'] or len(by_id) != audit['named_tests'] or audit['duplicate_ids']:
     errors.append('Duplicate or missing source/manifest test IDs')
 if audit['shallow_tests']:

@@ -62,11 +62,11 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Blocked criteria
 
-- ['No live app/physical device/assistive technology; corresponding lane blocked, other lanes may pass.']
+- No live app/physical device/assistive technology; corresponding lane blocked, other lanes may pass.
 
 ### Evidence
 
-- ['Before/after actual PNGs per primary view, viewport/device/browser/DPR, keyboard and dialog observations, actual mobile capture, console errors and artifact links.']
+- Before/after actual PNGs per primary view, viewport/device/browser/DPR, keyboard and dialog observations, actual mobile capture, console errors and artifact links.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup

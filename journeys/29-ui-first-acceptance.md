@@ -86,11 +86,11 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Blocked criteria
 
-- ['No supported clean machine, user service session, released artifact or operator installation consent; classify each missing platform separately.']
+- No supported clean machine, user service session, released artifact or operator installation consent; classify each missing platform separately.
 
 ### Evidence
 
-- ['Source URL, literal command, architecture/OS, asset SHA256 and binary path/digest, redacted output, timestamps, blank sign-in and signed-in local console screenshot.']
+- Source URL, literal command, architecture/OS, asset SHA256 and binary path/digest, redacted output, timestamps, blank sign-in and signed-in local console screenshot.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
@@ -150,11 +150,11 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Blocked criteria
 
-- ['Missing actual prior/new release, supported test host, or documented removal/upgrade path; mark that lane blocked or desired-feature fail according to baseline.']
+- Missing actual prior/new release, supported test host, or documented removal/upgrade path; mark that lane blocked or desired-feature fail according to baseline.
 
 ### Evidence
 
-- ['Per-product/OS table, exact URL, old/new digest, sanitized terminal receipt/error, original/retained item ID, service status and screenshots of recovery.']
+- Per-product/OS table, exact URL, old/new digest, sanitized terminal receipt/error, original/retained item ID, service status and screenshots of recovery.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
@@ -214,11 +214,11 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Blocked criteria
 
-- ['No actual service or local setup proof; unavailable owner flow is a target failure when it is a requirement, not a successful legacy test.']
+- No actual service or local setup proof; unavailable owner flow is a target failure when it is a requirement, not a successful legacy test.
 
 ### Evidence
 
-- ['Per product build SHA or package digest, blank enrollment and sign-in/screenshots desktop and mobile, redacted result of logout/relogin/restart, exact role and seeded record ID.']
+- Per product build SHA or package digest, blank enrollment and sign-in/screenshots desktop and mobile, redacted result of logout/relogin/restart, exact role and seeded record ID.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
@@ -278,11 +278,11 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Blocked criteria
 
-- ['No authorized test tailnet/second device, HTTPS capability or product version support; private SSH can pass separately while Serve remains blocked.']
+- No authorized test tailnet/second device, HTTPS capability or product version support; private SSH can pass separately while Serve remains blocked.
 
 ### Evidence
 
-- ['Redacted tailnet client versions/status, private endpoint origin (alias/redact host), TLS status, host loopback receipt, screenshots before login/after login/on reconnect, ordinary outside-device result.']
+- Redacted tailnet client versions/status, private endpoint origin (alias/redact host), TLS status, host loopback receipt, screenshots before login/after login/on reconnect, ordinary outside-device result.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
@@ -316,6 +316,8 @@ For example, after verifying the current public Manager command and inspecting t
 - Each relevant native service is independently working locally; Manager test inventory has the exact registered resource URL. Test private access only using each product’s documented origin/tunnel mode, and use separate service mappings; no public forwarding.
 - Baseline separately records local loopback, SSH-tunnel, actual private HTTPS Serve and physical-device coverage.
 
+- Dispatch readiness: a reviewed case-specific fixture preflight and matching passed `manager-private-route` and `registered-native-services` receipts from the actual selected app/Manager, authorized owner, exact build, private route and device lane are required. A separately qualified fixture may supply these receipts; local-only results do not qualify private access. Do not require an unrelated optional app or physical-phone lane to proceed with a remote desktop lane.
+
 ### Steps
 
 1. Open Manager remotely and select a registered app; read intended host, app name, role and its status. Open its visible launch target.
@@ -342,11 +344,11 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Blocked criteria
 
-- ['Missing product runtime, authorized remote test device/proxy, real viewer or permitted app credential.']
+- Missing product runtime, authorized remote test device/proxy, real viewer or permitted app credential.
 
 ### Evidence
 
-- ['App-by-app remote access matrix, target alias, local vs remote actual screenshot, role, auth mode, error/recovery screenshot and signed-out reload.']
+- App-by-app remote access matrix, target alias, local vs remote actual screenshot, role, auth mode, error/recovery screenshot and signed-out reload.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
@@ -406,11 +408,11 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Blocked criteria
 
-- ['No second supported test host or authorized private access, no released feature for requested path; local case may pass separately.']
+- No second supported test host or authorized private access, no released feature for requested path; local case may pass separately.
 
 ### Evidence
 
-- ['Before/after Overview, generated preview and validation result redacted, enrollment resource IDs, both machine states, disconnect/recovery UI.']
+- Before/after Overview, generated preview and validation result redacted, enrollment resource IDs, both machine states, disconnect/recovery UI.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
@@ -470,11 +472,11 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Blocked criteria
 
-- ['Unavailable artifact, supported machine, or approved installation; distinguish not-shipped desired feature from environment blocker.']
+- Unavailable artifact, supported machine, or approved installation; distinguish not-shipped desired feature from environment blocker.
 
 ### Evidence
 
-- ['Matrix of 13 products/actual build, target/receipt path and digest, before/after screens, approval/cancel record, service readiness and later first-use evidence links.']
+- Matrix of 13 products/actual build, target/receipt path and digest, before/after screens, approval/cancel record, service readiness and later first-use evidence links.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
@@ -533,11 +535,11 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Blocked criteria
 
-- ['Required build, credentials, supported app binding, or owner approval unavailable.']
+- Required build, credentials, supported app binding, or owner approval unavailable.
 
 ### Evidence
 
-- ['Setup preview/validation, cancel and approved receipt, blank Vault screens, redacted app binding identity, service and app before/after, Activity state.']
+- Setup preview/validation, cancel and approved receipt, blank Vault screens, redacted app binding identity, service and app before/after, Activity state.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
@@ -597,11 +599,11 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Blocked criteria
 
-- ['Unavailable compatible backend/model or only mocked service; actual device unavailable means physical lane blocked.']
+- Unavailable compatible backend/model or only mocked service; actual device unavailable means physical lane blocked.
 
 ### Evidence
 
-- ['Exact Messaging/ref/backend, transcript IDs, before/after selector and actual reply, sanitized tool/status evidence, stop and reload screenshots, physical device/viewport.']
+- Exact Messaging/ref/backend, transcript IDs, before/after selector and actual reply, sanitized tool/status evidence, stop and reload screenshots, physical device/viewport.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
@@ -661,11 +663,11 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Blocked criteria
 
-- ['No dedicated test provider account/approval, unsupported connector or service; mark each separately, do not infer from simulator.']
+- No dedicated test provider account/approval, unsupported connector or service; mark each separately, do not infer from simulator.
 
 ### Evidence
 
-- ['Per-provider build/config screen (redacted), official client message/reply and thread ID, web transcript correlation, before/after status, service PID or restart evidence.']
+- Per-provider build/config screen (redacted), official client message/reply and thread ID, web transcript correlation, before/after status, service PID or restart evidence.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
@@ -724,11 +726,11 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Blocked criteria
 
-- ['No supported named-human/agent roles or actual board runtime; record exact role and fixture prerequisite.']
+- No supported named-human/agent roles or actual board runtime; record exact role and fixture prerequisite.
 
 ### Evidence
 
-- ['Issue ID, role-labeled screenshots before/claim/revision/review/Done, evidence digest, reload/restart state and mobile result.']
+- Issue ID, role-labeled screenshots before/claim/revision/review/Done, evidence digest, reload/restart state and mobile result.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
@@ -787,11 +789,11 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Blocked criteria
 
-- ['No supported test model fixture or Router build; fixture response not proof of real provider behavior.']
+- No supported test model fixture or Router build; fixture response not proof of real provider behavior.
 
 ### Evidence
 
-- ['Alias/route IDs, sanitized request and actual marker, policy preview, status and recovery UI, mobile viewport.']
+- Alias/route IDs, sanitized request and actual marker, policy preview, status and recovery UI, mobile viewport.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
@@ -850,11 +852,11 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Blocked criteria
 
-- ['Missing actual registry/Home build, role fixture or compatible runtime; optional inference separately blocked.']
+- Missing actual registry/Home build, role fixture or compatible runtime; optional inference separately blocked.
 
 ### Evidence
 
-- ['Skill ID/version/digest, role screenshots, review status, Home receipt/file digest, restart and mobile captures.']
+- Skill ID/version/digest, role screenshots, review status, Home receipt/file digest, restart and mobile captures.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
@@ -913,11 +915,11 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Blocked criteria
 
-- ['No dedicated empty PostgreSQL or supported Forge runtime; fixture schedule environment unavailable.']
+- No dedicated empty PostgreSQL or supported Forge runtime; fixture schedule environment unavailable.
 
 ### Evidence
 
-- ['Workflow/run/occurrence IDs, actual Runs screenshot, expected report text/digest, failed step and recovery, restart evidence, device/viewport.']
+- Workflow/run/occurrence IDs, actual Runs screenshot, expected report text/digest, failed step and recovery, restart evidence, device/viewport.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
@@ -976,11 +978,11 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Blocked criteria
 
-- ['No actual local fixture Gateway policy/service, authorized synthetic decision, or approval feature on selected build.']
+- No actual local fixture Gateway policy/service, authorized synthetic decision, or approval feature on selected build.
 
 ### Evidence
 
-- ['Request ID, pending/cancel/deny/approved screenshots and local fixture receipt count, audit ID, restart and mobile proof.']
+- Request ID, pending/cancel/deny/approved screenshots and local fixture receipt count, audit ID, restart and mobile proof.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
@@ -1039,11 +1041,11 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Blocked criteria
 
-- ['Missing supported engine/image/actual browser launch or optional KVM capability; no guest test substitution.']
+- Missing supported engine/image/actual browser launch or optional KVM capability; no guest test substitution.
 
 ### Evidence
 
-- ['Workspace ID, report digest before/after, real guest screen before/takeover/handback, observed marker, actual runtime/engine and browser logs.']
+- Workspace ID, report digest before/after, real guest screen before/takeover/handback, observed marker, actual runtime/engine and browser logs.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
@@ -1102,11 +1104,11 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Blocked criteria
 
-- ['No released package/source build, actual terminal or compatible fixture runtime; record per component.']
+- No released package/source build, actual terminal or compatible fixture runtime; record per component.
 
 ### Evidence
 
-- ['Exact CLI binary/ref, terminal captures, configuration result without secret, first reply/session ID, Home digest and fixture contract evidence.']
+- Exact CLI binary/ref, terminal captures, configuration result without secret, first reply/session ID, Home digest and fixture contract evidence.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
@@ -1140,6 +1142,8 @@ For example, after verifying the current public Manager command and inspecting t
 - Clean test host with Manager and actual installation/remote access lanes tested. One benign synthetic job: produce a release-checklist text file for a fixture project; no real PR, release or provider action.
 - Do not assume a cross-product integration exists. Record every explicit supported owner handoff, manual step/CLI escape, independent credential, and time to first value.
 
+- Dispatch readiness: a reviewed preflight plus matching passed `install-lane-qualified`, `manager-private-route`, `team-roles-qualified` and `phone-device-qualified` receipts for the requested combined lane. Owner, worker and reviewer must be independently identified. Use an actual physical phone for the combined result; record local/desktop sub-observations separately and block the combined result if a required fixture is missing. The install capability can be qualified on an equivalent disposable build before the fresh-install run; the receipt must explicitly identify the planned fixture, build, role and lane.
+
 ### Steps
 
 1. Starting at website, install Manager and sign in, open first-team-tool path. Verify local console then install/register supported Messaging and Workboard; only stage and configure other components actually needed for task.
@@ -1166,11 +1170,11 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Blocked criteria
 
-- ['Any required runtime, actual test phone, approved tailnet or actor role absent; individual successful subtests remain evidence, end-to-end stays blocked.']
+- Any required runtime, actual test phone, approved tailnet or actor role absent; individual successful subtests remain evidence, end-to-end stays blocked.
 
 ### Evidence
 
-- ['Timestamped journey timeline, installer and app receipts, screenshot chain, issue/worker/reviewer/run IDs, exact report digest, recovery evidence, friction counts and unmet requirements.']
+- Timestamped journey timeline, installer and app receipts, screenshot chain, issue/worker/reviewer/run IDs, exact report digest, recovery evidence, friction counts and unmet requirements.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
@@ -1229,11 +1233,11 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Blocked criteria
 
-- ['No live app/physical device/assistive technology; corresponding lane blocked, other lanes may pass.']
+- No live app/physical device/assistive technology; corresponding lane blocked, other lanes may pass.
 
 ### Evidence
 
-- ['Before/after actual PNGs per primary view, viewport/device/browser/DPR, keyboard and dialog observations, actual mobile capture, console errors and artifact links.']
+- Before/after actual PNGs per primary view, viewport/device/browser/DPR, keyboard and dialog observations, actual mobile capture, console errors and artifact links.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
@@ -1292,11 +1296,11 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Blocked criteria
 
-- ['No independent human participant or test deployment; static review can be recorded separately.']
+- No independent human participant or test deployment; static review can be recorded separately.
 
 ### Evidence
 
-- ['Anonymized tester answers, page URLs/build, time and friction counts, actual screenshots with consent, blocker sequence and proposed change.']
+- Anonymized tester answers, page URLs/build, time and friction counts, actual screenshots with consent, blocker sequence and proposed change.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup

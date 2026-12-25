@@ -63,11 +63,11 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Blocked criteria
 
-- ['Unavailable artifact, supported machine, or approved installation; distinguish not-shipped desired feature from environment blocker.']
+- Unavailable artifact, supported machine, or approved installation; distinguish not-shipped desired feature from environment blocker.
 
 ### Evidence
 
-- ['Matrix of 13 products/actual build, target/receipt path and digest, before/after screens, approval/cancel record, service readiness and later first-use evidence links.']
+- Matrix of 13 products/actual build, target/receipt path and digest, before/after screens, approval/cancel record, service readiness and later first-use evidence links.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup

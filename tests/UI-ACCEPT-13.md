@@ -62,11 +62,11 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Blocked criteria
 
-- ['Missing actual registry/Home build, role fixture or compatible runtime; optional inference separately blocked.']
+- Missing actual registry/Home build, role fixture or compatible runtime; optional inference separately blocked.
 
 ### Evidence
 
-- ['Skill ID/version/digest, role screenshots, review status, Home receipt/file digest, restart and mobile captures.']
+- Skill ID/version/digest, role screenshots, review status, Home receipt/file digest, restart and mobile captures.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup

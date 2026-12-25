@@ -63,11 +63,11 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Blocked criteria
 
-- ['No authorized test tailnet/second device, HTTPS capability or product version support; private SSH can pass separately while Serve remains blocked.']
+- No authorized test tailnet/second device, HTTPS capability or product version support; private SSH can pass separately while Serve remains blocked.
 
 ### Evidence
 
-- ['Redacted tailnet client versions/status, private endpoint origin (alias/redact host), TLS status, host loopback receipt, screenshots before login/after login/on reconnect, ordinary outside-device result.']
+- Redacted tailnet client versions/status, private endpoint origin (alias/redact host), TLS status, host loopback receipt, screenshots before login/after login/on reconnect, ordinary outside-device result.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup

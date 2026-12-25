@@ -63,11 +63,11 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Blocked criteria
 
-- ['Missing actual prior/new release, supported test host, or documented removal/upgrade path; mark that lane blocked or desired-feature fail according to baseline.']
+- Missing actual prior/new release, supported test host, or documented removal/upgrade path; mark that lane blocked or desired-feature fail according to baseline.
 
 ### Evidence
 
-- ['Per-product/OS table, exact URL, old/new digest, sanitized terminal receipt/error, original/retained item ID, service status and screenshots of recovery.']
+- Per-product/OS table, exact URL, old/new digest, sanitized terminal receipt/error, original/retained item ID, service status and screenshots of recovery.
 - Record test ID, exact app build/release digest, environment, role, timestamps, actual observed result versus expected, and artifact links. Never include raw credentials or screenshots containing secrets.
 
 ### Cleanup
