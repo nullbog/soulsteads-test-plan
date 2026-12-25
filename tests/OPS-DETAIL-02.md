@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/26-upgrade-backup-observability.md"
 x-soulsteads-phase: "26-upgrade-backup-observability"
 x-soulsteads-order: 165
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["OPS-DETAIL-01"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -22,6 +22,8 @@ Source: [journeys/26-upgrade-backup-observability.md](../journeys/26-upgrade-bac
 Depends on: [OPS-DETAIL-01](OPS-DETAIL-01.md)
 
 **User job:** Recover team state
+
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
 ### Preconditions / fixtures
 
@@ -46,6 +48,19 @@ Depends on: [OPS-DETAIL-01](OPS-DETAIL-01.md)
 ### Fail criteria
 
 - Backup unusable
+
+### Blocked criteria
+
+- Any necessary backup/restore feature unavailable or unverified; missing storage, version compatibility, dedicated restore target or explicit consent. Report each product blocked separately.
+
+### Evidence
+
+- Per-product scope/version and backup receipts, original and separate restored record readbacks, first-use smoke evidence and preserved original control.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Stop separate restored fixture and remove only explicitly approved disposable target; preserve verified backup and original fixture until owner-authorized cleanup.
 
 ### Result
 

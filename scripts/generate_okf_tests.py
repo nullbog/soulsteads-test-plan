@@ -6,13 +6,22 @@ root=Path(__file__).resolve().parents[1]; out=root/'tests'; out.mkdir(exist_ok=T
 phase_by_prefix=[('WEB-','discovery'),('START-','onboarding'),('MGR-','manager'),('CHATAPP-','chat'),('SEC-','security'),('HARNESS-','harness')]
 def meta(tid,path):
     phase=next((p for pre,p in phase_by_prefix if tid.startswith(pre)),path.stem)
-    if tid.startswith(('MGR-UI-','UI-','A11Y-','MOB-','UX-')): cls,ev='browser',['screenshot','dom-snapshot','console-log']
+    # Use UI evidence for user-facing actions; explicit contract lanes carry API evidence.
+    if tid in ('WEB-01','ONBOARD-01','MGR-ONBOARD-01'): cls,ev='human',['url','screenshot','tester-observation']
+    elif tid=='HARNESS-RUN-01': cls,ev='static',['manifest','validation-log']
+    elif tid=='HARNESS-RUN-04': cls,ev='browser',['screenshot','dom-snapshot','console-log']
     elif tid.startswith(('CHATAPP-','MSG-')): cls,ev='chat',['transcript','screenshot']
-    elif tid.startswith(('SEC-','GATE-','BOARD-','SKILL-','FORGE-','ROUTER-')): cls,ev='api',['api-response','log']
-    elif tid.startswith(('WEB-','START-','FEATURE-')): cls,ev='static',['url','screenshot']
-    else: cls,ev='journey',['log','screenshot']
+    elif tid.startswith(('WEB-','MGR-UI-','UI-','A11Y-','MOB-','UX-','BOARD-','SKILL-','FORGE-','GATE-','ROUTER-')) or re.fullmatch(r'MGR-\d+',tid): cls,ev='browser',['screenshot','dom-snapshot','console-log','observed-result']
+    elif tid.startswith('CONTRACT-'): cls,ev='api',['api-response','log','observed-result']
+    elif tid.startswith(('ACP-','HARNESS-01','HOME-','CHAT-')): cls,ev='cli',['terminal','log','observed-result']
+    elif tid=='FEATURE-01': cls,ev='static',['url','screenshot']
+    else: cls,ev='journey',['log','screenshot','observed-result']
     return phase,cls,ev
 count=0; seen={}
+# Reject ambiguous source IDs before writing any generated concept.
+source_paths=[p for p in root.rglob('*.md') if 'tests' not in p.parts and p.name!='index.md']
+source_ids=[m.group(1) for p in source_paths for m in re.finditer(r'^## ([A-Z][A-Z0-9-]*-\d+): (.+)$',p.read_text(),re.M)]
+if len(source_ids)!=len(set(source_ids)): raise SystemExit('Duplicate test IDs: resolve names before generating concepts')
 # Add the acceptance lane after the existing cases so their ordering remains stable.
 for path in sorted(root.rglob('*.md'), key=lambda p: (p.name == '29-ui-first-acceptance.md', p)):
     if 'tests' in path.parts or path.name=='index.md': continue
@@ -42,6 +51,6 @@ for path in sorted(root.rglob('*.md'), key=lambda p: (p.name == '29-ui-first-acc
         body=f"---\n{yaml}\n---\n\n# {tid}: {title}\n\nSource: [{path.relative_to(root)}](../{path.relative_to(root)})\n"
         if deps: body+=f"\nDepends on: [{deps[0]}]({deps[0]}.md)\n"
         body+='\n'+chunk+'\n'
-        slug=tid if tid not in seen else f"{path.stem}-{tid}"; seen[tid]=slug; (out/f'{slug}.md').write_text(body); prev=tid; count+=1
+        seen[tid]=tid; (out/f'{tid}.md').write_text(body); prev=tid; count+=1
 (out/'index.md').write_text('# Soulsteads test cases\n\nOne OKF concept per named test. Harness reads frontmatter graph and executes ready tests.\n\n## Pass criteria\n\n- Every named test has a concept file with execution metadata and pass/fail criteria.\n\n## Fail criteria\n\n- Missing, duplicate, or metadata-free test concepts.\n')
 print(count)

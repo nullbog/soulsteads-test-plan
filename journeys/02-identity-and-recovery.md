@@ -17,12 +17,23 @@ Users know who they are, which credential they hold, what it can do, how long se
 
 **User job:** Recover from pasting the wrong key/token/password.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Fresh disposable product profile with documented owner or user credential setup and isolated browser. Compare actual published version versus source; different products may require different credential types. Use a test credential under tester ownership.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Submit empty credential.
 2. Submit wrong credential.
 3. Read error and help.
 4. Submit correct credential.
+
+### Negative / recovery cases
+
+- Only exercise the ordinary sign-in form with empty and designated incorrect test input; use the documented correct credential route once. Do not enumerate, guess or repeatedly try credentials. If the product has an explicit lockout or delay, stop and record it rather than circumventing it.
 
 ### Pass criteria
 
@@ -36,6 +47,19 @@ Users know who they are, which credential they hold, what it can do, how long se
 - User cannot tell which key to use.
 - Wrong credential locks account without explanation.
 
+### Blocked criteria
+
+- No test login, exact supported build, documented credential setup or owner consent to establish a disposable account; a legacy key-only build is not a pass for a separate owner-password scenario.
+
+### Evidence
+
+- Blank form, sanitized validation messages, correct credential type/source guidance, visible signed-in role; no raw credential, setup code or URL containing sensitive data.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Sign out and close test profile; remove the disposable account/state only under approved cleanup.
+
 ### Result
 
 - [ ] Pass
@@ -48,6 +72,13 @@ Users know who they are, which credential they hold, what it can do, how long se
 
 **User job:** Know whether reload/restart keeps them signed in.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Disposable supported user account, isolated browser profiles and known harmless protected record. Record session-lifetime contract, actual release/source and whether restart persistence is documented.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Sign in.
@@ -55,6 +86,10 @@ Users know who they are, which credential they hold, what it can do, how long se
 3. Open new tab/deep link.
 4. Restart service.
 5. Sign out and press Back.
+
+### Negative / recovery cases
+
+- Use normal refresh, new tab and navigation controls, then ordinary sign-out; check expected signed-out state through regular app navigation. Restart only the explicitly approved disposable service. If session persistence is not documented, record actual behavior rather than assuming it is a defect.
 
 ### Pass criteria
 
@@ -68,6 +103,19 @@ Users know who they are, which credential they hold, what it can do, how long se
 - Back restores edit access after sign-out.
 - Signed-in role invisible.
 
+### Blocked criteria
+
+- No supported auth UI, no test account, service lifecycle inaccessible, or restart is not approved. Separate session expiry from environment interruption.
+
+### Evidence
+
+- Before/after session status and role, sanitized browser captures across reload/tab/restart/sign-out, protected fixture record identity and whether ordinary navigation remains signed out.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Sign out of all test tabs and restore test service to initial state if changed; remove only approved disposable profile.
+
 ### Result
 
 - [ ] Pass
@@ -80,12 +128,23 @@ Users know who they are, which credential they hold, what it can do, how long se
 
 **User job:** Share visibility without sharing control.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Two ordinary supported roles on an isolated test instance: documented read-only observer/viewer and independently authorized owner, with a benign record. Separate unregistered test user profile if supported.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
-1. Sign in as observer/viewer.
-2. Try create, edit, approve, issue key, change policy.
-3. Sign in as outsider/revoked key.
-4. Open private deep links.
+1. Sign in via ordinary UI as documented observer/viewer in disposable instance; identify role and allowed actions.
+2. Check whether write/approval/key/policy controls are correctly absent or visibly disabled for that role.
+3. Use documented session/offboarding flow for separate fixture identity and observe normal sign-in result; no unauthorized data probing.
+4. Reopen an ordinary authorized fixture link and record role-aware landing and any documented access refusal.
+
+### Negative / recovery cases
+
+- Compare ordinary UI visibility and enabled/disabled controls using supported role sign-in only. Do not probe undocumented endpoints or attempt to evade access restrictions. Use the normal application route to check signed-out/revoked status and stop on a denied action; verify the known harmless record remains unchanged.
 
 ### Pass criteria
 
@@ -96,6 +155,19 @@ Users know who they are, which credential they hold, what it can do, how long se
 
 - Viewer can mutate or approve.
 - Private names/state leak in errors.
+
+### Blocked criteria
+
+- Product lacks the claimed observer or outsider role, fixtures cannot be established, or identity/permission scope is not confirmed; distinguish unsupported role from failed role behavior.
+
+### Evidence
+
+- Role labelled screenshots and normal supported navigation/result, control availability and record unchanged readback; redact account and object labels if private.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Sign out; remove only fixture identities via documented owner-approved lifecycle; leave unrelated permissions untouched.
 
 ### Result
 

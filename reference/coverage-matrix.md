@@ -9,6 +9,8 @@ x-soulsteads-path: "reference/coverage-matrix.md"
 
 # Coverage matrix
 
+For exact per-product first-use requirements, supported surfaces, and observed evidence, see [the product acceptance matrix](../docs/23-product-ui-acceptance-matrix.md).
+
 | Area | Journey | Products |
 |---|---|---|
 | Discovery | 01 | Website |

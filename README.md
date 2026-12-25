@@ -36,6 +36,7 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 21. [Run the entire test plan with Agent Harness](docs/20-run-entire-test-plan-with-harness.md)
 22. [OKF executable test flow](docs/21-okf-executable-test-flow.md)
 23. [Detailed test quality standard](docs/22-detailed-test-quality-standard.md)
+24. [Per-product acceptance matrix and evidence gates](docs/23-product-ui-acceptance-matrix.md)
 
 ## User journeys
 
@@ -97,7 +98,7 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 
 ## Validation
 
-Run `python3 scripts/validate_pass_fail.py` to verify every Markdown file and named test has pass/fail criteria. Run `python3 scripts/validate_okf.py` to verify the OKF bundle root and concept frontmatter.
+Run `python3 scripts/validate_pass_fail.py` to verify every Markdown file and named test has pass/fail criteria. Run `python3 scripts/validate_okf.py` to verify the OKF bundle root and concept frontmatter. Generate concepts with `python3 scripts/generate_okf_tests.py`, then run `python3 scripts/validate_test_graph.py` to check unique test IDs, complete index, source/concept parity for fixture/action/negative/pass/fail/blocked/evidence/cleanup, human gates and acyclic dependencies, and zero shallow sections. These are **plan checks**, not runtime product passes.
 
 ## Pass criteria
 

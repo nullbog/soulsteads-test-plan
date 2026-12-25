@@ -17,6 +17,13 @@ Skillstore submit → reviewer approve → stage → Home import → Harness use
 
 **User job:** Define portable agent identities.
 
+**Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Home release/source and disposable owned root, separate worker/reviewer identities with local Git-tracked benign files; supported runtime fixture.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Create worker Home.
@@ -24,6 +31,10 @@ Skillstore submit → reviewer approve → stage → Home import → Harness use
 3. Try unsafe ancestor directory.
 4. Verify both Homes.
 5. Dry-run launch.
+
+### Negative / recovery cases
+
+- Choose ordinary invalid/disallowed fixture path through documented validation, check explanation and correct owned path; dry-run only does not prove activation.
 
 ### Pass criteria
 
@@ -35,6 +46,19 @@ Skillstore submit → reviewer approve → stage → Home import → Harness use
 
 - Passed status with activation_ready false and no explanation.
 - Dry-run hides whether runtime installed/authenticated.
+
+### Blocked criteria
+
+- Compatible Home build, supported local Git/runtime or private root prerequisite not available; dry-run clearly separated from real launch.
+
+### Evidence
+
+- Exact build, paths and role names redacted as needed, created file digests, verified status and safe invalid-path feedback, actual dry-run/launch result if authorized.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Remove only disposable Homes after retaining file manifests and status; no production profile mutation.
 
 ### Result
 
@@ -48,6 +72,13 @@ Skillstore submit → reviewer approve → stage → Home import → Harness use
 
 **User job:** Share release-checklist skill with team.
 
+**Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual stable Skillstore and optional separate Rust preview, disposable registry, worker/reviewer identity, harmless synthetic release-checklist package with version/digest.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Initialize empty Skillstore.
@@ -55,6 +86,10 @@ Skillstore submit → reviewer approve → stage → Home import → Harness use
 3. Submit package missing root SKILL.md.
 4. Submit valid release-checklist 1.0.0.
 5. Sign in as reviewer and find pending item.
+
+### Negative / recovery cases
+
+- Submit ordinary documented malformed package missing required root manifest; check clear field/form guidance and unchanged catalog, correct package and submit once for review.
 
 ### Pass criteria
 
@@ -68,6 +103,19 @@ Skillstore submit → reviewer approve → stage → Home import → Harness use
 - Pending item hidden under confusing Administration/Skill review labels.
 - Confirmation checkbox failure silent.
 
+### Blocked criteria
+
+- Actual registry, supported worker/reviewer role or package version unavailable; native preview parity not inferred from stable.
+
+### Evidence
+
+- Role-labeled catalog/submit/error/pending screens, package name/version/digest and reviewer queue item ID.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Remove only test pending package/registry after preserving review evidence.
+
 ### Result
 
 - [ ] Pass
@@ -80,6 +128,13 @@ Skillstore submit → reviewer approve → stage → Home import → Harness use
 
 **User job:** Adopt reviewed skill safely.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Skillstore registry with harmless pending fixture checklist, independent reviewer, documented Home import and supported local agent/Workboard fixture if available.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Reviewer opens release detail.
@@ -88,6 +143,10 @@ Skillstore submit → reviewer approve → stage → Home import → Harness use
 4. Stage skill outside Home.
 5. Import into worker Home.
 6. Run worker with skill on Workboard issue.
+
+### Negative / recovery cases
+
+- Reject one fixture revision and verify it remains unapproved; approve different exact version with note; use documented supported pin/rollback for harmless second fixture revision, verify original approved digest retained.
 
 ### Pass criteria
 
@@ -100,6 +159,19 @@ Skillstore submit → reviewer approve → stage → Home import → Harness use
 
 - Approve hidden in expandable summary without primary action.
 - Install semantics differ between install/adopt without guidance.
+
+### Blocked criteria
+
+- Independent reviewer, approved package, compatible Home/runtime or Workboard fixture unavailable; package adoption and actual worker use distinct lanes.
+
+### Evidence
+
+- Reviewed skill ID/version/digest/receipt, reviewer note, staged/Home file digest, actual harmless worker task result and rollback outcome where supported.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Remove only disposable Home and test skill/board state after retaining receipts and review evidence.
 
 ### Result
 

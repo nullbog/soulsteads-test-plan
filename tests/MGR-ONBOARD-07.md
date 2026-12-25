@@ -11,7 +11,7 @@ x-soulsteads-order: 107
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["MGR-ONBOARD-06"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,20 +23,49 @@ Depends on: [MGR-ONBOARD-06](MGR-ONBOARD-06.md)
 
 **User job:** Add first team tool from empty state
 
+**Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Just-installed version appropriate signed-in console with only local resource, no remote enrollments.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Sign in fresh
-2. Inspect Overview/Machines/Agents
-3. Follow primary CTA
+1. Open Overview; record visible copy and primary first action before scrolling
+2. Open Machines and Agents; verify local console and no invented profile count
+3. Follow first-team-tool CTA or documented Setup/Software link and identify next fields
+4. Cancel from the setup preview, verify original inventory remains
+5. Use keyboard and compact screen to reach same next action; note if any unsupported UI route requires CLI
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Local/console expected
-- Register Workboard/Software/Add machine prefilled
+- Fresh state explains running Manager vs no enrolled agents
+- Next action names useful first product and supported path
+- Cancel/return and mobile navigation keep correct empty inventory
 
 ### Fail criteria
 
-- Empty inventory/filters only
+- Fresh console looks broken/ready for all apps, hidden or misleading CTA, wrong first profile required
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Empty Overview, Machines, Agents, next action and cancel/return desktop and mobile.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

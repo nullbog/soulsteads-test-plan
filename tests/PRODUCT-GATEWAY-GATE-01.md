@@ -2,16 +2,16 @@
 type: "Soulsteads Test Case"
 title: "PRODUCT-GATEWAY-GATE-01: First scoped key"
 description: "Executable Soulsteads test case PRODUCT-GATEWAY-GATE-01."
-tags: ["soulsteads", "test-case", "gateway", "api"]
+tags: ["soulsteads", "test-case", "gateway", "browser"]
 timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "PRODUCT-GATEWAY-GATE-01"
 x-soulsteads-source: "products/gateway.md"
 x-soulsteads-phase: "gateway"
 x-soulsteads-order: 189
-x-soulsteads-automation-class: "api"
-x-soulsteads-human-gate: false
+x-soulsteads-automation-class: "browser"
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
-x-soulsteads-evidence: ["api-response", "log"]
+x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,12 +23,23 @@ Source: [products/gateway.md](../products/gateway.md)
 
 **User job:** Let worker check external service without provider key.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Dedicated disposable Gateway state and a harmless local stub, no external provider, production data or real credentials; exact build and documented initial enrollment, policy and temporary worker setup. Worker scope intentionally limited to the fixture. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Start Gateway with missing bootstrap key.
 2. Create bootstrap key and owner account.
 3. Inspect policy dashboard.
 4. Issue worker key for automatic and approval routes.
+
+### Negative / recovery cases
+
+- The setup-negative lane is a fresh temporary install with missing required bootstrap/enrollment prerequisite; read its normal diagnostic, then use the documented owner setup. Do not create or advertise a broader scope in order to get the local fixture to work.
 
 ### Pass criteria
 
@@ -40,6 +51,19 @@ Source: [products/gateway.md](../products/gateway.md)
 
 - Bare OS error.
 - Default workload hides approval assignment without cue.
+
+### Blocked criteria
+
+- No supported isolated Gateway runtime, local stub, documented enrollment path, verified role scope or explicit approval for temporary credential issuance; unsupported package behavior recorded separately.
+
+### Evidence
+
+- Blank auth/setup UI, sanitized setup diagnostic, visible policy/workload coverage, one-time/masked credential labels and revoke/lifetime guidance; no actual credential values.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Revoke only the test key with explicit owner consent and stop the dedicated local instance; retain sanitized receipts.
 
 ### Result
 

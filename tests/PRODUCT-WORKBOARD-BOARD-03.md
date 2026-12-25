@@ -2,16 +2,16 @@
 type: "Soulsteads Test Case"
 title: "PRODUCT-WORKBOARD-BOARD-03: Claim, work, evidence, review, Done"
 description: "Executable Soulsteads test case PRODUCT-WORKBOARD-BOARD-03."
-tags: ["soulsteads", "test-case", "workboard", "api"]
+tags: ["soulsteads", "test-case", "workboard", "browser"]
 timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "PRODUCT-WORKBOARD-BOARD-03"
 x-soulsteads-source: "products/workboard.md"
 x-soulsteads-phase: "workboard"
 x-soulsteads-order: 212
-x-soulsteads-automation-class: "api"
+x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["PRODUCT-WORKBOARD-BOARD-02"]
-x-soulsteads-evidence: ["api-response", "log"]
+x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -25,6 +25,13 @@ Depends on: [PRODUCT-WORKBOARD-BOARD-02](PRODUCT-WORKBOARD-BOARD-02.md)
 
 **User job:** Complete shared job with independent review.
 
+**Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual isolated Workboard board and supported distinct worker/reviewer roles, issue with test acceptance criteria “report has three rows”; harmless report versions and known digests. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Owner moves issue to Ready.
@@ -35,6 +42,10 @@ Depends on: [PRODUCT-WORKBOARD-BOARD-02](PRODUCT-WORKBOARD-BOARD-02.md)
 6. Worker resubmits.
 7. Reviewer approves.
 8. Mark Done.
+
+### Negative / recovery cases
+
+- Reviewer requests specific correction; worker resubmits corrected artifact with original issue ID. Verify previous evidence persists and no duplicate issue or misleading Done state before actual review.
 
 ### Pass criteria
 
@@ -50,6 +61,19 @@ Depends on: [PRODUCT-WORKBOARD-BOARD-02](PRODUCT-WORKBOARD-BOARD-02.md)
 - Approved issue still looks unfinished.
 - Mark done remains after Done.
 - Metrics count in-review/no-lease as agents at work.
+
+### Blocked criteria
+
+- Separate reviewer/worker identity, actual board, documented claim/review transition or evidence fixture unavailable; unsupported state explicit.
+
+### Evidence
+
+- Role-labeled screenshots at each transition, claim/lease where supported, exact issue and evidence digests, reviewer feedback and final state.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Archive only fixture issue after evidence; retain artifacts and review history until review complete.
 
 ### Result
 

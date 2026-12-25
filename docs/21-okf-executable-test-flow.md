@@ -41,6 +41,8 @@ x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 ```
 
+Before dispatch, run `python3 scripts/generate_okf_tests.py` and `python3 scripts/validate_test_graph.py`. The generated manifest includes explicit preconditions, recovery cases, pass/fail/blocked criteria, evidence, cleanup and dependencies. The graph validator checks that each source case and standalone concept agree. A human gate must remain visible even if a case has a browser/CLI automation class. A passed graph audit is not an executed product test.
+
 ## Flow
 
 1. Harness coordinator loads OKF bundle and validates frontmatter/pass-fail.

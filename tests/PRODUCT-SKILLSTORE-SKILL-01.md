@@ -2,16 +2,16 @@
 type: "Soulsteads Test Case"
 title: "PRODUCT-SKILLSTORE-SKILL-01: Submit reviewed skill"
 description: "Executable Soulsteads test case PRODUCT-SKILLSTORE-SKILL-01."
-tags: ["soulsteads", "test-case", "skillstore", "api"]
+tags: ["soulsteads", "test-case", "skillstore", "browser"]
 timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "PRODUCT-SKILLSTORE-SKILL-01"
 x-soulsteads-source: "products/skillstore.md"
 x-soulsteads-phase: "skillstore"
 x-soulsteads-order: 205
-x-soulsteads-automation-class: "api"
+x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []
-x-soulsteads-evidence: ["api-response", "log"]
+x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,6 +23,13 @@ Source: [products/skillstore.md](../products/skillstore.md)
 
 **User job:** Share release-checklist skill with team.
 
+**Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual stable Skillstore and optional separate Rust preview, disposable registry, worker/reviewer identity, harmless synthetic release-checklist package with version/digest. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Initialize empty Skillstore.
@@ -30,6 +37,10 @@ Source: [products/skillstore.md](../products/skillstore.md)
 3. Submit package missing root SKILL.md.
 4. Submit valid release-checklist 1.0.0.
 5. Sign in as reviewer and find pending item.
+
+### Negative / recovery cases
+
+- Submit ordinary documented malformed package missing required root manifest; check clear field/form guidance and unchanged catalog, correct package and submit once for review.
 
 ### Pass criteria
 
@@ -42,6 +53,19 @@ Source: [products/skillstore.md](../products/skillstore.md)
 - Empty catalog has no submit-review-install path.
 - Pending item hidden under confusing Administration/Skill review labels.
 - Confirmation checkbox failure silent.
+
+### Blocked criteria
+
+- Actual registry, supported worker/reviewer role or package version unavailable; native preview parity not inferred from stable.
+
+### Evidence
+
+- Role-labeled catalog/submit/error/pending screens, package name/version/digest and reviewer queue item ID.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Remove only test pending package/registry after preserving review evidence.
 
 ### Result
 

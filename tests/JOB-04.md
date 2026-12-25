@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/12-desired-team-jobs.md"
 x-soulsteads-phase: "12-desired-team-jobs"
 x-soulsteads-order: 56
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-03"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,6 +23,13 @@ Depends on: [JOB-03](JOB-03.md)
 
 **User job:** Prepare release with checklist, workflow, approvals, blockers.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Dedicated private Forge database, reviewed checklist, Workboard release-preparation issue and local Gateway mock-read fixture for a harmless sample product; operator identity and expected go/no-go criteria agreed before run. No tag, upload or release.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Create release issue/board.
@@ -31,6 +38,10 @@ Depends on: [JOB-03](JOB-03.md)
 4. Approve sensitive Gateway checks.
 5. Record go/no-go decision.
 
+### Negative / recovery cases
+
+- Produce a known missing artifact fixture and one declined synthetic pending check; record that readiness remains incomplete with blocker visible. Restore artifact, rerun documented checks, record decision separately from original failure.
+
 ### Pass criteria
 
 - Checklist, run, blockers, approvals, decision agree across products.
@@ -38,6 +49,19 @@ Depends on: [JOB-03](JOB-03.md)
 ### Fail criteria
 
 - Team manually reconciles Forge/Workboard/Gateway state.
+
+### Blocked criteria
+
+- Block missing database, runtime, approval interface, verified reviewed skill, or supported Workboard/Forge link; do not equate simulated decision with native release readiness.
+
+### Evidence
+
+- Builds, checklist version, issue/run IDs, mock request decision/receipt, missing/returned artifact digest, actual local result and explicit go/no-go rationale.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Stop schedule and mock fixture services, retain issue/report and remove test database only after evidence capture.
 
 ### Result
 

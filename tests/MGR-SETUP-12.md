@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/22-manager-guided-setup.md"
 x-soulsteads-phase: "manager"
 x-soulsteads-order: 124
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["MGR-SETUP-11"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,12 +23,23 @@ Depends on: [MGR-SETUP-11](MGR-SETUP-11.md)
 
 **User job:** Maintain suite safely
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Exact supported Manager build, selected disposable local enrolled product with known role/config and harmless recipe, verified original artifact and separate backup. Preserve distinction between Manager install receipt and real app readiness.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Backup
 2. Upgrade one product
 3. Verify recipe
 4. Rollback/remove preserving state
+
+### Negative / recovery cases
+
+- Preview existing installation and documented maintenance/rollback implications, then operate only on intended fixture after explicit consent. If Manager does not support maintenance for a particular product/build, record truthful limitation and documented owner steps instead of assuming authority. Compare record/credentials and actual recipe after restore.
 
 ### Pass criteria
 
@@ -38,6 +49,19 @@ Depends on: [MGR-SETUP-11](MGR-SETUP-11.md)
 ### Fail criteria
 
 - Data/key loss risk
+
+### Blocked criteria
+
+- No supported Manager maintenance route, exact installed binary/receipt unknown, unavailable candidate, no verified backup or consent, or compatible runtime cannot start.
+
+### Evidence
+
+- Manager preview, original/new/restored digest and binary path, backup receipt, actual native app recipe and state readback, sanitized audit entries.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Return fixture to agreed version/state via supported route; keep backup; remove only explicitly authorized disposable installation; no real keys or services modified.
 
 ### Result
 

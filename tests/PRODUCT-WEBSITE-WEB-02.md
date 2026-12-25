@@ -2,16 +2,16 @@
 type: "Soulsteads Test Case"
 title: "PRODUCT-WEBSITE-WEB-02: Choose by task"
 description: "Executable Soulsteads test case PRODUCT-WEBSITE-WEB-02."
-tags: ["soulsteads", "test-case", "discovery", "static"]
+tags: ["soulsteads", "test-case", "discovery", "browser"]
 timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "PRODUCT-WEBSITE-WEB-02"
 x-soulsteads-source: "products/website.md"
 x-soulsteads-phase: "discovery"
 x-soulsteads-order: 208
-x-soulsteads-automation-class: "static"
+x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["PRODUCT-WEBSITE-WEB-01"]
-x-soulsteads-evidence: ["url", "screenshot"]
+x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -25,23 +25,54 @@ Depends on: [PRODUCT-WEBSITE-WEB-01](PRODUCT-WEBSITE-WEB-01.md)
 
 **User job:** Find the right tool for chat, shared work, approvals, skills,
 
+**Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Public website, exact date/revision when available, released READMEs and known build lanes; tasks chat, shared work, approval, skills, scheduling, and fleet. Independently run the named product in its own isolated state using its actual documented entrypoint, not a previous composite journey result.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Use every task filter.
-2. Open each product card.
-3. Compare card claim with README/release/live UI.
+1. Record all visible product cards and unfiltered count
+2. Select every task filter one by one; compare resulting visible products and count to documented roles, then clear filter
+3. Choose appropriate card for each concrete task and follow install or docs link
+4. Compare card claims about editable UI, product type, version and runnable first use against exact released README and actual running released UI if available
+5. Open same product source lane separately and record divergent behavior; never infer release from source
+6. At adoption point locate actual demo/screenshot or documented example and its version/context
+7. Repeat or reopen the named product result independently; compare its own status/fixture IDs with evidence and record any integration not provided by this product.
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Counts change; no no-op filter.
-- Each card names surface, maturity, install path, first result.
-- Workboard is not undersold as read-only if editable.
+- Each filter produces meaningful task-specific results or transparently explains equal results
+- Card gives meaningful audience, first job, platform, maturity and next step
+- Workboard editable behavior and other claims accurately reflect tested build; source-only labeled
+- Independent product-level outcome and evidence recorded under this variant ID.
 
 ### Fail criteria
 
-- Filter counts identical without explanation.
-- Website claims contradict live behavior.
-- Screenshot/demo absent where decision is made.
+- No-op filter/count mismatch or wrong task mapping
+- Broken install link, contradictory release capability or missing decision-point example
+- Composite journey result substituted for this product’s own observed outcome.
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Filter screenshots and counts, product/link matrix, exact released vs source build and actual UI or blocked reason. Record independent product fixture/run ID.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

@@ -11,7 +11,7 @@ x-soulsteads-order: 166
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["OPS-DETAIL-02"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,28 +23,50 @@ Depends on: [OPS-DETAIL-02](OPS-DETAIL-02.md)
 
 **User job:** Debug failures
 
+**Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
 ### Preconditions / fixtures
 
-- Disposable state, recorded builds, worker/reviewer/observer/outsider identities where relevant.
-- Evidence directory and cleanup plan named before execution.
+- Actual installed build with supported local fixtures; one harmless form error, one stopped fixture service and deterministic local backend error.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
 
 ### Steps
 
-1. Trigger UI/API/model/chat failures
-2. Collect logs/metrics/traces
-3. Export support bundle
+1. Record baseline service and visible correlation/object IDs for successful harmless action.
+2. Trigger ordinary fixture form validation and compare message with supported diagnostic details.
+3. Observe stopped fixture service or known model error; capture exact visible failure and expected remediation.
+4. Locate documented logs/diagnostics/metrics/export only where offered and correlate timestamps and object IDs.
+5. Restore fixture, perform harmless retry and create local sanitized support summary with build, expected/actual and recovery result.
 
 ### Negative / recovery cases
 
-- Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Redacted actionable bundle
+- Diagnostics correlate actual UI outcome to exact object and timeframe
+- Failure reasons and remediation distinguish unavailable input/service
+- Support evidence is useful, sanitized and scope/missing capabilities clear
 
 ### Fail criteria
 
-- Secrets in logs
+- Sensitive data visible in shareable diagnostic artifact
+- Generic/no correlation or diagnostics falsely prove a successful recovery
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Sanitized evidence bundle, timestamped UI/error and recovery, supported diagnostic fields and receipt IDs.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

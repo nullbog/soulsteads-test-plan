@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/22-manager-guided-setup.md"
 x-soulsteads-phase: "manager"
 x-soulsteads-order: 116
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["MGR-SETUP-03"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,20 +23,49 @@ Depends on: [MGR-SETUP-03](MGR-SETUP-03.md)
 
 **User job:** Avoid hand-edit TOML/JSON
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Disposable existing machine and component config; use supported job wizard and one benign intentionally invalid input.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Run recipe setup
-2. Preview generated policy/config diff
-3. Apply and validate
+1. Choose supported fixture recipe and record current inventory/policy identity
+2. Inspect generated config preview for exact machine/component IDs, URLs and owner actions; validate before apply
+3. Enter invalid form value, observe actionable validation and no partial durable change
+4. Correct value; review diff and cancel once, confirm original config unchanged
+5. Approve selected fixture-only change, revalidate and inspect actual app/service result separately
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Valid policy
-- Undo/repair path
+- Every generated kind/path/URL accepted by documented schema
+- Preview and apply are scoped; validation before change, cancel no-op
+- Resulting resource exactly matches chosen fixture, process readiness not inferred from policy
 
 ### Fail criteria
 
-- Manual TOML happy path or invalid generation
+- Rejected generated config, undocumented edit, silent apply, wrong target or misleading health
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Preview, validation feedback and diff, canceled/approved receipt, resultant config/resource redacted.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

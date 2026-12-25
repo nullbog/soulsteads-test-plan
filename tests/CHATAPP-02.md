@@ -23,20 +23,49 @@ Depends on: [CHATAPP-01](CHATAPP-01.md)
 
 **User job:** Use agent in team channel
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Separate approved Slack test channel/app and Discord test server/channel with dedicated test identities; exact supported connector setup docs.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Install app/bot
-2. Map channel/thread to project/agent
-3. Mention, approve, deny
+1. Run Slack and Discord as independent lanes; follow public guide to create/select dedicated test integration with explicitly approved permissions
+2. Configure provider fields and allowed channel/thread mapping through documented Workspace UI/CLI; verify visible connection status
+3. From actual client mention/send unique harmless question in allowed channel/thread; compare response target and exactly one reply with workspace record
+4. Start second fixture thread/channel if supported and verify independent history/mapping; test formatting and normal client button/menu behavior
+5. For approved benign fixture decision follow supported approval or denial UI, verify actual record; disconnect/reconnect and repeat ordinary message
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Thread/project boundary clear
-- Approval exact
+- Both official-client lanes independently prove correct channel/thread and response
+- Setup errors/recovery and permissions/mentions clear, no unrelated contacts
+- Approval when supported shows exact local fixture context and receipt; no unsupported button capability claim
 
 ### Fail criteria
 
-- Cross-channel leakage or trigger confusion
+- Wrong thread/project, lost/duplicated reply, unrequested broad permissions, false connected state or simulation called official proof
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Per provider real screenshots and safe correlation IDs, mapping/status, decision and recovery proof.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

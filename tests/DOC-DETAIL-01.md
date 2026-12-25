@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/28-docs-examples-and-support.md"
 x-soulsteads-phase: "28-docs-examples-and-support"
 x-soulsteads-order: 178
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -21,28 +21,50 @@ Source: [journeys/28-docs-examples-and-support.md](../journeys/28-docs-examples-
 
 **User job:** Copy commands that work
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
 ### Preconditions / fixtures
 
-- Disposable state, recorded builds, worker/reviewer/observer/outsider identities where relevant.
-- Evidence directory and cleanup plan named before execution.
+- Exact public README/quickstart and corresponding release artifact or separately labeled source checkout; fresh supported disposable machine for each chosen product.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
 
 ### Steps
 
-1. Run README/quickstart commands clean
-2. Check outputs/links
-3. Compare release/main
+1. Locate canonical install path from README, capture exact URL/document revision and prerequisites, distinguishing CLI/service/source outcome.
+2. Copy documented command verbatim into isolated approved fixture after inspecting source; record actual exit and observable successful receipt/installed artifact.
+3. Complete one real harmless first-use operation with documented next steps and check expected output or UI; do not substitute the demo when normal install claimed.
+4. Follow linked help/troubleshooting for missing prerequisite on separate fixture or documented unsupported lane; record actionable outcome.
+5. Repeat separately for advertised release and source where applicable, compare command behavior and labels, and file precise stale-doc observations.
 
 ### Negative / recovery cases
 
-- Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Examples pass verbatim
+- Exact documented supported command works and verified artifact/first operation match claims.
+- Links and prerequisites are accurate; release/source outcomes clearly labeled.
+- Blocked platform or failed transfer is explicit and not reported successful.
 
 ### Fail criteria
 
-- Stale command/output
+- Command stale, wrong artifact/path or expected output unavailable despite supported fixture.
+- Source-only feature or a binary receipt falsely proves released first-use workflow.
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Document/commit URLs, exact commands, platform, asset digest and receipt, actual first-use output/error and screenshots.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

@@ -2,16 +2,16 @@
 type: "Soulsteads Test Case"
 title: "BOARD-01: Create team workspace"
 description: "Executable Soulsteads test case BOARD-01."
-tags: ["soulsteads", "test-case", "04-shared-team-job", "api"]
+tags: ["soulsteads", "test-case", "04-shared-team-job", "browser"]
 timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "BOARD-01"
 x-soulsteads-source: "journeys/04-shared-team-job.md"
 x-soulsteads-phase: "04-shared-team-job"
 x-soulsteads-order: 16
-x-soulsteads-automation-class: "api"
-x-soulsteads-human-gate: false
+x-soulsteads-automation-class: "browser"
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
-x-soulsteads-evidence: ["api-response", "log"]
+x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -21,6 +21,13 @@ Source: [journeys/04-shared-team-job.md](../journeys/04-shared-team-job.md)
 
 **User job:** Set up shared work.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Fresh actual Workboard isolated board, owner setup mode documented for exact build, TEAM project, Launch sprint and separate fixture worker/reviewer accounts.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Sign in as owner.
@@ -28,6 +35,10 @@ Source: [journeys/04-shared-team-job.md](../journeys/04-shared-team-job.md)
 3. Create Launch sprint.
 4. Register worker/reviewer agents.
 5. Issue separate keys.
+
+### Negative / recovery cases
+
+- Cancel one registration or key issuance preview and confirm no record created; if unsupported UI registration use documented local operator handoff and label it. No owner key reuse.
 
 ### Pass criteria
 
@@ -39,6 +50,19 @@ Source: [journeys/04-shared-team-job.md](../journeys/04-shared-team-job.md)
 
 - Roster visible but registration/key issuance requires CLI discovery.
 - Local-operator mode must be guessed.
+
+### Blocked criteria
+
+- Required actual Workboard service, supported enrollment or isolated actor roles unavailable; note source vs release gaps.
+
+### Evidence
+
+- Blank setup and project/sprint/roster screens, exact IDs, role-labeled redacted credential receipts and next action.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Remove only test board and identities after evidence, or retain fixture for BOARD-03.
 
 ### Result
 

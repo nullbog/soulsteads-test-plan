@@ -2,16 +2,16 @@
 type: "Soulsteads Test Case"
 title: "GATE-03: Deny, expiry, revoke, upstream failure"
 description: "Executable Soulsteads test case GATE-03."
-tags: ["soulsteads", "test-case", "07-sensitive-external-action", "api"]
+tags: ["soulsteads", "test-case", "07-sensitive-external-action", "browser"]
 timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "GATE-03"
 x-soulsteads-source: "journeys/07-sensitive-external-action.md"
 x-soulsteads-phase: "07-sensitive-external-action"
 x-soulsteads-order: 30
-x-soulsteads-automation-class: "api"
-x-soulsteads-human-gate: false
+x-soulsteads-automation-class: "browser"
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["GATE-02"]
-x-soulsteads-evidence: ["api-response", "log"]
+x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,13 +23,24 @@ Depends on: [GATE-02](GATE-02.md)
 
 **User job:** Recover from unsafe or failed operation.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Isolated supported Gateway with a local inert dependency and temporary authorized identity, separate preconfigured fixture cases for ordinary service unavailable and harmless deny/expiry/revocation lifecycle.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
-1. Deny approval.
-2. Let approval expire.
-3. Revoke worker key.
-4. Force DNS/connect/TLS/oversize upstream failure.
-5. Inspect audit/log/UI.
+1. In an isolated synthetic decision fixture deny one harmless request; verify no mock receipt.
+2. Observe expiry on a documented fixture with expiry behavior, no crafted request.
+3. Use documented owner offboarding for the fixture key after explicit approval; verify ordinary status.
+4. Use predesigned harmless local dependency-unavailable acceptance fixtures for each supported failure category; do not probe real destinations.
+5. Inspect actual audit/log/UI, restore fixture and verify an ordinary benign operation.
+
+### Negative / recovery cases
+
+- Use only owner-approved documented UI lifecycle and a predesigned dependency fixture which reports labelled failure; do not generate network attack traffic, probe endpoints, customize denial mechanisms or weaken TLS. Read the observed category and restore only the test dependency via its supported control path; stop on unknown outcome.
 
 ### Pass criteria
 
@@ -41,6 +52,19 @@ Depends on: [GATE-02](GATE-02.md)
 
 - Empty 502 with no category.
 - Audit shows success/policy admit but not failure reason.
+
+### Blocked criteria
+
+- Fixture cannot be isolated, role consent absent, expected category not supported on selected build, or appropriate local mock failure mode does not exist. Do not substitute a live downstream system.
+
+### Evidence
+
+- Sanitized status/category and mock outcome, approval decision and temporary key status labels, timestamps, local restored health. No actual credential or private host information.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Cancel unresolved fixture decisions and revoke temporary fixture credential after explicit approval; restore/stop the dedicated test instance.
 
 ### Result
 

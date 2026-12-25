@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/17-install-and-onboarding.md"
 x-soulsteads-phase: "17-install-and-onboarding"
 x-soulsteads-order: 84
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["ONBOARD-01"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,18 +23,49 @@ Depends on: [ONBOARD-01](ONBOARD-01.md)
 
 **User job:** Avoid late exclusion
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Actual public install docs and clean supported/unsupported test environments by advertised platform; record exact build and dependencies.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Check Linux/macOS/Windows/ARM/glibc/systemd/Postgres/Podman/model needs
-2. Start install
+1. List each product advertised OS/architecture and prerequisite before executing commands
+2. Map chosen host to compatible glibc/user session/engine/database/model requirements; note source vs binary
+3. Follow eligible product preflight and observe accepted or rejected reason
+4. Use isolated unsupported fixture or documentation review if no host exists; confirm no install attempt counted as success
+5. On corrected supported fixture verify actual receipt and user first-operation prerequisite
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Limits/prereqs shown before command
+- Platform/dependency constraints up front and precise
+- Unsupported route refuses or clearly labels limitation without mutation
+- Supported route reaches actual next step; missing host blocked per platform
 
 ### Fail criteria
 
-- Failure discovered mid-install
+- Prerequisite buried or only discovered after partial install, unsupported environment falsely pass
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Per-product platform matrix, exact docs/release, preflight/receipt/error and support gaps.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

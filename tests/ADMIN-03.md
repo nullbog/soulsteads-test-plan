@@ -11,7 +11,7 @@ x-soulsteads-order: 81
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["ADMIN-02"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,12 +23,23 @@ Depends on: [ADMIN-02](ADMIN-02.md)
 
 **User job:** Upgrade without breaking jobs
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Disposable previous-release environment with known harmless persisted records, exact old/new artifact identity, documented version transition, separate verified backup and clear owner approval for upgrade and rollback.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Record versions
 2. Upgrade one product
 3. Rerun JOB smoke
 4. Rollback
+
+### Negative / recovery cases
+
+- Keep original backup and unaffected baseline control. If installer refuses incompatible upgrade/downgrade or configuration is unsupported, stop, retain state and follow documented restore only; do not overwrite state or force migration. Rerun same harmless job with matching acceptance record.
 
 ### Pass criteria
 
@@ -37,6 +48,19 @@ Depends on: [ADMIN-02](ADMIN-02.md)
 ### Fail criteria
 
 - Docs/release/main mismatch breaks journey
+
+### Blocked criteria
+
+- No compatible released/source pair, no supported migration or safe isolated rollback environment, backup not verified, or owner has not approved the change.
+
+### Evidence
+
+- Old/new/restored binary and commit/hash where available, version/compatibility matrix, backup receipt, smoke job IDs and actual record readback.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Preserve verified backup and original control; stop test service and remove only explicitly approved disposable copy.
 
 ### Result
 

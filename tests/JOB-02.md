@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/12-desired-team-jobs.md"
 x-soulsteads-phase: "12-desired-team-jobs"
 x-soulsteads-order: 54
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-01"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,20 +23,51 @@ Depends on: [JOB-01](JOB-01.md)
 
 **User job:** Coordinate humans/agents on shared work.
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Actual Workboard disposable team project, owner, worker, independent reviewer, benign local checklist file; supported identities and integration only.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Create project/sprint.
-2. Register worker/reviewer and issue keys.
-3. Create issue with criteria; claim, submit evidence, review, Done.
+1. Create project/sprint via supported UI, record independent user/agent roles and documented enrollment/keys without exposing secrets
+2. Create issue with concrete acceptance criteria/assignee and verify actual board entry
+3. Worker opens assigned issue, claims/starts supported task and produces harmless local report; record lease/next actor where supported
+4. Submit evidence with exact report digest and reviewer requests correction or approves as supported
+5. Reviewer independently checks criteria and evidence; owner completes Done if distinct from approval
+6. Reload all supported role views and verify item history, status, evidence and next actor; acknowledge manual integrations
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Owner/worker/reviewer/next actor/lease/evidence/metrics clear.
-- Registration/key issuance is guided.
+- Registration/roles and next actor discoverable via supported UI or clear documented handoff
+- Worker, independent review and actual accepted evidence identify same issue
+- Approval vs Done/lease/metrics truthful and durable
 
 ### Fail criteria
 
-- CLI/local-operator discovery required; approved work looks unfinished.
+- Unclear role key/or undocumented operator step, approved item looks unfinished without reason
+- Unreviewed marked Done, lost evidence, wrong worker or reviewer identity
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Project/sprint/issue IDs, role-labeled screenshots, claim/evidence/report digest and independent review.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

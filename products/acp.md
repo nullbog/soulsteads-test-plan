@@ -19,12 +19,23 @@ Protocol/client building block for agent hosts.
 
 **User job:** Developer connects editor/app to Harness.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual documented ACP client and compatible Harness or other supported ACP peer in a disposable granted project; exact versions/commit, harmless fixture README, local test profile with no production credentials. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
-1. Run probe outside granted workspace.
-2. Run probe inside workspace.
-3. Ask question.
-4. Deny permission; cancel a turn; try wrong executable.
+1. Open actual CLI/library fixture with defined disposable workspace and inspect supported grants/capabilities.
+2. Use documented normal local test inside the workspace, read the benign fixture response.
+3. Ask a harmless bounded question and observe one actual session response and tool receipt where supported.
+4. Use ordinary supported permission dialog/deny and cancel paths; record that no fixture effect occurs. Inspect built-in invalid configuration fixture if available rather than attempting outside-workspace access.
+
+### Negative / recovery cases
+
+- Use harmless project directories and documented permission UI only. Confirm ordinary approval denial/cancellation and incorrect configuration produce explicit guidance, no effect, and allow normal reconfiguration/retry.
 
 ### Pass criteria
 
@@ -36,6 +47,19 @@ Protocol/client building block for agent hosts.
 
 - Error requires source-code knowledge.
 - Env/secrets inherited unexpectedly.
+
+### Blocked criteria
+
+- Compatible documented ACP executable or local model/fixture unavailable; optional real editor integration not present. Record each unsupported lane.
+
+### Evidence
+
+- Client/peer versions, granted workspace identity, redacted permission/turn status and observed inside-workspace harmless result, documented configuration error and recovery.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Close test client/peer and remove only disposable project/profile after preserving evidence.
 
 ### Result
 

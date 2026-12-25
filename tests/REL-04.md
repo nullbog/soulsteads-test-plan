@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/14-reliability-and-recovery.md"
 x-soulsteads-phase: "14-reliability-and-recovery"
 x-soulsteads-order: 75
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["REL-03"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,18 +23,50 @@ Depends on: [REL-03](REL-03.md)
 
 **User job:** Avoid duplicate jobs/actions
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Isolated supported Forge, Workboard and optional local-only Gateway benign fixture; ordinary documented duplicate/retry behavior and uniquely designated fixture operation, no outside effects.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Send duplicate Forge/Gateway/Workboard triggers
-2. Inspect runs/issues/receipts
+1. Record available documented retry/idempotency behavior and create one harmless fixture request.
+2. Complete normal supported action and capture operation receipt and number of resulting records.
+3. Use the ordinary documented retry or repeated submission path for the same test operation; record visible status.
+4. Refresh owning product and compare resulting issue/run/decision records against the original receipt and expected documented behavior.
+5. If product allows distinct repeat action, run separately labelled benign control to distinguish intended repeat from duplicate.
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Duplicate detected or safely idempotent
+- Same-operation retry is clearly reported or has documented safe result
+- Visible records and receipts agree with actual benign fixture outcome
+- Distinct intended repetition not confused with accidental duplicate
 
 ### Fail criteria
 
-- Duplicate external action
+- Silent unintended duplicate record/effect
+- Product indicates suppressed/completed retry without corresponding truthful state
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Original and retry receipt IDs, resulting count, timestamped UI status and separately labelled repeat control.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

@@ -14,6 +14,7 @@ license: "Apache-2.0"
 - [Run with Harness](docs/20-run-entire-test-plan-with-harness.md)
 - [Test index](reference/test-index.md)
 - [UI-first acceptance](journeys/29-ui-first-acceptance.md)
+- [Per-product acceptance matrix](docs/23-product-ui-acceptance-matrix.md)
 
 ## Pass criteria
 

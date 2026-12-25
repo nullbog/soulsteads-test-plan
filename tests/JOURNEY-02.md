@@ -11,7 +11,7 @@ x-soulsteads-order: 39
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["JOURNEY-01"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,6 +23,13 @@ Depends on: [JOURNEY-01](JOURNEY-01.md)
 
 **User job:** Use a reviewed skill in real team work.
 
+**Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual local Skillstore, disposable Home and Workboard fixture with separate author/worker/reviewer, benign checklist skill versions with recorded digests and deterministic local runtime.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Submit/approve skill.
@@ -31,6 +38,10 @@ Depends on: [JOURNEY-01](JOURNEY-01.md)
 4. Evidence cites skill version/digest.
 5. Reviewer verifies provenance and approves.
 
+### Negative / recovery cases
+
+- Submit a second fixture version with one missing required field and observe ordinary validation; retain approved version for successful task, reconcile evidence version/digest against reviewer’s view. If rollback supported, verify previous version separately.
+
 ### Pass criteria
 
 - Skill version/reviewer/digest visible in evidence chain.
@@ -38,6 +49,19 @@ Depends on: [JOURNEY-01](JOURNEY-01.md)
 ### Fail criteria
 
 - Skill affects work with no provenance or rollback.
+
+### Blocked criteria
+
+- Block missing supported skill review/install flow, actual workboard/run or independent reviewer. No provenance claim from manifest alone.
+
+### Evidence
+
+- Skill version/digest and reviewer receipt, exact Home file/version readback, issue and execution IDs, produced artifact and independent review evidence.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Remove fixture Home/skill/issue after recording evidence; stop local runtime.
 
 ### Result
 

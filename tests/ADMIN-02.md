@@ -11,7 +11,7 @@ x-soulsteads-order: 80
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["ADMIN-01"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,20 +23,51 @@ Depends on: [ADMIN-01](ADMIN-01.md)
 
 **User job:** Restore state after loss
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Disposable previous-release/source fixture with known harmless records, isolated restore directory and test credentials; supported backup and restore guide.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Backup all state
-2. Delete disposable copy
-3. Restore and rerun smoke
+1. Seed one representative issue/run/skill/config record per supported product; record object IDs and expected state.
+2. Take documented backup and inspect success receipt, readable manifest and required components without exposing secret content.
+3. Prepare separate disposable restore instance or state directory, leaving original active data untouched; confirm chosen backup is the expected one.
+4. Restore via documented process and start supported fixture service, satisfying local sign-in requirements as documented.
+5. Compare original and restored record identities, status/history and perform harmless first operation; retain separate original control.
+6. If approved clean up only the dedicated disposable restore instance and verify original fixture remains intact.
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- State/evidence survive
-- Restore receipt clear
+- Backup receipt names scope/version and restore prerequisites
+- Separate restored instance recovers expected records and usable authentication boundary
+- Original unaffected; unsupported data scope explicitly identified
 
 ### Fail criteria
 
-- Silent data loss
+- Backup success assumed without restore or wrong version quietly accepted
+- Missing records, exposed credentials, or original data unexpectedly modified
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Backup manifest/receipt and state IDs, original versus restored readback, actual first operation and cleanup confirmation.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

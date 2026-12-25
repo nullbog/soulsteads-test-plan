@@ -2,16 +2,16 @@
 type: "Soulsteads Test Case"
 title: "SKILL-02: Approve and install into Home"
 description: "Executable Soulsteads test case SKILL-02."
-tags: ["soulsteads", "test-case", "05-reviewed-skill-adoption", "api"]
+tags: ["soulsteads", "test-case", "05-reviewed-skill-adoption", "browser"]
 timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "SKILL-02"
 x-soulsteads-source: "journeys/05-reviewed-skill-adoption.md"
 x-soulsteads-phase: "05-reviewed-skill-adoption"
 x-soulsteads-order: 23
-x-soulsteads-automation-class: "api"
-x-soulsteads-human-gate: false
+x-soulsteads-automation-class: "browser"
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["SKILL-01"]
-x-soulsteads-evidence: ["api-response", "log"]
+x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,6 +23,13 @@ Depends on: [SKILL-01](SKILL-01.md)
 
 **User job:** Adopt reviewed skill safely.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Skillstore registry with harmless pending fixture checklist, independent reviewer, documented Home import and supported local agent/Workboard fixture if available.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Reviewer opens release detail.
@@ -31,6 +38,10 @@ Depends on: [SKILL-01](SKILL-01.md)
 4. Stage skill outside Home.
 5. Import into worker Home.
 6. Run worker with skill on Workboard issue.
+
+### Negative / recovery cases
+
+- Reject one fixture revision and verify it remains unapproved; approve different exact version with note; use documented supported pin/rollback for harmless second fixture revision, verify original approved digest retained.
 
 ### Pass criteria
 
@@ -43,6 +54,19 @@ Depends on: [SKILL-01](SKILL-01.md)
 
 - Approve hidden in expandable summary without primary action.
 - Install semantics differ between install/adopt without guidance.
+
+### Blocked criteria
+
+- Independent reviewer, approved package, compatible Home/runtime or Workboard fixture unavailable; package adoption and actual worker use distinct lanes.
+
+### Evidence
+
+- Reviewed skill ID/version/digest/receipt, reviewer note, staged/Home file digest, actual harmless worker task result and rollback outcome where supported.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Remove only disposable Home and test skill/board state after retaining receipts and review evidence.
 
 ### Result
 

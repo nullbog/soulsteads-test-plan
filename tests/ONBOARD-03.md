@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/17-install-and-onboarding.md"
 x-soulsteads-phase: "17-install-and-onboarding"
 x-soulsteads-order: 85
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["ONBOARD-02"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,18 +23,49 @@ Depends on: [ONBOARD-02](ONBOARD-02.md)
 
 **User job:** Install without contradictory instructions
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Clean supported user account, published product README and release manifest; no checkout/installed binary.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Follow website/README/release path only
-2. Record commands/time/errors
+1. Start at website/README and locate canonical curl command and explicit outcome
+2. Inspect URL and arguments; approved run in disposable fixture, capture exact receipt and elapsed time
+3. Confirm installed binary/digest and CLI-only/service distinction; empty/failed pipeline is not success
+4. Open actual app or first CLI action using printed instructions; confirm version-specific sign-in
+5. Compare alternate Homebrew/archive route separately; record conflicting links or version pins
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- One path, prebuilt first, checksum/trust clear
+- One obvious public install path, actual digest and outcome match copy
+- No undocumented clone/compile or extra setup for advertised path
+- First operation succeeds or actionable prerequisite is recorded
 
 ### Fail criteria
 
-- Source build default or conflicting commands
+- Conflicting URL/version, stale executable counted success, installer exits silently or user must search source
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Exact commands, paths/digests, receipt and first-use evidence; comparison alternate path.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

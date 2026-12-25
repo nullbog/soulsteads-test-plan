@@ -19,6 +19,13 @@ Reviewed versioned skills, provenance, install receipts.
 
 **User job:** Share release-checklist skill with team.
 
+**Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual stable Skillstore and optional separate Rust preview, disposable registry, worker/reviewer identity, harmless synthetic release-checklist package with version/digest. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Initialize empty Skillstore.
@@ -26,6 +33,10 @@ Reviewed versioned skills, provenance, install receipts.
 3. Submit package missing root SKILL.md.
 4. Submit valid release-checklist 1.0.0.
 5. Sign in as reviewer and find pending item.
+
+### Negative / recovery cases
+
+- Submit ordinary documented malformed package missing required root manifest; check clear field/form guidance and unchanged catalog, correct package and submit once for review.
 
 ### Pass criteria
 
@@ -38,6 +49,19 @@ Reviewed versioned skills, provenance, install receipts.
 - Empty catalog has no submit-review-install path.
 - Pending item hidden under confusing Administration/Skill review labels.
 - Confirmation checkbox failure silent.
+
+### Blocked criteria
+
+- Actual registry, supported worker/reviewer role or package version unavailable; native preview parity not inferred from stable.
+
+### Evidence
+
+- Role-labeled catalog/submit/error/pending screens, package name/version/digest and reviewer queue item ID.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Remove only test pending package/registry after preserving review evidence.
 
 ### Result
 
@@ -53,6 +77,13 @@ Reviewed versioned skills, provenance, install receipts.
 
 **User job:** Adopt reviewed skill safely.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Skillstore registry with harmless pending fixture checklist, independent reviewer, documented Home import and supported local agent/Workboard fixture if available. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Reviewer opens release detail.
@@ -61,6 +92,10 @@ Reviewed versioned skills, provenance, install receipts.
 4. Stage skill outside Home.
 5. Import into worker Home.
 6. Run worker with skill on Workboard issue.
+
+### Negative / recovery cases
+
+- Reject one fixture revision and verify it remains unapproved; approve different exact version with note; use documented supported pin/rollback for harmless second fixture revision, verify original approved digest retained.
 
 ### Pass criteria
 
@@ -73,6 +108,19 @@ Reviewed versioned skills, provenance, install receipts.
 
 - Approve hidden in expandable summary without primary action.
 - Install semantics differ between install/adopt without guidance.
+
+### Blocked criteria
+
+- Independent reviewer, approved package, compatible Home/runtime or Workboard fixture unavailable; package adoption and actual worker use distinct lanes.
+
+### Evidence
+
+- Reviewed skill ID/version/digest/receipt, reviewer note, staged/Home file digest, actual harmless worker task result and rollback outcome where supported.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Remove only disposable Home and test skill/board state after retaining receipts and review evidence.
 
 ### Result
 

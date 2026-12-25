@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/10-recovery-privacy-and-release-truth.md"
 x-soulsteads-phase: "10-recovery-privacy-and-release-truth"
 x-soulsteads-order: 38
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -20,6 +20,13 @@ x-soulsteads-result-schema: "templates/harness-test-task.md"
 Source: [journeys/10-recovery-privacy-and-release-truth.md](../journeys/10-recovery-privacy-and-release-truth.md)
 
 **User job:** Team completes release checklist with agents.
+
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Disposable exact-build Home/Router/Harness/Messaging/Workboard/Manager lanes, local deterministic backend and harmless synthetic release checklist issue, distinct worker/reviewer roles; no publishing.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
 
 ### Steps
 
@@ -32,6 +39,10 @@ Source: [journeys/10-recovery-privacy-and-release-truth.md](../journeys/10-recov
 7. Mark Done.
 8. Manager links to tools/final state.
 
+### Negative / recovery cases
+
+- Have reviewer request a concrete local revision, preserve first submission/evidence and then verify resubmission and approval. Restart relevant fixture service and reopen same issue; record any manual reconciliation as friction or failure against claimed integration.
+
 ### Pass criteria
 
 - One story across products; identity/state/next actor agree.
@@ -41,6 +52,19 @@ Source: [journeys/10-recovery-privacy-and-release-truth.md](../journeys/10-recov
 
 - User must relay context between chat, board, and consoles manually.
 - Final state differs across Workboard, Messaging, Manager.
+
+### Blocked criteria
+
+- Block any missing required runtime/model fixture, role separation, actual team board or native handoff; report each standalone success without claiming complete end-to-end.
+
+### Evidence
+
+- Each product/build, worker/reviewer/issue/session IDs, checklist artifact digest and revision history, final state cross-view, native link and count of manual sign-ins/CLI escapes.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Close fixture issue, stop local services and archive redacted evidence, remove only isolated accounts/data.
 
 ### Result
 

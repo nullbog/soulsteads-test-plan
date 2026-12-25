@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/10-recovery-privacy-and-release-truth.md"
 x-soulsteads-phase: "10-recovery-privacy-and-release-truth"
 x-soulsteads-order: 40
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOURNEY-02"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,22 +23,51 @@ Depends on: [JOURNEY-02](JOURNEY-02.md)
 
 **User job:** Recover when suite pieces break.
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Dedicated isolated full suite fixtures with seeded issue, chat transcript and harmless local run/pending mock decision. All failures scoped to owned disposable services and documented operations.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Stop Workboard, break Manager path, expire Gateway approval,
-   revoke worker key, restart Forge/Router/Messaging.
-2. Reload every UI during work.
-3. Recover each failure.
+1. Record known-good real UI states and IDs, service health versus actual first operation
+2. Stop only disposable Workboard or known fixture service; inspect Manager/native error, stale state and retained last observation. Restore and reopen same issue
+3. Exercise a documented benign invalid Manager resource path and restore prior valid fixture; compare changed finding and real native response
+4. Use ordinary fixture key/approval lifecycle through supported owner UI, observe clear expired/revoked status, follow documented recovery without broadening access
+5. Restart Forge/Router/Messaging test services individually with existing state; reload UI and compare retained records and next action
+6. Retry only safely recoverable fixture operation and count effects/receipts; independently reconcile final job/evidence
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Each UI says what survived, what failed, next recovery step.
-- No silent work loss or duplicate submission.
+- Every failure names affected product/object and recovery, stale vs current clear
+- Existing issue/transcript/run remains or supported retention caveat explicit
+- Recovered actual operation succeeds without duplicate effects or widened authority
 
 ### Fail criteria
 
-- Generic 401/502/invalid policy with no owner/fix.
-- Duplicate evidence/approval/run after retry.
+- Generic error and false green with no next action; missing work silently
+- Duplicate evidence/run/action or recovery requires unauthorized policy/permission change
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Per-failure exact build, before/outage/repair screenshots and same object IDs, scoped receipts and independently observed final result.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

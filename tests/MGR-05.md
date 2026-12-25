@@ -2,16 +2,16 @@
 type: "Soulsteads Test Case"
 title: "MGR-05: Software, MCP, Vault"
 description: "Executable Soulsteads test case MGR-05."
-tags: ["soulsteads", "test-case", "manager", "journey"]
+tags: ["soulsteads", "test-case", "manager", "browser"]
 timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "MGR-05"
 x-soulsteads-source: "journeys/08-operate-the-suite.md"
 x-soulsteads-phase: "manager"
 x-soulsteads-order: 35
-x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-automation-class: "browser"
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["MGR-04"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,12 +23,23 @@ Depends on: [MGR-04](MGR-04.md)
 
 **User job:** Install/check tools and store secrets safely.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Manager with one owned test host, exact source Software or released Setup lane, approved local staged fixture asset/receipt where supported, empty MCP Registry and disposable Vault with dummy credential.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Open Software with one local machine.
 2. Check local installs.
 3. Open MCP Registry empty state.
 4. Create Vault passphrase.
+
+### Negative / recovery cases
+
+- Cancel staged install/credential preview, inspect unchanged state; verify ordinary mismatched passphrase feedback without storing real secret, correct then lock/unlock. Unsupported MCP capability not assumed from observed port.
 
 ### Pass criteria
 
@@ -42,6 +53,19 @@ Depends on: [MGR-04](MGR-04.md)
 - Check buttons disabled with unclear prerequisite.
 - MCP observation implies protocol verification.
 - Vault passphrase typo can lock credentials.
+
+### Blocked criteria
+
+- Supported staged archive/service, local Vault fixture or MCP test server unavailable; no production credentials or claimed released feature based on source.
+
+### Evidence
+
+- Catalog vs actual installed version/path/checksum, MCP observation vs verification, Vault blank/locked/unlocked UI, dummy label only and cancel receipt.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Lock test Vault, remove only dummy entries with fixture owner authorization, stop test services.
 
 ### Result
 

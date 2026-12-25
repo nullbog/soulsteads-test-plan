@@ -2,16 +2,16 @@
 type: "Soulsteads Test Case"
 title: "FEATURE-02: Demo-to-real parity"
 description: "Executable Soulsteads test case FEATURE-02."
-tags: ["soulsteads", "test-case", "20-feature-expectations", "static"]
+tags: ["soulsteads", "test-case", "20-feature-expectations", "journey"]
 timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "FEATURE-02"
 x-soulsteads-source: "journeys/20-feature-expectations.md"
 x-soulsteads-phase: "20-feature-expectations"
 x-soulsteads-order: 99
-x-soulsteads-automation-class: "static"
-x-soulsteads-human-gate: false
+x-soulsteads-automation-class: "journey"
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["FEATURE-01"]
-x-soulsteads-evidence: ["url", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,19 +23,51 @@ Depends on: [FEATURE-01](FEATURE-01.md)
 
 **User job:** Reproduce demo job
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Exact real product demo/video or example, public released installer, fresh disposable supported host and same benign task data; approved local fixture operations only.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Watch demo
-2. Run same job on fresh install
-3. Compare steps/time
+1. Identify shown product/version, job, starting prerequisites and visible final result
+2. Transcribe essential demo steps including any explicit CLI or native app handoff into observation checklist
+3. Start fresh supported release install from documented route and verify asset/actual binary
+4. Reproduce same task with harmless equivalent fixture in actual supported interface; record time, handoffs and failures independently
+5. Compare final actual artifact/state with demo, distinguish source-only demo and unavailable dependencies
+6. Repeat corresponding source lane if explicitly needed, label exact build and report actionable copy/setup discrepancy
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Demo reproducible with labeled setup
+- Demo task reproducible for advertised build with documented prerequisites
+- Manual relay, native sign-in, setup and first-use result measurable and disclosed
+- Actual result/evidence matches demonstrated job or mismatch explicitly filed
 
 ### Fail criteria
 
-- Demo hides manual relay
+- Demo hides manual step or implies feature in wrong version
+- Installer or imported fixture mistaken for actual operation; screenshot-only claim
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Demo URL/time offsets, exact build, timed workflow screenshots and output IDs/digest, manual handoffs.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

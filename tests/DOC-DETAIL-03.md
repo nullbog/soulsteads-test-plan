@@ -11,7 +11,7 @@ x-soulsteads-order: 180
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["DOC-DETAIL-02"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,28 +23,50 @@ Depends on: [DOC-DETAIL-02](DOC-DETAIL-02.md)
 
 **User job:** Get help safely
 
+**Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
 ### Preconditions / fixtures
 
-- Disposable state, recorded builds, worker/reviewer/observer/outsider identities where relevant.
-- Evidence directory and cleanup plan named before execution.
+- Known benign local failure, documented support/diagnostics commands or UI, disposable fake account and fixture correlation ID; local issue-template draft only.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
 
 ### Steps
 
-1. Generate diagnostics
-2. Redact secrets
-3. Attach to issue template
+1. Reproduce ordinary fixture failure and record expected versus observed result and exact build/platform.
+2. Generate diagnostic bundle using documented supported route; inspect included filenames/categories locally.
+3. Review bundle for private material and redact or omit unnecessary fields; ensure fake credential marker is absent before sharing.
+4. Complete local support issue template with minimal permitted diagnostic excerpt, reproduction steps, timestamps and build identifier.
+5. Have independent fixture reviewer confirm evidence explains known cause or narrows next action, and that all attachment references are safe. Do not actually submit externally.
 
 ### Negative / recovery cases
 
-- Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Useful redacted bundle
+- Support packet contains actionable reproduction, version, expected/actual and relevant diagnostics.
+- Sensitive and unrelated content is absent from proposed share; original local raw data remains private.
+- Local draft can be understood by a new reviewer without additional secret-bearing context.
 
 ### Fail criteria
 
-- Secret leak
+- Secret or private project data appears in shareable bundle.
+- Missing build/reproduction/diagnostic correlation leaves support unable to interpret failure.
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Redacted diagnostic manifest, local template draft, fixture error ID and review checklist; no external publication.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

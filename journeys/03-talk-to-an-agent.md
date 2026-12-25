@@ -17,6 +17,13 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 
 **User job:** Talk to the team agent.
 
+**Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Messaging Private Workspace exact published or source/dev build, owner login, capable fixture Harness or supported backend, harmless project README and deterministic reply.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Start Messaging Private Workspace with Harness backend.
@@ -24,6 +31,10 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 3. Send: "Reply briefly and cite README.md if you read it."
 4. Watch progress and completion.
 5. Reload.
+
+### Negative / recovery cases
+
+- Use a documented unavailable fixture backend/model or cancel ordinary new-chat prompt; preserve transcript/selected identity and correct config through supported UI.
 
 ### Pass criteria
 
@@ -37,6 +48,19 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 - Tool activity unavailable without explanation.
 - Reload loses conversation/session unexpectedly.
 
+### Blocked criteria
+
+- Compatible test backend/runtime/model not available; deterministic fixture useful but not proof of live provider.
+
+### Evidence
+
+- Actual blank/composer/progress/reply/reload screens, transcript and backend/session IDs, fixture marker and cleared waiting status.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Sign out or close disposable workspace/backend after saving evidence.
+
 ### Result
 
 - [ ] Pass
@@ -49,12 +73,23 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 
 **User job:** Interrupt or approve agent action safely.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Messaging with bounded long-running local model fixture and supported cancel UI; optional separate benign approval on local mock fixture with explicit owner consent.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Start long turn.
 2. Stop/cancel.
 3. Trigger approval-required action if supported.
 4. Deny once; repeat and approve once.
+
+### Negative / recovery cases
+
+- Cancel one turn and verify partial output labeled stopped and next prompt usable; for supported benign test decision cancel/deny with no effect, approve separate authorized request only, no real external effects.
 
 ### Pass criteria
 
@@ -68,6 +103,19 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 - Approval target ambiguous.
 - User cannot tell whether approvals are disabled or elsewhere.
 
+### Blocked criteria
+
+- Long-turn fixture or supported approval surface unavailable; cancel and approval lanes separate, no assumed attention queue.
+
+### Evidence
+
+- Pre/post stop actual transcript, time/status and next reply; approved/denied mock decision context and local receipt only, no secrets.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Finish/cancel all disposable turns; close mock decision fixture and stop test backend.
+
 ### Result
 
 - [ ] Pass
@@ -80,12 +128,23 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 
 **User job:** Connect Telegram/Slack/Discord/Matrix/Mattermost/WhatsApp/web.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Messaging current build and disposable config, one dedicated approved provider test account only if real connector lane authorized; inspect all advertised connector states including limited ones.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Open Configuration.
 2. Inspect each connector state.
 3. Start setup for one connector.
 4. Change backend/model defaults and save.
+
+### Negative / recovery cases
+
+- Use harmless missing/invalid required field and verify actionable refusal/no false connected status; correct fixture privately, verify actual first local or approved official-client reply after save. Distinguish restart vs live apply.
 
 ### Pass criteria
 
@@ -97,6 +156,19 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 
 - Duplicate Configure/Save labels with no context.
 - Saved backend differs from chat header without explanation.
+
+### Blocked criteria
+
+- Dedicated provider approval/account, supported connector or test backend unavailable; configuration/simulator does not prove official delivery.
+
+### Evidence
+
+- Actual config state/screens with credential fields blank/redacted, chosen backend and save receipt, visible active chat identity and actual official-client round trip if authorized.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Disconnect/remove only test configuration with owner consent; never revoke real credentials.
 
 ### Result
 
@@ -110,6 +182,13 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 
 **User job:** Developer verifies chat provider behavior.
 
+**Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Chat Connector documented local deterministic fixture, exact source/release SDK version and browser, benign synthetic message/file. No official client or provider credentials.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Open fixture.
@@ -118,6 +197,10 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
    Agent RPC error, Agent disconnect.
 4. Attach file within and over limit.
 5. Clear transcript and repeat on mobile.
+
+### Negative / recovery cases
+
+- Exercise documented error/disconnect scenario and safe within-limit/over-limit synthetic attachment, record user-facing result and restore fixture; unsupported commands visibly labeled.
 
 ### Pass criteria
 
@@ -129,6 +212,19 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 
 - Fixture looks like deployable product.
 - Transcript accumulation hides composer/result.
+
+### Blocked criteria
+
+- Fixture runner or local browser unavailable, unsupported scenario on selected build. Actual provider lane cannot pass on fixture proof.
+
+### Evidence
+
+- Scenario-by-scenario actual local transcript/UI capture, attachment sizes and response/status, viewport and error/recovery result.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Clear only local fixture transcript, remove synthetic attachments and close test runner.
 
 ### Result
 
@@ -142,12 +238,23 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 
 **User job:** Developer connects editor/app to Harness.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual documented ACP client and compatible Harness or other supported ACP peer in a disposable granted project; exact versions/commit, harmless fixture README, local test profile with no production credentials.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
-1. Run probe outside granted workspace.
-2. Run probe inside workspace.
-3. Ask question.
-4. Deny permission; cancel a turn; try wrong executable.
+1. Open actual CLI/library fixture with defined disposable workspace and inspect supported grants/capabilities.
+2. Use documented normal local test inside the workspace, read the benign fixture response.
+3. Ask a harmless bounded question and observe one actual session response and tool receipt where supported.
+4. Use ordinary supported permission dialog/deny and cancel paths; record that no fixture effect occurs. Inspect built-in invalid configuration fixture if available rather than attempting outside-workspace access.
+
+### Negative / recovery cases
+
+- Use harmless project directories and documented permission UI only. Confirm ordinary approval denial/cancellation and incorrect configuration produce explicit guidance, no effect, and allow normal reconfiguration/retry.
 
 ### Pass criteria
 
@@ -159,6 +266,19 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 
 - Error requires source-code knowledge.
 - Env/secrets inherited unexpectedly.
+
+### Blocked criteria
+
+- Compatible documented ACP executable or local model/fixture unavailable; optional real editor integration not present. Record each unsupported lane.
+
+### Evidence
+
+- Client/peer versions, granted workspace identity, redacted permission/turn status and observed inside-workspace harmless result, documented configuration error and recovery.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Close test client/peer and remove only disposable project/profile after preserving evidence.
 
 ### Result
 
@@ -172,6 +292,13 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 
 **User job:** Run agent and review what happened.
 
+**Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual published or exact source Harness CLI/TUI, disposable Home/workspace and deterministic loopback model or approved harmless test alias, separate Router fixture if needed.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Configure Harness through Router alias.
@@ -179,6 +306,10 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 3. Open chat; use /help, /status, /session, /skill, /exit.
 4. List sessions and open human summary.
 5. Check goal status for goal and non-goal sessions.
+
+### Negative / recovery cases
+
+- Try documented unavailable fixture alias or invalid config, record plain-language error and session state; correct via supported path and complete harmless prompt, reopen same session.
 
 ### Pass criteria
 
@@ -190,6 +321,19 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 
 - First success is only large JSON.
 - TUI/config entry point undiscoverable.
+
+### Blocked criteria
+
+- Compatible model fixture, Router alias, actual PTY/TUI or session feature unavailable; distinguish supported release and source-only commands.
+
+### Evidence
+
+- Binary/package digest or SHA, actual terminal screenshots, redacted config/capability summary, session/goal IDs and harmless reply/resume state.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Stop local model fixture and remove only test profile/workspace after preserving journals.
 
 ### Result
 
@@ -203,6 +347,13 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 
 **User job:** Route Harness through model alias.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Model Router and compatible Harness at exact builds, two benign local deterministic fixture endpoints or supported configurable capability fixture; no paid provider credentials.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Create text-only alias/route.
@@ -210,6 +361,10 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 3. Run Harness tool-calling request.
 4. Read error/log/dashboard.
 5. Add tools capability and retry.
+
+### Negative / recovery cases
+
+- For ordinary documented capability mismatch verify visible actionable rejection rather than generic provider failure; adjust only approved fixture route/capability, verify actual tool-capable request result.
 
 ### Pass criteria
 
@@ -223,6 +378,19 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 - Dashboard hides alias capabilities.
 - Read-only label contradicts draft/apply behavior.
 
+### Blocked criteria
+
+- No supported local model with required capabilities, exact Router UI or compatible Harness; not claim tools worked from text-only fixture.
+
+### Evidence
+
+- Actual alias/route/status, redacted request/response markers, observed reason and corrected request result, exact fixture model/build.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Restore only disposable alias/routing config and stop local providers.
+
 ### Result
 
 - [ ] Pass
@@ -235,6 +403,13 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 
 **User job:** Operate Router without exposing inference access.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual isolated Router dashboard, version-appropriate owner enrollment, disposable documented dashboard and inference credential fixtures; no production keys.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Enroll first owner.
@@ -242,6 +417,10 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 3. Try inference key in dashboard.
 4. Try dashboard credential for inference.
 5. Reload/sign out/mobile.
+
+### Negative / recovery cases
+
+- Use normal product sign-in and supported inference test operations with mismatched fixture credential types as ordinary role validation; expect explicit refusal without mutation, recover via appropriate documented sign-in.
 
 ### Pass criteria
 
@@ -252,6 +431,19 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 
 - One credential silently works everywhere.
 - Generated key loss has no recovery guidance.
+
+### Blocked criteria
+
+- Owner setup or separate inference fixture unavailable; source-only auth capability separately marked, no unsupported reset claim.
+
+### Evidence
+
+- Blank auth form and redacted wrong-role status, successful authorized dashboard and inference marker separately, logout/mobile observations; no credential values.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Sign out and remove only disposable fixture credentials after review with owner authorization.
 
 ### Result
 

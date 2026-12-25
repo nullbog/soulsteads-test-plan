@@ -23,20 +23,49 @@ Depends on: [CHATAPP-03](CHATAPP-03.md)
 
 **User job:** Decide from chat without losing audit
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Authorized dedicated chat client and actual local Gateway mock fixture, harmless pending decision with exact synthetic destination; no real external action.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Trigger sensitive action
-2. Approve/deny/expire from chat
-3. Inspect Workboard/Gateway evidence
+1. From official client request benign task requiring preapproved synthetic decision in local fixture; capture pending context and object ID
+2. Open prompt/menu or link to native decision view, inspect exact action, fixture destination, expiry and role
+3. Cancel or deny a fixture request, verify no effect and denial visible in chat/native record
+4. For separate fixture request explicitly approve only declared harmless operation, confirm one expected local result and correct chat update
+5. Open durable native audit or Workboard reference by exact ID, compare decision/result; repeat mobile where available
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Exact request/expiry/consequence
-- Audit linked
+- Chat decision references precise benign fixture object/action and current actor
+- Cancel/deny no effect; approved fixture has one observed result
+- Native audit and chat state agree; expired/unsupported chat path explained
 
 ### Fail criteria
 
-- Chat approval vague or unaudited
+- Ambiguous approval or wrong actor, unapproved effect, duplicate operation, lost correlation or secret shown
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Prompt and deny/approved records, fixture local receipt count, native audit ID and actual client capture.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 

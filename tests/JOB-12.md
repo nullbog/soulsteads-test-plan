@@ -9,9 +9,9 @@ x-soulsteads-source: "journeys/12-desired-team-jobs.md"
 x-soulsteads-phase: "12-desired-team-jobs"
 x-soulsteads-order: 64
 x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-11"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,12 +23,23 @@ Depends on: [JOB-11](JOB-11.md)
 
 **User job:** Agent creates report retrievable tomorrow.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual supported Computer workspace with isolated rootless engine and harmless input/report data; record CLI/service builds and real guest viewer availability separately from local file persistence.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Import inputs to Computer workspace.
 2. Agent creates report.
 3. Stop/restart workspace.
 4. Human opens viewer, takes control, hands back, exports artifact.
+
+### Negative / recovery cases
+
+- Stop/restart same disposable workspace and verify report digest. If guest browser cannot launch under supported isolation, mark actual viewer/handoff blocked, retain file persistence evidence, never substitute host browser or weaken sandbox.
 
 ### Pass criteria
 
@@ -37,6 +48,19 @@ Depends on: [JOB-11](JOB-11.md)
 ### Fail criteria
 
 - Report lost with chat/session; control handoff silent.
+
+### Blocked criteria
+
+- Block missing supported engine, writable state or actual guest browser; physical device and private remote access are separate qualification lanes.
+
+### Evidence
+
+- Workspace ID, input/report digests before/after restart, actual viewer session screenshot/control state transitions, exact export receipt, blocked browser reason if applicable.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Explicitly return control, close viewer, stop workspace and remove only fixture state after evidence exported.
 
 ### Result
 

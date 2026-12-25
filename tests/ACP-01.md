@@ -2,16 +2,16 @@
 type: "Soulsteads Test Case"
 title: "ACP-01: ACP workspace boundary"
 description: "Executable Soulsteads test case ACP-01."
-tags: ["soulsteads", "test-case", "03-talk-to-an-agent", "journey"]
+tags: ["soulsteads", "test-case", "03-talk-to-an-agent", "cli"]
 timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "ACP-01"
 x-soulsteads-source: "journeys/03-talk-to-an-agent.md"
 x-soulsteads-phase: "03-talk-to-an-agent"
 x-soulsteads-order: 12
-x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-automation-class: "cli"
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["CHAT-01"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["terminal", "log", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,12 +23,23 @@ Depends on: [CHAT-01](CHAT-01.md)
 
 **User job:** Developer connects editor/app to Harness.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual documented ACP client and compatible Harness or other supported ACP peer in a disposable granted project; exact versions/commit, harmless fixture README, local test profile with no production credentials.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
-1. Run probe outside granted workspace.
-2. Run probe inside workspace.
-3. Ask question.
-4. Deny permission; cancel a turn; try wrong executable.
+1. Open actual CLI/library fixture with defined disposable workspace and inspect supported grants/capabilities.
+2. Use documented normal local test inside the workspace, read the benign fixture response.
+3. Ask a harmless bounded question and observe one actual session response and tool receipt where supported.
+4. Use ordinary supported permission dialog/deny and cancel paths; record that no fixture effect occurs. Inspect built-in invalid configuration fixture if available rather than attempting outside-workspace access.
+
+### Negative / recovery cases
+
+- Use harmless project directories and documented permission UI only. Confirm ordinary approval denial/cancellation and incorrect configuration produce explicit guidance, no effect, and allow normal reconfiguration/retry.
 
 ### Pass criteria
 
@@ -40,6 +51,19 @@ Depends on: [CHAT-01](CHAT-01.md)
 
 - Error requires source-code knowledge.
 - Env/secrets inherited unexpectedly.
+
+### Blocked criteria
+
+- Compatible documented ACP executable or local model/fixture unavailable; optional real editor integration not present. Record each unsupported lane.
+
+### Evidence
+
+- Client/peer versions, granted workspace identity, redacted permission/turn status and observed inside-workspace harmless result, documented configuration error and recovery.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Close test client/peer and remove only disposable project/profile after preserving evidence.
 
 ### Result
 

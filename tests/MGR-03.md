@@ -2,16 +2,16 @@
 type: "Soulsteads Test Case"
 title: "MGR-03: Health truth"
 description: "Executable Soulsteads test case MGR-03."
-tags: ["soulsteads", "test-case", "manager", "journey"]
+tags: ["soulsteads", "test-case", "manager", "browser"]
 timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "MGR-03"
 x-soulsteads-source: "journeys/08-operate-the-suite.md"
 x-soulsteads-phase: "manager"
 x-soulsteads-order: 33
-x-soulsteads-automation-class: "journey"
-x-soulsteads-human-gate: false
+x-soulsteads-automation-class: "browser"
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["MGR-02"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,6 +23,13 @@ Depends on: [MGR-02](MGR-02.md)
 
 **User job:** Know what is reachable, observed, controlled, needs setup.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Manager and owned disposable native fixture services with known registered resource IDs; local profiles and one known unavailable resource; source/release recorded.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Register Workboard, Messaging, Forge, Gateway, Skillstore, Router,
@@ -30,6 +37,10 @@ Depends on: [MGR-02](MGR-02.md)
 2. Stop one service, break one path, misconfigure one app URL.
 3. Compare Overview, Agents, Machines, Services, Applications.
 4. Follow finding fix links.
+
+### Negative / recovery cases
+
+- Stop only approved fixture service or change benign fixture path through documented workflow; verify status difference, restore original state and native first operation.
 
 ### Pass criteria
 
@@ -41,6 +52,19 @@ Depends on: [MGR-02](MGR-02.md)
 
 - Overview Need attention while Applications green with no explanation.
 - Path unavailable with TCP open and no reason/fix.
+
+### Blocked criteria
+
+- Required native test service/host/role unavailable; observe supported lanes only, no real remote operations.
+
+### Evidence
+
+- Known service/resource IDs and actual native state, Overview/Agents/Machines/Services/Applications comparisons before/outage/recovery, timestamps and findings.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Restore fixture configuration/service and remove only disposable enrollments if needed.
 
 ### Result
 

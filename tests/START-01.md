@@ -2,16 +2,16 @@
 type: "Soulsteads Test Case"
 title: "START-01: Canonical install path"
 description: "Executable Soulsteads test case START-01."
-tags: ["soulsteads", "test-case", "onboarding", "static"]
+tags: ["soulsteads", "test-case", "onboarding", "journey"]
 timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "START-01"
 x-soulsteads-source: "journeys/01-discovery-and-first-entry.md"
 x-soulsteads-phase: "onboarding"
 x-soulsteads-order: 4
-x-soulsteads-automation-class: "static"
-x-soulsteads-human-gate: false
+x-soulsteads-automation-class: "journey"
+x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["WEB-03"]
-x-soulsteads-evidence: ["url", "screenshot"]
+x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,12 +23,23 @@ Depends on: [WEB-03](WEB-03.md)
 
 **User job:** Install one wedge without choosing between contradictory commands.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Fresh supported disposable ordinary-user host, exact public website/README revision and published release manifest, no existing executable/state; approved canonical curl path and documented platform requirements.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Follow website quickstart only.
 2. Record prerequisites discovered late.
 3. Start product as ordinary user.
 4. Open UI and reach first artifact.
+
+### Negative / recovery cases
+
+- Check a documented unsupported-prerequisite lane separately without committing changes; missing or incomplete transfer is not success without visible receipt and installed artifact. Restore prerequisite only within isolated host, rerun approved canonical path and verify actual artifact/first operation.
 
 ### Pass criteria
 
@@ -41,6 +52,19 @@ Depends on: [WEB-03](WEB-03.md)
 - README/website/release commands disagree.
 - Source build required despite prebuilt binary.
 - Root/systemd/PostgreSQL/Podman requirement discovered only by failure.
+
+### Blocked criteria
+
+- Block missing test host/architecture, approved install, network or required backend/engine; unsupported platform remains explicitly identified and not reported as a failed supported install.
+
+### Evidence
+
+- Exact quickstart URL/command, OS/arch/version, release/asset digest, sanitized installer receipt, app or CLI first-use artifact, elapsed time and prerequisite discovery.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Stop/uninstall fixture only via documented supported route, preserve actual evidence; do not change real host services.
 
 ### Result
 

@@ -17,12 +17,23 @@ Manager registration, health truth, native app handoff, Software/MCP/Vault.
 
 **User job:** Add first team tool.
 
+**Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Manager fresh disposable state and supported local install, only local console enrolled; distinguish published v0.2.0 Access key vs newer source enrollment.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Start Manager with only itself registered.
 2. Sign in with wrong/correct key.
 3. Read Overview.
 4. Click Register Workboard.
+
+### Negative / recovery cases
+
+- Use documented wrong disposable credential, verify useful help and no state disclosure; correct sign-in; cancel Workboard preview and confirm no inventory change.
 
 ### Pass criteria
 
@@ -36,6 +47,19 @@ Manager registration, health truth, native app handoff, Software/MCP/Vault.
 - Empty inventory/filters only.
 - Setup defaults east/atlas/generic policy in configured suite.
 
+### Blocked criteria
+
+- Actual running service, documented owner proof or supported Setup UI unavailable; released vs source gap recorded.
+
+### Evidence
+
+- Exact asset digest/source SHA, blank form and error/redacted sign-in, first run Overview/Machines and first-action preview/cancel.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Sign out and stop only disposable Manager after evidence; no real account changes.
+
 ### Result
 
 - [ ] Pass
@@ -48,21 +72,51 @@ Manager registration, health truth, native app handoff, Software/MCP/Vault.
 
 **User job:** Register components without hand-editing invalid TOML.
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Actual Manager source/release (distinguish legacy Setup vs newer Software), owned disposable local host, component kind test matrix, no real service mutation.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. For every Setup component kind, generate instructions.
-2. Run check-policy on generated resource.
-3. Test app URL with and without trailing slash.
+1. Open Setup and enumerate each offered component kind; capture supported choices and exact version
+2. Choose fixture machine and each kind in turn; inspect required fields, generated preview and expected operator handoff
+3. Run documented check-policy on generated fixture resource; record exact validation outcome and resource identity
+4. Repeat supported app URL inputs with/without trailing slash; observe correct normalized target or useful field-specific error
+5. Cancel invalid or unwanted preview and confirm existing inventory unchanged
+6. For one approved valid fixture preview apply through documented workflow, reload resource and independently verify actual native service rather than merely valid config
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Every offered kind generates valid policy or is not offered.
-- Loopback URL normalized or error explains exact format.
+- Every offered kind produces accepted policy or explicit unsupported explanation
+- URL handling and validation identify exact resource/field; no hidden config guessing
+- Preview, cancel and resulting approved resource have consistent identity; readiness separate
 
 ### Fail criteria
 
-- ACP/Computer/Chat Connector/Skillstore Rust generate rejected policy.
-- Generic invalid node policy with no resource/field.
+- ACP/Computer/Chat Connector/Skillstore Rust or other offered kind generates rejected config
+- Generic invalid policy, incorrect target or mutation on cancel
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Per-kind matrix, redacted preview/check-policy outputs, URL test results, before/after approved fixture resource.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 
@@ -76,6 +130,13 @@ Manager registration, health truth, native app handoff, Software/MCP/Vault.
 
 **User job:** Know what is reachable, observed, controlled, needs setup.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Manager and owned disposable native fixture services with known registered resource IDs; local profiles and one known unavailable resource; source/release recorded.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Register Workboard, Messaging, Forge, Gateway, Skillstore, Router,
@@ -83,6 +144,10 @@ Manager registration, health truth, native app handoff, Software/MCP/Vault.
 2. Stop one service, break one path, misconfigure one app URL.
 3. Compare Overview, Agents, Machines, Services, Applications.
 4. Follow finding fix links.
+
+### Negative / recovery cases
+
+- Stop only approved fixture service or change benign fixture path through documented workflow; verify status difference, restore original state and native first operation.
 
 ### Pass criteria
 
@@ -94,6 +159,19 @@ Manager registration, health truth, native app handoff, Software/MCP/Vault.
 
 - Overview Need attention while Applications green with no explanation.
 - Path unavailable with TCP open and no reason/fix.
+
+### Blocked criteria
+
+- Required native test service/host/role unavailable; observe supported lanes only, no real remote operations.
+
+### Evidence
+
+- Known service/resource IDs and actual native state, Overview/Agents/Machines/Services/Applications comparisons before/outage/recovery, timestamps and findings.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Restore fixture configuration/service and remove only disposable enrollments if needed.
 
 ### Result
 
@@ -107,21 +185,51 @@ Manager registration, health truth, native app handoff, Software/MCP/Vault.
 
 **User job:** Open team tools from Manager.
 
+**Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Local and authorized optional remote test Manager, real supported native apps registered with known host/product URLs and disposable independent accounts.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Open Workboard, Messaging, Forge, Gateway, Skillstore, Router.
-2. Record sign-in, identity, project context.
-3. Return to Manager.
+1. In Manager Applications inspect Workboard, Messaging, Forge, Gateway, Skillstore and Router entries where actual fixture services are ready; record exact registered identity
+2. Select each entry and inspect expected target, host, scope and sign-in requirement before opening
+3. Follow launch link, verify actual native app origin and role/project/object where applicable; complete only documented native login or supported explicit app binding
+4. Refresh and sign out of native app; reopen through Manager and compare native versus Manager session state
+5. On approved remote device repeat launch using documented private route; confirm it reaches server rather than client-local localhost
+6. Stop one test native service, observe accurate status, restore and return to Manager without losing inventory
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Link target correct; sign-in expectation stated before click.
-- Identity/project context preserved where integration exists.
+- Correct native app and origin; separate sign-in and documented integrations clear
+- Role/project context preserved only where designed; no assumed universal SSO
+- Unavailable app and remote target behavior reflect real native state; recovery returns same resource
 
 ### Fail criteria
 
-- Click starts second sign-in with no hint.
-- App link opens wrong resource/origin.
+- Wrong app/host or client-local localhost link; hidden secondary sign-in
+- False healthy status or unexpected credential reuse
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Registered app/target matrix, actual native identity and sign-in/out screenshots, remote lane and outage/recovery.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 
@@ -135,12 +243,23 @@ Manager registration, health truth, native app handoff, Software/MCP/Vault.
 
 **User job:** Install/check tools and store secrets safely.
 
+**Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+### Preconditions / fixtures
+
+- Actual Manager with one owned test host, exact source Software or released Setup lane, approved local staged fixture asset/receipt where supported, empty MCP Registry and disposable Vault with dummy credential.
+- Record exact release digest/source SHA, product/role, platform/viewport and fixture identity before the run.
+
 ### Steps
 
 1. Open Software with one local machine.
 2. Check local installs.
 3. Open MCP Registry empty state.
 4. Create Vault passphrase.
+
+### Negative / recovery cases
+
+- Cancel staged install/credential preview, inspect unchanged state; verify ordinary mismatched passphrase feedback without storing real secret, correct then lock/unlock. Unsupported MCP capability not assumed from observed port.
 
 ### Pass criteria
 
@@ -154,6 +273,19 @@ Manager registration, health truth, native app handoff, Software/MCP/Vault.
 - Check buttons disabled with unclear prerequisite.
 - MCP observation implies protocol verification.
 - Vault passphrase typo can lock credentials.
+
+### Blocked criteria
+
+- Supported staged archive/service, local Vault fixture or MCP test server unavailable; no production credentials or claimed released feature based on source.
+
+### Evidence
+
+- Catalog vs actual installed version/path/checksum, MCP observation vs verification, Vault blank/locked/unlocked UI, dummy label only and cancel receipt.
+- Capture redacted actual observations and exact build/fixture/role, not screenshots alone.
+
+### Cleanup
+
+- Lock test Vault, remove only dummy entries with fixture owner authorization, stop test services.
 
 ### Result
 

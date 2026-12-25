@@ -2,16 +2,16 @@
 type: "Soulsteads Test Case"
 title: "HARNESS-RUN-04: Browser UI execution"
 description: "Executable Soulsteads test case HARNESS-RUN-04."
-tags: ["soulsteads", "test-case", "harness", "journey"]
+tags: ["soulsteads", "test-case", "harness", "browser"]
 timestamp: "2026-12-24T23:04:00Z"
 x-soulsteads-test-id: "HARNESS-RUN-04"
 x-soulsteads-source: "journeys/24-harness-test-runner.md"
 x-soulsteads-phase: "harness"
 x-soulsteads-order: 152
-x-soulsteads-automation-class: "journey"
+x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["HARNESS-RUN-03"]
-x-soulsteads-evidence: ["log", "screenshot"]
+x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -23,19 +23,50 @@ Depends on: [HARNESS-RUN-03](HARNESS-RUN-03.md)
 
 **User job:** Drive live UIs
 
+**Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+### Preconditions / fixtures
+
+- Actual running disposable Manager, Workboard and Messaging web applications at recorded builds with local browser operator and authorized accounts; synthetic fixture data only.
+- Record exact release asset digest or source SHA, product and platform, role, fixture ID, and actual desktop/mobile or CLI lane before testing. No production records, credentials or external effects.
+
 ### Steps
 
-1. Run Manager/Workboard/Messaging UI tests via browser operator
-2. Capture screenshots/DOM/mobile
+1. Open each service using its documented local address and capture the live sign-in or starting screen, confirming version and role.
+2. Run one normal supported first-use workflow per app (Manager local inventory, Workboard harmless issue, Messaging harmless local-fixture reply); record resulting object or session.
+3. For each, capture desktop and supported compact-width state, primary controls, labels and keyboard focus on the target action.
+4. Refresh or reopen each relevant view and confirm the same persisted object or appropriate documented session state.
+5. Record an explicit blocked result for missing browsers, provider fixtures or unsupported device lanes; label emulation separate from physical device evidence.
+
+### Negative / recovery cases
+
+- Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
+- Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
 ### Pass criteria
 
-- Live UI evidence
-- Accessibility checks
+- Evidence shows actual running product UI and observable workflow results on the stated build.
+- Screenshots and accessibility observations cover real primary controls and compact/desktop lanes.
+- Unsupported or unavailable paths are separately reported, not substituted by static markup.
 
 ### Fail criteria
 
-- Docs judged as UI
+- Docs, screenshots of mockups or static DOM are treated as running UI.
+- Missing result, inaccessible primary action or undocumented loss of state is ignored.
+- An applicable required action or criterion has no actual corresponding observation, or the evidence belongs to another build/role/fixture.
+
+### Blocked criteria
+
+- Actual supported runtime, fixture role/device/approval or required dependency missing; state exact lane and missing prerequisite. No blocked-as-pass.
+
+### Evidence
+
+- Exact app builds, browser/version/viewport, live captures and redacted UI observations, record or session IDs, blocked lane reasons.
+- Record exact artifact or build provenance, timestamp, observable expected versus actual result and evidence links; redact tokens, keys, passwords and personal data.
+
+### Cleanup
+
+- Restore/dispose only authorized test fixtures after recording evidence; preserve prior real data and settings.
 
 ### Result
 
