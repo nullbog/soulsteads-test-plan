@@ -11,7 +11,7 @@ x-soulsteads-path: "docs/24-multiuser-conformance.md"
 
 > **Target contract, not shipped support.** This plan implements acceptance criteria for the proposed [multiuser RFC, exact draft 2a708ea1](https://github.com/soulsteads/soulsteads/blob/2a708ea1ef1e6a13affd3d19641e7c563c85c512/docs/MULTIUSER.md). The user selected SQLite as the out-of-the-box default wherever qualified. No product was executed for the preparation of this plan. A passing design, schema or static test does not establish multiuser readiness.
 
-Use the [UI-first acceptance journey](../journeys/29-ui-first-acceptance.md) cases UI-ACCEPT-22 through UI-ACCEPT-51. Each is an independent executable case concept with an explicit human gate, existing preflight, and pass/fail/blocked result. Do not substitute direct SQL checks for the user journey. Run the actual browser, CLI, API, MCP or worker surface that the exact build advertises. Where multiple surfaces exist, prove the common authorization decision on all applicable surfaces; a missing UI route does not prove an API is protected.
+Use the [UI-first acceptance journey](../journeys/29-ui-first-acceptance.md) cases UI-ACCEPT-22 through UI-ACCEPT-53. Each is an independent executable case concept with an explicit human gate, existing preflight, and pass/fail/blocked result. Do not substitute direct SQL checks for the user journey. Run the actual browser, CLI, API, MCP or worker surface that the exact build advertises. Where multiple surfaces exist, prove the common authorization decision on all applicable surfaces; a missing UI route does not prove an API is protected.
 
 ## Test fixtures and identity matrix
 
@@ -70,6 +70,12 @@ Source commit references are the audited RFC snapshots, not moving main; publish
 | [ACP v0.2.0](https://github.com/soulsteads/soulsteads-acp/tree/v0.2.0) | [source](https://github.com/soulsteads/soulsteads-acp/tree/6837a8aaf8b34f87523612d8c8cb2ef8de58b78e); trusted local Rust SDK stdio and separately configured authenticated network CLI. | UI-ACCEPT-45: explicit profile/executable/workspace grant and disconnect/permission boundaries. No mandatory DB. |
 | [Chat Connector v0.2.0](https://github.com/soulsteads/soulsteads-chat-connector/tree/v0.2.0) | [source](https://github.com/soulsteads/soulsteads-chat-connector/tree/a10f3b70d9b36fb76d5abb0713f310c49cd614e7); source SDK and synthetic loopback fixtures; caller owns hosting/admission and approved actions. | UI-ACCEPT-46: installation and sender identity/receipts. No direct claims for hosted bot or account roles. |
 | Website and Forge Plugins | Public website/docs discovery, separately qualified plugin execution under owning product actor policy. No standalone plugin release or user DB inferred. | UI-ACCEPT-47/50: accurately describe supported mode; host-granted plugin/version, no raw credentials/other product grant. |
+
+## Personal and managed-assistant continuity
+
+The personal first-success lane is UI-ACCEPT-52: an actual harmless task accepted in Messaging continues in Harness and records independent Workboard evidence/review when the browser closes. A sees one authorized completion result on return; Manager is optional, read-only status with actual stage/source/check time, not an execution dependency. Qualify team and PostgreSQL variants separately. Unknown delivery is never silently replayed.
+
+UI-ACCEPT-53 qualifies the identity lifecycle: revoking an original principal with pending work, approval and notice stays effective after a distinct replacement is invited and the service restarts. A transferable workspace-owned schedule requires a new execution grant **and a separate recipient grant**. Completed effects stay committed; unresolved effects are reconciled rather than blindly replayed.
 
 ## Manager pilot phase plan (after shared identity/Store contract)
 
