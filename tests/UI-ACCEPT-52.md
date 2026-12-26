@@ -1,0 +1,88 @@
+---
+type: "Soulsteads Test Case"
+title: "UI-ACCEPT-52: Personal assistant continues a task after the browser closes"
+description: "Executable Soulsteads test case UI-ACCEPT-52."
+tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
+timestamp: "2026-12-24T23:15:00Z"
+x-soulsteads-test-id: "UI-ACCEPT-52"
+x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-phase: "ui-first-acceptance"
+x-soulsteads-order: 266
+x-soulsteads-automation-class: "journey"
+x-soulsteads-human-gate: true
+x-soulsteads-depends-on: []
+x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
+x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-severity: "P0"
+---
+
+# UI-ACCEPT-52: Personal assistant continues a task after the browser closes
+
+Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+
+**User job:** Ask for a harmless task from personal Messaging, close the browser, and come back to independently reviewed evidence and one completion result without needing a database server or a Manager console.
+
+**Products:** Agent Messaging, Agent Harness, Agent Workboard; optional Agent Manager.
+
+**Role:** Personal owner A, its explicitly assigned worker G-A, and an independent reviewer R-A scoped to the same approved workspace. Keep owner B with a separate workspace as a negative control; B does not receive results or monitor A's work.
+
+**Human gate:** true (approve the exact disposable task, worker/model and optional local notification fixture; no real provider credentials, external publication, or unsolicited message).
+
+**Automation class:** journey
+
+**Severity:** P0
+
+### Preconditions / fixtures
+
+- Follow the [multiuser fixture and deployment matrix](../docs/24-multiuser-conformance.md). Record exact installed Messaging, Harness, Workboard and optional Manager build/version, actual documented supported integration, worker identity, workspace/task IDs, expected artifact and independent evidence acceptance criteria. Fresh supported personal setup uses separate, private product SQLite state wherever supported, no external DB configured, no Manager prerequisite. Harness keeps its native files/journals under its approved worker; do not invent automatic integration or durable features that are not implemented.
+- Use a controlled local model/harmless task fixture (e.g. generate and validate a short synthetic report), one scoped local work item and a separate reviewer. Reserve one approved local completion notice/delivery counter; use a controlled destination, not an actual chat recipient or real outbound service. Keep B's unrelated task and marker in a separate fixture workspace.
+- Primary observation: real Messaging browser, actual worker/Harness task and Workboard evidence/review UI or documented service/CLI, optional Manager read-only status. Mark each unsupported routing, durable background, review or notification surface blocked until qualified. A single prompt transcript is not proof of the cross-product journey.
+
+### Steps
+
+1. Start the personal setup as documented. A signs into Messaging, sends the one bounded synthetic task, and sees the actual assigned/accepted status. Read back the approved Harness task/run ID and Workboard issue/assigned actor using supported interfaces. Verify no mandatory Manager or remote DB was started.
+2. Close only A's browser tab/session (not the backend or browser process hosting the test service). Observe the actual Harness worker continues and produces the expected artifact and journal/receipt. Verify the Workboard worker posts the task's evidence against the same issue/revision; count one actual artifact/effect, not a promised result.
+3. An independent authorized reviewer checks the artifact against the criteria, records its decision in Workboard, and authorizes only the intended completion disposition. A returns in a clean browser and opens the same saved conversation/task; check the exact result and evidence link, not a duplicate task. If supported, verify the single authorized local completion notification is associated with that exact result and recipient, including a controlled ambiguous delivery outcome.
+4. Separately, if Manager reports this feature on the tested build, open its authorized view as A and check actual run stage, authoritative status source and last-check timestamp, without treating Manager as execution owner or a dependency. Try B's authorized own status and then known A task/evidence/notification fixture IDs as B, including supported direct read/stream surfaces; verify denial and no foreign content or notification.
+5. Interrupt or restart the disposable service at the documented safe checkpoint and reopen the exact task. Inspect Workboard receipt, Harness state and notification delivery evidence; if delivery is uncertain, record unknown and verify the documented recovery does not silently replay the task or re-send an unconfirmed completion. Keep already committed effects unchanged. Repeat separately for qualified team/opt-in PostgreSQL modes; no team/PG qualification inferred from the personal SQLite lane.
+
+### Negative / recovery cases
+
+- User closure must not cancel valid delegated work or create a second run when returning; if a supported operation explicitly requires continued user interaction, mark the autonomous target lane blocked, not a pass.
+- Wrong workspace/agent or revoked grant must not send a completion, leak evidence or authorize an unrelated action. A timeout or missing response alone is not proof of denial. Do not replay a potentially delivered message simply because its acknowledgment was lost; inspect actual delivery counter and durable outcome.
+- Do not start a real connector, expose a local listener, weaken client/host/model permissions or invent an automatic review/notification path to pass the case.
+
+### Pass criteria
+
+- Fresh personal path works with qualified default SQLite products and no required Manager or external database server; actual A task is admitted once and continues after browser closure.
+- Workboard issue, Harness run and produced artifact are corresponding authoritative records; independently authorized reviewer observes actual evidence and records one exact outcome.
+- A reconnects to the same task/result; optional completion is addressed to the authorized recipient at most once, or explicitly unknown without silent replay. B cannot read or receive foreign task, evidence or notification.
+- Optional Manager status matches actual run stage, source and check timestamp, distinguishes stale/unavailable, and is not required for task continuation. Team/PG and remote/device lanes only count if independently executed and qualified.
+- Actual positive and negative observations must belong to this exact build/roles/fixture/backend; blocked support is not a pass.
+
+### Fail criteria
+
+- Browser closure silently cancels/duplicates work, artifact or reviewer result is fabricated, wrong issue/result or foreign recipient receives evidence, or unknown delivery is retried silently.
+- Hidden required PostgreSQL/Manager, claimed team/PG or status support without corresponding actual proof, or stale/inaccurate progress presented as current.
+- Any real unintended effect, secret disclosure, foreign data or unsupported authority expansion.
+
+### Blocked criteria
+
+- An actual supported product, backend, durable continuation path, independent reviewer, authorized notification fixture or cross-product integration is not yet available. Record each missing surface and exact release/source/OS/backend, and keep separately testable baseline lanes running.
+
+### Evidence
+
+- Exact installed artifacts/builds and backend/schema, task/work item/run/grant IDs, initial and reopened browser state/screenshots, worker process/receipt and actual artifact digest, Workboard evidence and reviewer readback, controlled notification recipient/counter/status, optional Manager stage and check timestamp, B's denied access/own positive control, restart and no duplicate count.
+- Record timestamped expected versus observed results and independent readback; include only sanitized fixture markers and evidence links, never real credentials, recipient details or private transcripts.
+
+### Cleanup
+
+- Stop/dispose only approved test instances, workers, credentials and fixture state after preserving redacted evidence. Keep unknown delivery/effect records for reconciliation; no real external recipient or production work is modified.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
