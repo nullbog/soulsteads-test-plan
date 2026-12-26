@@ -185,6 +185,24 @@ class Fixture:
             self.sql(ADMIN, f"BEGIN; UPDATE {schema}.item SET content='uncommitted' WHERE workspace='B'; ROLLBACK;")
             ensure(self.sql(role, self.scoped_read(schema, 'B', 'bob', 1)) == 'B fixture', f'{schema} rollback preserves B')
 
+    def reenroll(self):
+        for schema, role in PRODUCTS.items():
+            # G1 was admitted; G2 was the revoked generation. Explicit host
+            # re-enrollment publishes a newer G3. Neither old context returns.
+            self.sql(ADMIN, f"UPDATE {schema}.membership SET active=true,generation=3 WHERE workspace='A' AND principal='alice' AND generation=2 AND NOT active;")
+            ensure(self.sql(role, self.scoped_read(schema, 'A', 'alice', 1)) == '',
+                   f'{schema} G1 denied after explicit re-enrollment')
+            ensure(self.sql(role, self.scoped_read(schema, 'A', 'alice', 2)) == '',
+                   f'{schema} G2 revoked generation denied after re-enrollment')
+            ensure(self.sql(role, self.scoped_update(schema, 'A', 'alice', 1, 2, 'stale pending authority')) == '',
+                   f'{schema} old G1 pending write cannot resume after re-enrollment')
+            ensure(self.sql(role, self.scoped_read(schema, 'A', 'alice', 3)) in ('winner 1', 'winner 2'),
+                   f'{schema} fresh G3 sees the existing result explicitly')
+            ensure(self.sql(role, self.scoped_update(schema, 'A', 'alice', 3, 2, 'fresh G3 fixture')) == '3',
+                   f'{schema} freshly admitted G3 can perform one new guarded revision')
+            ensure(self.sql(role, self.scoped_read(schema, 'B', 'bob', 1)) == 'B fixture',
+                   f'{schema} B unchanged after A re-enrollment')
+
     def snapshot(self, db):
         # Ordered, fixture-only summary of metadata and application data.
         return tuple(self.sql(ADMIN, f'SELECT workspace,principal,generation,active FROM {schema}.membership ORDER BY 1,2; '
@@ -198,7 +216,11 @@ class Fixture:
         ensure(self.snapshot(DATABASE) == expected, 'restart preserves fixture membership and revisions')
         for schema, role in PRODUCTS.items():
             ensure(self.sql(role, self.scoped_read(schema, 'A', 'alice', 1)) == '',
-                   f'{schema} restart retains revocation')
+                   f'{schema} restart retains G1 revocation')
+            ensure(self.sql(role, self.scoped_read(schema, 'A', 'alice', 2)) == '',
+                   f'{schema} restart denies revoked G2')
+            ensure(self.sql(role, self.scoped_read(schema, 'A', 'alice', 3)) == 'fresh G3 fixture',
+                   f'{schema} restart preserves fresh G3 positive control')
             ensure(self.sql(role, self.scoped_read(schema, 'B', 'bob', 1)) == 'B fixture',
                    f'{schema} restart keeps B positive control')
 
@@ -216,7 +238,11 @@ class Fixture:
             other = next(s for s in PRODUCTS if s != schema)
             self.denied(role, f'SELECT content FROM {other}.item;', f'{schema} restored schema boundary', db=RESTORED)
             ensure(self.sql(role, self.scoped_read(schema, 'A', 'alice', 1), db=RESTORED) == '',
-                   f'{schema} restored revocation retained')
+                   f'{schema} restored G1 revocation retained')
+            ensure(self.sql(role, self.scoped_read(schema, 'A', 'alice', 2), db=RESTORED) == '',
+                   f'{schema} restored revoked G2 denied')
+            ensure(self.sql(role, self.scoped_read(schema, 'A', 'alice', 3), db=RESTORED) == 'fresh G3 fixture',
+                   f'{schema} restored fresh G3 positive control')
             ensure(self.sql(role, self.scoped_read(schema, 'B', 'bob', 1), db=RESTORED) == 'B fixture',
                    f'{schema} restored B positive control')
 
@@ -242,6 +268,7 @@ def main():
         fixture.start()
         fixture.bootstrap()
         fixture.qualify()
+        fixture.reenroll()
         fixture.restart()
         fixture.restore()
     finally:
