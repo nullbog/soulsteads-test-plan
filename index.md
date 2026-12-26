@@ -15,6 +15,7 @@ license: "Apache-2.0"
 - [Test index](reference/test-index.md)
 - [UI-first acceptance](journeys/29-ui-first-acceptance.md)
 - [Per-product acceptance matrix](docs/23-product-ui-acceptance-matrix.md)
+- [Multiuser conformance fixtures and product acceptance](docs/24-multiuser-conformance.md)
 - [Chat links, reply policy, ordinary settings and native Harness](journeys/30-chat-routing-and-settings.md)
 - [Standalone images, bundled clients and the single-container suite](journeys/31-container-installation.md)
 - [Web UI defaults, opt-outs and user actions](journeys/32-web-ui-controls.md)
