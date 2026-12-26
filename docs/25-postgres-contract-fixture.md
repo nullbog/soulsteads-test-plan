@@ -31,6 +31,11 @@ generation conditions to reads and compare-and-swap updates. It verifies:
 - Concurrent conditional revision writes accept one successor; a rollback
   preserves the prior record. Revocation invalidates stale read/write context
   on the next operation, while the other workspace stays unchanged.
+- Explicit same-principal re-enrollment advances the revoked generation rather
+  than reviving the first granted context: G1 was active, G2 revoked, G3 freshly
+  admitted. The old G1 pending write and G2 context remain denied; fresh G3
+  performs one bounded new revision while B stays unchanged. These checks hold
+  after restart and restore.
 - Real cluster stop/start preserves exact ordered membership/record readback,
   revocation, and positive controls. `pg_dump` and `pg_restore` into a fresh
   second database preserve the same rows and schema permission boundary.
@@ -82,8 +87,9 @@ On a disposable Linux environment, official Debian Trixie packages verified
 through signed package indices were downloaded and *extracted*, not installed
 into the host. PostgreSQL 17.12 (`17.12-0+deb13u1`) initialized and ran as an
 ordinary user without system service changes. Two consecutive runs of the
-fixture each reported 49 PASS lines, including positive/negative scope checks,
-revision compare-and-swap, rollback, real restart, logical restore and
+extended fixture each reported 69 PASS lines, including positive/negative scope checks,
+revision compare-and-swap, rollback, explicit re-enrollment and refusal of old
+pending authority, real restart, logical restore and
 confirmed teardown; missing-confirmation and external-DSN negative CLI
 controls also passed. No production database, user, product service, live
 account or registry was contacted or changed. Record exact script hash,
@@ -95,7 +101,8 @@ future run. Do not upload credentials or the private temporary cluster.
 - The exact checked script starts only its disposable cluster and proves the
   expected local listener; both schemas have distinct constrained principals.
 - Both authorized A/B controls and unauthorized scope/role controls behave as
-  documented. Revocation, transaction collision, rollback, restart and restore
+  documented. Revocation/re-enrollment, old pending-context refusal, new-generation
+  positive control, transaction collision, rollback, restart and restore
   produce expected values and the script confirms teardown.
 - Repeated fresh execution is reproducible. Missing confirmation or any option
   attempting to select an external DSN is refused. No production access or host
