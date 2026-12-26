@@ -1,0 +1,75 @@
+---
+type: "Test Plan Document"
+title: "Personal assistant vertical qualification"
+description: "Reproducible published-release evidence for continued managed work after an authenticated HTTP client disconnect."
+tags: ["soulsteads", "test-plan", "personal-assistant", "fixture"]
+timestamp: "2026-12-26T22:30:00Z"
+x-soulsteads-path: "docs/personal-vertical-qualification.md"
+---
+
+# Personal assistant vertical qualification
+
+Can a person submit a small task, disconnect, and return to a completed result that somebody independently reviewed? This fixture exercises three actual published products on Linux x86_64. It is a controlled **API qualification**, not the entire personal-assistant browser journey.
+
+## Exact releases
+
+Use the official archives from the linked GitHub releases, and verify each archive against its published `SHA256SUMS` and the pinned digest below. Extract only the listed executable into a disposable private directory; make it executable. Do not install the products or run their installers over an existing setup.
+
+| Product/release | Tagged commit | Archive filename | Archive SHA-256 |
+| --- | --- | --- | --- |
+| [Messaging v0.7.0](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.7.0) | `0bc73955341f8702fa385a3b9320f077fe4d006a` | `soulsteads-agent-messaging-v0.7.0-linux-x86_64.tar.gz` | `700fc449de731091f72675c21985e68a0847ce11c74e040301b8b49a72d42275` |
+| [Harness v0.3.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.3.0) | `83362bfecdc0f75c77616d772f115a5956c30812` | `soulsteads-harness-0.3.0-linux-amd64.tar.gz` | `aea0deb4513416cb966df64493e5c967e255cf2659fbc7a93290f01877214e6c` |
+| [Workboard v0.5.0](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.5.0) | `0f531205e95c93ebf9b0315d888373fef56da2ba` | `soulsteads-agent-workboard-linux-x86_64.tar.gz` | `24df7ab7f52292b6a3bcff2b7483242bde33898a4f176368b05e63d3fe688a01` |
+
+The three archive members are, respectively, `soulsteads-agent-messaging-linux-x86_64/soulsteads-messaging`, `soulsteads-harness`, and `soulsteads-agent-workboard-linux-x86_64/soulsteads-workboard`. The fixture rejects a nonmatching executable digest or reported version before starting services. Binary digests are pinned in the script.
+
+## Run the controlled fixture
+
+Prerequisites: Linux x86_64, a compatible runtime (tested Debian/glibc 2.41), Python 3.11+ standard library, executable copies of the verified releases, and local loopback socket access. No credentials, existing Soulsteads installation, live model provider, or external chat account is needed. Do not use `sudo`.
+
+```bash
+python3 scripts/qualify_personal_vertical.py \
+  --messaging /absolute/path/to/soulsteads-messaging \
+  --harness /absolute/path/to/soulsteads-harness \
+  --workboard /absolute/path/to/soulsteads-workboard
+```
+
+The script uses a temporary private home, Workboard SQLite database, generated disposable keys, random loopback ports and a restricted process environment. It starts only its own local services, closes them, and removes its temporary state. Its output contains synthetic IDs, digests and result counts, not credentials or raw logs. Retain the JSON result as evidence with the environment and exact script revision.
+
+### What actually happens
+
+1. Provision a Workboard epic and distinct worker/reviewer keys. Configure a real Harness Workboard goal explicitly, with a viewer key, scoped writer MCP capability, the exact epic and artifact path, and a requirement to wait for review.
+2. Issue and use a real Messaging private-workspace owner key, then admit one harmless task through authenticated HTTP. The POST returns 202. Close the sending HTTP socket before allowing the controlled local model response.
+3. The actual Messaging service keeps its owned ACP/Harness turn running. Harness writes the synthetic report via its real tool, discovers the real Workboard MCP operation, and submits the file manifest. The local model is scripted; the products, transport, database, file and MCP operations are not mocked.
+4. A separately authenticated Workboard reviewer verifies the actual file SHA-256, approves the exact submission, and transitions the issue to Done. The real Harness goal reaches verified state.
+5. Reauthenticate through a fresh HTTP client. The saved conversation has one completed turn with the admitted ID. A no-cookie request is denied.
+6. Restart only **idle Messaging**, reauthenticate, and read the same completed transcript. Durable turn fields are unchanged. Dynamic activity availability may change, and the live goal projection is cleared on restart. No additional model call or file write is observed.
+
+## Pass criteria
+
+- All three official executable hashes and versions match.
+- The first local provider response occurs after the sending HTTP connection closes, without a second turn submission.
+- Actual file contents and Workboard artifact manifest agree; the independent reviewer approves the exact submission and Harness verifies the goal.
+- A fresh authenticated client receives exactly one completed turn for the same admitted task; unauthenticated access is denied.
+- Four controlled model steps, one journaled file-write attempt, and no replay during idle Messaging restart; every durable transcript field is unchanged.
+- The result JSON explicitly reports the dynamic goal projection clearing and the unqualified lanes.
+
+## Fail criteria
+
+- A mismatched executable, service failure, timeout, lost or duplicated turn, extra provider request, incorrect artifact manifest, missing review or goal verification, unauthorized read, altered durable transcript, or unexpected replay fails this fixture.
+- A driver unavailable in the environment is a blocked lane, not a passed browser test. A successful controlled HTTP run cannot qualify external delivery or live-process recovery.
+
+## Observed qualification and boundaries
+
+On December 26, 2026 the exact releases passed the controlled Linux run. Artifact SHA-256: `382e00a6e01e356121c67626008e53ca165cd315d69d6058fe0484517cb2f770`. The provider completed write, MCP discovery, MCP submission and final-response stages. The no-cookie request returned 401; the single saved turn survived idle restart and goal projection cleared. An earlier run reached verified review but exposed an overly strict fixture assertion comparing a volatile activity field; the corrected assertion compares every durable field and explicitly identifies the volatile field.
+
+**Not yet qualified:** physical browser closure or mobile device, two named human users/workspace separation, recipient delivery to a real messaging app, PostgreSQL, Manager status, automatic task-to-goal dispatch, and recovery across loss of a *running* Messaging/Harness ACP session. Browser testing was blocked by an unavailable Chromium executable and an HTTP 403 downloading the headless shell; no browser launch is claimed. One controlled result is not a general exactly-once delivery guarantee.
+
+The published [Messaging workspace guide](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/PRIVATE-WORKSPACE.md) describes the optional live goal projection. The published [Harness goal guide](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.3.0/docs/WORKBOARD-GOALS.md) explains the explicit goal setup; [its protocol guide](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.3.0/docs/PROTOCOLS.md) distinguishes loss of the ACP connection from loss of a browser client and describes explicit recovery. The [Workboard demo](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/demo.md) covers independent review and evidence.
+
+## Next implementation slice (proposal, not shipped)
+
+- Add an explicitly authorized durable job correlation record: admitted task, principal/workspace, Harness run/goal/session, Workboard issue and exact artifact/submission revision. Do not automatically provision identities, grant credentials, or retry an uncertain dispatch.
+- Add a scoped completion outbox with recipient grant checked separately at dispatch and reconciliation. Record attempted, confirmed and unknown delivery outcomes. Unknown outcomes require explicit reconciliation; do not replay them silently. Prove restart behavior on the same correlation record and one controlled recipient acknowledgment.
+- Optionally expose the authorized current stage, provenance and observation timestamp through Manager as read-only operational status. The journey must work without Manager as an execution dependency.
+- Subsequently qualify actual browser/device disconnect, live ACP/service interruption, two humans/two workspaces with grant revocation/reinvitation, and optional PostgreSQL using separate real fixtures. Until those lanes pass, preserve the distinction between this standalone SQLite release proof and future managed multiuser operation.

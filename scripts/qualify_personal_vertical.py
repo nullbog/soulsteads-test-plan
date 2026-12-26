@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""Actual released products; synthetic local provider and test participants only.
+One HTTP client closes after admission; real Harness ACP owner keeps running.
+The separate reviewer is an authorized Workboard actor, not a simulated review.
+No browser claim, external provider, external notification, or multiuser claim.
+"""
+import argparse, platform, hashlib, http.client, http.server, json, os, pathlib, secrets, socket, subprocess, tempfile, threading, time, urllib.parse
+if not __debug__:
+    raise SystemExit("Do not run with Python optimization: fixture assertions are required")
+if platform.system() != "Linux" or platform.machine() != "x86_64":
+    raise SystemExit("This fixture qualifies exact Linux x86_64 releases only")
+parser = argparse.ArgumentParser(description=__doc__)
+pins = {
+    "messaging": ("soulsteads-agent-messaging 0.7.0", "836c390c231a69642251e48c38a0fd96c2d7fda26cc0041826188bd490112b77"),
+    "harness": ("soulsteads-harness 0.3.0", "419a1f08191338127a0d2378936a28b479066b819a70f3f77d710629ce777662"),
+    "workboard": ("soulsteads-workboard 0.5.0", "04562b72dd2755319f608330780ed2bd16c73de6750a39b007598149c22795b3"),
+}
+for product in pins:
+    parser.add_argument("--" + product, required=True, type=pathlib.Path,
+                        help="Path to the exact verified released executable")
+options = parser.parse_args()
+binaries = {}
+for product, (version, binary_digest) in pins.items():
+    path = getattr(options, product).resolve(strict=True)
+    if not path.is_file() or not os.access(path, os.X_OK):
+        raise SystemExit(f"{product}: expected a regular executable")
+    with path.open("rb") as source:
+        actual = hashlib.file_digest(source, "sha256").hexdigest()
+    if actual != binary_digest:
+        raise SystemExit(f"{product}: binary SHA-256 does not match the release pin")
+    binaries[product] = path
+msg, har, wb = (binaries[name] for name in pins)
+fixture = tempfile.TemporaryDirectory(prefix="soulsteads-personal-vertical-")
+root = pathlib.Path(fixture.name)
+root.chmod(0o700)
+for name in ('home','workspace','harness-state','messaging-work','messaging-agents','messaging-agents/worker'):
+    (root/name).mkdir(mode=0o700)
+workspace=root/'workspace'; artifact=workspace/'report.txt'; expected=b'personal-assistant-fixture-report\n'; digest=hashlib.sha256(expected).hexdigest()
+env={'PATH':'/usr/bin:/bin','HOME':str(root/'home'),'LANG':'C.UTF-8'}
+db=root/'board.sqlite3'
+procs=[]; logs=[]; secrets_to_redact=[]
+def safe(x):
+    s=str(x)
+    for token in secrets_to_redact:
+        s=s.replace(token,'[redacted-fixture-secret]')
+    return s
+def run(args, extra=None):
+    p=subprocess.run([str(x) for x in args],cwd=root,env={**env,**(extra or {})},capture_output=True,text=True,timeout=25)
+    if p.returncode!=0: raise RuntimeError('command failed: '+pathlib.Path(args[0]).name+' (exit '+str(p.returncode)+')')
+    return p.stdout
+def board(op,actor=None,auth=None,**fields):
+    args=[wb,'--db',db]
+    if actor:args+=['--actor',actor]
+    args+=['run',json.dumps({'op':op,**fields})]
+    return json.loads(run(args,{'WORKBOARD_API_KEY':auth} if auth else None))['result']
+def issue(key='QA-1'):
+    return board('issue_get',actor='coordinator',key=key)['issue']
+def port():
+    with socket.socket() as s:s.bind(('127.0.0.1',0));return s.getsockname()[1]
+def start(exe,args,extra,logname):
+    out=(root/logname).open('w');logs.append(out)
+    p=subprocess.Popen([str(exe),*[str(x) for x in args]],cwd=root,env={**env,**extra},stdin=subprocess.DEVNULL,stdout=out,stderr=subprocess.STDOUT)
+    procs.append(p);return p
+def stop(p):
+    if p.poll() is None:
+        p.terminate()
+        try:p.wait(timeout=10)
+        except subprocess.TimeoutExpired:p.kill();p.wait(timeout=5)
+def request(port,method,path,body=None,headers=None):
+    con=http.client.HTTPConnection('127.0.0.1',port,timeout=3)
+    try:
+        con.request(method,path,body=body,headers=headers or {})
+        r=con.getresponse(); return r.status,dict(r.getheaders()),r.read()
+    finally:con.close()
+def wait_for(fn,label,timeout=25):
+    until=time.monotonic()+timeout; last=None
+    while time.monotonic()<until:
+        try:
+            for p in procs:
+                if p.poll() is not None and p not in intentional_stops: raise RuntimeError('service exited before '+label)
+            last=fn()
+            if last:return last
+        except (ConnectionError,TimeoutError,OSError,json.JSONDecodeError) as e:last=type(e).__name__
+        time.sleep(.08)
+    raise RuntimeError('timeout '+label+' last='+safe(last)[:800])
+intentional_stops=set()
+provider_steps=[]; errors=[]; client_closed=threading.Event()
+provider=None
+try:
+    for product, (version, binary_digest) in pins.items():
+        assert run([binaries[product], '--version']).strip() == version, product
+    board('agent_register',actor='coordinator',id='coordinator',name='Coordinator')
+    board('agent_register',actor='coordinator',id='worker',name='Fixture worker')
+    board('agent_register',actor='coordinator',id='reviewer',name='Independent reviewer')
+    board('project_create',actor='coordinator',key='QA',name='Personal vertical fixture')
+    epic=board('issue_create',actor='coordinator',project='QA',kind='epic',title='Write and review a synthetic report',assignee='worker')
+    worker=board('api_key_create',actor='coordinator',agent='worker',label='Disposable worker')['api_key']
+    reviewer=board('api_key_create',actor='coordinator',agent='reviewer',label='Disposable reviewer')['api_key']
+    viewer='wbv_'+secrets.token_hex(32)
+    secrets_to_redact.extend([worker,reviewer,viewer])
+    # These actual key-authenticated local CLI operations are fixture setup.
+    board('issue_transition',auth=worker,key='QA-1',expected_revision=issue()['revision'],state='ready')
+    board('issue_transition',auth=worker,key='QA-1',expected_revision=issue()['revision'],state='in_progress')
+    initial_revision=issue()['revision']
+    wbport=port()
+    boardproc=start(wb,['--db',db,'web','--listen',f'127.0.0.1:{wbport}'],{'WORKBOARD_DASHBOARD_VIEWER_KEY_SHA256':hashlib.sha256(viewer.encode()).hexdigest()},'board.log')
+    wait_for(lambda:request(wbport,'GET','/api/issues/QA-1',headers={'Authorization':'Bearer '+viewer})[0]==200,'board')
+    wb_origin=f'http://127.0.0.1:{wbport}'
+    def response(message):
+        return {'model':'fixture','choices':[{'message':{'role':'assistant',**message},'finish_reason':'tool_calls' if 'tool_calls' in message else 'stop'}]}
+    def toolcall(name,id,args):
+        return response({'content':None,'tool_calls':[{'id':id,'type':'function','function':{'name':name,'arguments':json.dumps(args)}}]})
+    class Provider(http.server.BaseHTTPRequestHandler):
+        def log_message(self,*_):pass
+        def do_POST(self):
+            try:
+                assert self.path=='/v1/chat/completions',self.path
+                b=json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+                offered={t['function']['name'] for t in b.get('tools',[])}
+                stage=len(provider_steps)
+                if stage==0:
+                    assert client_closed.wait(15),'client never closed'
+                    assert 'write_file' in offered,sorted(offered)
+                    provider_steps.append('write_file')
+                    data=toolcall('write_file','fixture-write',{'path':'report.txt','content':expected.decode()})
+                elif stage==1:
+                    assert artifact.read_bytes()==expected
+                    selector=next(x for x in offered if x.startswith('mcp_discover'))
+                    provider_steps.append('discover_board')
+                    data=toolcall(selector,'fixture-discover',{'tool':'mcp__board__workboard_execute'})
+                elif stage==2:
+                    assert 'mcp__board__workboard_execute' in offered,sorted(offered)
+                    provider_steps.append('submit_board')
+                    data=toolcall('mcp__board__workboard_execute','fixture-submit',{'op':'issue_submit','key':'QA-1','expected_revision':initial_revision,'summary':'Synthetic report written and verified by worker','evidence':[{'reference':'fixture://report.txt','summary':'Synthetic report'}],'artifact':{'version':1,'files':[{'path':'report.txt','sha256':digest}]}})
+                elif stage==3:
+                    state=issue()
+                    assert state['state']=='in_review',safe(state)
+                    provider_steps.append('assistant_final')
+                    data=response({'content':'Synthetic report submitted for independent review.'})
+                else:raise RuntimeError('unexpected extra provider request')
+                raw=json.dumps(data).encode();self.send_response(200);self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(raw)));self.end_headers();self.wfile.write(raw)
+            except Exception as e:
+                errors.append(safe(e)[:800]);self.send_error(500,'Controlled provider fixture assertion failed')
+    provider=http.server.ThreadingHTTPServer(('127.0.0.1',0),Provider)
+    threading.Thread(target=provider.serve_forever,daemon=True).start()
+    model_origin=f'http://127.0.0.1:{provider.server_port}/v1'
+    cfg=root/'agent.toml'
+    cfg.write_text(f'''[agent]
+id = "fixture"
+instructions = "Perform the requested harmless report task. Use only explicitly granted tools."
+[provider]
+base_url = {json.dumps(model_origin)}
+model = "fixture"
+[grants]
+workspace = {json.dumps(str(workspace))}
+tools = ["write_file"]
+[limits]
+max_turns = 10
+max_tool_calls = 10
+deadline_secs = 120
+mcp_max_schema_bytes = 65536
+[goal]
+url = {json.dumps(wb_origin)}
+viewer_key_env = "WORKBOARD_VIEWER_KEY"
+project = "QA"
+epic = "QA-1"
+created_at = {epic['created_at']}
+worker = "worker"
+wait_for_review = true
+writer_mcp_server = "board"
+writer_origin = {json.dumps(wb_origin)}
+artifact_paths = ["report.txt"]
+[[mcp_servers]]
+name = "board"
+transport = "stdio"
+command = {json.dumps(str(wb))}
+args = {json.dumps(["--db",str(db),"mcp"])}
+env_pass = ["WORKBOARD_API_KEY"]
+default_approval = "deny"
+[mcp_servers.tools]
+workboard_execute = "allow"
+''')
+    cfg.chmod(0o600)
+    msgport=port(); origin=f'http://127.0.0.1:{msgport}'
+    manifest=root/'gateway.json'
+    manifest.write_text(json.dumps({'stateDir':str(root/'messaging-agents'),'agents':[{'id':'worker','config':{'rateLimitSeconds':0,'acp':{'defaultBackend':'soulsteads','backends':{'soulsteads':{'command':str(har),'args':['--config',str(cfg),'--home',str(root/'harness-state'),'acp'],'agentHome':str(workspace),'env':{'WORKBOARD_VIEWER_KEY':'{env:WORKBOARD_VIEWER_KEY}','WORKBOARD_API_KEY':'{env:WORKBOARD_API_KEY}'}}}}}}],'privateWorkspace':{'directory':str(root/'messaging-work'),'owner':'fixture-owner','origin':origin,'browserLogin':True,'agents':['worker'],'goalStatus':{'agent':'worker','workboardOrigin':wb_origin}}}))
+    manifest.chmod(0o600)
+    access=run([msg,'workspace','issue-key','--directory',root/'messaging-work']).strip();secrets_to_redact.append(access)
+    extra={'WORKBOARD_VIEWER_KEY':viewer,'WORKBOARD_API_KEY':worker}
+    run([msg,'--check-config','--config',manifest],extra)
+    mp=start(msg,['--serve','--config',manifest],extra,'messaging.log')
+    wait_for(lambda:request(msgport,'GET','/login')[0]==200,'messaging login')
+    def login():
+        s,h,_=request(msgport,'POST','/login',urllib.parse.urlencode({'access_key':access}),{'Content-Type':'application/x-www-form-urlencoded','Origin':origin})
+        assert s==303,s
+        cookie=h['set-cookie'].split(';',1)[0] if 'set-cookie' in h else h['Set-Cookie'].split(';',1)[0];secrets_to_redact.append(cookie)
+        return {'Cookie':cookie,'Origin':origin}
+    auth=login()
+    # A real authenticated HTTP request to actual released Messaging. request()
+    # closes that connection, so the provider proves dispatch after closure.
+    code,_,body=request(msgport,'GET','/api/agents/worker/chat',headers=auth)
+    assert code==200,code
+    initial=json.loads(body);assert initial['revision']==0 and initial.get('id') is None
+    code,_,body=request(msgport,'POST','/api/agents/worker/chat/turns',json.dumps({'revision':0,'text':'Write report.txt with the synthetic personal assistant fixture report and submit it for independent review.'}),{**auth,'Content-Type':'application/json'})
+    assert code==202,(code,safe(body)[:500]);accepted=json.loads(body)
+    client_closed.set()
+    # The original sending connection is closed; no extra prompt or action.
+    wait_for(lambda:issue()['state']=='in_review','actual Workboard MCP submission',50)
+    assert artifact.read_bytes()==expected
+    assert provider_steps[:3]==['write_file','discover_board','submit_board'],provider_steps
+    before=issue();submission=before['submission']['id']
+    assert before['submission']['artifact']['files']==[{'path':'report.txt','sha256':digest}],safe(before['submission'])
+    # Observe actual Harness journal/status while waiting before reviewing.
+    def session_path():
+        paths=list((root/'harness-state'/'agents'/'fixture'/'sessions').glob('*.jsonl'))
+        return paths[0] if len(paths)==1 else None
+    journal=wait_for(session_path,'Harness journal')
+    session=journal.stem
+    def goal():
+        return json.loads(run([har,'--config',cfg,'--home',root/'harness-state','goal-status',session,'--format','json'],extra))
+    def waiting():
+        g=goal()
+        return g if 'awaiting_review' in json.dumps(g) else None
+    try: waiting_status=wait_for(waiting,'Harness waiting for independent review',35)
+    except RuntimeError as e:
+        if errors:raise RuntimeError('provider fixture failed '+safe(errors))
+        raise
+    # A different real Workboard principal independently checks exact bytes.
+    assert hashlib.sha256(artifact.read_bytes()).hexdigest()==digest
+    board('issue_review',auth=reviewer,key='QA-1',expected_revision=before['revision'],submission_id=submission,approved=True,note='Independent fixture reviewer checked SHA-256 '+digest)
+    board('issue_transition',auth=reviewer,key='QA-1',expected_revision=issue()['revision'],state='done')
+    assert issue()['state']=='done'
+    # Return in a separate freshly authenticated client; not a second turn.
+    returned=login()
+    def complete():
+        s,_,b=request(msgport,'GET','/api/agents/worker/chat',headers=returned)
+        if s!=200:return None
+        x=json.loads(b);ts=x.get('turns',[])
+        return x if len(ts)==1 and ts[0].get('state')=='completed' else None
+    saved=wait_for(complete,'one completed Messaging result',30)
+    saved_turn=saved['turns'][0]; assert saved_turn['id']==accepted['id']
+    assert saved_turn['conversation']==accepted['conversation']
+    final_goal=goal();assert 'verified' in json.dumps(final_goal),safe(final_goal)
+    assert provider_steps==['write_file','discover_board','submit_board','assistant_final'],provider_steps
+    assert not errors,errors
+    records=[json.loads(l) for l in journal.read_text().splitlines()]
+    writes=sum(r.get('kind')=='tool_attempt' and r.get('name')=='write_file' for r in records)
+    assert writes==1,writes
+    assert artifact.read_bytes()==expected
+    # Unauthorized client is not a second real human: baseline singleton owner.
+    unauth=request(msgport,'GET','/api/agents/worker/chat')[0]
+    assert unauth in (401,403),unauth
+    prior=saved_turn.copy()
+    # Restart only idle Messaging, not a live ACP disconnect.
+    intentional_stops.add(mp);stop(mp)
+    mp=start(msg,['--serve','--config',manifest],extra,'messaging-restart.log')
+    wait_for(lambda:request(msgport,'GET','/login')[0]==200,'messaging restart')
+    restored=login()
+    code,_,b=request(msgport,'GET','/api/agents/worker/chat',headers=restored);assert code==200
+    r=json.loads(b)
+    assert r['id']==saved['id'] and len(r['turns'])==1,(r.get('id'),len(r.get('turns',[])))
+    # The released API intentionally decorates turns with volatile activity availability.
+    # Verify every durable field; report only the known dynamic field difference.
+    post=r['turns'][0]
+    delta={k for k in set(prior)|set(post) if prior.get(k)!=post.get(k)}
+    assert delta <= {'activityAvailable'},delta
+    assert {k:v for k,v in prior.items() if k!='activityAvailable'}=={k:v for k,v in post.items() if k!='activityAvailable'}
+    assert saved.get('goalStatus') is not None,'no live goal projection before restart'
+    assert r.get('goalStatus') is None,'unexpected retained volatile goal status after restart'
+    assert len(provider_steps)==4
+    # Output only fixture IDs/evidence summaries, never keys or raw provider data.
+    result={'release':{name:{'version':pin[0],'binary_sha256':pin[1]} for name,pin in pins.items()},'client':'actual authenticated HTTP; original connection closed before first provider response; no browser','turn_id':accepted['id'],'conversation_id':accepted['conversation'],'harness_session':session,'workboard_issue':'QA-1','review_submission_id':submission,'workboard_state':issue()['state'],'artifact_sha256':digest,'workboard_artifact_manifest_verified':True,'harness_goal_verification':'verified','provider_steps':provider_steps,'actual_file_writes':writes,'result_count':1,'unauthenticated_status':unauth,'idle_messaging_restart_readback':True,'volatile_turn_fields_changed':sorted(delta),'goal_projection_clears_on_restart':True,'reviewer':'separately key-authenticated Workboard reviewer; no model reviewer','not_qualified':['actual browser closure','named multiuser','external completion delivery','background persistence across live service/ACP loss','Manager status','PostgreSQL']}
+    print(json.dumps(result,indent=2))
+except Exception as e:
+    # Do not dump command output, provider payloads, raw logs, or credentials.
+    print(json.dumps({"result": "FAIL", "error_type": type(e).__name__,
+                      "failure_line": __import__("traceback").extract_tb(e.__traceback__)[-1].lineno,
+                      "provider_steps_completed": provider_steps,
+                      "provider_assertion_failures": len(errors)}))
+    raise SystemExit(1)
+finally:
+    client_closed.set()
+    for p in reversed(procs):stop(p)
+    if provider:provider.shutdown();provider.server_close()
+    for l in logs:l.close()
+    fixture.cleanup()
