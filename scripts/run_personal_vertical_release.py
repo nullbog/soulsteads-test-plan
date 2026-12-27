@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 import pathlib
+import shutil
 import platform
 import subprocess
 import sys
@@ -92,12 +93,13 @@ def materialize(root, key, name, env):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--messaging-version", choices=("0.7.0", "0.8.0"), required=True)
+    parser.add_argument('--client', choices=('http','browser'), default='http')
     args = parser.parse_args()
     if sys.version_info < (3, 11) or platform.system() != "Linux" or platform.machine() != "x86_64":
         raise SystemExit("Requires Linux x86_64 and Python 3.11+")
     print(json.dumps({"runner": platform.platform(), "libc": platform.libc_ver(),
                       "python": platform.python_version(), "lane": args.messaging_version,
-                      "browser": "not run"}), flush=True)
+                      "client": args.client}), flush=True)
     with tempfile.TemporaryDirectory(prefix="soulsteads-release-pins-") as directory:
         root = pathlib.Path(directory)
         root.chmod(0o700)
@@ -108,10 +110,18 @@ def main():
         msg = materialize(root, args.messaging_version, "messaging", env)
         har = materialize(root, "harness", "harness", env)
         wb = materialize(root, "workboard", "workboard", env)
-        subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("qualify_personal_vertical.py")),
-                        "--messaging-version", args.messaging_version,
-                        "--messaging", str(msg), "--harness", str(har), "--workboard", str(wb)],
-                       env=env, check=True, timeout=360)
+        command = [sys.executable, str(pathlib.Path(__file__).with_name("qualify_personal_vertical.py")),
+                   "--messaging-version", args.messaging_version, "--client", args.client,
+                   "--messaging", str(msg), "--harness", str(har), "--workboard", str(wb)]
+        if args.client == 'browser':
+            chrome = shutil.which('google-chrome') or shutil.which('chromium')
+            driver = shutil.which('chromedriver')
+            if not (chrome and driver):
+                print(json.dumps({'result':'BLOCKED','reason':'preinstalled Chrome or ChromeDriver is absent'}))
+                raise SystemExit(78)
+            command += ['--chrome', chrome, '--chromedriver', driver]
+        completed = subprocess.run(command, env=env, timeout=360)
+        raise SystemExit(completed.returncode)
 
 if __name__ == "__main__":
     main()

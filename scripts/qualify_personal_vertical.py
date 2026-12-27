@@ -2,8 +2,10 @@
 """Actual released products; synthetic local provider and test participants only.
 One HTTP client closes after admission; real Harness ACP owner keeps running.
 The separate reviewer is an authorized Workboard actor, not a simulated review.
-No browser claim, external provider, external notification, or multiuser claim.
+HTTP is the default; browser is a separately qualified lane. No external provider,
+external notification, or multiuser claim.
 """
+from personal_vertical_browser import BrowserDriver, BrowserUnavailable
 import argparse, platform, hashlib, http.client, http.server, json, os, pathlib, secrets, socket, subprocess, tempfile, threading, time, urllib.parse
 if not __debug__:
     raise SystemExit("Do not run with Python optimization: fixture assertions are required")
@@ -20,7 +22,12 @@ for product in pins:
                         help="Path to the exact verified released executable")
 parser.add_argument("--messaging-version", choices=("0.7.0", "0.8.0"), default="0.7.0",
                     help="Stable control (default) or separately pinned prerelease canary")
+parser.add_argument('--client', choices=('http', 'browser'), default='http')
+parser.add_argument('--chromedriver', type=pathlib.Path)
+parser.add_argument('--chrome', type=pathlib.Path)
 options = parser.parse_args()
+if options.client == 'browser' and not (options.chromedriver and options.chrome):
+    raise SystemExit('BLOCKED: preinstalled Chrome and ChromeDriver paths are required')
 if options.messaging_version == "0.8.0":
     pins["messaging"] = ("soulsteads-agent-messaging 0.8.0", "39acc56eb20b21c18c7c0d91dd96f57ad8de749c43da859a3fbc620a670ed4cb")
 binaries = {}
@@ -88,7 +95,8 @@ def wait_for(fn,label,timeout=25):
         time.sleep(.08)
     raise RuntimeError('timeout '+label+' last='+safe(last)[:800])
 intentional_stops=set()
-provider_steps=[]; errors=[]; client_closed=threading.Event()
+provider_steps=[]; errors=[]; client_closed=threading.Event(); provider_arrived=threading.Event(); fixture_aborted=threading.Event()
+browser=None; browser_versions=None
 provider=None
 try:
     for product, (version, binary_digest) in pins.items():
@@ -123,7 +131,9 @@ try:
                 offered={t['function']['name'] for t in b.get('tools',[])}
                 stage=len(provider_steps)
                 if stage==0:
-                    assert client_closed.wait(15),'client never closed'
+                    provider_arrived.set()
+                    assert client_closed.wait(30 if options.client=='browser' else 15),'client never closed'
+                    assert not fixture_aborted.is_set(),'fixture cancelled without successful admission/closure'
                     assert 'write_file' in offered,sorted(offered)
                     provider_steps.append('write_file')
                     data=toolcall('write_file','fixture-write',{'path':'report.txt','content':expected.decode()})
@@ -199,15 +209,30 @@ workboard_execute = "allow"
         assert s==303,s
         cookie=h['set-cookie'].split(';',1)[0] if 'set-cookie' in h else h['Set-Cookie'].split(';',1)[0];secrets_to_redact.append(cookie)
         return {'Cookie':cookie,'Origin':origin}
-    auth=login()
-    # A real authenticated HTTP request to actual released Messaging. request()
-    # closes that connection, so the provider proves dispatch after closure.
-    code,_,body=request(msgport,'GET','/api/agents/worker/chat',headers=auth)
-    assert code==200,code
-    initial=json.loads(body);assert initial['revision']==0 and initial.get('id') is None
-    code,_,body=request(msgport,'POST','/api/agents/worker/chat/turns',json.dumps({'revision':0,'text':'Write report.txt with the synthetic personal assistant fixture report and submit it for independent review.'}),{**auth,'Content-Type':'application/json'})
-    assert code==202,(code,safe(body)[:500]);accepted=json.loads(body)
-    client_closed.set()
+    prompt='Write report.txt with the synthetic personal assistant fixture report and submit it for independent review.'
+    if options.client=='browser':
+        browser=BrowserDriver(options.chromedriver,options.chrome,root,env,port())
+        first=browser.open()
+        first.login(origin,access)
+        initial=first.chat(origin)
+        assert initial['revision']==0 and initial.get('id') is None
+        accepted=first.send_once(origin,prompt)
+        assert provider_arrived.wait(15),'provider did not start while browser tab open'
+        assert not provider_steps,'provider responded before browser closure'
+        browser_versions=first.versions
+        first.close_last_tab()
+        assert not provider_steps,'provider responded before confirmed browser closure'
+        client_closed.set()
+    else:
+        auth=login()
+        # A real authenticated HTTP request to actual released Messaging. request()
+        # closes that connection, so the provider proves dispatch after closure.
+        code,_,body=request(msgport,'GET','/api/agents/worker/chat',headers=auth)
+        assert code==200,code
+        initial=json.loads(body);assert initial['revision']==0 and initial.get('id') is None
+        code,_,body=request(msgport,'POST','/api/agents/worker/chat/turns',json.dumps({'revision':0,'text':prompt}),{**auth,'Content-Type':'application/json'})
+        assert code==202,(code,safe(body)[:500]);accepted=json.loads(body)
+        client_closed.set()
     # The original sending connection is closed; no extra prompt or action.
     wait_for(lambda:issue()['state']=='in_review','actual Workboard MCP submission',50)
     assert artifact.read_bytes()==expected
@@ -235,13 +260,26 @@ workboard_execute = "allow"
     board('issue_transition',auth=reviewer,key='QA-1',expected_revision=issue()['revision'],state='done')
     assert issue()['state']=='done'
     # Return in a separate freshly authenticated client; not a second turn.
-    returned=login()
-    def complete():
-        s,_,b=request(msgport,'GET','/api/agents/worker/chat',headers=returned)
-        if s!=200:return None
-        x=json.loads(b);ts=x.get('turns',[])
-        return x if len(ts)==1 and ts[0].get('state')=='completed' else None
-    saved=wait_for(complete,'one completed Messaging result',30)
+    if options.client=='browser':
+        second=browser.open()
+        second.login(origin,access)
+        assert second.profile != first.profile
+        def complete():
+            x=second.chat(origin);ts=x.get('turns',[])
+            return x if len(ts)==1 and ts[0].get('state')=='completed' else None
+        saved=wait_for(complete,'one completed Messaging result',30)
+        wait_for(lambda:second.visible_result(prompt,'Synthetic report submitted for independent review.'),
+                 'actual visible browser transcript',30)
+        second.close_last_tab()
+        browser.close()
+    else:
+        returned=login()
+        def complete():
+            s,_,b=request(msgport,'GET','/api/agents/worker/chat',headers=returned)
+            if s!=200:return None
+            x=json.loads(b);ts=x.get('turns',[])
+            return x if len(ts)==1 and ts[0].get('state')=='completed' else None
+        saved=wait_for(complete,'one completed Messaging result',30)
     saved_turn=saved['turns'][0]; assert saved_turn['id']==accepted['id']
     assert saved_turn['conversation']==accepted['conversation']
     final_goal=goal();assert 'verified' in json.dumps(final_goal),safe(final_goal)
@@ -273,8 +311,11 @@ workboard_execute = "allow"
     assert r.get('goalStatus') is None,'unexpected retained volatile goal status after restart'
     assert len(provider_steps)==4
     # Output only fixture IDs/evidence summaries, never keys or raw provider data.
-    result={'messaging_release_lane':'stable_control' if options.messaging_version=='0.7.0' else 'prerelease_canary','release':{name:{'version':pin[0],'binary_sha256':pin[1]} for name,pin in pins.items()},'client':'actual authenticated HTTP; original connection closed before first provider response; no browser','turn_id':accepted['id'],'conversation_id':accepted['conversation'],'harness_session':session,'workboard_issue':'QA-1','review_submission_id':submission,'workboard_state':issue()['state'],'artifact_sha256':digest,'workboard_artifact_manifest_verified':True,'harness_goal_verification':'verified','provider_steps':provider_steps,'actual_file_writes':writes,'result_count':1,'unauthenticated_status':unauth,'idle_messaging_restart_readback':True,'volatile_turn_fields_changed':sorted(delta),'goal_projection_clears_on_restart':True,'reviewer':'separately key-authenticated Workboard reviewer; no model reviewer','not_qualified':['actual browser closure','named multiuser','external completion delivery','background persistence across live service/ACP loss','Manager status','PostgreSQL']}
+    result={'messaging_release_lane':'stable_control' if options.messaging_version=='0.7.0' else 'prerelease_canary','release':{name:{'version':pin[0],'binary_sha256':pin[1]} for name,pin in pins.items()},'client':'actual Chrome tab admission and closure before first provider response; fresh profile sign-in and visible transcript' if options.client=='browser' else 'actual authenticated HTTP; original connection closed before first provider response; no browser','browser_versions':browser_versions,'turn_id':accepted['id'],'conversation_id':accepted['conversation'],'harness_session':session,'workboard_issue':'QA-1','review_submission_id':submission,'workboard_state':issue()['state'],'artifact_sha256':digest,'workboard_artifact_manifest_verified':True,'harness_goal_verification':'verified','provider_steps':provider_steps,'actual_file_writes':writes,'result_count':1,'unauthenticated_status':unauth,'idle_messaging_restart_readback':True,'volatile_turn_fields_changed':sorted(delta),'goal_projection_clears_on_restart':True,'reviewer':'separately key-authenticated Workboard reviewer; no model reviewer','not_qualified':(['actual browser closure'] if options.client=='http' else [])+['physical phone or foldable','named multiuser','external completion delivery','background persistence across live service/ACP loss','Manager status','PostgreSQL']}
     print(json.dumps(result,indent=2))
+except BrowserUnavailable:
+    print(json.dumps({'result':'BLOCKED','reason':'preinstalled Chrome/ChromeDriver unavailable or normal sandboxed launch failed'}))
+    raise SystemExit(78)
 except Exception as e:
     # Do not dump command output, provider payloads, raw logs, or credentials.
     print(json.dumps({"result": "FAIL", "error_type": type(e).__name__,
@@ -283,7 +324,9 @@ except Exception as e:
                       "provider_assertion_failures": len(errors)}))
     raise SystemExit(1)
 finally:
+    if not client_closed.is_set():fixture_aborted.set()
     client_closed.set()
+    if browser:browser.close()
     for p in reversed(procs):stop(p)
     if provider:provider.shutdown();provider.server_close()
     for l in logs:l.close()

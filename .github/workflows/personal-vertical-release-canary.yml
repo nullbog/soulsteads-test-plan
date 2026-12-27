@@ -6,6 +6,7 @@ on:
       - ".github/workflows/personal-vertical-release-canary.yml"
       - "scripts/qualify_personal_vertical.py"
       - "scripts/run_personal_vertical_release.py"
+      - "scripts/personal_vertical_browser.py"
 permissions:
   contents: read
 jobs:
@@ -25,3 +26,14 @@ jobs:
         env:
           MESSAGING_VERSION: ${{ matrix.messaging }}
         run: python3 scripts/run_personal_vertical_release.py --messaging-version "$MESSAGING_VERSION"
+  browser:
+    name: Browser release 0.8.0
+    needs: api
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Run separate actual browser fixture
+        run: python3 scripts/run_personal_vertical_release.py --messaging-version 0.8.0 --client browser
