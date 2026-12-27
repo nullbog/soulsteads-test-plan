@@ -48,7 +48,7 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Negative / recovery cases
 
-- G1's old proof, session, grant, approval, request ID, recipient/notification ticket, worker callback and pending operation must not regain authority through reinvitation, display-name reuse, reconnect or restart. A stale reference in G2's possession is not a new grant.
+- G1's old proof, session, grant, approval, request ID, recipient/notification ticket, worker callback and pending operation must not regain authority through reinvitation, display-name reuse, reconnect or restart. For restoration of a pre-revocation snapshot, run the separate Workboard SQLite target subcase UI-ACCEPT-30; an ordinary restart does not qualify that restore. A stale reference in G2's possession is not a new grant.
 - Use only explicit mock effects/recipients and known synthetic foreign IDs. Test exact same-workspace valid new grant and unrelated own positive controls on the actual service. If a pending action cannot be safely cancelled or outcome is uncertain, record actual disposition and require authorized reconciliation; do not promise rollback.
 - Repeat exact backend variants only where supported. Sending a completion requires recipient-specific authority even when new execution is allowed; authorizing a workspace schedule does not authorize arbitrary host/credential/provider access.
 
