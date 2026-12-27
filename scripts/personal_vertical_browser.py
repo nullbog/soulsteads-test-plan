@@ -20,6 +20,7 @@ class BrowserDriver:
         self.root=root
         self.port=port
         self.sessions=[]
+        self.last_error=None
         self.process=None
         try:
             self.process=subprocess.Popen([str(self.driver), f'--port={port}'],
@@ -38,6 +39,20 @@ class BrowserDriver:
             result=json.loads(response.read())
             if response.status!=200:
                 # Never expose driver error payloads (may contain fixture inputs).
+                operation=path
+                if path.startswith('/session/'):
+                    operation='/session/*'+path.split('/',3)[3] if len(path.split('/',3))==4 else '/session/*'
+                if operation.startswith('/session/*/element/'):
+                    operation='/session/*/element/*/'+operation.rsplit('/',1)[-1]
+                if operation.endswith('/goog/cdp/execute'):
+                    operation+=':'+data['cmd']
+                code=result.get('value',{}).get('error','unknown')
+                if code not in ('unknown command','unsupported operation','invalid argument','no such element',
+                                'invalid session id','no such window','element not interactable',
+                                'element click intercepted','stale element reference','javascript error',
+                                'session not created','timeout','unknown error'):
+                    code='other'
+                self.last_error={'method':method,'operation':operation,'status':response.status,'code':code}
                 raise RuntimeError('WebDriver operation failed')
             return result['value']
         finally:

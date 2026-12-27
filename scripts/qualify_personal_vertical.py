@@ -96,7 +96,7 @@ def wait_for(fn,label,timeout=25):
     raise RuntimeError('timeout '+label+' last='+safe(last)[:800])
 intentional_stops=set()
 provider_steps=[]; errors=[]; client_closed=threading.Event(); provider_arrived=threading.Event(); fixture_aborted=threading.Event()
-browser=None; browser_versions=None
+browser=None; browser_versions=None; browser_phase=None
 provider=None
 try:
     for product, (version, binary_digest) in pins.items():
@@ -211,15 +211,21 @@ workboard_execute = "allow"
         return {'Cookie':cookie,'Origin':origin}
     prompt='Write report.txt with the synthetic personal assistant fixture report and submit it for independent review.'
     if options.client=='browser':
+        browser_phase='start driver'
         browser=BrowserDriver(options.chromedriver,options.chrome,root,env,port())
+        browser_phase='open first sandboxed profile'
         first=browser.open()
+        browser_phase='sign in first profile'
         first.login(origin,access)
+        browser_phase='initial browser read'
         initial=first.chat(origin)
         assert initial['revision']==0 and initial.get('id') is None
+        browser_phase='submit and observe browser admission'
         accepted=first.send_once(origin,prompt)
         assert provider_arrived.wait(15),'provider did not start while browser tab open'
         assert not provider_steps,'provider responded before browser closure'
         browser_versions=first.versions
+        browser_phase='close admitted tab'
         first.close_last_tab()
         assert not provider_steps,'provider responded before confirmed browser closure'
         client_closed.set()
@@ -261,15 +267,19 @@ workboard_execute = "allow"
     assert issue()['state']=='done'
     # Return in a separate freshly authenticated client; not a second turn.
     if options.client=='browser':
+        browser_phase='open fresh sandboxed profile'
         second=browser.open()
+        browser_phase='sign in fresh profile'
         second.login(origin,access)
         assert second.profile != first.profile
         def complete():
             x=second.chat(origin);ts=x.get('turns',[])
             return x if len(ts)==1 and ts[0].get('state')=='completed' else None
+        browser_phase='read one completed turn and visible transcript'
         saved=wait_for(complete,'one completed Messaging result',30)
         wait_for(lambda:second.visible_result(prompt,'Synthetic report submitted for independent review.'),
                  'actual visible browser transcript',30)
+        browser_phase='close fresh tab'
         second.close_last_tab()
         browser.close()
     else:
@@ -321,7 +331,8 @@ except Exception as e:
     print(json.dumps({"result": "FAIL", "error_type": type(e).__name__,
                       "failure_line": __import__("traceback").extract_tb(e.__traceback__)[-1].lineno,
                       "provider_steps_completed": provider_steps,
-                      "provider_assertion_failures": len(errors)}))
+                      "provider_assertion_failures": len(errors), "browser_phase": browser_phase,
+                      "webdriver_last_error": browser.last_error if browser else None}))
     raise SystemExit(1)
 finally:
     if not client_closed.is_set():fixture_aborted.set()
