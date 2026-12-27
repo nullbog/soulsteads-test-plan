@@ -39,6 +39,14 @@ PINS = {
         "soulsteads-harness",
         "419a1f08191338127a0d2378936a28b479066b819a70f3f77d710629ce777662",
     ),
+    "harness_catalog": (
+        "soulsteads-agent-harness", "v0.2.0",
+        "soulsteads-harness-0.2.0-linux-amd64.tar.gz",
+        "406aa3381a31f3c9ffc80308267a378100a8a89e4d7bbcba56eda376588e118d",
+        "7e5fc14a871b8119b8a6269049757813a1dd38e39c17e2439dea3700b6bb7e91",
+        "soulsteads-harness",
+        "1b6f9b9d006550527e1b72c2191c52512147366bc0c0defc2e10dcf3be57da98",
+    ),
     "workboard": (
         "soulsteads-agent-workboard", "v0.5.0",
         "soulsteads-agent-workboard-linux-x86_64.tar.gz",
@@ -93,12 +101,16 @@ def materialize(root, key, name, env):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--messaging-version", choices=("0.7.0", "0.8.0"), required=True)
+    parser.add_argument('--harness-version', choices=('0.3.0','0.2.0'), default='0.3.0')
     parser.add_argument('--client', choices=('http','browser'), default='http')
     args = parser.parse_args()
+    if args.harness_version == '0.2.0' and (args.messaging_version != '0.7.0' or args.client != 'http'):
+        parser.error('Harness v0.2.0 is admitted only in the distinct Messaging v0.7.0 Manager-catalog HTTP control')
     if sys.version_info < (3, 11) or platform.system() != "Linux" or platform.machine() != "x86_64":
         raise SystemExit("Requires Linux x86_64 and Python 3.11+")
     print(json.dumps({"runner": platform.platform(), "libc": platform.libc_ver(),
                       "python": platform.python_version(), "lane": args.messaging_version,
+                      "harness_version": args.harness_version,
                       "client": args.client}), flush=True)
     with tempfile.TemporaryDirectory(prefix="soulsteads-release-pins-") as directory:
         root = pathlib.Path(directory)
@@ -108,10 +120,11 @@ def main():
         env = {"PATH": "/usr/bin:/bin", "HOME": str(home), "LANG": "C.UTF-8",
                "TMPDIR": str(root)}
         msg = materialize(root, args.messaging_version, "messaging", env)
-        har = materialize(root, "harness", "harness", env)
+        har = materialize(root, "harness_catalog" if args.harness_version == "0.2.0" else "harness", "harness", env)
         wb = materialize(root, "workboard", "workboard", env)
         command = [sys.executable, str(pathlib.Path(__file__).with_name("qualify_personal_vertical.py")),
-                   "--messaging-version", args.messaging_version, "--client", args.client,
+                   "--messaging-version", args.messaging_version, "--harness-version", args.harness_version,
+                   "--client", args.client,
                    "--messaging", str(msg), "--harness", str(har), "--workboard", str(wb)]
         if args.client == 'browser':
             chrome = shutil.which('google-chrome') or shutil.which('chromium')

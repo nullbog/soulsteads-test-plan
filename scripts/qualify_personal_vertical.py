@@ -22,10 +22,18 @@ for product in pins:
                         help="Path to the exact verified released executable")
 parser.add_argument("--messaging-version", choices=("0.7.0", "0.8.0"), default="0.7.0",
                     help="Stable control (default) or separately pinned prerelease canary")
+parser.add_argument('--harness-version', choices=('0.3.0', '0.2.0'), default='0.3.0',
+                    help='Default reviewed-job control or exact Manager catalog version')
 parser.add_argument('--client', choices=('http', 'browser'), default='http')
 parser.add_argument('--chromedriver', type=pathlib.Path)
 parser.add_argument('--chrome', type=pathlib.Path)
 options = parser.parse_args()
+if options.harness_version == '0.2.0' and (options.messaging_version != '0.7.0' or options.client != 'http'):
+    parser.error('Harness v0.2.0 is admitted only in the distinct Messaging v0.7.0 Manager-catalog HTTP control')
+if options.harness_version == '0.2.0':
+    pins['harness'] = ('soulsteads-harness 0.2.0', '1b6f9b9d006550527e1b72c2191c52512147366bc0c0defc2e10dcf3be57da98')
+qualification_lane = ('manager_catalog_control' if options.harness_version == '0.2.0' else
+                      'stable_control' if options.messaging_version == '0.7.0' else 'prerelease_canary')
 if options.client == 'browser' and not (options.chromedriver and options.chrome):
     raise SystemExit('BLOCKED: preinstalled Chrome and ChromeDriver paths are required')
 if options.messaging_version == "0.8.0":
@@ -98,9 +106,11 @@ intentional_stops=set()
 provider_steps=[]; errors=[]; client_closed=threading.Event(); provider_arrived=threading.Event(); fixture_aborted=threading.Event()
 browser=None; browser_versions=None; browser_phase=None
 provider=None
+fixture_phase='verify exact binary versions'
 try:
     for product, (version, binary_digest) in pins.items():
         assert run([binaries[product], '--version']).strip() == version, product
+    fixture_phase="Workboard fixture setup"
     board('agent_register',actor='coordinator',id='coordinator',name='Coordinator')
     board('agent_register',actor='coordinator',id='worker',name='Fixture worker')
     board('agent_register',actor='coordinator',id='reviewer',name='Independent reviewer')
@@ -114,6 +124,7 @@ try:
     board('issue_transition',auth=worker,key='QA-1',expected_revision=issue()['revision'],state='ready')
     board('issue_transition',auth=worker,key='QA-1',expected_revision=issue()['revision'],state='in_progress')
     initial_revision=issue()['revision']
+    fixture_phase="Workboard web readiness"
     wbport=port()
     boardproc=start(wb,['--db',db,'web','--listen',f'127.0.0.1:{wbport}'],{'WORKBOARD_DASHBOARD_VIEWER_KEY_SHA256':hashlib.sha256(viewer.encode()).hexdigest()},'board.log')
     wait_for(lambda:request(wbport,'GET','/api/issues/QA-1',headers={'Authorization':'Bearer '+viewer})[0]==200,'board')
@@ -155,6 +166,7 @@ try:
                 raw=json.dumps(data).encode();self.send_response(200);self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(raw)));self.end_headers();self.wfile.write(raw)
             except Exception as e:
                 errors.append(safe(e)[:800]);self.send_error(500,'Controlled provider fixture assertion failed')
+    fixture_phase="configure loopback provider and Harness"
     provider=http.server.ThreadingHTTPServer(('127.0.0.1',0),Provider)
     threading.Thread(target=provider.serve_forever,daemon=True).start()
     model_origin=f'http://127.0.0.1:{provider.server_port}/v1'
@@ -201,6 +213,7 @@ workboard_execute = "allow"
     manifest.chmod(0o600)
     access=run([msg,'workspace','issue-key','--directory',root/'messaging-work']).strip();secrets_to_redact.append(access)
     extra={'WORKBOARD_VIEWER_KEY':viewer,'WORKBOARD_API_KEY':worker}
+    fixture_phase="Messaging config admission and readiness"
     run([msg,'--check-config','--config',manifest],extra)
     mp=start(msg,['--serve','--config',manifest],extra,'messaging.log')
     wait_for(lambda:request(msgport,'GET','/login')[0]==200,'messaging login')
@@ -209,6 +222,7 @@ workboard_execute = "allow"
         assert s==303,s
         cookie=h['set-cookie'].split(';',1)[0] if 'set-cookie' in h else h['Set-Cookie'].split(';',1)[0];secrets_to_redact.append(cookie)
         return {'Cookie':cookie,'Origin':origin}
+    fixture_phase="admit one task and close client"
     prompt='Write report.txt with the synthetic personal assistant fixture report and submit it for independent review.'
     if options.client=='browser':
         browser_phase='start driver'
@@ -240,6 +254,7 @@ workboard_execute = "allow"
         assert code==202,(code,safe(body)[:500]);accepted=json.loads(body)
         client_closed.set()
     # The original sending connection is closed; no extra prompt or action.
+    fixture_phase="await real Workboard MCP submission"
     wait_for(lambda:issue()['state']=='in_review','actual Workboard MCP submission',50)
     assert artifact.read_bytes()==expected
     assert provider_steps[:3]==['write_file','discover_board','submit_board'],provider_steps
@@ -256,15 +271,18 @@ workboard_execute = "allow"
     def waiting():
         g=goal()
         return g if 'awaiting_review' in json.dumps(g) else None
+    fixture_phase="Harness waiting for independent review"
     try: waiting_status=wait_for(waiting,'Harness waiting for independent review',35)
     except RuntimeError as e:
         if errors:raise RuntimeError('provider fixture failed '+safe(errors))
         raise
     # A different real Workboard principal independently checks exact bytes.
     assert hashlib.sha256(artifact.read_bytes()).hexdigest()==digest
+    fixture_phase="independent Workboard review and Done"
     board('issue_review',auth=reviewer,key='QA-1',expected_revision=before['revision'],submission_id=submission,approved=True,note='Independent fixture reviewer checked SHA-256 '+digest)
     board('issue_transition',auth=reviewer,key='QA-1',expected_revision=issue()['revision'],state='done')
     assert issue()['state']=='done'
+    fixture_phase="recover same completed result"
     # Return in a separate freshly authenticated client; not a second turn.
     if options.client=='browser':
         browser_phase='open fresh sandboxed profile'
@@ -304,6 +322,7 @@ workboard_execute = "allow"
     assert unauth in (401,403),unauth
     prior=saved_turn.copy()
     # Restart only idle Messaging, not a live ACP disconnect.
+    fixture_phase="idle Messaging restart and readback"
     intentional_stops.add(mp);stop(mp)
     mp=start(msg,['--serve','--config',manifest],extra,'messaging-restart.log')
     wait_for(lambda:request(msgport,'GET','/login')[0]==200,'messaging restart')
@@ -321,7 +340,7 @@ workboard_execute = "allow"
     assert r.get('goalStatus') is None,'unexpected retained volatile goal status after restart'
     assert len(provider_steps)==4
     # Output only fixture IDs/evidence summaries, never keys or raw provider data.
-    result={'messaging_release_lane':'stable_control' if options.messaging_version=='0.7.0' else 'prerelease_canary','release':{name:{'version':pin[0],'binary_sha256':pin[1]} for name,pin in pins.items()},'client':'actual Chrome tab admission and closure before first provider response; fresh profile sign-in and visible transcript' if options.client=='browser' else 'actual authenticated HTTP; original connection closed before first provider response; no browser','browser_versions':browser_versions,'turn_id':accepted['id'],'conversation_id':accepted['conversation'],'harness_session':session,'workboard_issue':'QA-1','review_submission_id':submission,'workboard_state':issue()['state'],'artifact_sha256':digest,'workboard_artifact_manifest_verified':True,'harness_goal_verification':'verified','provider_steps':provider_steps,'actual_file_writes':writes,'result_count':1,'unauthenticated_status':unauth,'idle_messaging_restart_readback':True,'volatile_turn_fields_changed':sorted(delta),'goal_projection_clears_on_restart':True,'reviewer':'separately key-authenticated Workboard reviewer; no model reviewer','not_qualified':(['actual browser closure'] if options.client=='http' else [])+['physical phone or foldable','named multiuser','external completion delivery','background persistence across live service/ACP loss','Manager status','PostgreSQL']}
+    result={'qualification_lane':qualification_lane,'messaging_release_lane':'stable_control' if options.messaging_version=='0.7.0' else 'prerelease_canary','release':{name:{'version':pin[0],'binary_sha256':pin[1]} for name,pin in pins.items()},'client':'actual Chrome tab admission and closure before first provider response; fresh profile sign-in and visible transcript' if options.client=='browser' else 'actual authenticated HTTP; original connection closed before first provider response; no browser','browser_versions':browser_versions,'turn_id':accepted['id'],'conversation_id':accepted['conversation'],'harness_session':session,'workboard_issue':'QA-1','review_submission_id':submission,'workboard_state':issue()['state'],'artifact_sha256':digest,'workboard_artifact_manifest_verified':True,'harness_goal_verification':'verified','provider_steps':provider_steps,'actual_file_writes':writes,'result_count':1,'unauthenticated_status':unauth,'idle_messaging_restart_readback':True,'volatile_turn_fields_changed':sorted(delta),'goal_projection_clears_on_restart':True,'reviewer':'separately key-authenticated Workboard reviewer; no model reviewer','not_qualified':['Manager receipt installation/configuration']+(['actual browser closure'] if options.client=='http' else [])+['physical phone or foldable','named multiuser','external completion delivery','background persistence across live service/ACP loss','Manager status','PostgreSQL']}
     print(json.dumps(result,indent=2))
 except BrowserUnavailable:
     print(json.dumps({'result':'BLOCKED','reason':'preinstalled Chrome/ChromeDriver unavailable or normal sandboxed launch failed'}))
@@ -330,7 +349,7 @@ except Exception as e:
     # Do not dump command output, provider payloads, raw logs, or credentials.
     print(json.dumps({"result": "FAIL", "error_type": type(e).__name__,
                       "failure_line": __import__("traceback").extract_tb(e.__traceback__)[-1].lineno,
-                      "provider_steps_completed": provider_steps,
+                      "fixture_phase": fixture_phase, "provider_steps_completed": provider_steps,
                       "provider_assertion_failures": len(errors), "browser_phase": browser_phase,
                       "webdriver_last_error": browser.last_error if browser else None}))
     raise SystemExit(1)
