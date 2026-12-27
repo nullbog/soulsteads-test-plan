@@ -2150,6 +2150,8 @@ For example, after verifying the current public Manager command and inspecting t
 3. Interrupt one disposable migration or backup at documented safe checkpoint; restart and observe incomplete state/refusal or resumable verification.
 4. Try incompatible version or failed DB connection; verify no empty fallback, no cross-tenant export, prior backup unchanged; repeat query after supported recovery.
 
+5. **Workboard SQLite restore subcase (target, not a current capability):** use a separate, authorized local fixture with a scoped viewer, a named passive recipient and an independent mock inbox outside the backup. Create one authorized Done event held pending delivery; take the board/account/outbox snapshot while that event and grant are pending, before revocation and before the recipient records a notice. On the original fixture, deliver that event once while authorized, record its independent receipt and deliberately leave its acknowledgement unconfirmed using a documented fixture control. Revoke the viewer and old delivery grant, then stop the original sender before restoring to a new isolated target with the same logical project/task identifiers. Observe through the supported fixture interface whether the pre-restore proof and pending grant remain invalid and the prior notice is not replayed. If delivery outcome cannot be established, it must be Held (or the documented equivalent requiring reconciliation), not guessed. Authenticate and authorize new grants explicitly; produce one genuinely new Done event and verify exactly one new passive notice and the intended scoped read. Run ordinary restart as a separate positive control; verify the unrelated workspace remains untouched. No real recipients, live ACP turns or tool calls.
+
 ### Negative / recovery cases
 
 - Test only the specifically named synthetic foreign IDs, controlled failures and authorization checks above. Check an own-resource positive control, actual denial and unchanged authoritative state, not just an absent UI button or timeout.
@@ -2157,7 +2159,8 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Pass criteria
 
-- Migration/restore preserves tenant, scope and durable receipts; unsupported/incompatible starts fail closed.
+- Migration/restore preserves tenant, scope and durable receipts without restoring revoked live authority; unsupported/incompatible starts fail closed.
+- In the Workboard SQLite target subcase, stable logical event identity and independent recipient receipts prevent replay, while old proofs and grants stay invalid after restoration. Unknown outcomes require reconciliation; newly authorized scoped read and one fresh event succeed exactly once, with no agent turn/tool call.
 - Backup access is separately authorized; unshared credentials/files remain excluded or encrypted by design.
 - Interrupted operation has explicit outcome and safe deterministic recovery without duplicate effects.
 - Each applicable surface has an actual observed positive and negative outcome tied to this case's exact build/roles/fixture/backend; a blocked lane is never counted as pass.
@@ -2165,6 +2168,7 @@ For example, after verifying the current public Manager command and inspecting t
 ### Fail criteria
 
 - Cross-tenant backup visibility, skipped migration version, silent blank state, unauthorized restore, or destructive retry.
+- Restoring an old snapshot reactivates a revoked proof/grant, repeats a recorded notice, treats an uncertain outcome as confirmed, or wakes an agent; a restart result alone cannot qualify snapshot restore.
 - Any criterion asserted without authoritative evidence, or any real unintended mutation, credential disclosure, cross-tenant data/effect or fabricated success fails the applicable lane.
 
 ### Blocked criteria
@@ -2173,7 +2177,7 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Evidence
 
-- Backup/restore manifest, schema revisions, digest comparisons, redacted failure and readback.
+- Backup/restore manifest, schema revisions, digest comparisons, redacted failure and readback. For the Workboard target, include snapshot boundary, original and restored logical identifiers, grant lifecycle, independent receipt/notice counts, held disposition, restart control and fresh allowed read/notice; distinguish fixture-only from actual product support.
 - Record timestamp, exact build and selected backend/schema, synthetic fixture/principal/workspace resource IDs, expected vs observed positive and denied results, independent readback and links to redacted evidence. Never record tokens, passwords, API keys, enrollment codes or real personal data.
 
 ### Cleanup
@@ -3652,7 +3656,7 @@ For example, after verifying the current public Manager command and inspecting t
 
 ### Negative / recovery cases
 
-- G1's old proof, session, grant, approval, request ID, recipient/notification ticket, worker callback and pending operation must not regain authority through reinvitation, display-name reuse, reconnect or restart. A stale reference in G2's possession is not a new grant.
+- G1's old proof, session, grant, approval, request ID, recipient/notification ticket, worker callback and pending operation must not regain authority through reinvitation, display-name reuse, reconnect or restart. For restoration of a pre-revocation snapshot, run the separate Workboard SQLite target subcase UI-ACCEPT-30; an ordinary restart does not qualify that restore. A stale reference in G2's possession is not a new grant.
 - Use only explicit mock effects/recipients and known synthetic foreign IDs. Test exact same-workspace valid new grant and unrelated own positive controls on the actual service. If a pending action cannot be safely cancelled or outcome is uncertain, record actual disposition and require authorized reconciliation; do not promise rollback.
 - Repeat exact backend variants only where supported. Sending a completion requires recipient-specific authority even when new execution is allowed; authorizing a workspace schedule does not authorize arbitrary host/credential/provider access.
 
