@@ -41,7 +41,7 @@ class BrowserDriver:
                 # Never expose driver error payloads (may contain fixture inputs).
                 operation=path
                 if path.startswith('/session/'):
-                    operation='/session/*'+path.split('/',3)[3] if len(path.split('/',3))==4 else '/session/*'
+                    operation='/session/*/'+path.split('/',3)[3] if len(path.split('/',3))==4 else '/session/*'
                 if operation.startswith('/session/*/element/'):
                     operation='/session/*/element/*/'+operation.rsplit('/',1)[-1]
                 if operation.endswith('/goog/cdp/execute'):
@@ -52,7 +52,14 @@ class BrowserDriver:
                                 'element click intercepted','stale element reference','javascript error',
                                 'session not created','timeout','unknown error'):
                     code='other'
-                self.last_error={'method':method,'operation':operation,'status':response.status,'code':code}
+                network_codes=('ERR_NAME_NOT_RESOLVED','ERR_CONNECTION_REFUSED','ERR_PROXY_CONNECTION_FAILED',
+                               'ERR_TUNNEL_CONNECTION_FAILED','ERR_NO_SUPPORTED_PROXIES',
+                               'ERR_ADDRESS_UNREACHABLE','ERR_BLOCKED_BY_CLIENT','ERR_FAILED',
+                               'ERR_TIMED_OUT','ERR_NETWORK_ACCESS_DENIED','ERR_CONNECTION_RESET')
+                message=result.get('value',{}).get('message','')
+                network_error=next((item for item in network_codes if item in message),None)
+                self.last_error={'method':method,'operation':operation,'status':response.status,
+                                 'code':code,'network_error':network_error}
                 raise RuntimeError('WebDriver operation failed')
             return result['value']
         finally:
@@ -78,7 +85,7 @@ class BrowserDriver:
                     'binary':str(self.chrome),
                     'args':['--headless=new','--no-first-run','--disable-background-networking',
                             '--disable-sync','--disable-component-update',
-                            '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost',
+                            '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1',
                             f'--user-data-dir={profile}']},
                 'goog:loggingPrefs':{'performance':'ALL'}}}})
         except (OSError,RuntimeError,TimeoutError):
