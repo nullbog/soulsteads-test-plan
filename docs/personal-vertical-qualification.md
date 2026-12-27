@@ -18,10 +18,11 @@ Use the official archives from the linked GitHub releases, and verify each archi
 | Product/release | Tagged commit | Archive filename | Archive SHA-256 |
 | --- | --- | --- | --- |
 | [Messaging v0.7.0](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.7.0) | `0bc73955341f8702fa385a3b9320f077fe4d006a` | `soulsteads-agent-messaging-v0.7.0-linux-x86_64.tar.gz` | `700fc449de731091f72675c21985e68a0847ce11c74e040301b8b49a72d42275` |
+| [Messaging v0.8.0 (prerelease canary)](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.8.0) | `361d54644df7b93352349eab28c7806a93dec431` | `soulsteads-agent-messaging-v0.8.0-linux-x86_64.tar.gz` | `c72ed1a414ff7a84680cff6cb3b99ea70f74348869a232cb0a42c40ddfa453ef` |
 | [Harness v0.3.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.3.0) | `83362bfecdc0f75c77616d772f115a5956c30812` | `soulsteads-harness-0.3.0-linux-amd64.tar.gz` | `aea0deb4513416cb966df64493e5c967e255cf2659fbc7a93290f01877214e6c` |
 | [Workboard v0.5.0](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.5.0) | `0f531205e95c93ebf9b0315d888373fef56da2ba` | `soulsteads-agent-workboard-linux-x86_64.tar.gz` | `24df7ab7f52292b6a3bcff2b7483242bde33898a4f176368b05e63d3fe688a01` |
 
-The three archive members are, respectively, `soulsteads-agent-messaging-linux-x86_64/soulsteads-messaging`, `soulsteads-harness`, and `soulsteads-agent-workboard-linux-x86_64/soulsteads-workboard`. The fixture rejects a nonmatching executable digest or reported version before starting services. Binary digests are pinned in the script.
+The three products' archive members are, respectively (Messaging uses the same member name for both versions), `soulsteads-agent-messaging-linux-x86_64/soulsteads-messaging`, `soulsteads-harness`, and `soulsteads-agent-workboard-linux-x86_64/soulsteads-workboard`. The fixture rejects a nonmatching executable digest or reported version before starting services. Binary digests are pinned in the script.
 
 ## Run the controlled fixture
 
@@ -35,6 +36,8 @@ python3 scripts/qualify_personal_vertical.py \
 ```
 
 The script uses a temporary private home, Workboard SQLite database, generated disposable keys, random loopback ports and a restricted process environment. It starts only its own local services, closes them, and removes its temporary state. Its output contains synthetic IDs, digests and result counts, not credentials or raw logs. Retain the JSON result as evidence with the environment and exact script revision.
+
+The default pins Messaging v0.7.0. For a separately isolated v0.8.0 prerelease run, use `--messaging-version 0.8.0` and its exact executable. The hosted Linux canary on this draft branch invokes `scripts/run_personal_vertical_release.py` in two independent jobs; it checks each pinned SHA256SUMS, archive and executable before the fixture runs. No hosted result is claimed until the job executes; the existing December 26 observation applies to v0.7.0 only. The hosted workflow qualifies HTTP, not browser closure or Manager onboarding. Manager's current catalog uses Messaging v0.7.0 and Harness v0.2.0, so neither this Harness v0.3.0 control nor the v0.8.0 canary is a Manager-catalog qualification.
 
 ### What actually happens
 

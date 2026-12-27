@@ -18,7 +18,11 @@ pins = {
 for product in pins:
     parser.add_argument("--" + product, required=True, type=pathlib.Path,
                         help="Path to the exact verified released executable")
+parser.add_argument("--messaging-version", choices=("0.7.0", "0.8.0"), default="0.7.0",
+                    help="Stable control (default) or separately pinned prerelease canary")
 options = parser.parse_args()
+if options.messaging_version == "0.8.0":
+    pins["messaging"] = ("soulsteads-agent-messaging 0.8.0", "39acc56eb20b21c18c7c0d91dd96f57ad8de749c43da859a3fbc620a670ed4cb")
 binaries = {}
 for product, (version, binary_digest) in pins.items():
     path = getattr(options, product).resolve(strict=True)
@@ -269,7 +273,7 @@ workboard_execute = "allow"
     assert r.get('goalStatus') is None,'unexpected retained volatile goal status after restart'
     assert len(provider_steps)==4
     # Output only fixture IDs/evidence summaries, never keys or raw provider data.
-    result={'release':{name:{'version':pin[0],'binary_sha256':pin[1]} for name,pin in pins.items()},'client':'actual authenticated HTTP; original connection closed before first provider response; no browser','turn_id':accepted['id'],'conversation_id':accepted['conversation'],'harness_session':session,'workboard_issue':'QA-1','review_submission_id':submission,'workboard_state':issue()['state'],'artifact_sha256':digest,'workboard_artifact_manifest_verified':True,'harness_goal_verification':'verified','provider_steps':provider_steps,'actual_file_writes':writes,'result_count':1,'unauthenticated_status':unauth,'idle_messaging_restart_readback':True,'volatile_turn_fields_changed':sorted(delta),'goal_projection_clears_on_restart':True,'reviewer':'separately key-authenticated Workboard reviewer; no model reviewer','not_qualified':['actual browser closure','named multiuser','external completion delivery','background persistence across live service/ACP loss','Manager status','PostgreSQL']}
+    result={'messaging_release_lane':'stable_control' if options.messaging_version=='0.7.0' else 'prerelease_canary','release':{name:{'version':pin[0],'binary_sha256':pin[1]} for name,pin in pins.items()},'client':'actual authenticated HTTP; original connection closed before first provider response; no browser','turn_id':accepted['id'],'conversation_id':accepted['conversation'],'harness_session':session,'workboard_issue':'QA-1','review_submission_id':submission,'workboard_state':issue()['state'],'artifact_sha256':digest,'workboard_artifact_manifest_verified':True,'harness_goal_verification':'verified','provider_steps':provider_steps,'actual_file_writes':writes,'result_count':1,'unauthenticated_status':unauth,'idle_messaging_restart_readback':True,'volatile_turn_fields_changed':sorted(delta),'goal_projection_clears_on_restart':True,'reviewer':'separately key-authenticated Workboard reviewer; no model reviewer','not_qualified':['actual browser closure','named multiuser','external completion delivery','background persistence across live service/ACP loss','Manager status','PostgreSQL']}
     print(json.dumps(result,indent=2))
 except Exception as e:
     # Do not dump command output, provider payloads, raw logs, or credentials.

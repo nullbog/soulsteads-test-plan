@@ -1,0 +1,27 @@
+name: Personal vertical release canary
+on:
+  push:
+    branches: ["test/personal-vertical-fixture-20261226"]
+    paths:
+      - ".github/workflows/personal-vertical-release-canary.yml"
+      - "scripts/qualify_personal_vertical.py"
+      - "scripts/run_personal_vertical_release.py"
+permissions:
+  contents: read
+jobs:
+  api:
+    name: API release ${{ matrix.messaging }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        messaging: ["0.7.0", "0.8.0"]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Run isolated release fixture
+        env:
+          MESSAGING_VERSION: ${{ matrix.messaging }}
+        run: python3 scripts/run_personal_vertical_release.py --messaging-version "$MESSAGING_VERSION"
