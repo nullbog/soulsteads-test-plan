@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["OPS-DETAIL-04"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Manager", "Workboard", "Messaging", "Forge", "Gateway", "Skillstore", "Model Router"]
+x-soulsteads-role: "Operator isolating an approved dependency interruption on disposable services"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [OPS-DETAIL-04](OPS-DETAIL-04.md)
 **User job:** Degrade gracefully
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Manager, Workboard, Messaging, Forge, Gateway, Skillstore, Model Router
+
+**Role:** Operator isolating an approved dependency interruption on disposable services
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -48,6 +58,7 @@ Depends on: [OPS-DETAIL-04](OPS-DETAIL-04.md)
 
 ### Negative / recovery cases
 
+- During a designated fixture dependency stop, check that the affected operation exposes its pending or failed state and an independent fixture still completes. After restart, reconcile the original object ID and all pending work.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

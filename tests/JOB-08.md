@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-07"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Forge", "Workboard"]
+x-soulsteads-role: "Schedule operator and assigned failure owner"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [JOB-07](JOB-07.md)
 **User job:** Run readiness/checker workflows on schedule.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Forge, Workboard
+
+**Role:** Schedule operator and assigned failure owner
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 

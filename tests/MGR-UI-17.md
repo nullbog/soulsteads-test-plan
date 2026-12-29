@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
+x-soulsteads-products: ["Agent Manager and enrolled fixture service"]
+x-soulsteads-role: "Operator of a synthetic health failure"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 **Role / build:** Owner of isolated Manager fixture; read-only observer/independent native app role when supported. All live account, private network or consequential fixture mutations need explicit owner authorization. Distinguish released v0.2.0 from exact source.
 
 **Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+**Products:** Agent Manager and enrolled fixture service
+
+**Role:** Operator of a synthetic health failure
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -49,6 +59,7 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 
 ### Negative / recovery cases
 
+- Stop the fixture service and compare all relevant views; none may continue to claim current healthy state without a stale label.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 

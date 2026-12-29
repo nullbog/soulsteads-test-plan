@@ -21,6 +21,12 @@ Inspectable agent sessions, tools, journal, goal status.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Harness, Model Router
+
+**Role:** Agent operator reviewing a run and its goal evidence
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual published or exact source Harness CLI/TUI, disposable Home/workspace and deterministic loopback model or approved harmless test alias, separate Router fixture if needed. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.

@@ -12,8 +12,12 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Manager", "Messaging", "Workboard", "Skillstore", "Forge", "Gateway", "Router", "Computer"]
+x-soulsteads-role: "Authorized test owner using workstation and phone."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-fixture-requirements: {"allowed_lanes": ["private-ssh", "private-https"], "required_receipts": ["manager-private-route", "registered-native-services"], "required_roles": ["owner"], "physical_phone_required": false, "required_build_keys": ["manager"], "min_builds": 2}
 ---
 
 # UI-ACCEPT-05: Private native app handoff over the tailnet

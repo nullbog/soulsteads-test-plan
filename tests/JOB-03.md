@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-02"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Workboard", "Harness", "Skillstore", "Gateway"]
+x-soulsteads-role: "Assigned review worker and human owner approving an external comment"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [JOB-02](JOB-02.md)
 **User job:** Review PRs with scoped permissions and evidence.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Workboard, Harness, Skillstore, Gateway
+
+**Role:** Assigned review worker and human owner approving an external comment
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

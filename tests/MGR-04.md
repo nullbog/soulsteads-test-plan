@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["MGR-03"]
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
+x-soulsteads-products: ["Manager", "Workboard", "Messaging", "Forge", "Gateway", "Skillstore", "Model Router"]
+x-soulsteads-role: "Manager owner opening a registered native app with its documented account"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [MGR-03](MGR-03.md)
 **User job:** Open team tools from Manager.
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Manager, Workboard, Messaging, Forge, Gateway, Skillstore, Model Router
+
+**Role:** Manager owner opening a registered native app with its documented account
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -50,6 +60,7 @@ Depends on: [MGR-03](MGR-03.md)
 
 ### Negative / recovery cases
 
+- Stop one disposable native service and try its documented launch. Record the unavailable result for that app, then restore it and confirm the same registered entry reaches its native sign-in screen.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

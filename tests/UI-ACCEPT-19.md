@@ -12,8 +12,11 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Website and every actual web UI; Harness terminal separately"]
+x-soulsteads-role: "Human tester on desktop and physical phone, plus browser operator for emulation."
 x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-19: Mobile, foldable, keyboard and visual accessibility

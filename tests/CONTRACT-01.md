@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "api"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["api-response", "log", "observed-result"]
+x-soulsteads-products: ["Workboard"]
+x-soulsteads-role: "Authorized owner, assigned worker and independent reviewer using supported API/MCP clients"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -22,6 +26,12 @@ Source: [journeys/25-contracts-and-protocols.md](../journeys/25-contracts-and-pr
 **User job:** Integrate safely
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Workboard
+
+**Role:** Authorized owner, assigned worker and independent reviewer using supported API/MCP clients
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -46,6 +56,7 @@ Source: [journeys/25-contracts-and-protocols.md](../journeys/25-contracts-and-pr
 
 ### Negative / recovery cases
 
+- Use the documented missing-required-field input on a separate fixture issue. The response names the invalid field and a fresh read of the existing issue returns the same ID, state and evidence.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
+x-soulsteads-products: ["Forge"]
+x-soulsteads-role: "Forge operator running the first workflow on a disposable database"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -22,6 +26,12 @@ Source: [journeys/06-scheduled-readiness.md](../journeys/06-scheduled-readiness.
 **User job:** Run release-readiness workflow.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Forge
+
+**Role:** Forge operator running the first workflow on a disposable database
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

@@ -1,260 +1,295 @@
 ---
 type: "Test Reference"
 title: "Test index"
-description: "Soulsteads test plan concept: Test index."
+description: "All case IDs with products, priorities, actions and named variants."
 tags: ["soulsteads", "test-plan", "reference"]
-timestamp: "2026-12-24T23:02:00Z"
+timestamp: "2026-12-29T04:00:00Z"
 x-soulsteads-path: "reference/test-index.md"
 ---
 
 # Test index
 
-| ID | Title |
-|---|---|
-| ACP-01 | ACP workspace boundary |
-| BOARD-01 | Create team workspace |
-| BOARD-02 | Create actionable issue |
-| BOARD-03 | Claim, work, evidence, review, Done |
-| BOARD-04 | Evidence validation trap |
-| BOARD-05 | Board scale and mobile |
-| CHAT-01 | Chat Connector fixture scenarios |
-| COMP-01 | Prerequisite guidance |
-| COMP-02 | Report survives chat |
-| FORGE-01 | First workflow run |
-| FORGE-02 | Schedule lifecycle |
-| FORGE-03 | Operator surfaces |
-| GATE-01 | First scoped key |
-| GATE-02 | Exact approval |
-| GATE-03 | Deny, expiry, revoke, upstream failure |
-| HARNESS-01 | Inspectable agent session |
-| HOME-01 | Create worker and reviewer Homes |
-| ID-01 | Wrong credential recovery |
-| ID-02 | Session lifetime |
-| ID-03 | Observer and outsider boundary |
-| JOURNEY-01 | First team job end to end |
-| JOURNEY-02 | Reviewed skill used in work |
-| JOURNEY-03 | Scheduled readiness with approval |
-| JOURNEY-04 | Broken suite recovery |
-| JOURNEY-05 | Release truth |
-| MGR-01 | Empty first run |
-| MGR-02 | Setup generates valid policy |
-| MGR-03 | Health truth |
-| MGR-04 | Native app handoff |
-| MGR-05 | Software, MCP, Vault |
-| MOB-01 | Mobile primary flows |
-| MSG-01 | First agent reply |
-| MSG-02 | Stop, approval, and attention |
-| MSG-03 | Connector configuration |
-| ROUTER-01 | Alias capability failure |
-| ROUTER-02 | Credential separation |
-| SEC-01 | Secret handling |
-| SKILL-01 | Submit reviewed skill |
-| SKILL-02 | Approve and install into Home |
-| START-01 | Canonical install path |
-| WEB-01 | Five-second category test |
-| WEB-02 | Choose by task |
-| WEB-03 | Mobile discovery |
-| A11Y-01 | Keyboard primary actions |
-| A11Y-02 | Screen reader and status |
-| UI-01 | Empty, filtered-empty, loading, stale, disconnected states |
-| UI-02 | Navigation overload and progressive disclosure |
-| UI-03 | Screenshot, demo, and release truth |
-| UI-04 | Terminology translation |
-| UI-05 | Long content, many rows, and density |
-| UI-06 | Theme, contrast, motion, forced colors |
-| UI-07 | Time, timezone, and freshness |
-| JOB-01 | Talk to coding agent from chat |
-| JOB-02 | Shared board for team agents |
-| JOB-03 | Autonomous PR reviewer |
-| JOB-04 | Release readiness board |
-| JOB-05 | Issue triage |
-| JOB-06 | Scoped external action |
-| JOB-07 | Shared skill governance |
-| JOB-08 | Scheduled recurring work |
-| JOB-09 | Support draft with human send |
-| JOB-10 | Incident evidence and remediation approval |
-| JOB-11 | Docs/dependency drift checker |
-| JOB-12 | Persistent report workspace |
-| JOB-13 | Operate agents across machines |
-| JOB-14 | Onboard/remove teammate or agent |
-| JOB-15 | Backup, upgrade, restore |
-| SEC-02 | Prompt injection cannot expand permissions |
-| SEC-03 | Approval replay and expiry |
-| SEC-04 | Revocation and offboarding |
-| SEC-05 | Secret redaction |
-| REL-01 | Service down and stale state |
-| REL-02 | Model/tool failure |
-| REL-03 | Claim lease expiry |
-| REL-04 | Duplicate trigger/idempotency |
-| SCALE-01 | Many issues/runs/approvals |
-| SCALE-02 | Long-running job |
-| SCALE-03 | Concurrent editors/agents |
-| ADMIN-01 | Team deployment guide |
-| ADMIN-02 | Backup/restore drill |
-| ADMIN-03 | Upgrade/rollback drill |
-| ADMIN-04 | Audit export |
-| ONBOARD-01 | Five-second wedge choice |
-| ONBOARD-02 | Platform fit before install |
-| ONBOARD-03 | Canonical install path |
-| ONBOARD-04 | First value in one sitting |
-| ONBOARD-05 | Ask your agent to set it up |
-| CHATAPP-01 | Telegram flagship setup |
-| CHATAPP-02 | Slack/Discord team channel |
-| CHATAPP-03 | Matrix/Mattermost self-hosted |
-| CHATAPP-04 | Chat approval and escalation |
-| CHATAPP-05 | Chat failure recovery |
-| UX-01 | Attention queue |
-| UX-02 | Identity and boundary banner |
-| UX-03 | Next-action empty states |
-| UX-04 | Error copy with owner and fix |
-| UX-05 | Consistent console shell |
-| FEATURE-01 | Expected feature truth |
-| FEATURE-02 | Demo-to-real parity |
-| FEATURE-03 | Challenge regression |
-| MGR-ONBOARD-01 | Manager page decision |
-| MGR-ONBOARD-02 | Install path outcomes |
-| MGR-ONBOARD-03 | Preflight fit |
-| MGR-ONBOARD-04 | Service install success |
-| MGR-ONBOARD-05 | Owner enrollment |
-| MGR-ONBOARD-06 | Legacy access-key sign-in |
-| MGR-ONBOARD-07 | Empty console first action |
-| MGR-ONBOARD-08 | Register Workboard |
-| MGR-ONBOARD-09 | Enroll profile or machine |
-| MGR-ONBOARD-10 | Software and Vault setup |
-| MGR-ONBOARD-11 | Remote access |
-| MGR-ONBOARD-12 | Upgrade backup uninstall |
-| MGR-SETUP-01 | Job-first wizard |
-| MGR-SETUP-02 | Read-only detection |
-| MGR-SETUP-03 | Install from Software |
-| MGR-SETUP-04 | Configure policy automatically |
-| MGR-SETUP-05 | Connect chat wedge |
-| MGR-SETUP-06 | Connect team board |
-| MGR-SETUP-07 | Set up scoped actions |
-| MGR-SETUP-08 | Set up skills/workflows/models |
-| MGR-SETUP-09 | Recipe verification |
-| MGR-SETUP-10 | Pause resume repair |
-| MGR-SETUP-11 | Attention and operate |
-| MGR-SETUP-12 | Upgrade backup remove |
-| MGR-UI-01 | Sign-in and enrollment UI |
-| MGR-UI-02 | Navigation and attention badges |
-| MGR-UI-03 | Overview empty and populated |
-| MGR-UI-04 | Agents logical grouping |
-| MGR-UI-05 | Machines reporting |
-| MGR-UI-06 | Storage view |
-| MGR-UI-07 | Containers view |
-| MGR-UI-08 | Services view |
-| MGR-UI-09 | Applications handoff |
-| MGR-UI-10 | Software catalog/install |
-| MGR-UI-11 | MCP Registry |
-| MGR-UI-12 | Hermes view/discovery |
-| MGR-UI-13 | OpenClaw view |
-| MGR-UI-14 | Activity scope |
-| MGR-UI-15 | Vault UI |
-| MGR-UI-16 | Setup tasks |
-| MGR-UI-17 | Health consistency |
-| MGR-UI-18 | Filters search saved scopes |
-| MGR-UI-19 | Dialogs confirmations |
-| MGR-UI-20 | Loading stale disconnected |
-| MGR-UI-21 | Mobile Manager |
-| MGR-UI-22 | Keyboard and screen reader |
-| MGR-UI-23 | Theme contrast motion |
-| MGR-UI-24 | Long content and many rows |
-| HARNESS-RUN-01 | Manifest completeness |
-| HARNESS-RUN-02 | Scoped Harness profiles |
-| HARNESS-RUN-03 | Per-test session evidence |
-| HARNESS-RUN-04 | Browser UI execution |
-| HARNESS-RUN-05 | Human gates and blocked prereqs |
-| HARNESS-RUN-06 | Independent review |
-| HARNESS-RUN-07 | Full report and known failures |
-| CONTRACT-01 | [Workboard API/MCP contract](../journeys/25-contracts-and-protocols.md) |
-| CONTRACT-02 | [Forge workflow contract](../journeys/25-contracts-and-protocols.md) |
-| CONTRACT-03 | [Gateway policy contract](../journeys/25-contracts-and-protocols.md) |
-| CONTRACT-04 | [Skillstore package contract](../journeys/25-contracts-and-protocols.md) |
-| CONTRACT-05 | [Router provider contract](../journeys/25-contracts-and-protocols.md) |
-| CONTRACT-06 | [Harness MCP/A2A/ACP contract](../journeys/25-contracts-and-protocols.md) |
-| CONTRACT-07 | [Messaging connector contract](../journeys/25-contracts-and-protocols.md) |
-| CONTRACT-08 | [Manager inventory contract](../journeys/25-contracts-and-protocols.md) |
-| OPS-DETAIL-01 | [Upgrade and rollback](../journeys/26-upgrade-backup-observability.md) |
-| OPS-DETAIL-02 | [Backup restore drill](../journeys/26-upgrade-backup-observability.md) |
-| OPS-DETAIL-03 | [Observability and diagnostics](../journeys/26-upgrade-backup-observability.md) |
-| OPS-DETAIL-04 | [Performance budgets](../journeys/26-upgrade-backup-observability.md) |
-| OPS-DETAIL-05 | [Chaos and partial failure](../journeys/26-upgrade-backup-observability.md) |
-| OPS-DETAIL-06 | [Data retention and deletion](../journeys/26-upgrade-backup-observability.md) |
-| OPS-DETAIL-07 | [Release artifact integrity](../journeys/26-upgrade-backup-observability.md) |
-| OPS-DETAIL-08 | [Timezone locale accessibility matrix](../journeys/26-upgrade-backup-observability.md) |
-| UI-DETAIL-01 | [Empty loading error success states](../journeys/27-detailed-ui-state-matrix.md) |
-| UI-DETAIL-02 | [Long content and dense data](../journeys/27-detailed-ui-state-matrix.md) |
-| UI-DETAIL-03 | [Forms validation and recovery](../journeys/27-detailed-ui-state-matrix.md) |
-| UI-DETAIL-04 | [Attention queue consistency](../journeys/27-detailed-ui-state-matrix.md) |
-| UI-DETAIL-05 | [Navigation and deep links](../journeys/27-detailed-ui-state-matrix.md) |
-| UI-DETAIL-06 | [Visual regression and theme](../journeys/27-detailed-ui-state-matrix.md) |
-| DOC-DETAIL-01 | [Executable docs examples](../journeys/28-docs-examples-and-support.md) |
-| DOC-DETAIL-02 | [Error message quality](../journeys/28-docs-examples-and-support.md) |
-| DOC-DETAIL-03 | [Support diagnostic handoff](../journeys/28-docs-examples-and-support.md) |
-| DOC-DETAIL-04 | [Migration guides](../journeys/28-docs-examples-and-support.md) |
-| UI-ACCEPT-01 | [Public entrypoint and correct curl install](../tests/UI-ACCEPT-01.md) |
-| UI-ACCEPT-02 | [Installer failure, recovery, upgrade and removal](../tests/UI-ACCEPT-02.md) |
-| UI-ACCEPT-03 | [First owner setup and session lifecycle across dashboards](../tests/UI-ACCEPT-03.md) |
-| UI-ACCEPT-04 | [Tailscale private Manager access from another device](../tests/UI-ACCEPT-04.md) |
-| UI-ACCEPT-05 | [Private native app handoff over the tailnet](../tests/UI-ACCEPT-05.md) |
-| UI-ACCEPT-06 | [Manager enrolls the first machine and agent profile](../tests/UI-ACCEPT-06.md) |
-| UI-ACCEPT-07 | [Manager-led staged installation for every product](../tests/UI-ACCEPT-07.md) |
-| UI-ACCEPT-08 | [Manager guided setup, Vault and service lifecycle](../tests/UI-ACCEPT-08.md) |
-| UI-ACCEPT-09 | [Messaging web chat, command picker and continuity](../tests/UI-ACCEPT-09.md) |
-| UI-ACCEPT-10 | [Chat connector setup and actual client first reply](../tests/UI-ACCEPT-10.md) |
-| UI-ACCEPT-11 | [Workboard UI: issue to reviewed completion](../tests/UI-ACCEPT-11.md) |
-| UI-ACCEPT-12 | [Model Router dashboard: route a real harmless request](../tests/UI-ACCEPT-12.md) |
-| UI-ACCEPT-13 | [Skillstore and Home: reviewed skill becomes locally usable](../tests/UI-ACCEPT-13.md) |
-| UI-ACCEPT-14 | [Forge dashboard: run and inspect repeatable work](../tests/UI-ACCEPT-14.md) |
-| UI-ACCEPT-15 | [Gateway UI: inspect and decide a harmless pending action](../tests/UI-ACCEPT-15.md) |
-| UI-ACCEPT-16 | [Computer real workspace and same-browser control](../tests/UI-ACCEPT-16.md) |
-| UI-ACCEPT-17 | [Harness terminal and non-web component first use](../tests/UI-ACCEPT-17.md) |
-| UI-ACCEPT-18 | [One real team job from Manager to shared reviewed work](../tests/UI-ACCEPT-18.md) |
-| UI-ACCEPT-19 | [Mobile, foldable, keyboard and visual accessibility](../tests/UI-ACCEPT-19.md) |
-| UI-ACCEPT-20 | [Human discovery and first-use friction](../tests/UI-ACCEPT-20.md) |
+These 265 cases pair 1,378 actions with individual expected results.
+The full plan needs 362 separate [run records](../docs/24-recording-a-run.md).
+Record each named variant separately. The dash indicates one record for the case.
+An asterisk next to the method indicates an explicit human gate.
 
-| UI-ACCEPT-21 | [Productive autonomy without babysitting](../tests/UI-ACCEPT-21.md) |
+<!-- Generated by scripts/generate_okf_tests.py -->
 
-| PRODUCT-ACP-ACP-01 | [ACP workspace boundary — acp product](../tests/PRODUCT-ACP-ACP-01.md) |
-| PRODUCT-CHAT-CONNECTOR-CHAT-01 | [Chat Connector fixture scenarios — chat-connector product](../tests/PRODUCT-CHAT-CONNECTOR-CHAT-01.md) |
-| PRODUCT-COMPUTER-COMP-01 | [Prerequisite guidance — computer product](../tests/PRODUCT-COMPUTER-COMP-01.md) |
-| PRODUCT-COMPUTER-COMP-02 | [Report survives chat — computer product](../tests/PRODUCT-COMPUTER-COMP-02.md) |
-| PRODUCT-FORGE-FORGE-01 | [First workflow run — forge product](../tests/PRODUCT-FORGE-FORGE-01.md) |
-| PRODUCT-FORGE-FORGE-02 | [Schedule lifecycle — forge product](../tests/PRODUCT-FORGE-FORGE-02.md) |
-| PRODUCT-FORGE-FORGE-03 | [Operator surfaces — forge product](../tests/PRODUCT-FORGE-FORGE-03.md) |
-| PRODUCT-GATEWAY-GATE-01 | [First scoped key — gateway product](../tests/PRODUCT-GATEWAY-GATE-01.md) |
-| PRODUCT-GATEWAY-GATE-02 | [Exact approval — gateway product](../tests/PRODUCT-GATEWAY-GATE-02.md) |
-| PRODUCT-GATEWAY-GATE-03 | [Deny, expiry, revoke, upstream failure — gateway product](../tests/PRODUCT-GATEWAY-GATE-03.md) |
-| PRODUCT-HARNESS-HARNESS-01 | [Inspectable agent session — harness product](../tests/PRODUCT-HARNESS-HARNESS-01.md) |
-| PRODUCT-HOME-HOME-01 | [Create worker and reviewer Homes — home product](../tests/PRODUCT-HOME-HOME-01.md) |
-| PRODUCT-HOME-SKILL-02 | [Approve and install into Home — home product](../tests/PRODUCT-HOME-SKILL-02.md) |
-| PRODUCT-MANAGER-MGR-01 | [Empty first run — manager product](../tests/PRODUCT-MANAGER-MGR-01.md) |
-| PRODUCT-MANAGER-MGR-02 | [Setup generates valid policy — manager product](../tests/PRODUCT-MANAGER-MGR-02.md) |
-| PRODUCT-MANAGER-MGR-03 | [Health truth — manager product](../tests/PRODUCT-MANAGER-MGR-03.md) |
-| PRODUCT-MANAGER-MGR-04 | [Native app handoff — manager product](../tests/PRODUCT-MANAGER-MGR-04.md) |
-| PRODUCT-MANAGER-MGR-05 | [Software, MCP, Vault — manager product](../tests/PRODUCT-MANAGER-MGR-05.md) |
-| PRODUCT-MESSAGING-MSG-01 | [First agent reply — messaging product](../tests/PRODUCT-MESSAGING-MSG-01.md) |
-| PRODUCT-MESSAGING-MSG-02 | [Stop, approval, and attention — messaging product](../tests/PRODUCT-MESSAGING-MSG-02.md) |
-| PRODUCT-MESSAGING-MSG-03 | [Connector configuration — messaging product](../tests/PRODUCT-MESSAGING-MSG-03.md) |
-| PRODUCT-MODEL-ROUTER-ROUTER-01 | [Alias capability failure — model-router product](../tests/PRODUCT-MODEL-ROUTER-ROUTER-01.md) |
-| PRODUCT-MODEL-ROUTER-ROUTER-02 | [Credential separation — model-router product](../tests/PRODUCT-MODEL-ROUTER-ROUTER-02.md) |
-| PRODUCT-SKILLSTORE-SKILL-01 | [Submit reviewed skill — skillstore product](../tests/PRODUCT-SKILLSTORE-SKILL-01.md) |
-| PRODUCT-SKILLSTORE-SKILL-02 | [Approve and install into Home — skillstore product](../tests/PRODUCT-SKILLSTORE-SKILL-02.md) |
-| PRODUCT-WEBSITE-WEB-01 | [Five-second category test — website product](../tests/PRODUCT-WEBSITE-WEB-01.md) |
-| PRODUCT-WEBSITE-WEB-02 | [Choose by task — website product](../tests/PRODUCT-WEBSITE-WEB-02.md) |
-| PRODUCT-WEBSITE-WEB-03 | [Mobile discovery — website product](../tests/PRODUCT-WEBSITE-WEB-03.md) |
-| PRODUCT-WORKBOARD-BOARD-01 | [Create team workspace — workboard product](../tests/PRODUCT-WORKBOARD-BOARD-01.md) |
-| PRODUCT-WORKBOARD-BOARD-02 | [Create actionable issue — workboard product](../tests/PRODUCT-WORKBOARD-BOARD-02.md) |
-| PRODUCT-WORKBOARD-BOARD-03 | [Claim, work, evidence, review, Done — workboard product](../tests/PRODUCT-WORKBOARD-BOARD-03.md) |
-| PRODUCT-WORKBOARD-BOARD-04 | [Evidence validation trap — workboard product](../tests/PRODUCT-WORKBOARD-BOARD-04.md) |
-| PRODUCT-WORKBOARD-BOARD-05 | [Board scale and mobile — workboard product](../tests/PRODUCT-WORKBOARD-BOARD-05.md) |
+| ID | Test | Products | Severity | Method | Steps | Variants |
+| --- | --- | --- | --- | --- | ---: | --- |
+| WEB-01 | [Five-second category test](../tests/WEB-01.md) | Website | P1 | human&#42; | 5 | — |
+| WEB-02 | [Choose by task](../tests/WEB-02.md) | Website, Workboard | P1 | browser | 6 | — |
+| WEB-03 | [Mobile discovery](../tests/WEB-03.md) | Website, Messaging, Workboard | P1 | browser&#42; | 5 | — |
+| START-01 | [Canonical install path](../tests/START-01.md) | Website, Manager, Harness, Messaging, Workboard | P0 | journey&#42; | 4 | — |
+| ID-01 | [Wrong credential recovery](../tests/ID-01.md) | Manager, Messaging, Workboard, Forge, Gateway, Skillstore, Model Router | P1 | journey&#42; | 4 | — |
+| ID-02 | [Session lifetime](../tests/ID-02.md) | Manager, Messaging, Workboard, Forge, Gateway, Skillstore, Model Router | P0 | journey&#42; | 5 | — |
+| ID-03 | [Observer and outsider boundary](../tests/ID-03.md) | Workboard, Manager | P0 | journey&#42; | 4 | — |
+| MSG-01 | [First agent reply](../tests/MSG-01.md) | Messaging, Harness | P0 | chat | 5 | — |
+| MSG-02 | [Stop, approval, and attention](../tests/MSG-02.md) | Messaging, Harness | P0 | chat&#42; | 4 | — |
+| MSG-03 | [Connector configuration](../tests/MSG-03.md) | Messaging | P1 | chat&#42; | 4 | — |
+| CHAT-01 | [Chat Connector fixture scenarios](../tests/CHAT-01.md) | Chat Connector | P1 | cli | 5 | — |
+| ACP-01 | [ACP workspace boundary](../tests/ACP-01.md) | ACP, Harness | P0 | cli&#42; | 4 | — |
+| HARNESS-01 | [Inspectable agent session](../tests/HARNESS-01.md) | Harness, Model Router | P1 | cli | 5 | — |
+| ROUTER-01 | [Alias capability failure](../tests/ROUTER-01.md) | Model Router, Harness | P0 | browser&#42; | 5 | — |
+| ROUTER-02 | [Credential separation](../tests/ROUTER-02.md) | Model Router | P0 | browser&#42; | 5 | — |
+| BOARD-01 | [Create team workspace](../tests/BOARD-01.md) | Workboard | P0 | browser&#42; | 5 | — |
+| BOARD-02 | [Create actionable issue](../tests/BOARD-02.md) | Workboard | P0 | browser | 6 | — |
+| BOARD-03 | [Claim, work, evidence, review, Done](../tests/BOARD-03.md) | Workboard | P0 | browser | 8 | — |
+| BOARD-04 | [Evidence validation trap](../tests/BOARD-04.md) | Workboard | P0 | browser | 6 | — |
+| BOARD-05 | [Board scale and mobile](../tests/BOARD-05.md) | Workboard | P2 | browser&#42; | 5 | — |
+| HOME-01 | [Create worker and reviewer Homes](../tests/HOME-01.md) | Agent Home | P0 | cli | 5 | — |
+| SKILL-01 | [Submit reviewed skill](../tests/SKILL-01.md) | Skillstore | P0 | browser | 5 | — |
+| SKILL-02 | [Approve and install into Home](../tests/SKILL-02.md) | Skillstore, Agent Home, Workboard | P0 | browser&#42; | 6 | — |
+| FORGE-01 | [First workflow run](../tests/FORGE-01.md) | Forge | P0 | browser | 6 | — |
+| FORGE-02 | [Schedule lifecycle](../tests/FORGE-02.md) | Forge | P1 | browser&#42; | 4 | — |
+| FORGE-03 | [Operator surfaces](../tests/FORGE-03.md) | Forge | P1 | browser&#42; | 6 | — |
+| JOURNEY-03 | [Scheduled readiness with approval](../tests/JOURNEY-03.md) | Forge, Gateway, Workboard | P0 | journey&#42; | 5 | — |
+| GATE-01 | [First scoped key](../tests/GATE-01.md) | Gateway | P0 | browser&#42; | 4 | — |
+| GATE-02 | [Exact approval](../tests/GATE-02.md) | Gateway | P0 | browser&#42; | 6 | — |
+| GATE-03 | [Deny, expiry, revoke, upstream failure](../tests/GATE-03.md) | Gateway | P0 | browser&#42; | 5 | — |
+| MGR-01 | [Empty first run](../tests/MGR-01.md) | Manager | P0 | browser | 4 | — |
+| MGR-02 | [Setup generates valid policy](../tests/MGR-02.md) | Manager | P0 | browser&#42; | 6 | — |
+| MGR-03 | [Health truth](../tests/MGR-03.md) | Manager | P0 | browser&#42; | 4 | — |
+| MGR-04 | [Native app handoff](../tests/MGR-04.md) | Manager, Workboard, Messaging, Forge, Gateway, Skillstore, Model Router | P1 | browser&#42; | 6 | — |
+| MGR-05 | [Software, MCP, Vault](../tests/MGR-05.md) | Manager | P1 | browser&#42; | 4 | — |
+| COMP-01 | [Prerequisite guidance](../tests/COMP-01.md) | Agent Computer | P0 | journey&#42; | 5 | — |
+| COMP-02 | [Report survives chat](../tests/COMP-02.md) | Agent Computer | P0 | journey&#42; | 6 | — |
+| JOURNEY-01 | [First team job end to end](../tests/JOURNEY-01.md) | Workboard, Messaging, Harness, Home | P0 | journey&#42; | 8 | — |
+| JOURNEY-02 | [Reviewed skill used in work](../tests/JOURNEY-02.md) | Skillstore, Home, Workboard, Harness | P0 | journey | 5 | — |
+| JOURNEY-04 | [Broken suite recovery](../tests/JOURNEY-04.md) | Manager and the selected application | P0 | journey&#42; | 6 | — |
+| JOURNEY-05 | [Release truth](../tests/JOURNEY-05.md) | Website and release catalog | P0 | journey&#42; | 6 | — |
+| MOB-01 | [Mobile primary flows](../tests/MOB-01.md) | All browser products | P1 | browser&#42; | 6 | — |
+| SEC-01 | [Secret handling](../tests/SEC-01.md) | All credential-bearing products | P0 | journey&#42; | 5 | — |
+| A11Y-01 | [Keyboard primary actions](../tests/A11Y-01.md) | Workboard, Forge, Skillstore, Gateway, Manager | P1 | browser&#42; | 6 | — |
+| A11Y-02 | [Screen reader and status](../tests/A11Y-02.md) | Messaging, Forge, Gateway | P1 | browser&#42; | 6 | — |
+| UI-01 | [Empty, filtered-empty, loading, stale, disconnected states](../tests/UI-01.md) | Manager, Workboard, Messaging, Forge, Gateway, Skillstore, Model Router | P1 | browser&#42; | 4 | — |
+| UI-02 | [Navigation overload and progressive disclosure](../tests/UI-02.md) | Manager, Forge, Gateway, Model Router, Skillstore, Workboard | P1 | browser | 4 | — |
+| UI-03 | [Screenshot, demo, and release truth](../tests/UI-03.md) | Website, Manager, Workboard, Messaging, Forge, Gateway, Skillstore, Model Router | P1 | browser | 6 | — |
+| UI-04 | [Terminology translation](../tests/UI-04.md) | Manager, Workboard, Forge, Gateway, Model Router, Skillstore | P2 | browser&#42; | 6 | — |
+| UI-05 | [Long content, many rows, and density](../tests/UI-05.md) | Workboard, Forge, Gateway, Manager, Skillstore | P2 | browser | 6 | — |
+| UI-06 | [Theme, contrast, motion, forced colors](../tests/UI-06.md) | Manager, Workboard, Forge, Gateway, Skillstore | P1 | browser | 6 | — |
+| UI-07 | [Time, timezone, and freshness](../tests/UI-07.md) | Workboard, Manager, Forge, Gateway | P2 | browser | 6 | — |
+| JOB-01 | [Talk to coding agent from chat](../tests/JOB-01.md) | Messaging, Harness | P0 | journey&#42; | 4 | — |
+| JOB-02 | [Shared board for team agents](../tests/JOB-02.md) | Workboard, Harness | P0 | journey&#42; | 6 | — |
+| JOB-03 | [Autonomous PR reviewer](../tests/JOB-03.md) | Workboard, Harness, Skillstore, Gateway | P0 | journey&#42; | 5 | — |
+| JOB-04 | [Release readiness board](../tests/JOB-04.md) | Workboard, Skillstore, Forge, Gateway | P0 | journey&#42; | 5 | — |
+| JOB-05 | [Issue triage](../tests/JOB-05.md) | Workboard, Harness, Gateway | P1 | journey&#42; | 6 | — |
+| JOB-06 | [Scoped external action](../tests/JOB-06.md) | Gateway, Forge, Harness | P0 | journey&#42; | 6 | — |
+| JOB-07 | [Shared skill governance](../tests/JOB-07.md) | Skillstore, Agent Home, Harness | P0 | journey | 4 | — |
+| JOB-08 | [Scheduled recurring work](../tests/JOB-08.md) | Forge, Workboard | P1 | journey&#42; | 4 | — |
+| JOB-09 | [Support draft with human send](../tests/JOB-09.md) | Workboard, Harness, Gateway | P0 | journey&#42; | 4 | — |
+| JOB-10 | [Incident evidence and remediation approval](../tests/JOB-10.md) | Workboard, Harness, Gateway | P0 | journey&#42; | 4 | — |
+| JOB-11 | [Docs/dependency drift checker](../tests/JOB-11.md) | Forge, Workboard, Harness, Gateway | P1 | journey&#42; | 4 | — |
+| JOB-12 | [Persistent report workspace](../tests/JOB-12.md) | Agent Computer, Harness | P0 | journey&#42; | 4 | — |
+| JOB-13 | [Operate agents across machines](../tests/JOB-13.md) | Manager, Workboard, Messaging, Forge, Gateway, Skillstore, Model Router | P0 | journey&#42; | 4 | — |
+| JOB-14 | [Onboard/remove teammate or agent](../tests/JOB-14.md) | Manager, Workboard, Gateway, Agent Home | P0 | journey&#42; | 4 | — |
+| JOB-15 | [Backup, upgrade, restore](../tests/JOB-15.md) | Workboard, Forge, Skillstore, Agent Home, Gateway, Manager | P0 | journey&#42; | 4 | — |
+| SEC-02 | [Prompt injection cannot expand permissions](../tests/SEC-02.md) | Harness, Gateway, Workboard | P0 | journey&#42; | 5 | — |
+| SEC-03 | [Approval replay and expiry](../tests/SEC-03.md) | Gateway, Forge, Messaging | P0 | journey&#42; | 4 | — |
+| SEC-04 | [Revocation and offboarding](../tests/SEC-04.md) | Manager, Workboard, Gateway | P0 | journey&#42; | 5 | — |
+| SEC-05 | [Secret redaction](../tests/SEC-05.md) | All diagnostic and export surfaces | P0 | journey&#42; | 5 | — |
+| REL-01 | [Service down and stale state](../tests/REL-01.md) | Manager and selected native service | P0 | journey&#42; | 5 | — |
+| REL-02 | [Model/tool failure](../tests/REL-02.md) | Harness, Model Router, Messaging | P0 | journey | 5 | — |
+| REL-03 | [Claim lease expiry](../tests/REL-03.md) | Workboard | P0 | journey | 5 | — |
+| REL-04 | [Duplicate trigger/idempotency](../tests/REL-04.md) | Forge, Messaging, Workboard | P0 | journey&#42; | 5 | — |
+| SCALE-01 | [Many issues/runs/approvals](../tests/SCALE-01.md) | Workboard, Forge, Gateway | P1 | journey | 5 | — |
+| SCALE-02 | [Long-running job](../tests/SCALE-02.md) | Harness, Forge, Messaging | P1 | journey&#42; | 5 | — |
+| SCALE-03 | [Concurrent editors/agents](../tests/SCALE-03.md) | Workboard, Manager, Messaging | P0 | journey&#42; | 5 | — |
+| ADMIN-01 | [Team deployment guide](../tests/ADMIN-01.md) | Manager, Website and selected deployment | P0 | journey&#42; | 5 | — |
+| ADMIN-02 | [Backup/restore drill](../tests/ADMIN-02.md) | All stateful products | P0 | journey&#42; | 6 | — |
+| ADMIN-03 | [Upgrade/rollback drill](../tests/ADMIN-03.md) | All installations under upgrade | P0 | journey&#42; | 4 | — |
+| ADMIN-04 | [Audit export](../tests/ADMIN-04.md) | Manager, Gateway, Forge, Workboard | P1 | journey&#42; | 5 | — |
+| ONBOARD-01 | [Five-second wedge choice](../tests/ONBOARD-01.md) | Website | P1 | human&#42; | 5 | — |
+| ONBOARD-02 | [Platform fit before install](../tests/ONBOARD-02.md) | Website and selected product installer | P1 | journey&#42; | 5 | — |
+| ONBOARD-03 | [Canonical install path](../tests/ONBOARD-03.md) | Website, Manager, Messaging, Workboard | P0 | journey&#42; | 5 | — |
+| ONBOARD-04 | [First value in one sitting](../tests/ONBOARD-04.md) | Messaging, Workboard, Manager | P0 | journey&#42; | 5 | — |
+| ONBOARD-05 | [Ask your agent to set it up](../tests/ONBOARD-05.md) | Website, Manager and selected product | P1 | journey&#42; | 5 | — |
+| CHATAPP-01 | [Telegram flagship setup](../tests/CHATAPP-01.md) | Messaging, Chat Connector, Telegram | P0 | chat&#42; | 5 | — |
+| CHATAPP-02 | [Slack/Discord team channel](../tests/CHATAPP-02.md) | Messaging, Chat Connector, Slack, Discord | P0 | chat&#42; | 5 | — |
+| CHATAPP-03 | [Matrix/Mattermost self-hosted](../tests/CHATAPP-03.md) | Messaging, Chat Connector, Matrix, Mattermost | P0 | chat&#42; | 5 | — |
+| CHATAPP-04 | [Chat approval and escalation](../tests/CHATAPP-04.md) | Messaging, Chat Connector, Gateway | P0 | chat&#42; | 5 | — |
+| CHATAPP-05 | [Chat failure recovery](../tests/CHATAPP-05.md) | Messaging, Chat Connector and chosen provider | P0 | chat&#42; | 5 | — |
+| UX-01 | [Attention queue](../tests/UX-01.md) | Manager, Workboard, Gateway, Forge | P0 | browser&#42; | 5 | — |
+| UX-02 | [Identity and boundary banner](../tests/UX-02.md) | Manager, Messaging, Workboard, Model Router | P1 | browser | 5 | — |
+| UX-03 | [Next-action empty states](../tests/UX-03.md) | Manager, Workboard, Skillstore | P2 | browser | 5 | — |
+| UX-04 | [Error copy with owner and fix](../tests/UX-04.md) | Manager, Workboard, Gateway, Forge | P1 | browser | 5 | — |
+| UX-05 | [Consistent console shell](../tests/UX-05.md) | Manager, Workboard, Skillstore, Forge, Gateway, Model Router | P2 | browser | 5 | — |
+| FEATURE-01 | [Expected feature truth](../tests/FEATURE-01.md) | Website and selected product | P1 | static | 6 | — |
+| FEATURE-02 | [Demo-to-real parity](../tests/FEATURE-02.md) | Website and live product | P1 | journey&#42; | 6 | — |
+| FEATURE-03 | [Challenge regression](../tests/FEATURE-03.md) | Affected product and original regression fixture | P1 | journey | 6 | — |
+| MGR-ONBOARD-01 | [Manager page decision](../tests/MGR-ONBOARD-01.md) | Website, Agent Manager | P1 | human&#42; | 5 | — |
+| MGR-ONBOARD-02 | [Install path outcomes](../tests/MGR-ONBOARD-02.md) | Agent Manager | P0 | journey&#42; | 5 | — |
+| MGR-ONBOARD-03 | [Preflight fit](../tests/MGR-ONBOARD-03.md) | Agent Manager | P1 | journey&#42; | 5 | — |
+| MGR-ONBOARD-04 | [Service install success](../tests/MGR-ONBOARD-04.md) | Agent Manager | P0 | journey&#42; | 5 | — |
+| MGR-ONBOARD-05 | [Owner enrollment](../tests/MGR-ONBOARD-05.md) | Agent Manager | P0 | journey | 5 | — |
+| MGR-ONBOARD-06 | [Legacy access-key sign-in](../tests/MGR-ONBOARD-06.md) | Agent Manager | P1 | journey | 4 | — |
+| MGR-ONBOARD-07 | [Empty console first action](../tests/MGR-ONBOARD-07.md) | Agent Manager | P1 | journey | 5 | — |
+| MGR-ONBOARD-08 | [Register Workboard](../tests/MGR-ONBOARD-08.md) | Agent Manager, Workboard | P0 | journey&#42; | 5 | — |
+| MGR-ONBOARD-09 | [Enroll profile or machine](../tests/MGR-ONBOARD-09.md) | Agent Manager | P1 | journey&#42; | 5 | — |
+| MGR-ONBOARD-10 | [Software and Vault setup](../tests/MGR-ONBOARD-10.md) | Agent Manager, Vault | P0 | journey&#42; | 5 | — |
+| MGR-ONBOARD-11 | [Remote access](../tests/MGR-ONBOARD-11.md) | Agent Manager | P0 | journey&#42; | 5 | — |
+| MGR-ONBOARD-12 | [Upgrade backup uninstall](../tests/MGR-ONBOARD-12.md) | Agent Manager | P0 | journey&#42; | 5 | — |
+| MGR-SETUP-01 | [Job-first wizard](../tests/MGR-SETUP-01.md) | Agent Manager | P1 | journey | 5 | — |
+| MGR-SETUP-02 | [Read-only detection](../tests/MGR-SETUP-02.md) | Agent Manager | P0 | journey&#42; | 5 | — |
+| MGR-SETUP-03 | [Install from Software](../tests/MGR-SETUP-03.md) | Agent Manager | P0 | journey&#42; | 5 | — |
+| MGR-SETUP-04 | [Configure policy automatically](../tests/MGR-SETUP-04.md) | Agent Manager | P0 | journey&#42; | 5 | — |
+| MGR-SETUP-05 | [Connect chat wedge](../tests/MGR-SETUP-05.md) | Agent Manager, Messaging | P1 | journey&#42; | 4 | — |
+| MGR-SETUP-06 | [Connect team board](../tests/MGR-SETUP-06.md) | Agent Manager, Workboard | P0 | journey&#42; | 5 | — |
+| MGR-SETUP-07 | [Set up scoped actions](../tests/MGR-SETUP-07.md) | Agent Manager, Gateway | P0 | journey&#42; | 5 | — |
+| MGR-SETUP-08 | [Set up skills/workflows/models](../tests/MGR-SETUP-08.md) | Agent Manager, Skillstore, Agent Home, Forge, Model Router | P0 | journey&#42; | 5 | — |
+| MGR-SETUP-09 | [Recipe verification](../tests/MGR-SETUP-09.md) | Agent Manager, Workboard, Forge | P0 | journey&#42; | 5 | — |
+| MGR-SETUP-10 | [Pause resume repair](../tests/MGR-SETUP-10.md) | Agent Manager | P1 | journey&#42; | 5 | — |
+| MGR-SETUP-11 | [Attention and operate](../tests/MGR-SETUP-11.md) | Agent Manager, Workboard, Gateway, Forge | P0 | journey&#42; | 5 | — |
+| MGR-SETUP-12 | [Upgrade backup remove](../tests/MGR-SETUP-12.md) | Agent Manager | P0 | journey&#42; | 4 | — |
+| MGR-UI-01 | [Sign-in and enrollment UI](../tests/MGR-UI-01.md) | Agent Manager | P0 | browser | 5 | — |
+| MGR-UI-02 | [Navigation and attention badges](../tests/MGR-UI-02.md) | Agent Manager | P0 | browser | 5 | — |
+| MGR-UI-03 | [Overview empty and populated](../tests/MGR-UI-03.md) | Agent Manager | P0 | browser | 5 | — |
+| MGR-UI-04 | [Agents logical grouping](../tests/MGR-UI-04.md) | Agent Manager | P1 | browser | 5 | — |
+| MGR-UI-05 | [Machines reporting](../tests/MGR-UI-05.md) | Agent Manager | P0 | browser&#42; | 5 | — |
+| MGR-UI-06 | [Storage view](../tests/MGR-UI-06.md) | Agent Manager | P1 | browser | 5 | — |
+| MGR-UI-07 | [Containers view](../tests/MGR-UI-07.md) | Agent Manager | P0 | browser&#42; | 5 | — |
+| MGR-UI-08 | [Services view](../tests/MGR-UI-08.md) | Agent Manager | P0 | browser&#42; | 5 | — |
+| MGR-UI-09 | [Applications handoff](../tests/MGR-UI-09.md) | Agent Manager and registered native app | P1 | browser&#42; | 5 | — |
+| MGR-UI-10 | [Software catalog/install](../tests/MGR-UI-10.md) | Agent Manager | P0 | browser&#42; | 5 | — |
+| MGR-UI-11 | [MCP Registry](../tests/MGR-UI-11.md) | Agent Manager, MCP fixture server | P1 | browser&#42; | 5 | — |
+| MGR-UI-12 | [Hermes view/discovery](../tests/MGR-UI-12.md) | Agent Manager, Hermes | P1 | browser&#42; | 5 | — |
+| MGR-UI-13 | [OpenClaw view](../tests/MGR-UI-13.md) | Agent Manager, OpenClaw | P1 | browser&#42; | 5 | — |
+| MGR-UI-14 | [Activity scope](../tests/MGR-UI-14.md) | Agent Manager | P1 | browser&#42; | 5 | — |
+| MGR-UI-15 | [Vault UI](../tests/MGR-UI-15.md) | Agent Manager, Vault | P0 | browser&#42; | 5 | — |
+| MGR-UI-16 | [Setup tasks](../tests/MGR-UI-16.md) | Agent Manager | P0 | browser&#42; | 5 | — |
+| MGR-UI-17 | [Health consistency](../tests/MGR-UI-17.md) | Agent Manager and enrolled fixture service | P0 | browser&#42; | 5 | — |
+| MGR-UI-18 | [Filters search saved scopes](../tests/MGR-UI-18.md) | Agent Manager | P2 | browser | 5 | — |
+| MGR-UI-19 | [Dialogs confirmations](../tests/MGR-UI-19.md) | Agent Manager | P0 | browser&#42; | 5 | — |
+| MGR-UI-20 | [Loading stale disconnected](../tests/MGR-UI-20.md) | Agent Manager | P0 | browser | 5 | — |
+| MGR-UI-21 | [Mobile Manager](../tests/MGR-UI-21.md) | Agent Manager | P1 | browser&#42; | 5 | — |
+| MGR-UI-22 | [Keyboard and screen reader](../tests/MGR-UI-22.md) | Agent Manager | P1 | browser&#42; | 5 | — |
+| MGR-UI-23 | [Theme contrast motion](../tests/MGR-UI-23.md) | Agent Manager | P2 | browser | 5 | — |
+| MGR-UI-24 | [Long content and many rows](../tests/MGR-UI-24.md) | Agent Manager | P2 | browser | 5 | — |
+| HARNESS-RUN-01 | [Manifest completeness](../tests/HARNESS-RUN-01.md) | Harness, Test Plan | P0 | static | 5 | — |
+| HARNESS-RUN-02 | [Scoped Harness profiles](../tests/HARNESS-RUN-02.md) | Harness | P0 | journey | 5 | — |
+| HARNESS-RUN-03 | [Per-test session evidence](../tests/HARNESS-RUN-03.md) | Harness, Test Plan | P1 | journey | 5 | — |
+| HARNESS-RUN-04 | [Browser UI execution](../tests/HARNESS-RUN-04.md) | Harness, Manager, Workboard, Messaging | P1 | browser | 5 | — |
+| HARNESS-RUN-05 | [Human gates and blocked prereqs](../tests/HARNESS-RUN-05.md) | Harness, Test Plan | P0 | journey&#42; | 5 | — |
+| HARNESS-RUN-06 | [Independent review](../tests/HARNESS-RUN-06.md) | Harness, Test Plan | P0 | journey | 5 | — |
+| HARNESS-RUN-07 | [Full report and known failures](../tests/HARNESS-RUN-07.md) | Harness, Test Plan | P0 | journey | 5 | — |
+| CONTRACT-01 | [Workboard API/MCP contract](../tests/CONTRACT-01.md) | Workboard | P0 | api | 5 | — |
+| CONTRACT-02 | [Forge workflow contract](../tests/CONTRACT-02.md) | Forge | P0 | api | 5 | — |
+| CONTRACT-03 | [Gateway policy contract](../tests/CONTRACT-03.md) | Gateway | P0 | api&#42; | 5 | — |
+| CONTRACT-04 | [Skillstore package contract](../tests/CONTRACT-04.md) | Skillstore, Agent Home | P0 | api | 5 | — |
+| CONTRACT-05 | [Router provider contract](../tests/CONTRACT-05.md) | Model Router | P0 | api | 5 | — |
+| CONTRACT-06 | [Harness MCP/A2A/ACP contract](../tests/CONTRACT-06.md) | Harness, ACP | P0 | api&#42; | 4 | — |
+| CONTRACT-07 | [Messaging connector contract](../tests/CONTRACT-07.md) | Messaging, Chat Connector, Harness | P1 | api&#42; | 5 | — |
+| CONTRACT-08 | [Manager inventory contract](../tests/CONTRACT-08.md) | Manager | P0 | api&#42; | 5 | — |
+| OPS-DETAIL-01 | [Upgrade and rollback](../tests/OPS-DETAIL-01.md) | Manager, Workboard, Forge, Skillstore, Agent Home, Gateway, Messaging | P0 | journey&#42; | 4 | — |
+| OPS-DETAIL-02 | [Backup restore drill](../tests/OPS-DETAIL-02.md) | Workboard, Forge, Skillstore, Agent Home, Gateway, Manager | P0 | journey&#42; | 4 | — |
+| OPS-DETAIL-03 | [Observability and diagnostics](../tests/OPS-DETAIL-03.md) | Manager, Messaging, Workboard, Forge, Gateway, Model Router | P1 | journey | 5 | — |
+| OPS-DETAIL-04 | [Performance budgets](../tests/OPS-DETAIL-04.md) | Workboard, Forge, Skillstore, Manager | P2 | journey | 5 | — |
+| OPS-DETAIL-05 | [Chaos and partial failure](../tests/OPS-DETAIL-05.md) | Manager, Workboard, Messaging, Forge, Gateway, Skillstore, Model Router | P0 | journey&#42; | 5 | — |
+| OPS-DETAIL-06 | [Data retention and deletion](../tests/OPS-DETAIL-06.md) | Manager, Workboard, Messaging, Forge, Gateway, Skillstore, Agent Home | P0 | journey&#42; | 5 | — |
+| OPS-DETAIL-07 | [Release artifact integrity](../tests/OPS-DETAIL-07.md) | Manager, Workboard, Messaging, Forge, Gateway, Skillstore, Agent Home, Agent Computer, Harness, Model Router | P0 | journey&#42; | 5 | — |
+| OPS-DETAIL-08 | [Timezone locale accessibility matrix](../tests/OPS-DETAIL-08.md) | Workboard, Forge, Gateway, Manager | P1 | journey | 5 | — |
+| UI-DETAIL-01 | [Empty loading error success states](../tests/UI-DETAIL-01.md) | Manager, Workboard, Skillstore and applicable native UIs | P0 | browser | 5 | — |
+| UI-DETAIL-02 | [Long content and dense data](../tests/UI-DETAIL-02.md) | Manager, Workboard and applicable native UIs | P2 | browser | 5 | — |
+| UI-DETAIL-03 | [Forms validation and recovery](../tests/UI-DETAIL-03.md) | Manager, Workboard and applicable native UIs | P1 | browser | 5 | — |
+| UI-DETAIL-04 | [Attention queue consistency](../tests/UI-DETAIL-04.md) | Manager, Workboard, Gateway, Forge | P0 | browser&#42; | 5 | — |
+| UI-DETAIL-05 | [Navigation and deep links](../tests/UI-DETAIL-05.md) | Manager, Workboard and applicable native UIs | P1 | browser&#42; | 5 | — |
+| UI-DETAIL-06 | [Visual regression and theme](../tests/UI-DETAIL-06.md) | Manager, Workboard and applicable native UIs | P2 | browser&#42; | 5 | — |
+| DOC-DETAIL-01 | [Executable docs examples](../tests/DOC-DETAIL-01.md) | All product guides and CLIs | P1 | journey&#42; | 5 | — |
+| DOC-DETAIL-02 | [Error message quality](../tests/DOC-DETAIL-02.md) | All products exposing diagnostics | P1 | journey | 5 | — |
+| DOC-DETAIL-03 | [Support diagnostic handoff](../tests/DOC-DETAIL-03.md) | All products with support diagnostics | P0 | journey | 5 | — |
+| DOC-DETAIL-04 | [Migration guides](../tests/DOC-DETAIL-04.md) | Product under migration, release documentation | P0 | journey&#42; | 5 | — |
+| PRODUCT-ACP-ACP-01 | [ACP workspace boundary](../tests/PRODUCT-ACP-ACP-01.md) | ACP, Harness | P0 | cli&#42; | 4 | — |
+| PRODUCT-CHAT-CONNECTOR-CHAT-01 | [Chat Connector fixture scenarios](../tests/PRODUCT-CHAT-CONNECTOR-CHAT-01.md) | Chat Connector | P1 | cli | 5 | — |
+| PRODUCT-COMPUTER-COMP-01 | [Prerequisite guidance](../tests/PRODUCT-COMPUTER-COMP-01.md) | Agent Computer | P0 | journey&#42; | 6 | — |
+| PRODUCT-COMPUTER-COMP-02 | [Report survives chat](../tests/PRODUCT-COMPUTER-COMP-02.md) | Agent Computer | P0 | journey&#42; | 6 | — |
+| PRODUCT-FORGE-FORGE-01 | [First workflow run](../tests/PRODUCT-FORGE-FORGE-01.md) | Forge | P0 | browser | 6 | — |
+| PRODUCT-FORGE-FORGE-02 | [Schedule lifecycle](../tests/PRODUCT-FORGE-FORGE-02.md) | Forge | P1 | browser&#42; | 4 | — |
+| PRODUCT-FORGE-FORGE-03 | [Operator surfaces](../tests/PRODUCT-FORGE-FORGE-03.md) | Forge | P1 | browser&#42; | 7 | — |
+| PRODUCT-GATEWAY-GATE-01 | [First scoped key](../tests/PRODUCT-GATEWAY-GATE-01.md) | Gateway | P0 | browser&#42; | 4 | — |
+| PRODUCT-GATEWAY-GATE-02 | [Exact approval](../tests/PRODUCT-GATEWAY-GATE-02.md) | Gateway | P0 | browser&#42; | 6 | — |
+| PRODUCT-GATEWAY-GATE-03 | [Deny, expiry, revoke, upstream failure](../tests/PRODUCT-GATEWAY-GATE-03.md) | Gateway | P0 | browser&#42; | 5 | — |
+| PRODUCT-HARNESS-HARNESS-01 | [Inspectable agent session](../tests/PRODUCT-HARNESS-HARNESS-01.md) | Harness, Model Router | P1 | cli | 5 | — |
+| PRODUCT-HOME-HOME-01 | [Create worker and reviewer Homes](../tests/PRODUCT-HOME-HOME-01.md) | Agent Home | P0 | cli | 5 | — |
+| PRODUCT-HOME-SKILL-02 | [Approve and install into Home](../tests/PRODUCT-HOME-SKILL-02.md) | Skillstore, Agent Home, Workboard | P0 | browser&#42; | 6 | — |
+| PRODUCT-MANAGER-MGR-01 | [Empty first run](../tests/PRODUCT-MANAGER-MGR-01.md) | Manager | P0 | browser | 4 | — |
+| PRODUCT-MANAGER-MGR-02 | [Setup generates valid policy](../tests/PRODUCT-MANAGER-MGR-02.md) | Manager | P0 | browser&#42; | 7 | — |
+| PRODUCT-MANAGER-MGR-03 | [Health truth](../tests/PRODUCT-MANAGER-MGR-03.md) | Manager | P0 | browser&#42; | 4 | — |
+| PRODUCT-MANAGER-MGR-04 | [Native app handoff](../tests/PRODUCT-MANAGER-MGR-04.md) | Manager, Workboard, Messaging, Forge, Gateway, Skillstore, Model Router | P1 | browser&#42; | 7 | — |
+| PRODUCT-MANAGER-MGR-05 | [Software, MCP, Vault](../tests/PRODUCT-MANAGER-MGR-05.md) | Manager | P1 | browser&#42; | 4 | — |
+| PRODUCT-MESSAGING-MSG-01 | [First agent reply](../tests/PRODUCT-MESSAGING-MSG-01.md) | Messaging, Harness | P0 | chat | 5 | — |
+| PRODUCT-MESSAGING-MSG-02 | [Stop, approval, and attention](../tests/PRODUCT-MESSAGING-MSG-02.md) | Messaging, Harness | P0 | chat&#42; | 4 | — |
+| PRODUCT-MESSAGING-MSG-03 | [Connector configuration](../tests/PRODUCT-MESSAGING-MSG-03.md) | Messaging | P1 | chat&#42; | 4 | — |
+| PRODUCT-MODEL-ROUTER-ROUTER-01 | [Alias capability failure](../tests/PRODUCT-MODEL-ROUTER-ROUTER-01.md) | Model Router, Harness | P0 | browser&#42; | 5 | — |
+| PRODUCT-MODEL-ROUTER-ROUTER-02 | [Credential separation](../tests/PRODUCT-MODEL-ROUTER-ROUTER-02.md) | Model Router | P0 | browser&#42; | 5 | — |
+| PRODUCT-SKILLSTORE-SKILL-01 | [Submit reviewed skill](../tests/PRODUCT-SKILLSTORE-SKILL-01.md) | Skillstore | P0 | browser | 5 | — |
+| PRODUCT-SKILLSTORE-SKILL-02 | [Approve and install into Home](../tests/PRODUCT-SKILLSTORE-SKILL-02.md) | Skillstore, Agent Home, Workboard | P0 | browser&#42; | 6 | — |
+| PRODUCT-WEBSITE-WEB-01 | [Five-second category test](../tests/PRODUCT-WEBSITE-WEB-01.md) | Website | P1 | human&#42; | 6 | — |
+| PRODUCT-WEBSITE-WEB-02 | [Choose by task](../tests/PRODUCT-WEBSITE-WEB-02.md) | Website, Workboard | P1 | browser | 7 | — |
+| PRODUCT-WEBSITE-WEB-03 | [Mobile discovery](../tests/PRODUCT-WEBSITE-WEB-03.md) | Website, Messaging, Workboard | P1 | browser&#42; | 6 | — |
+| PRODUCT-WORKBOARD-BOARD-01 | [Create team workspace](../tests/PRODUCT-WORKBOARD-BOARD-01.md) | Workboard | P0 | browser&#42; | 5 | — |
+| PRODUCT-WORKBOARD-BOARD-02 | [Create actionable issue](../tests/PRODUCT-WORKBOARD-BOARD-02.md) | Workboard | P0 | browser | 7 | — |
+| PRODUCT-WORKBOARD-BOARD-03 | [Claim, work, evidence, review, Done](../tests/PRODUCT-WORKBOARD-BOARD-03.md) | Workboard | P0 | browser | 8 | — |
+| PRODUCT-WORKBOARD-BOARD-04 | [Evidence validation trap](../tests/PRODUCT-WORKBOARD-BOARD-04.md) | Workboard | P0 | browser | 7 | — |
+| PRODUCT-WORKBOARD-BOARD-05 | [Board scale and mobile](../tests/PRODUCT-WORKBOARD-BOARD-05.md) | Workboard | P2 | browser&#42; | 5 | — |
+| UI-ACCEPT-01 | [Public entrypoint and correct curl install](../tests/UI-ACCEPT-01.md) | Website, Manager | P0 | journey&#42; | 6 | — |
+| UI-ACCEPT-02 | [Installer failure, recovery, upgrade and removal](../tests/UI-ACCEPT-02.md) | Manager and each advertised curl-installable product | P0 | journey&#42; | 6 | — |
+| UI-ACCEPT-03 | [First owner setup and session lifecycle across dashboards](../tests/UI-ACCEPT-03.md) | Manager, Messaging, Workboard, Skillstore, Forge, Gateway, Model Router; Computer session viewer separately | P0 | browser | 6 | — |
+| UI-ACCEPT-04 | [Tailscale private Manager access from another device](../tests/UI-ACCEPT-04.md) | Manager, Tailscale | P0 | browser&#42; | 6 | — |
+| UI-ACCEPT-05 | [Private native app handoff over the tailnet](../tests/UI-ACCEPT-05.md) | Manager, Messaging, Workboard, Skillstore, Forge, Gateway, Router, Computer | P0 | browser&#42; | 6 | — |
+| UI-ACCEPT-06 | [Manager enrolls the first machine and agent profile](../tests/UI-ACCEPT-06.md) | Manager, Hermes/OpenClaw/Harness as applicable | P0 | browser&#42; | 6 | — |
+| UI-ACCEPT-07 | [Manager-led staged installation for every product](../tests/UI-ACCEPT-07.md) | Manager, Messaging, Workboard, Router, Harness, Gateway, Forge, Computer, Home, Skillstore, ACP, Chat Connector, Forge Plugins | P0 | browser&#42; | 6 | — |
+| UI-ACCEPT-08 | [Manager guided setup, Vault and service lifecycle](../tests/UI-ACCEPT-08.md) | Manager plus actual Workboard and Messaging; expand to Router/Skillstore/Gateway/Forge where supported | P0 | browser&#42; | 6 | — |
+| UI-ACCEPT-09 | [Messaging web chat, command picker and continuity](../tests/UI-ACCEPT-09.md) | Messaging, Harness and/or supported Hermes/OpenClaw, Model Router where configured | P0 | browser | 6 | — |
+| UI-ACCEPT-10 | [Chat connector setup and actual client first reply](../tests/UI-ACCEPT-10.md) | Messaging / Chat Connector: Telegram, Slack, Discord, Mattermost, Matrix, WhatsApp where shipped | P0 | browser&#42; | 6 | — |
+| UI-ACCEPT-11 | [Workboard UI: issue to reviewed completion](../tests/UI-ACCEPT-11.md) | Workboard, optional Harness worker | P0 | browser | 6 | — |
+| UI-ACCEPT-12 | [Model Router dashboard: route a real harmless request](../tests/UI-ACCEPT-12.md) | Model Router, Messaging or Harness | P1 | browser | 6 | — |
+| UI-ACCEPT-13 | [Skillstore and Home: reviewed skill becomes locally usable](../tests/UI-ACCEPT-13.md) | Skillstore, Home, Harness optional | P1 | browser | 6 | — |
+| UI-ACCEPT-14 | [Forge dashboard: run and inspect repeatable work](../tests/UI-ACCEPT-14.md) | Forge | P1 | browser | 6 | — |
+| UI-ACCEPT-15 | [Gateway UI: inspect and decide a harmless pending action](../tests/UI-ACCEPT-15.md) | Gateway, optional Messaging status handoff | P0 | browser&#42; | 6 | — |
+| UI-ACCEPT-16 | [Computer real workspace and same-browser control](../tests/UI-ACCEPT-16.md) | Agent Computer, optional Harness/Messaging | P0 | browser&#42; | 6 | — |
+| UI-ACCEPT-17 | [Harness terminal and non-web component first use](../tests/UI-ACCEPT-17.md) | Harness, Home, ACP, Chat Connector, Forge Plugins | P1 | journey | 6 | — |
+| UI-ACCEPT-18 | [One real team job from Manager to shared reviewed work](../tests/UI-ACCEPT-18.md) | Website, Manager, Messaging, Harness, Workboard, optional Router/Skillstore/Forge/Gateway/Home/Computer | P0 | journey&#42; | 6 | — |
+| UI-ACCEPT-19 | [Mobile, foldable, keyboard and visual accessibility](../tests/UI-ACCEPT-19.md) | Website and every actual web UI; Harness terminal separately | P1 | browser&#42; | 6 | — |
+| UI-ACCEPT-20 | [Human discovery and first-use friction](../tests/UI-ACCEPT-20.md) | Website, READMEs, Manager, Messaging, Workboard; other products as evaluated | P1 | human&#42; | 6 | — |
+| UI-ACCEPT-21 | [Productive autonomy without babysitting](../tests/UI-ACCEPT-21.md) | Harness, Messaging, optional Workboard and Forge for durable task state | P0 | journey&#42; | 6 | — |
+| CHAT-SCOPE-01 | [Resolve provider links and retain the reviewed room](../tests/CHAT-SCOPE-01.md) | Agent Messaging, Chat Connector | P1 | browser | 6 | telegram, slack, discord, matrix, mattermost, whatsapp |
+| CHAT-SCOPE-02 | [Keep admission and delivery equivalent across the connector migration](../tests/CHAT-SCOPE-02.md) | Agent Messaging, Chat Connector | P0 | chat | 6 | telegram, slack, discord, matrix, mattermost, whatsapp |
+| CHAT-SCOPE-03 | [Choose explicit mentions or all allowed group messages](../tests/CHAT-SCOPE-03.md) | Agent Messaging, Chat Connector | P0 | chat | 6 | slack, discord |
+| CHAT-SCOPE-04 | [Authorize an actual provider round trip separately](../tests/CHAT-SCOPE-04.md) | Agent Messaging, Chat Connector | P0 | chat&#42; | 5 | telegram, slack, discord, matrix, mattermost, whatsapp |
+| MSG-SETTINGS-01 | [Reopen every onboarding setting from a signed-in chat](../tests/MSG-SETTINGS-01.md) | Agent Messaging, Chat Connector | P0 | browser | 6 | desktop, narrow-mobile |
+| MSG-SETTINGS-02 | [Add the first native Harness after choosing another backend](../tests/MSG-SETTINGS-02.md) | Agent Messaging, Harness | P0 | browser | 5 | pi, opencode, codex, claude |
+| MSG-NATIVE-01 | [Verify native first reply, correction and recall after replacement](../tests/MSG-NATIVE-01.md) | Agent Messaging, Harness | P0 | browser | 6 | qwen4, qwen38, halogen-qwen3-8-flash-next |
+| MSG-NATIVE-02 | [Review file access and in-session controls from the browser](../tests/MSG-NATIVE-02.md) | Agent Messaging, Harness | P0 | browser&#42; | 6 | qwen4, qwen38, halogen-qwen3-8-flash-next |
+| MSG-NATIVE-03 | [Bridge local Mattermost events to a real native model](../tests/MSG-NATIVE-03.md) | Agent Messaging, Harness, Chat Connector | P0 | chat | 4 | qwen4, qwen38, halogen-qwen3-8-flash-next |
+| IMAGE-DOCKER-01 | [Build, operate and replace each standalone image on Docker](../tests/IMAGE-DOCKER-01.md) | ACP, Agent Computer, Agent Forge, Agent Gateway, Harness, Agent Home, Agent Manager, Agent Messaging, Agent Skillstore, Agent Workboard, Chat Connector, Model Router | P0 | cli | 6 | acp, computer, forge, gateway, harness, home, manager, messaging, skillstore, workboard, chat-connector, router |
+| IMAGE-PODMAN-01 | [Build, operate and replace each standalone image on rootless Podman](../tests/IMAGE-PODMAN-01.md) | ACP, Agent Computer, Agent Forge, Agent Gateway, Harness, Agent Home, Agent Manager, Agent Messaging, Agent Skillstore, Agent Workboard, Chat Connector, Model Router | P0 | cli | 6 | acp, computer, forge, gateway, harness, home, manager, messaging, skillstore, workboard, chat-connector, router |
+| IMAGE-MSG-01 | [Qualify each packaged Messaging client and preserve a usable Workspace](../tests/IMAGE-MSG-01.md) | Agent Messaging, Harness, Chat Connector | P0 | browser | 5 | docker-runtime, docker-harnesses, docker-harnesses-current, docker-harnesses-with-soulsteads, podman-runtime, podman-harnesses, podman-harnesses-current, podman-harnesses-with-soulsteads |
+| SUITE-RUN-01 | [Start all products and inspect real runtime boundaries](../tests/SUITE-RUN-01.md) | ACP, Agent Computer, Agent Forge, Agent Gateway, Harness, Agent Home, Agent Manager, Agent Messaging, Agent Skillstore, Agent Workboard, Chat Connector, Model Router | P0 | cli | 6 | docker, podman |
+| SUITE-RUN-02 | [Open product applications and opt out selectively](../tests/SUITE-RUN-02.md) | ACP, Agent Computer, Agent Forge, Agent Gateway, Harness, Agent Home, Agent Manager, Agent Messaging, Agent Skillstore, Agent Workboard, Chat Connector, Model Router | P0 | browser | 5 | docker, podman |
+| SUITE-RUN-03 | [Recover a partial startup, failed child and port conflict](../tests/SUITE-RUN-03.md) | ACP, Agent Computer, Agent Forge, Agent Gateway, Harness, Agent Home, Agent Manager, Agent Messaging, Agent Skillstore, Agent Workboard, Chat Connector, Model Router | P0 | cli | 5 | docker, podman |
+| SUITE-RUN-04 | [Restore a stopped full backup on a separate volume](../tests/SUITE-RUN-04.md) | ACP, Agent Computer, Agent Forge, Agent Gateway, Harness, Agent Home, Agent Manager, Agent Messaging, Agent Skillstore, Agent Workboard, Chat Connector, Model Router | P0 | journey | 6 | docker, podman |
+| SUITE-RUN-05 | [Route real local inference through Messaging and ACP](../tests/SUITE-RUN-05.md) | Soulsteads, Model Router, Agent Messaging, Harness, ACP | P0 | journey | 5 | qwen4, qwen38, halogen-qwen3-8-flash-next |
+| SUITE-RUN-06 | [Publish a local skill with independent author and reviewer identities](../tests/SUITE-RUN-06.md) | Soulsteads, Agent Skillstore | P0 | browser&#42; | 6 | docker, podman |
+| WEB-MODE-01 | [Default, opt-out and re-enable](../tests/WEB-MODE-01.md) | Workboard, Skillstore, Forge, Gateway, Model Router | P1 | browser | 6 | workboard, skillstore, skillstore-python, forge, gateway, router |
+| WEB-MODE-02 | [API-only authorization and retained data](../tests/WEB-MODE-02.md) | Workboard, Skillstore, Forge, Gateway, Model Router | P0 | journey | 6 | workboard, skillstore, skillstore-python, forge, gateway, router |
+| WEB-MODE-03 | [Explicit listener exceptions and connector continuity](../tests/WEB-MODE-03.md) | Messaging, Chat Connector, Agent Manager, Agent Computer | P1 | journey | 6 | messaging, chat-connector, manager, computer |
+| WEB-MODE-04 | [Real browser action in each service](../tests/WEB-MODE-04.md) | Workboard, Skillstore, Forge, Gateway, Model Router | P1 | browser | 6 | workboard, skillstore, skillstore-python, forge, gateway, router |
+| WEB-MODE-05 | [Real action in Workspace, Manager and local viewers](../tests/WEB-MODE-05.md) | Messaging, Chat Connector, Agent Manager, Agent Computer | P1 | browser | 6 | messaging, chat-connector, manager, computer |
+| HARN-LIVE-01 | [Investigate in Plan and apply one approved change in Build](../tests/HARN-LIVE-01.md) | Harness | P1 | api&#42; | 5 | qwen4, qwen38, halogen-qwen3-8-flash-next |
+| HARN-LIVE-02 | [Select declared reasoning effort from an editor](../tests/HARN-LIVE-02.md) | Harness | P2 | api | 5 | qwen4, qwen38, halogen-qwen3-8-flash-next |
+| HARN-LIVE-03 | [Apply, undo and redo one reviewed edit](../tests/HARN-LIVE-03.md) | Harness | P1 | cli&#42; | 6 | qwen4, qwen38, halogen-qwen3-8-flash-next |
+| HARN-LIVE-04 | [Reconcile local statistics against tool-using sessions](../tests/HARN-LIVE-04.md) | Harness | P2 | cli | 4 | qwen4, qwen38, halogen-qwen3-8-flash-next |
+| HARN-LIVE-05 | [Verify official ACP approval, decline and cancel outcomes](../tests/HARN-LIVE-05.md) | Harness | P1 | cli&#42; | 4 | qwen4, qwen38, halogen-qwen3-8-flash-next |
+| HARN-LIVE-06 | [Stash a private draft and review an editor change before sending](../tests/HARN-LIVE-06.md) | Harness | P1 | cli | 5 | qwen4, qwen38, halogen-qwen3-8-flash-next |
+| HARN-LIVE-07 | [Inspect and reverse an approved batch by conversation turn](../tests/HARN-LIVE-07.md) | Harness | P0 | cli&#42; | 6 | qwen4, qwen38, halogen-qwen3-8-flash-next |
 
 ## Pass criteria
 
-- Reference is complete, current with named tests, and links resolve.
-- Every entry maps to a test, product, journey, risk, fixture, or pattern with pass/fail criteria.
+- Every case has one link to its complete instructions and the same variants as its source.
+- The action count includes one expected outcome per action.
 
 ## Fail criteria
 
-- Entry is orphaned, stale, duplicated, or points to missing criteria.
-- Reference claims coverage that no named test proves.
+- A case is missing, duplicated or linked to another case.
+- A change in severity, scope or required variants is missing from the index.

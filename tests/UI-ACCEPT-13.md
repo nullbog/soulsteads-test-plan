@@ -12,8 +12,11 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Skillstore", "Home", "Harness optional"]
+x-soulsteads-role: "Fixture author, reviewer, reader; local owner for Home."
 x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-13: Skillstore and Home: reviewed skill becomes locally usable

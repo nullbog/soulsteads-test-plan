@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["ROUTER-01"]
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
+x-soulsteads-products: ["Model Router"]
+x-soulsteads-role: "Dashboard owner and separately scoped inference caller"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [ROUTER-01](ROUTER-01.md)
 **User job:** Operate Router without exposing inference access.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Model Router
+
+**Role:** Dashboard owner and separately scoped inference caller
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

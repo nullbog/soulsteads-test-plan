@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "human"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["url", "screenshot", "tester-observation"]
+x-soulsteads-products: ["Website", "Agent Manager"]
+x-soulsteads-role: "First-time fixture owner and unprompted tester"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -22,6 +26,12 @@ Source: [journeys/21-manager-first-onboarding.md](../journeys/21-manager-first-o
 **User job:** Decide if Manager is right first install
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Website, Agent Manager
+
+**Role:** First-time fixture owner and unprompted tester
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -47,6 +57,7 @@ Source: [journeys/21-manager-first-onboarding.md](../journeys/21-manager-first-o
 
 ### Negative / recovery cases
 
+- If the tester chooses the wrong product, record the misleading page location and whether the documented link lets them recover without coaching.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

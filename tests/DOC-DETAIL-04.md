@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["DOC-DETAIL-03"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Product under migration", "release documentation"]
+x-soulsteads-role: "Operator with backup and destination fixture"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [DOC-DETAIL-03](DOC-DETAIL-03.md)
 **User job:** Move from Hermes/OpenClaw/manual
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Product under migration, release documentation
+
+**Role:** Operator with backup and destination fixture
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -48,6 +58,7 @@ Depends on: [DOC-DETAIL-03](DOC-DETAIL-03.md)
 
 ### Negative / recovery cases
 
+- Pause before cutover to inspect an incompatible fixture. The documented recovery step leaves the prior installation launchable and its stored artifact intact.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "chat"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["transcript", "screenshot"]
+x-soulsteads-products: ["Messaging", "Chat Connector", "Telegram"]
+x-soulsteads-role: "Telegram bot owner and permitted test sender"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -22,6 +26,12 @@ Source: [journeys/18-chat-app-integration.md](../journeys/18-chat-app-integratio
 **User job:** Chat with coding agent from Telegram
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Messaging, Chat Connector, Telegram
+
+**Role:** Telegram bot owner and permitted test sender
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -46,6 +56,7 @@ Source: [journeys/18-chat-app-integration.md](../journeys/18-chat-app-integratio
 
 ### Negative / recovery cases
 
+- Temporarily disconnect the fixture delivery path, then restore it. The same test chat receives exactly one new reply with no leaked token.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

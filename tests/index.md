@@ -1,11 +1,11 @@
 # Soulsteads test cases
 
-One OKF concept per named test. Harness reads frontmatter graph and executes ready tests.
+Find an individual case in the [test index](../reference/test-index.md). Read its fixture requirements and [record each variant](../docs/24-recording-a-run.md) separately.
 
 ## Pass criteria
 
-- Every named test has a concept file with execution metadata and pass/fail criteria.
+- Every named test has a concept with execution metadata and pass/fail criteria.
 
 ## Fail criteria
 
-- Missing, duplicate, or metadata-free test concepts.
+- A case is missing, duplicated or missing execution metadata.

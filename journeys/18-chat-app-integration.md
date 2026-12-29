@@ -15,6 +15,12 @@ x-soulsteads-path: "journeys/18-chat-app-integration.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Messaging, Chat Connector, Telegram
+
+**Role:** Telegram bot owner and permitted test sender
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Dedicated approved Telegram test bot and private allowed fixture user, actual Messaging published/source build and harmless backend.
@@ -38,6 +44,7 @@ x-soulsteads-path: "journeys/18-chat-app-integration.md"
 
 ### Negative / recovery cases
 
+- Temporarily disconnect the fixture delivery path, then restore it. The same test chat receives exactly one new reply with no leaked token.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -79,6 +86,12 @@ x-soulsteads-path: "journeys/18-chat-app-integration.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Messaging, Chat Connector, Slack, Discord
+
+**Role:** Channel owner, authorized sender and second test member
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Separate approved Slack test channel/app and Discord test server/channel with dedicated test identities; exact supported connector setup docs.
@@ -102,6 +115,7 @@ x-soulsteads-path: "journeys/18-chat-app-integration.md"
 
 ### Negative / recovery cases
 
+- Send a plain message followed by an explicit bot mention in the approved fixture room. Only the mention starts a turn while mention-only mode is selected.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -143,6 +157,12 @@ x-soulsteads-path: "journeys/18-chat-app-integration.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Messaging, Chat Connector, Matrix, Mattermost
+
+**Role:** Homeserver administrator and approved room member
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Dedicated test Matrix homeserver/room and Mattermost test team/channel, supported connector builds and documented account mode; no production rooms.
@@ -166,6 +186,7 @@ x-soulsteads-path: "journeys/18-chat-app-integration.md"
 
 ### Negative / recovery cases
 
+- Choose an unavailable fixture room before selecting the valid room. The first attempt reports its scope problem and no message is delivered to another room.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -207,6 +228,12 @@ x-soulsteads-path: "journeys/18-chat-app-integration.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Messaging, Chat Connector, Gateway
+
+**Role:** Requesting worker and designated approver
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Authorized dedicated chat client and actual local Gateway mock fixture, harmless pending decision with exact synthetic destination; no real external action.
@@ -230,6 +257,7 @@ x-soulsteads-path: "journeys/18-chat-app-integration.md"
 
 ### Negative / recovery cases
 
+- Decline one local mock action. The chat records the decision and no write receipt is created for that request.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -271,6 +299,12 @@ x-soulsteads-path: "journeys/18-chat-app-integration.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Messaging, Chat Connector and chosen provider
+
+**Role:** Provider operator and authorized sender
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual supported connector, ordinary private test conversation, unique fixture prompt and controllable local test backend; no production credential rotation.
@@ -294,6 +328,7 @@ x-soulsteads-path: "journeys/18-chat-app-integration.md"
 
 ### Negative / recovery cases
 
+- Pause the fixture provider, reconnect and send a distinct follow-up. The reply remains in the same conversation with no duplicate effect from the earlier event.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

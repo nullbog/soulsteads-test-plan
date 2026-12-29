@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["OPS-DETAIL-07"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Workboard", "Forge", "Gateway", "Manager"]
+x-soulsteads-role: "Keyboard or assistive-technology user comparing the same fixture event across locales"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [OPS-DETAIL-07](OPS-DETAIL-07.md)
 **User job:** Serve whole team
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Workboard, Forge, Gateway, Manager
+
+**Role:** Keyboard or assistive-technology user comparing the same fixture event across locales
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -48,6 +58,7 @@ Depends on: [OPS-DETAIL-07](OPS-DETAIL-07.md)
 
 ### Negative / recovery cases
 
+- Switch locale and timezone on the same fixture without generating a new event. Verify its stable ID and underlying timestamp, then return to the original locale and confirm both time display and keyboard focus remain usable.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

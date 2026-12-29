@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["ADMIN-02"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["All installations under upgrade"]
+x-soulsteads-role: "Release operator and rollback reviewer"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [ADMIN-02](ADMIN-02.md)
 **User job:** Upgrade without breaking jobs
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** All installations under upgrade
+
+**Role:** Release operator and rollback reviewer
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -46,6 +56,7 @@ Depends on: [ADMIN-02](ADMIN-02.md)
 
 ### Negative / recovery cases
 
+- Use a disposable copy with a deliberately unsupported upgrade path. The upgrade stops with useful guidance and the documented prior-version restore remains viable.
 - Keep original backup and unaffected baseline control. If installer refuses incompatible upgrade/downgrade or configuration is unsupported, stop, retain state and follow documented restore only; do not overwrite state or force migration. Rerun same harmless job with matching acceptance record.
 
 ### Pass criteria

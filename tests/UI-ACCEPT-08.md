@@ -12,8 +12,11 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Manager plus actual Workboard and Messaging; expand to Router/Skillstore/Gateway/Forge where supported"]
+x-soulsteads-role: "Fixture owner and test read-only user."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-08: Manager guided setup, Vault and service lifecycle

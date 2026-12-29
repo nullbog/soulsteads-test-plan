@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "api"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["CONTRACT-06"]
 x-soulsteads-evidence: ["api-response", "log", "observed-result"]
+x-soulsteads-products: ["Messaging", "Chat Connector", "Harness"]
+x-soulsteads-role: "Fixture conversation user and operator controlling the disposable backend"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [CONTRACT-06](CONTRACT-06.md)
 **User job:** Bridge chat safely
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Messaging, Chat Connector, Harness
+
+**Role:** Fixture conversation user and operator controlling the disposable backend
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -48,6 +58,7 @@ Depends on: [CONTRACT-06](CONTRACT-06.md)
 
 ### Negative / recovery cases
 
+- Disconnect only the selected disposable backend and send one distinguishable message. The transcript gives its actual pending or failure state. After restore, a fresh message receives one correlated reply.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

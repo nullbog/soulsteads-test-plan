@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "chat"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["PRODUCT-MESSAGING-MSG-01"]
 x-soulsteads-evidence: ["transcript", "screenshot"]
+x-soulsteads-products: ["Messaging", "Harness"]
+x-soulsteads-role: "Agent user acting as the fixture approval owner"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -26,6 +30,12 @@ Depends on: [PRODUCT-MESSAGING-MSG-01](PRODUCT-MESSAGING-MSG-01.md)
 **User job:** Interrupt or approve agent action safely.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Messaging, Harness
+
+**Role:** Agent user acting as the fixture approval owner
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

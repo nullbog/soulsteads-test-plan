@@ -21,6 +21,12 @@ Developer library/fixture for chat providers.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Chat Connector
+
+**Role:** Developer or operator running the local connector fixture
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual Chat Connector documented local deterministic fixture, exact source/release SDK version and browser, benign synthetic message/file. No official client or provider credentials. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.

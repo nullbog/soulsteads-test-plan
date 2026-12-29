@@ -19,6 +19,12 @@ Users know who they are, which credential they hold, what it can do, how long se
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Manager, Messaging, Workboard, Forge, Gateway, Skillstore, Model Router
+
+**Role:** User of the documented sign-in surface with the intended fixture role
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Fresh disposable product profile with documented owner or user credential setup and isolated browser. Compare actual published version versus source; different products may require different credential types. Use a test credential under tester ownership.
@@ -80,6 +86,12 @@ Users know who they are, which credential they hold, what it can do, how long se
 **User job:** Know whether reload/restart keeps them signed in.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Manager, Messaging, Workboard, Forge, Gateway, Skillstore, Model Router
+
+**Role:** Signed-in fixture user checking access after reload, restart and logout
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -144,6 +156,12 @@ Users know who they are, which credential they hold, what it can do, how long se
 **User job:** Share visibility without sharing control.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Workboard, Manager
+
+**Role:** Observer or viewer and independently offboarded fixture identity
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

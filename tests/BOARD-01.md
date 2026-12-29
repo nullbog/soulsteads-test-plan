@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
+x-soulsteads-products: ["Workboard"]
+x-soulsteads-role: "Team project owner registering worker and reviewer identities"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -22,6 +26,12 @@ Source: [journeys/04-shared-team-job.md](../journeys/04-shared-team-job.md)
 **User job:** Set up shared work.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Workboard
+
+**Role:** Team project owner registering worker and reviewer identities
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-12"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Manager", "Workboard", "Messaging", "Forge", "Gateway", "Skillstore", "Model Router"]
+x-soulsteads-role: "Fleet operator repairing and opening enrolled services"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [JOB-12](JOB-12.md)
 **User job:** See and fix suite health from Manager.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Manager, Workboard, Messaging, Forge, Gateway, Skillstore, Model Router
+
+**Role:** Fleet operator repairing and opening enrolled services
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

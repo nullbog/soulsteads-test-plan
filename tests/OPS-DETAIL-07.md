@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["OPS-DETAIL-06"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Manager", "Workboard", "Messaging", "Forge", "Gateway", "Skillstore", "Agent Home", "Agent Computer", "Harness", "Model Router"]
+x-soulsteads-role: "Release verifier installing an official artifact in a clean disposable account"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [OPS-DETAIL-06](OPS-DETAIL-06.md)
 **User job:** Trust installs
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Manager, Workboard, Messaging, Forge, Gateway, Skillstore, Agent Home, Agent Computer, Harness, Model Router
+
+**Role:** Release verifier installing an official artifact in a clean disposable account
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -48,6 +58,7 @@ Depends on: [OPS-DETAIL-06](OPS-DETAIL-06.md)
 
 ### Negative / recovery cases
 
+- Compare a separate truncated fixture archive with the published checksum before invoking the installer. Record the mismatch and absence of any install receipt, then test the complete official artifact in the clean lane.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

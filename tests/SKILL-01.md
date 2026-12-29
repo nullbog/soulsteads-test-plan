@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["HOME-01"]
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
+x-soulsteads-products: ["Skillstore"]
+x-soulsteads-role: "Worker submitting a package and independent reviewer finding it"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [HOME-01](HOME-01.md)
 **User job:** Share release-checklist skill with team.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Skillstore
+
+**Role:** Worker submitting a package and independent reviewer finding it
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

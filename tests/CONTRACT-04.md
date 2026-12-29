@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "api"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["CONTRACT-03"]
 x-soulsteads-evidence: ["api-response", "log", "observed-result"]
+x-soulsteads-products: ["Skillstore", "Agent Home"]
+x-soulsteads-role: "Package author, independent reviewer and operator adopting the pinned fixture"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [CONTRACT-03](CONTRACT-03.md)
 **User job:** Adopt reviewed skills
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Skillstore, Agent Home
+
+**Role:** Package author, independent reviewer and operator adopting the pinned fixture
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -48,6 +58,7 @@ Depends on: [CONTRACT-03](CONTRACT-03.md)
 
 ### Negative / recovery cases
 
+- Submit the ordinary invalid metadata fixture beside the accepted package. The registry names the invalid field, and the accepted version and installed digest continue to match the reviewed artifact.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

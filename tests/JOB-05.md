@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-04"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Workboard", "Harness", "Gateway"]
+x-soulsteads-role: "Triage worker and independent issue owner or reviewer"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [JOB-04](JOB-04.md)
 **User job:** Label, dedupe, reproduce, and draft maintainer response.
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Workboard, Harness, Gateway
+
+**Role:** Triage worker and independent issue owner or reviewer
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -50,6 +60,7 @@ Depends on: [JOB-04](JOB-04.md)
 
 ### Negative / recovery cases
 
+- Have the owner reject the fixture's duplicate recommendation after seeing its evidence reference. The issue stays open and the audit distinguishes the rejected proposal from any sent response or applied label.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

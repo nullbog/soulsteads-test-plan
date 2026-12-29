@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-08"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Workboard", "Harness", "Gateway"]
+x-soulsteads-role: "Support worker drafting a reply and human owner approving delivery"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [JOB-08](JOB-08.md)
 **User job:** Draft customer replies safely.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Workboard, Harness, Gateway
+
+**Role:** Support worker drafting a reply and human owner approving delivery
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

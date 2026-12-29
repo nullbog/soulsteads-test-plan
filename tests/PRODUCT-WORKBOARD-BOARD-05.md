@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["PRODUCT-WORKBOARD-BOARD-04"]
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
+x-soulsteads-products: ["Workboard"]
+x-soulsteads-role: "Project member inspecting a populated desktop or mobile board"
+x-soulsteads-severity: "P2"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -26,6 +30,12 @@ Depends on: [PRODUCT-WORKBOARD-BOARD-04](PRODUCT-WORKBOARD-BOARD-04.md)
 **User job:** Scan many issues and act from phone.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Workboard
+
+**Role:** Project member inspecting a populated desktop or mobile board
+
+**Severity:** P2
 
 ### Preconditions / fixtures
 

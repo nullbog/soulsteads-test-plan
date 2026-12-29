@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["JOB-06"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Skillstore", "Agent Home", "Harness"]
+x-soulsteads-role: "Skill author, independent reviewer and Home operator"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [JOB-06](JOB-06.md)
 **User job:** Review, version, install, and rollback team skills.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Skillstore, Agent Home, Harness
+
+**Role:** Skill author, independent reviewer and Home operator
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

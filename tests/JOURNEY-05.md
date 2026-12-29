@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOURNEY-04"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Website and release catalog"]
+x-soulsteads-role: "Release reviewer and first-time adopter"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [JOURNEY-04](JOURNEY-04.md)
 **User job:** Trust release/website/catalog/main claims.
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Website and release catalog
+
+**Role:** Release reviewer and first-time adopter
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -50,6 +60,7 @@ Depends on: [JOURNEY-04](JOURNEY-04.md)
 
 ### Negative / recovery cases
 
+- Check a source-only feature against the published asset. A missing control is recorded as a version difference and cannot count as released functionality.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

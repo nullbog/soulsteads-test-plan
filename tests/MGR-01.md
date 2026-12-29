@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
+x-soulsteads-products: ["Manager"]
+x-soulsteads-role: "First-time local Manager owner setting up a team service"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -22,6 +26,12 @@ Source: [journeys/08-operate-the-suite.md](../journeys/08-operate-the-suite.md)
 **User job:** Add first team tool.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Manager
+
+**Role:** First-time local Manager owner setting up a team service
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "api"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["CONTRACT-05"]
 x-soulsteads-evidence: ["api-response", "log", "observed-result"]
+x-soulsteads-products: ["Harness", "ACP"]
+x-soulsteads-role: "Harness operator and assigned local A2A peer using a disposable workspace"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [CONTRACT-05](CONTRACT-05.md)
 **User job:** Compose agents
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Harness, ACP
+
+**Role:** Harness operator and assigned local A2A peer using a disposable workspace
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -46,6 +56,7 @@ Depends on: [CONTRACT-05](CONTRACT-05.md)
 
 ### Negative / recovery cases
 
+- Use the documented owner revocation for one previously allowed fixture MCP tool. A fresh capability check omits that grant, and the earlier authorized result remains readable in the correct session.
 - Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.
 
 ### Pass criteria

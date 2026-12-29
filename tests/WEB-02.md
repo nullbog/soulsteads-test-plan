@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["WEB-01"]
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
+x-soulsteads-products: ["Website", "Workboard"]
+x-soulsteads-role: "Prospective adopter comparing product entry points"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [WEB-01](WEB-01.md)
 **User job:** Find the right tool for chat, shared work, approvals, skills,
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Website, Workboard
+
+**Role:** Prospective adopter comparing product entry points
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -50,6 +60,7 @@ Depends on: [WEB-01](WEB-01.md)
 
 ### Negative / recovery cases
 
+- On the release with a read-only board, follow the chosen card and attempt the ordinary documented first edit. Compare the controls to the linked release claim and record an edit advertised only by source as a mismatch.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

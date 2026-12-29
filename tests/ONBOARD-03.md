@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["ONBOARD-02"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Website", "Manager", "Messaging", "Workboard"]
+x-soulsteads-role: "First-time installer on a clean account"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [ONBOARD-02](ONBOARD-02.md)
 **User job:** Install without contradictory instructions
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Website, Manager, Messaging, Workboard
+
+**Role:** First-time installer on a clean account
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -48,6 +58,7 @@ Depends on: [ONBOARD-02](ONBOARD-02.md)
 
 ### Negative / recovery cases
 
+- Interrupt the disposable download before setup. No success confirmation or duplicate service appears, and repeating the documented path installs one working copy.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

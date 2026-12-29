@@ -44,6 +44,657 @@
         "agent-runtime"
       ],
       "min_builds": 4
+    },
+    "WEB-MODE-01": {
+      "allowed_lanes": [
+        "local",
+        "docker",
+        "podman"
+      ],
+      "required_receipts": [
+        "native-auth",
+        "browser-controls",
+        "durable-state",
+        "private-product-state"
+      ],
+      "required_roles": [
+        "operator"
+      ],
+      "required_build_keys": [],
+      "variant_build": true
+    },
+    "WEB-MODE-02": {
+      "allowed_lanes": [
+        "local",
+        "docker",
+        "podman"
+      ],
+      "required_receipts": [
+        "authorized-api",
+        "anonymous-control",
+        "durable-state",
+        "private-product-state"
+      ],
+      "required_roles": [
+        "operator",
+        "api-client"
+      ],
+      "required_build_keys": [],
+      "variant_build": true
+    },
+    "WEB-MODE-03": {
+      "allowed_lanes": [
+        "local",
+        "docker",
+        "podman"
+      ],
+      "required_receipts": [
+        "listener-mode",
+        "service-dependency",
+        "access-control",
+        "private-product-state"
+      ],
+      "required_roles": [
+        "operator"
+      ],
+      "required_build_keys": [],
+      "variant_build": true
+    },
+    "WEB-MODE-04": {
+      "allowed_lanes": [
+        "local",
+        "docker",
+        "podman"
+      ],
+      "required_receipts": [
+        "native-auth",
+        "browser-controls",
+        "first-real-operation",
+        "private-product-state"
+      ],
+      "required_roles": [
+        "owner",
+        "reviewer"
+      ],
+      "required_build_keys": [],
+      "variant_build": true
+    },
+    "WEB-MODE-05": {
+      "allowed_lanes": [
+        "local",
+        "docker",
+        "podman"
+      ],
+      "required_receipts": [
+        "native-auth",
+        "browser-controls",
+        "first-real-operation",
+        "private-product-state"
+      ],
+      "required_roles": [
+        "owner",
+        "reviewer"
+      ],
+      "required_build_keys": [],
+      "variant_build": true
+    },
+    "HARN-LIVE-01": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "approved-local-model",
+        "acp-disposable-workspace"
+      ],
+      "required_roles": [
+        "owner",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "harness",
+        "model-runtime",
+        "acp-client"
+      ],
+      "variant_model": {
+        "qwen4": "qwen4",
+        "qwen38": "qwen38",
+        "halogen-qwen3-8-flash-next": "halogen-qwen3.8-flash-next"
+      }
+    },
+    "HARN-LIVE-02": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "approved-local-model",
+        "reasoning-relay",
+        "typed-reasoning-policy"
+      ],
+      "required_roles": [
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "harness",
+        "model-runtime",
+        "acp-client"
+      ],
+      "variant_model": {
+        "qwen4": "qwen4",
+        "qwen38": "qwen38",
+        "halogen-qwen3-8-flash-next": "halogen-qwen3.8-flash-next"
+      }
+    },
+    "HARN-LIVE-03": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "approved-local-model",
+        "reviewed-edit-baseline"
+      ],
+      "required_roles": [
+        "owner",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "harness",
+        "model-runtime",
+        "acp-client"
+      ],
+      "variant_model": {
+        "qwen4": "qwen4",
+        "qwen38": "qwen38",
+        "halogen-qwen3-8-flash-next": "halogen-qwen3.8-flash-next"
+      }
+    },
+    "HARN-LIVE-04": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "approved-local-model",
+        "retained-usage-journals"
+      ],
+      "required_roles": [
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "harness",
+        "model-runtime"
+      ],
+      "variant_model": {
+        "qwen4": "qwen4",
+        "qwen38": "qwen38",
+        "halogen-qwen3-8-flash-next": "halogen-qwen3.8-flash-next"
+      }
+    },
+    "HARN-LIVE-05": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "approved-local-model",
+        "official-permission-fixture"
+      ],
+      "required_roles": [
+        "owner",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "harness",
+        "model-runtime",
+        "acp-client"
+      ],
+      "variant_model": {
+        "qwen4": "qwen4",
+        "qwen38": "qwen38",
+        "halogen-qwen3-8-flash-next": "halogen-qwen3.8-flash-next"
+      }
+    },
+    "HARN-LIVE-06": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "approved-local-model",
+        "interactive-terminal",
+        "private-editor"
+      ],
+      "required_roles": [
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "harness",
+        "model-runtime"
+      ],
+      "variant_model": {
+        "qwen4": "qwen4",
+        "qwen38": "qwen38",
+        "halogen-qwen3-8-flash-next": "halogen-qwen3.8-flash-next"
+      }
+    },
+    "CHAT-SCOPE-01": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "chat-reference-table",
+        "private-workspace",
+        "lookup-counter"
+      ],
+      "required_roles": [
+        "owner",
+        "operator"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "chat-connector"
+      ]
+    },
+    "CHAT-SCOPE-02": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "baseline-capabilities",
+        "replay-stream",
+        "independent-backend-counts"
+      ],
+      "required_roles": [
+        "owner",
+        "operator"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "chat-connector",
+        "messaging-baseline"
+      ]
+    },
+    "CHAT-SCOPE-03": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "group-events",
+        "mention-metadata",
+        "room-and-sender-controls"
+      ],
+      "required_roles": [
+        "owner",
+        "operator"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "chat-connector"
+      ]
+    },
+    "CHAT-SCOPE-04": {
+      "allowed_lanes": [
+        "provider"
+      ],
+      "required_receipts": [
+        "dedicated-account",
+        "approved-audience",
+        "provider-membership",
+        "exclusive-consumer",
+        "live-delivery-window"
+      ],
+      "required_roles": [
+        "owner",
+        "sender",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "chat-connector"
+      ]
+    },
+    "MSG-SETTINGS-01": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "private-workspace",
+        "owner-login",
+        "directory-grant",
+        "onboarding-inventory",
+        "two-browser-sessions"
+      ],
+      "required_roles": [
+        "owner",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "chat-connector"
+      ]
+    },
+    "MSG-SETTINGS-02": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "working-original-client",
+        "private-workspace",
+        "approved-local-endpoint",
+        "trusted-native-launcher"
+      ],
+      "required_roles": [
+        "owner",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "harness"
+      ],
+      "variant_build": true
+    },
+    "MSG-NATIVE-01": {
+      "allowed_lanes": [
+        "docker",
+        "podman"
+      ],
+      "required_receipts": [
+        "approved-local-model",
+        "private-owner-browser",
+        "correction-provider",
+        "packaged-messaging"
+      ],
+      "required_roles": [
+        "owner",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "harness",
+        "model-runtime"
+      ],
+      "variant_model": {
+        "qwen4": "qwen4",
+        "qwen38": "qwen38",
+        "halogen-qwen3-8-flash-next": "halogen-qwen3.8-flash-next"
+      },
+      "lane_build": true
+    },
+    "MSG-NATIVE-02": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "approved-local-model",
+        "owner-approval-browser",
+        "reviewed-read-write-profile",
+        "approved-file-baseline",
+        "effort-policy"
+      ],
+      "required_roles": [
+        "owner",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "harness",
+        "model-runtime"
+      ],
+      "variant_model": {
+        "qwen4": "qwen4",
+        "qwen38": "qwen38",
+        "halogen-qwen3-8-flash-next": "halogen-qwen3.8-flash-next"
+      }
+    },
+    "MSG-NATIVE-03": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "approved-local-model",
+        "private-mattermost-fixture",
+        "session-restart-counter"
+      ],
+      "required_roles": [
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "harness",
+        "model-runtime",
+        "chat-connector"
+      ],
+      "variant_model": {
+        "qwen4": "qwen4",
+        "qwen38": "qwen38",
+        "halogen-qwen3-8-flash-next": "halogen-qwen3.8-flash-next"
+      }
+    },
+    "IMAGE-DOCKER-01": {
+      "allowed_lanes": [
+        "docker"
+      ],
+      "required_receipts": [
+        "dedicated-engine",
+        "isolated-product-state",
+        "runtime-dependencies",
+        "installed-image-smoke"
+      ],
+      "required_roles": [
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "docker"
+      ],
+      "variant_build": true
+    },
+    "IMAGE-PODMAN-01": {
+      "allowed_lanes": [
+        "podman"
+      ],
+      "required_receipts": [
+        "dedicated-engine",
+        "isolated-product-state",
+        "runtime-dependencies",
+        "installed-image-smoke"
+      ],
+      "required_roles": [
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "podman"
+      ],
+      "variant_build": true
+    },
+    "IMAGE-MSG-01": {
+      "allowed_lanes": [
+        "docker",
+        "podman"
+      ],
+      "required_receipts": [
+        "dedicated-engine",
+        "private-terminal",
+        "packaged-client-inventory",
+        "fixture-model",
+        "isolated-product-state"
+      ],
+      "required_roles": [
+        "owner",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "messaging"
+      ],
+      "variant_lane_prefix": true,
+      "lane_build": true
+    },
+    "SUITE-RUN-01": {
+      "allowed_lanes": [
+        "docker",
+        "podman"
+      ],
+      "required_receipts": [
+        "dedicated-engine",
+        "source-lock",
+        "private-volume",
+        "service-dependencies"
+      ],
+      "required_roles": [
+        "owner",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "suite"
+      ],
+      "variant_is_lane": true,
+      "lane_build": true
+    },
+    "SUITE-RUN-02": {
+      "allowed_lanes": [
+        "docker",
+        "podman"
+      ],
+      "required_receipts": [
+        "dedicated-engine",
+        "private-owner-browser",
+        "operator-access",
+        "inventory-links"
+      ],
+      "required_roles": [
+        "owner",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "suite"
+      ],
+      "variant_is_lane": true,
+      "lane_build": true
+    },
+    "SUITE-RUN-03": {
+      "allowed_lanes": [
+        "docker",
+        "podman"
+      ],
+      "required_receipts": [
+        "dedicated-engine",
+        "disposable-child-process",
+        "partial-install-copy",
+        "port-conflict"
+      ],
+      "required_roles": [
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "suite"
+      ],
+      "variant_is_lane": true,
+      "lane_build": true
+    },
+    "SUITE-RUN-04": {
+      "allowed_lanes": [
+        "docker",
+        "podman"
+      ],
+      "required_receipts": [
+        "dedicated-engine",
+        "stopped-private-backup",
+        "restore-target",
+        "durable-records",
+        "approved-local-model"
+      ],
+      "required_roles": [
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "suite",
+        "model-runtime"
+      ],
+      "variant_is_lane": true,
+      "lane_build": true
+    },
+    "SUITE-RUN-05": {
+      "allowed_lanes": [
+        "docker",
+        "podman"
+      ],
+      "required_receipts": [
+        "dedicated-engine",
+        "approved-local-model",
+        "isolated-marker-files",
+        "private-owner-browser",
+        "acp-client"
+      ],
+      "required_roles": [
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "suite",
+        "model-runtime",
+        "messaging",
+        "harness",
+        "router",
+        "acp"
+      ],
+      "lane_build": true,
+      "variant_model": {
+        "qwen4": "qwen4",
+        "qwen38": "qwen38",
+        "halogen-qwen3-8-flash-next": "halogen-qwen3.8-flash-next"
+      }
+    },
+    "HARN-LIVE-07": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "approved-local-model",
+        "reviewed-edit-baseline",
+        "turn-journal",
+        "offline-recovery"
+      ],
+      "required_roles": [
+        "owner",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "harness",
+        "model-runtime",
+        "acp-client"
+      ],
+      "variant_model": {
+        "qwen4": "qwen4",
+        "qwen38": "qwen38",
+        "halogen-qwen3-8-flash-next": "halogen-qwen3.8-flash-next"
+      }
+    },
+    "SUITE-RUN-06": {
+      "allowed_lanes": [
+        "docker",
+        "podman"
+      ],
+      "required_receipts": [
+        "dedicated-engine",
+        "separate-browser-sessions",
+        "valid-skill-archive",
+        "reviewer-only-upgrade",
+        "restore-target"
+      ],
+      "required_roles": [
+        "operator",
+        "author",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "suite",
+        "skillstore"
+      ],
+      "variant_is_lane": true,
+      "lane_build": true
     }
   }
 }

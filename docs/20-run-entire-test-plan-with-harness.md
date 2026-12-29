@@ -131,25 +131,18 @@ Run batches, one Harness session per test or small related group:
 6. Manager guided setup/web UI.
 7. Release gate/design partner/launch readiness.
 
+Add [chat routing and native enrollment](../journeys/30-chat-routing-and-settings.md), [image installation and recovery](../journeys/31-container-installation.md), [UI opt-outs and first actions](../journeys/32-web-ui-controls.md) and [local Harness workflows](../journeys/33-harness-workflows.md). Run independent variants without sharing a mutable fixture.
+
 ### Phase 4 — Evidence and review
 
-Each test writes:
+Prepare each worker's JSON using the [run guide](24-recording-a-run.md). Each action, negative control, recovery, decision and cleanup needs a reviewed observation. A fixture failure cannot be reclassified as provider success. Keep blocked and incomplete work visible.
 
-```json
-{
-  "test_id": "MGR-UI-16",
-  "result": "fail",
-  "baseline": "main",
-  "builds": {"manager": "main@528622e"},
-  "evidence": ["evidence/manager-ui-16-setup.png"],
-  "criteria": [{"text": "Only valid kinds", "result": "fail"}],
-  "notes": "Setup offered unsupported kind; check-policy rejected generated policy.",
-  "known_failure": true,
-  "severity": "P0"
-}
+```sh
+python3 -B scripts/run_record.py check "$record"
+python3 -B scripts/run_record.py summary "$run"/records/*.json > "$run/summary.json"
 ```
 
-Reviewer checks evidence against criteria. A worker claim without evidence is not a pass.
+The reviewer checks actual evidence against criteria. Keep one copy per variant in a given summary. Separate each retest by run and preserve earlier failed records.
 
 ### Phase 5 — Report
 

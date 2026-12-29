@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
+x-soulsteads-products: ["Gateway"]
+x-soulsteads-role: "Gateway owner issuing a scoped worker key"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -22,6 +26,12 @@ Source: [journeys/07-sensitive-external-action.md](../journeys/07-sensitive-exte
 **User job:** Let worker check external service without provider key.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Gateway
+
+**Role:** Gateway owner issuing a scoped worker key
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

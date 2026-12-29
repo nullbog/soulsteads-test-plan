@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-10"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Forge", "Workboard", "Harness", "Gateway"]
+x-soulsteads-role: "Scheduled drift worker and independent patch reviewer"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [JOB-10](JOB-10.md)
 **User job:** Detect drift and propose reviewed fix.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Forge, Workboard, Harness, Gateway
+
+**Role:** Scheduled drift worker and independent patch reviewer
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 

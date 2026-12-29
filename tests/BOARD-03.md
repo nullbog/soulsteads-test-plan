@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["BOARD-02"]
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
+x-soulsteads-products: ["Workboard"]
+x-soulsteads-role: "Issue owner, assigned worker and independent reviewer"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [BOARD-02](BOARD-02.md)
 **User job:** Complete shared job with independent review.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Workboard
+
+**Role:** Issue owner, assigned worker and independent reviewer
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

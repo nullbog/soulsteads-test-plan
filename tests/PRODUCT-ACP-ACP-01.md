@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "cli"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["terminal", "log", "observed-result"]
+x-soulsteads-products: ["ACP", "Harness"]
+x-soulsteads-role: "Editor client operator for a disposable granted workspace"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Source: [products/acp.md](../products/acp.md)
 **User job:** Developer connects editor/app to Harness.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** ACP, Harness
+
+**Role:** Editor client operator for a disposable granted workspace
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

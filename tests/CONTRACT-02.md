@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "api"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["CONTRACT-01"]
 x-soulsteads-evidence: ["api-response", "log", "observed-result"]
+x-soulsteads-products: ["Forge"]
+x-soulsteads-role: "Workflow operator using the documented local trigger and recovery routes"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [CONTRACT-01](CONTRACT-01.md)
 **User job:** Schedule reliably
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Forge
+
+**Role:** Workflow operator using the documented local trigger and recovery routes
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -48,6 +58,7 @@ Depends on: [CONTRACT-01](CONTRACT-01.md)
 
 ### Negative / recovery cases
 
+- Run the separate known-failure fixture and use only its documented retry or resume action. The new progress or retry receipt is traceable and the original failed run remains readable with its specific failed step.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

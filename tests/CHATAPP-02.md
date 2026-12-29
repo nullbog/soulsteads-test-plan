@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "chat"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["CHATAPP-01"]
 x-soulsteads-evidence: ["transcript", "screenshot"]
+x-soulsteads-products: ["Messaging", "Chat Connector", "Slack", "Discord"]
+x-soulsteads-role: "Channel owner, authorized sender and second test member"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [CHATAPP-01](CHATAPP-01.md)
 **User job:** Use agent in team channel
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Messaging, Chat Connector, Slack, Discord
+
+**Role:** Channel owner, authorized sender and second test member
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -48,6 +58,7 @@ Depends on: [CHATAPP-01](CHATAPP-01.md)
 
 ### Negative / recovery cases
 
+- Send a plain message followed by an explicit bot mention in the approved fixture room. Only the mention starts a turn while mention-only mode is selected.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

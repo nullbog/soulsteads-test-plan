@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "cli"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["terminal", "log", "observed-result"]
+x-soulsteads-products: ["Agent Home"]
+x-soulsteads-role: "Local operator creating distinct worker and reviewer Homes"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -22,6 +26,12 @@ Source: [journeys/05-reviewed-skill-adoption.md](../journeys/05-reviewed-skill-a
 **User job:** Define portable agent identities.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Agent Home
+
+**Role:** Local operator creating distinct worker and reviewer Homes
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

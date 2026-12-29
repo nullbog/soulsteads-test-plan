@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["MGR-ONBOARD-05"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Agent Manager"]
+x-soulsteads-role: "Owner of a legacy access-key fixture"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [MGR-ONBOARD-05](MGR-ONBOARD-05.md)
 **User job:** Sign in to older install
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Agent Manager
+
+**Role:** Owner of a legacy access-key fixture
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 

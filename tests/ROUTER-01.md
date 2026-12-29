@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["HARNESS-01"]
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
+x-soulsteads-products: ["Model Router", "Harness"]
+x-soulsteads-role: "Router operator qualifying a tool-capable agent alias"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [HARNESS-01](HARNESS-01.md)
 **User job:** Route Harness through model alias.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Model Router, Harness
+
+**Role:** Router operator qualifying a tool-capable agent alias
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

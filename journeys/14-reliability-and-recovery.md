@@ -15,6 +15,12 @@ x-soulsteads-path: "journeys/14-reliability-and-recovery.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Manager and selected native service
+
+**Role:** Operator watching a registered test service
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual supported local Workboard/Forge/Gateway/Router and optional Manager; known benign fixture record and explicit permission to pause only test service.
@@ -38,6 +44,7 @@ x-soulsteads-path: "journeys/14-reliability-and-recovery.md"
 
 ### Negative / recovery cases
 
+- Refresh during a controlled outage. The previous reading is marked unavailable or stale until the restored service produces a newer observation.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -80,6 +87,12 @@ x-soulsteads-path: "journeys/14-reliability-and-recovery.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Harness, Model Router, Messaging
+
+**Role:** Chat owner and fixture model operator
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual supported Harness/Messaging build and isolated deterministic local model/tool fixture with a harmless predetermined timeout or error and unique text result.
@@ -103,6 +116,7 @@ x-soulsteads-path: "journeys/14-reliability-and-recovery.md"
 
 ### Negative / recovery cases
 
+- Return one provider timeout and then a known answer. The first turn retains a truthful failed or interrupted status and a user retry produces one new reply.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -145,6 +159,12 @@ x-soulsteads-path: "journeys/14-reliability-and-recovery.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Workboard
+
+**Role:** Two workers and one reviewer
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Disposable Workboard with a benign issue, two explicit test worker identities and documented lease support; no real team work.
@@ -168,6 +188,7 @@ x-soulsteads-path: "journeys/14-reliability-and-recovery.md"
 
 ### Negative / recovery cases
 
+- Let one claim expire before reassignment. The original claim cannot complete the replacement worker’s assignment, and the current assignee remains visible after reload.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -210,6 +231,12 @@ x-soulsteads-path: "journeys/14-reliability-and-recovery.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Forge, Messaging, Workboard
+
+**Role:** Fixture trigger operator and independent observer
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Isolated supported Forge, Workboard and optional local-only Gateway benign fixture; ordinary documented duplicate/retry behavior and uniquely designated fixture operation, no outside effects.
@@ -233,6 +260,7 @@ x-soulsteads-path: "journeys/14-reliability-and-recovery.md"
 
 ### Negative / recovery cases
 
+- Redeliver a fixture event once within the documented deduplication window. The receipt and output counts remain one and a distinct new event still runs.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

@@ -15,6 +15,12 @@ x-soulsteads-path: "journeys/17-install-and-onboarding.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Website
+
+**Role:** First-time uncoached visitor
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - At least one unfamiliar human tester, exact public website hero and two concrete use cases; no coaching.
@@ -38,6 +44,7 @@ x-soulsteads-path: "journeys/17-install-and-onboarding.md"
 
 ### Negative / recovery cases
 
+- Offer a second job with a different entry point. A mistaken click is recorded before the tester retraces the path and reaches the intended quickstart.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -79,6 +86,12 @@ x-soulsteads-path: "journeys/17-install-and-onboarding.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Website and selected product installer
+
+**Role:** Prospective operator on a supported and an unsupported platform
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual public install docs and clean supported/unsupported test environments by advertised platform; record exact build and dependencies.
@@ -102,6 +115,7 @@ x-soulsteads-path: "journeys/17-install-and-onboarding.md"
 
 ### Negative / recovery cases
 
+- Use the documented unsupported fixture platform. The user can identify the limitation and an available alternative before any host changes.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -143,6 +157,12 @@ x-soulsteads-path: "journeys/17-install-and-onboarding.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Website, Manager, Messaging, Workboard
+
+**Role:** First-time installer on a clean account
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Clean supported user account, published product README and release manifest; no checkout/installed binary.
@@ -166,6 +186,7 @@ x-soulsteads-path: "journeys/17-install-and-onboarding.md"
 
 ### Negative / recovery cases
 
+- Interrupt the disposable download before setup. No success confirmation or duplicate service appears, and repeating the documented path installs one working copy.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -207,6 +228,12 @@ x-soulsteads-path: "journeys/17-install-and-onboarding.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Messaging, Workboard, Manager
+
+**Role:** First-time team owner
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Clean account and chosen single wedge (Messaging or Workboard), exact published build and harmless task.
@@ -230,6 +257,7 @@ x-soulsteads-path: "journeys/17-install-and-onboarding.md"
 
 ### Negative / recovery cases
 
+- Leave the model offline during the initial chat. The guide identifies the unavailable dependency and retains the selected backend after recovery.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -271,6 +299,12 @@ x-soulsteads-path: "journeys/17-install-and-onboarding.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Website, Manager and selected product
+
+**Role:** Owner delegating setup to a constrained assistant
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual bounded agent test profile, fresh isolated host and explicit approval policy; harmless supported product setup, no real system mutation outside fixture.
@@ -294,6 +328,7 @@ x-soulsteads-path: "journeys/17-install-and-onboarding.md"
 
 ### Negative / recovery cases
 
+- Cancel a simulated owner-only decision. Setup preserves completed local work, lists the unmet decision, and avoids claiming a running service.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

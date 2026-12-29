@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "chat"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["transcript", "screenshot"]
+x-soulsteads-products: ["Messaging", "Harness"]
+x-soulsteads-role: "Signed-in agent user in a private fixture workspace"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Source: [products/messaging.md](../products/messaging.md)
 **User job:** Talk to the team agent.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Messaging, Harness
+
+**Role:** Signed-in agent user in a private fixture workspace
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

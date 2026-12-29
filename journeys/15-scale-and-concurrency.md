@@ -15,6 +15,12 @@ x-soulsteads-path: "journeys/15-scale-and-concurrency.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Workboard, Forge, Gateway
+
+**Role:** Operator of a bounded populated fixture
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Disposable instances seeded through supported fixtures with at least 100 harmless records, distinct titles/IDs; Manager and native product surfaces assessed independently.
@@ -38,6 +44,7 @@ x-soulsteads-path: "journeys/15-scale-and-concurrency.md"
 
 ### Negative / recovery cases
 
+- Filter the last page down to a single item and then clear the filter. The original count returns and the same object is discoverable by ID.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -80,6 +87,12 @@ x-soulsteads-path: "journeys/15-scale-and-concurrency.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Harness, Forge, Messaging
+
+**Role:** Long-running fixture job owner
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual supported agent or Forge workflow using predetermined benign local steps, visible progress and defined bounded test duration; no outside effects.
@@ -103,6 +116,7 @@ x-soulsteads-path: "journeys/15-scale-and-concurrency.md"
 
 ### Negative / recovery cases
 
+- Reload during a known slow step. The UI reconnects to the original run and shows the eventual outcome without submitting a second job.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -145,6 +159,12 @@ x-soulsteads-path: "journeys/15-scale-and-concurrency.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Workboard, Manager, Messaging
+
+**Role:** Two independent editors of the same fixture
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Disposable editable issue/policy/skill where versioned edits or multi-editor behavior actually supported; two explicitly authorized test editors.
@@ -168,6 +188,7 @@ x-soulsteads-path: "journeys/15-scale-and-concurrency.md"
 
 ### Negative / recovery cases
 
+- Save two edits from the same baseline. The later editor sees the updated revision or a conflict, and an unrelated field from the first edit survives.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

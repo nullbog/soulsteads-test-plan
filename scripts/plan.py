@@ -107,11 +107,15 @@ def parse_case(tid, title, body, source, order, previous, fixtures):
     deps = [previous] if previous and not tid.startswith(("MGR-UI-", "UI-DETAIL-")) else []
     timestamp = "2026-12-24T23:04:00Z"
     severity = field(body, "Severity")
+    role = field(body, "Role").strip()
+    products = field(body, "Products").strip()
+    if not role or not products or not re.fullmatch("P[0-3]", severity):
+        raise ValueError("each case requires Products, Role and a severity from P0 to P3")
     variants = []
     if field(body, "Automation class"):
         kind = field(body, "Automation class")
-        if kind not in AUTOMATION or not explicit or not re.fullmatch("P[0-3]", severity):
-            raise ValueError("explicit automation class requires a valid human gate and severity")
+        if kind not in AUTOMATION or not explicit:
+            raise ValueError("invalid automation class or missing human gate")
         deps = []  # These cases have independent fixture prerequisites.
         evidence = ["observed-result", "build-provenance", "redacted-log"]
         if kind in ("browser", "human", "journey"):
@@ -144,10 +148,13 @@ def parse_case(tid, title, body, source, order, previous, fixtures):
         "x-soulsteads-phase": phase, "x-soulsteads-order": order,
         "x-soulsteads-automation-class": kind, "x-soulsteads-human-gate": gate,
         "x-soulsteads-depends-on": deps, "x-soulsteads-evidence": evidence,
+        "x-soulsteads-products": [p.strip() for p in products.split(",")],
+        "x-soulsteads-role": role, "x-soulsteads-severity": severity,
+        "x-soulsteads-fixture-preflight-required": True,
         "x-soulsteads-result-schema": "templates/harness-test-task.md",
     }
-    if severity:
-        metadata["x-soulsteads-severity"] = severity
+    if tid in fixtures:
+        metadata["x-soulsteads-fixture-requirements"] = fixtures[tid]
     if variants:
         metadata["x-soulsteads-variants"] = variants
     item = {
@@ -155,7 +162,7 @@ def parse_case(tid, title, body, source, order, previous, fixtures):
         "user_job": job, **fields, "automation_class": kind, "human_gate": gate, "depends_on": deps,
         "fixture_preflight_required": True, "fixture_requirements": fixtures.get(tid, {}),
         "observations": observations(fields["steps"], fields["expected_results"]),
-        "variants": variants, "severity": severity, "products": field(body, "Products"), "role": field(body, "Role"),
+        "variants": variants, "severity": severity, "products": products, "role": role,
     }
     frontmatter = "\n".join(f"{key}: {json.dumps(value)}" for key, value in metadata.items())
     concept = f"---\n{frontmatter}\n---\n\n# {tid}: {title}\n\nSource: [{source}](../{source})\n"

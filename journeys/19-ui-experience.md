@@ -15,6 +15,12 @@ x-soulsteads-path: "journeys/19-ui-experience.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Manager, Workboard, Gateway, Forge
+
+**Role:** Fixture operator and authorized native product owner
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Local synthetic Workboard review, Gateway benign pending decision, Forge harmless failed run and stale Manager resource; actual products/roles.
@@ -39,6 +45,7 @@ x-soulsteads-path: "journeys/19-ui-experience.md"
 
 ### Negative / recovery cases
 
+- Leave one synthetic decision unresolved while resolving another; the unresolved source ID and queue entry remain visible after refresh.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -80,6 +87,12 @@ x-soulsteads-path: "journeys/19-ui-experience.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Manager, Messaging, Workboard, Model Router
+
+**Role:** Test owner and a separate fixture role
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual product dashboards and Messaging with distinct authorized test owner/observer/backend and known project/workspace.
@@ -104,6 +117,7 @@ x-soulsteads-path: "journeys/19-ui-experience.md"
 
 ### Negative / recovery cases
 
+- Switch to a different fixture role or backend and verify the identity changes visibly; sign-out must not retain the previous private view.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -145,6 +159,12 @@ x-soulsteads-path: "journeys/19-ui-experience.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Manager, Workboard, Skillstore
+
+**Role:** Signed-in fixture owner
+
+**Severity:** P2
+
 ### Preconditions / fixtures
 
 - Actual fresh empty state for each web product, plus seeded and filtered-no-match fixture; supported build paths documented.
@@ -169,6 +189,7 @@ x-soulsteads-path: "journeys/19-ui-experience.md"
 
 ### Negative / recovery cases
 
+- Filter out a known record and then clear the filter; the no-match message is distinct from a new installation and the record returns.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -210,6 +231,12 @@ x-soulsteads-path: "journeys/19-ui-experience.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Manager, Workboard, Gateway, Forge
+
+**Role:** Fixture operator authorized to repair a local prerequisite
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Disposable wrong credential, invalid config input, stopped local service, missing documented dependency and harmless invalid path fixtures.
@@ -234,6 +261,7 @@ x-soulsteads-path: "journeys/19-ui-experience.md"
 
 ### Negative / recovery cases
 
+- Enter a known invalid fixture value, correct only that value and retry; the error clears only after the actual operation succeeds.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -275,6 +303,12 @@ x-soulsteads-path: "journeys/19-ui-experience.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Manager, Workboard, Skillstore, Forge, Gateway, Model Router
+
+**Role:** Signed-in fixture operator using keyboard and compact viewport
+
+**Severity:** P2
+
 ### Preconditions / fixtures
 
 - Actual Manager, Messaging, Workboard, Router, Skillstore, Forge and Gateway dashboards with appropriate fixture accounts.
@@ -299,6 +333,7 @@ x-soulsteads-path: "journeys/19-ui-experience.md"
 
 ### Negative / recovery cases
 
+- Cancel a harmless form in two supported products; neither source record changes and focus returns to an appropriate control.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

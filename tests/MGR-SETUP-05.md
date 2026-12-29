@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["MGR-SETUP-04"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Agent Manager", "Messaging"]
+x-soulsteads-role: "Workspace owner and synthetic chat sender"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [MGR-SETUP-04](MGR-SETUP-04.md)
 **User job:** Set up Messaging/backend/chat app
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Agent Manager, Messaging
+
+**Role:** Workspace owner and synthetic chat sender
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 

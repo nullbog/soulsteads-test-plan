@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["All product guides and CLIs"]
+x-soulsteads-role: "New operator using a clean shell"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -22,6 +26,12 @@ Source: [journeys/28-docs-examples-and-support.md](../journeys/28-docs-examples-
 **User job:** Copy commands that work
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** All product guides and CLIs
+
+**Role:** New operator using a clean shell
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -46,6 +56,7 @@ Source: [journeys/28-docs-examples-and-support.md](../journeys/28-docs-examples-
 
 ### Negative / recovery cases
 
+- Run the example without one required tool. The documented prerequisite resolves that failure and the example then reaches its stated checkpoint.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

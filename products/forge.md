@@ -21,6 +21,12 @@ Scheduled/on-demand workflows, runs, schedules, evidence.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Forge
+
+**Role:** Forge operator running the first workflow on a disposable database
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual Forge release/source with dedicated empty test PostgreSQL and documented no-model release-readiness echo/checklist fixture. No live GitHub or other provider. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
@@ -89,6 +95,12 @@ Scheduled/on-demand workflows, runs, schedules, evidence.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Forge
+
+**Role:** Workflow operator responsible for schedule timing and state
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual Forge fixture workflow with harmless output and dedicated PostgreSQL; documented scheduler and America/Chicago plus UTC display, test-only schedule. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
@@ -152,6 +164,12 @@ Scheduled/on-demand workflows, runs, schedules, evidence.
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Forge
+
+**Role:** Forge operator reviewing fixture configuration and workflow state
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual Forge using dedicated disposable PostgreSQL and no external model; exact release/source, fixture runner/provider or documented no-model examples. Independently run the named product in its own isolated state using its actual documented entrypoint, not a previous composite journey result.
@@ -179,6 +197,7 @@ Scheduled/on-demand workflows, runs, schedules, evidence.
 
 ### Negative / recovery cases
 
+- Enter an unsupported fixture provider value and cancel after the field error. Reopening the view shows the saved provider choice, and the workflow history contains no new run.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

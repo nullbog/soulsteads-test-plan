@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["MGR-SETUP-03"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Agent Manager"]
+x-soulsteads-role: "Policy owner on a disposable machine"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [MGR-SETUP-03](MGR-SETUP-03.md)
 **User job:** Avoid hand-edit TOML/JSON
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Agent Manager
+
+**Role:** Policy owner on a disposable machine
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -49,6 +59,7 @@ Depends on: [MGR-SETUP-03](MGR-SETUP-03.md)
 
 ### Negative / recovery cases
 
+- Enter an invalid fixture port or path; validation identifies the field and the original policy remains intact.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

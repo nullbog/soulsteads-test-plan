@@ -12,8 +12,11 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Manager", "Messaging", "Workboard", "Router", "Harness", "Gateway", "Forge", "Computer", "Home", "Skillstore", "ACP", "Chat Connector", "Forge Plugins"]
+x-soulsteads-role: "Owner on clean supported test host."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-07: Manager-led staged installation for every product

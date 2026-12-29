@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "cli"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["ACP-01"]
 x-soulsteads-evidence: ["terminal", "log", "observed-result"]
+x-soulsteads-products: ["Harness", "Model Router"]
+x-soulsteads-role: "Agent operator reviewing a run and its goal evidence"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [ACP-01](ACP-01.md)
 **User job:** Run agent and review what happened.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Harness, Model Router
+
+**Role:** Agent operator reviewing a run and its goal evidence
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 

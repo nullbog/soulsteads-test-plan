@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "chat"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["CHATAPP-04"]
 x-soulsteads-evidence: ["transcript", "screenshot"]
+x-soulsteads-products: ["Messaging", "Chat Connector and chosen provider"]
+x-soulsteads-role: "Provider operator and authorized sender"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [CHATAPP-04](CHATAPP-04.md)
 **User job:** Recover from disconnect/tool failure
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Messaging, Chat Connector and chosen provider
+
+**Role:** Provider operator and authorized sender
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -48,6 +58,7 @@ Depends on: [CHATAPP-04](CHATAPP-04.md)
 
 ### Negative / recovery cases
 
+- Pause the fixture provider, reconnect and send a distinct follow-up. The reply remains in the same conversation with no duplicate effect from the earlier event.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

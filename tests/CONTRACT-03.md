@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "api"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["CONTRACT-02"]
 x-soulsteads-evidence: ["api-response", "log", "observed-result"]
+x-soulsteads-products: ["Gateway"]
+x-soulsteads-role: "Fixture owner reviewing a mock approval and scoped worker issuing it"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [CONTRACT-02](CONTRACT-02.md)
 **User job:** Approve exact actions
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Gateway
+
+**Role:** Fixture owner reviewing a mock approval and scoped worker issuing it
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -48,6 +58,7 @@ Depends on: [CONTRACT-02](CONTRACT-02.md)
 
 ### Negative / recovery cases
 
+- Decline a benign fixture request in the queue, then refresh its normal status view. It remains denied with an audit decision and has no mock receipt, while a separate approved fixture keeps its own receipt.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

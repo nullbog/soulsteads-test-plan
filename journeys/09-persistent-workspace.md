@@ -19,6 +19,12 @@ Computer workspace files and browser control survive chat/session loss.
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Computer
+
+**Role:** Linux operator qualifying prerequisites on a disposable host
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Supported disposable host for Computer, separate fixture lacking documented engine, exact binary SHA; preapproved rootless engine and test image only.
@@ -42,6 +48,7 @@ Computer workspace files and browser control survive chat/session loss.
 
 ### Negative / recovery cases
 
+- Run doctor on the designated fixture with no supported engine. It identifies the missing runtime before workspace creation. After restoring the documented engine and preloading the approved image, require both a healthy doctor result and successful file readback.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -83,6 +90,12 @@ Computer workspace files and browser control survive chat/session loss.
 **User job:** Agent creates report; human retrieves tomorrow.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Agent Computer
+
+**Role:** Workspace operator and viewer owner verifying handback
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

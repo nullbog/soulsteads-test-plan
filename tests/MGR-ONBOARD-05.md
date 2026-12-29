@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["MGR-ONBOARD-04"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Agent Manager"]
+x-soulsteads-role: "First-owner fixture operator"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [MGR-ONBOARD-04](MGR-ONBOARD-04.md)
 **User job:** Create owner login safely
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Agent Manager
+
+**Role:** First-owner fixture operator
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -49,6 +59,7 @@ Depends on: [MGR-ONBOARD-04](MGR-ONBOARD-04.md)
 
 ### Negative / recovery cases
 
+- Submit an expired or replayed fixture enrollment proof; it is rejected without replacing the owner, and a fresh supported proof can complete pending setup.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["JOURNEY-01"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Skillstore", "Home", "Workboard", "Harness"]
+x-soulsteads-role: "Skill author, reviewer and worker"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [JOURNEY-01](JOURNEY-01.md)
 **User job:** Use a reviewed skill in real team work.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Skillstore, Home, Workboard, Harness
+
+**Role:** Skill author, reviewer and worker
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -48,6 +58,7 @@ Depends on: [JOURNEY-01](JOURNEY-01.md)
 
 ### Negative / recovery cases
 
+- Leave the candidate revision pending. The worker keeps using the earlier approved digest until a new approval is recorded.
 - Submit a second fixture version with one missing required field and observe ordinary validation; retain approved version for successful task, reconcile evidence version/digest against reviewer’s view. If rollback supported, verify previous version separately.
 
 ### Pass criteria

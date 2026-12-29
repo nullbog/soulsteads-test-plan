@@ -15,6 +15,12 @@ x-soulsteads-path: "journeys/20-feature-expectations.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Website and selected product
+
+**Role:** Capability reviewer comparing release and source
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Public site/READMEs and exact released packages; separately selected source/previews; all products recorded by type, no inferred UI.
@@ -40,6 +46,7 @@ x-soulsteads-path: "journeys/20-feature-expectations.md"
 
 ### Negative / recovery cases
 
+- Inspect an advertised capability missing from the released build. The comparison records the exact missing feature and labels its actual availability.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -82,6 +89,12 @@ x-soulsteads-path: "journeys/20-feature-expectations.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Website and live product
+
+**Role:** Prospective adopter following a demo
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Exact real product demo/video or example, public released installer, fresh disposable supported host and same benign task data; approved local fixture operations only.
@@ -107,6 +120,7 @@ x-soulsteads-path: "journeys/20-feature-expectations.md"
 
 ### Negative / recovery cases
 
+- Repeat a populated demo action on an empty fixture. The first-use path explains how to create the prerequisite and never shows demo objects as live records.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -149,6 +163,12 @@ x-soulsteads-path: "journeys/20-feature-expectations.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Affected product and original regression fixture
+
+**Role:** Original user role and independent retester
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Existing known-failure/challenge map at recorded revision, exact candidate/release, disposable actual product fixtures and corresponding previously observed results.
@@ -174,6 +194,7 @@ x-soulsteads-path: "journeys/20-feature-expectations.md"
 
 ### Negative / recovery cases
 
+- Repeat the exact earlier failure on a clean baseline and the candidate. A changed prerequisite or fixture is recorded separately from a verified correction.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

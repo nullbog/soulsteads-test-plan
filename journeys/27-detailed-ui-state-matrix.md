@@ -17,6 +17,12 @@ x-soulsteads-path: "journeys/27-detailed-ui-state-matrix.md"
 
 **Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Manager, Workboard, Skillstore and applicable native UIs
+
+**Role:** Signed-in owner of a disposable record
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Seven actual dashboards, both empty and seeded fixture records, supported test service pause/restore.
@@ -41,6 +47,7 @@ x-soulsteads-path: "journeys/27-detailed-ui-state-matrix.md"
 
 ### Negative / recovery cases
 
+- Disconnect the fixture after a populated observation; stale/error is distinct from an empty list and recovery restores the same record.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -84,6 +91,12 @@ x-soulsteads-path: "journeys/27-detailed-ui-state-matrix.md"
 
 **Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Manager, Workboard and applicable native UIs
+
+**Role:** Observer of seeded long-content records
+
+**Severity:** P2
+
 ### Preconditions / fixtures
 
 - Representative 100 harmless records, long Unicode/Markdown paths and labels, small and big viewport.
@@ -108,6 +121,7 @@ x-soulsteads-path: "journeys/27-detailed-ui-state-matrix.md"
 
 ### Negative / recovery cases
 
+- Search a nonexistent term and clear it; the known long record returns with the same ID and accessible action.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -151,6 +165,12 @@ x-soulsteads-path: "journeys/27-detailed-ui-state-matrix.md"
 
 **Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Manager, Workboard and applicable native UIs
+
+**Role:** Authorized fixture editor using keyboard
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - One ordinary editable form in each UI, harmless invalid/duplicate input and documented save/cancel path.
@@ -175,6 +195,7 @@ x-soulsteads-path: "journeys/27-detailed-ui-state-matrix.md"
 
 ### Negative / recovery cases
 
+- Submit with a required field missing; field feedback appears, the partial draft stays intact and no record is created.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -218,6 +239,12 @@ x-soulsteads-path: "journeys/27-detailed-ui-state-matrix.md"
 
 **Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Manager, Workboard, Gateway, Forge
+
+**Role:** Operator and authorized native fixture owner
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Benign local pending review, failed run and stale machine fixture; no real external actions.
@@ -242,6 +269,7 @@ x-soulsteads-path: "journeys/27-detailed-ui-state-matrix.md"
 
 ### Negative / recovery cases
 
+- Resolve one harmless item while leaving another unresolved; source state and any supported attention count retain the remaining ID.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -285,6 +313,12 @@ x-soulsteads-path: "journeys/27-detailed-ui-state-matrix.md"
 
 **Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Manager, Workboard and applicable native UIs
+
+**Role:** Authorized owner and separate read-only fixture user
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual seeded issue/run/skill/app resource, distinct test owner and supported read-only role; no secrets in URL.
@@ -309,6 +343,7 @@ x-soulsteads-path: "journeys/27-detailed-ui-state-matrix.md"
 
 ### Negative / recovery cases
 
+- Open a nonexistent fixture ID and use back navigation; the UI reports not-found without exposing another object.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -352,6 +387,12 @@ x-soulsteads-path: "journeys/27-detailed-ui-state-matrix.md"
 
 **Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Manager, Workboard and applicable native UIs
+
+**Role:** Fixture operator using keyboard and supported accessibility settings
+
+**Severity:** P2
+
 ### Preconditions / fixtures
 
 - Actual released/source UI captures with consistent fixture and exact build, desktop/mobile/theme lanes.
@@ -376,6 +417,7 @@ x-soulsteads-path: "journeys/27-detailed-ui-state-matrix.md"
 
 ### Negative / recovery cases
 
+- Cancel a dialog at 200% zoom with long content; no mutation occurs and focus remains visible or returns to the opener.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 

@@ -9,7 +9,7 @@ x-soulsteads-path: "docs/21-okf-executable-test-flow.md"
 
 # OKF executable test flow
 
-Use OKF as the executable graph, not just documentation formatting.
+The Markdown sources define a graph for a coordinator. The scripts generate the graph, check fixture declarations and summarize supplied evidence. Running the scripts alone does not run the products. See [Record and review a test run](24-recording-a-run.md) for the executable reporting commands.
 
 ## Core idea
 
@@ -18,7 +18,7 @@ Use OKF as the executable graph, not just documentation formatting.
 - Frontmatter extension keys carry machine-readable execution metadata.
 - Markdown body carries user job, steps, pass criteria, fail criteria, evidence, result.
 - Markdown links express dependencies and related concepts.
-- Harness reads the graph, topologically sorts ready tests, dispatches workers, and writes result concepts.
+- A coordinator can read the graph, order ready tests and assign each named variant to a qualified worker.
 
 ## Test concept frontmatter
 
@@ -35,7 +35,7 @@ x-soulsteads-order: 160
 x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-products: ["manager"]
-x-soulsteads-depends-on: ["MGR-UI-15"]
+x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log"]
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
@@ -50,17 +50,16 @@ Before dispatch, run `python3 scripts/generate_okf_tests.py` and `python3 script
 3. Check the recorded fixture and prerequisite receipts for the exact requested case/build/role/route/device lane, in addition to passed or explicitly waived ordering dependencies and required human approval. An approved gate or empty dependency array never proves fixture readiness.
 4. Coordinator assigns each test to scoped worker/browser/API/chat profile.
 5. Worker executes steps and captures evidence.
-6. Worker writes result concept under `results/<run-id>/<TEST-ID>.md` with OKF frontmatter:
-   `type: Soulsteads Test Result`, status pass/fail/blocked, builds, session, evidence links, criteria results.
+6. Worker writes one private JSON record for each case and variant, with its scope, receipts, observations, checks and redacted evidence links.
 7. Reviewer validates evidence against pass/fail criteria.
 8. Coordinator updates run index/log and release-gate summary.
-9. Known failures are result concepts tagged `known-failure`; regressions are status changes between runs.
+9. Link known defects and compare separate runs for regressions.
 
 ## Before assigning a worker: evidence-backed fixture readiness
 
 The graph determines ordering, not whether an environment is capable of executing a case. An empty dependency array allows independent fixtures to be prepared in parallel; it does **not** mean the case can run without prerequisites. Each case needs a reviewed `case-preflight` receipt that checks its narrative prerequisites, platform, exact build, test roles, selected route/device and isolation. Before assignment, compare the requested scope with actual reviewed receipts; if any required preflight, gate, dependency or fixture result is missing, keep that lane blocked and continue unrelated qualified tasks. Do not interpret a waiver or approved human decision as proof that a service, route, account or device actually works.
 
-[`reference/dispatch-prerequisites.json`](../reference/dispatch-prerequisites.json) supplies additional explicit receipt requirements for UI-ACCEPT-05 (actual authorized private Manager route and selected registered native app fixtures) and UI-ACCEPT-18 (qualified install lane, private route, distinct team roles and physical phone). These are *fixture* requirements, not blanket dependencies on every product test. A separately qualified fixture or applicable upstream result can supply a receipt if its exact scope matches and its evidence is reviewed. An install capability preflight may qualify equivalent build/host readiness for a planned fresh fixture; do not substitute an already-installed console for the clean-machine action. For UI-ACCEPT-05 remote desktop and physical phone are separate lanes; don't block a remote desktop observation on an unrelated optional phone/app. For the combined UI-ACCEPT-18 case, an actual physical phone is required; if unavailable, retain any local sub-observations without passing the combined result.
+[`reference/dispatch-prerequisites.json`](../reference/dispatch-prerequisites.json) supplies explicit receipt requirements for all named variants in journeys 30–33 and for UI-ACCEPT-05 (actual authorized private Manager route and selected registered native app fixtures) and UI-ACCEPT-18 (qualified install lane, private route, distinct team roles and physical phone). These are *fixture* requirements, not blanket dependencies on every product test. A separately qualified fixture or applicable upstream result can supply a receipt if its exact scope matches and its evidence is reviewed. An install capability preflight may qualify equivalent build/host readiness for a planned fresh fixture; do not substitute an already-installed console for the clean-machine action. For UI-ACCEPT-05 remote desktop and physical phone are separate lanes; don't block a remote desktop observation on an unrelated optional phone/app. For the combined UI-ACCEPT-18 case, an actual physical phone is required; if unavailable, retain any local sub-observations without passing the combined result.
 
 Use the metadata-only reference check:
 
@@ -91,7 +90,7 @@ The example is deliberately blocked, not a valid ready run. Synthetic regression
 - Pass: every pass criterion evidenced; no fail criterion observed.
 - Fail: any fail criterion observed, or required pass criterion contradicted.
 - Blocked: prerequisite/human gate missing; not counted as pass or product fail.
-- Waived: human explicitly accepts known failure for a run; still visible.
+- A reviewed ordering waiver can allow a dependent task to start. The actual failed, blocked or pending result remains visible in its own record.
 
 ## Why OKF helps
 
@@ -107,10 +106,10 @@ The example is deliberately blocked, not a valid ready run. Synthetic regression
 
 - Every named test has one OKF test concept with execution metadata.
 - Dependencies/order/phase/automation/human gate/evidence are machine-readable.
-- Result concepts preserve criteria-level pass/fail/blocked and evidence links.
+- Run records preserve criteria-level pass/fail/blocked and evidence links.
 
 ## Fail criteria
 
 - Tests only exist as prose sections with no executable metadata.
 - Harness must guess order, dependencies, evidence, or pass/fail from narrative.
-- Results overwrite plan concepts instead of separate run result concepts.
+- Recorded observations overwrite the source plan.

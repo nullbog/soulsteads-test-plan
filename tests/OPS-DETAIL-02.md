@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["OPS-DETAIL-01"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Workboard", "Forge", "Skillstore", "Agent Home", "Gateway", "Manager"]
+x-soulsteads-role: "Backup operator restoring an isolated snapshot and exercising restored apps"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [OPS-DETAIL-01](OPS-DETAIL-01.md)
 **User job:** Recover team state
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Workboard, Forge, Skillstore, Agent Home, Gateway, Manager
+
+**Role:** Backup operator restoring an isolated snapshot and exercising restored apps
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -46,6 +56,7 @@ Depends on: [OPS-DETAIL-01](OPS-DETAIL-01.md)
 
 ### Negative / recovery cases
 
+- Select a deliberately incomplete disposable backup set. Verify the missing artifact is identified before claiming restoration; repeat with the verified full set and complete a smoke operation using a restored object.
 - Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.
 
 ### Pass criteria

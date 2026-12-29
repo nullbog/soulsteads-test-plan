@@ -12,8 +12,12 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Website", "Manager", "Messaging", "Harness", "Workboard", "optional Router/Skillstore/Forge/Gateway/Home/Computer"]
+x-soulsteads-role: "First-time owner, worker, independent reviewer; authorized private test phone."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-fixture-requirements: {"allowed_lanes": ["private-ssh", "private-https"], "required_receipts": ["install-lane-qualified", "manager-private-route", "team-roles-qualified", "phone-device-qualified"], "required_roles": ["owner", "worker", "reviewer"], "physical_phone_required": true, "required_build_keys": ["manager", "messaging", "workboard", "agent-runtime"], "min_builds": 4}
 ---
 
 # UI-ACCEPT-18: One real team job from Manager to shared reviewed work

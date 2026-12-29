@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["HARNESS-RUN-06"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Harness", "Test Plan"]
+x-soulsteads-role: "Release reviewer reconciling the manifest and individual results"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [HARNESS-RUN-06](HARNESS-RUN-06.md)
 **User job:** Decide release readiness
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Harness, Test Plan
+
+**Role:** Release reviewer reconciling the manifest and individual results
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -48,6 +58,7 @@ Depends on: [HARNESS-RUN-06](HARNESS-RUN-06.md)
 
 ### Negative / recovery cases
 
+- Duplicate one result in a scratch report input and omit another required case. The report comparison identifies both IDs and keeps release qualification pending until the results reconcile.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

@@ -17,6 +17,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager
+
+**Role:** First owner or legacy-key fixture operator
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Fresh and enrolled accounts, released access-key and source owner-code paths; separate browser profiles.
@@ -41,6 +47,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Submit an invalid or expired fixture proof; private content stays hidden and valid documented sign-in remains available.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -84,6 +91,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager
+
+**Role:** Signed-in fixture operator
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Local-only console and seeded three-resource fleet with one known finding and fixture task requiring attention.
@@ -108,6 +121,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Leave one finding unresolved while repairing another; the remaining source item and its badge do not disappear falsely.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -151,6 +165,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager
+
+**Role:** Signed-in owner of empty and seeded fixtures
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Separate fresh local-only and seeded reporting/unavailable test fleet, no automatic enrollment.
@@ -175,6 +195,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Apply a no-match filter and clear it; inventory reappears instead of being mistaken for an empty installation.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -218,6 +239,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager
+
+**Role:** Owner of two synthetic agent profiles
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Two named test profiles on distinct machines with one shared enrolled test service.
@@ -242,6 +269,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Cancel a shared-service action and verify both profiles still report the unchanged service.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -285,6 +313,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager
+
+**Role:** Owner of local and remote fixture machines
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Local and authorized remote test machine enrolled using supported host identity; one disconnected fixture.
@@ -309,6 +343,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Disconnect the second fixture and refresh; the machine is stale or unavailable rather than falsely healthy, then reconnects under the same ID.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -352,6 +387,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager
+
+**Role:** Owner of synthetic storage resources
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Test machine with one owned existing path, one harmless missing path and empty storage configuration.
@@ -376,6 +417,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Search a missing path and then clear the filter; the exact finding remains linked and unrelated records return.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -419,6 +461,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager
+
+**Role:** Read-only observer and authorized test-container operator
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Rootless supported test container runtime, one enrolled read-only fixture and one controlled disposable container where explicitly permitted.
@@ -443,6 +491,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Cancel a controlled fixture action and confirm engine state is unchanged; the read-only resource offers no mutation control.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -486,6 +535,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager
+
+**Role:** Owner of a controllable disposable service
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - One real enrolled Linux user service with control enabled, one observational resource, and foreground/non-enrolled app.
@@ -510,6 +565,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Cancel a restart and verify the service was not restarted; only an independently approved fixture restart changes its state.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -553,6 +609,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager and registered native app
+
+**Role:** Manager owner and native app user
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual registered Workboard, Messaging and optional native dashboards at supported private endpoints; one unavailable fixture and one expired test login.
@@ -577,6 +639,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Expire the native session and reopen the handoff; native authentication is required rather than silently assuming Manager authority.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -620,6 +683,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager
+
+**Role:** Owner staging a disposable package
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Exact released vs source Manager; owner-staged supported Linux artifact with manifest and checksum, another missing/unsupported product.
@@ -644,6 +713,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Choose a missing artifact or cancel its preview; no receipt or replacement binary appears and the existing install remains intact.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -687,6 +757,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager, MCP fixture server
+
+**Role:** Registry owner and fixture server operator
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Local registered fixture MCP server using supported documented transport; separate port-only resource; no external tool effect.
@@ -711,6 +787,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Stop the test server; refresh reports unavailable or unverified rather than asserting its tools are ready.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -754,6 +831,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager, Hermes
+
+**Role:** Owner of a disposable Hermes profile
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Supported enrolled Hermes fixture profile and shared gateway; actual version and available plugin operations documented.
@@ -778,6 +861,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Cancel the fixture plugin preview; enabled configuration and unrelated profiles remain unchanged.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -821,6 +905,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager, OpenClaw
+
+**Role:** Owner of a disposable OpenClaw profile
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - One supported non-production OpenClaw profile/service and one unregistered fixture; release/source capability recorded.
@@ -845,6 +935,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Stop the test service and refresh; its profile remains identifiable with an unavailable observation until restored.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -888,6 +979,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager
+
+**Role:** Fixture operator reviewing audit activity
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Seed Manager fixture operations: one success, cancel, failure and unresolved external/native item.
@@ -912,6 +1009,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Cancel a preview and inspect the documented audit treatment; no mutation receipt or secret appears.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -955,6 +1053,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager, Vault
+
+**Role:** Fixture Vault owner and native app user
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Fresh disposable Vault, separate dummy credential record and supported explicitly bound native dashboard; no raw secret capture.
@@ -979,6 +1083,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Lock the Vault and reopen its view; protected credential content is unavailable until authorized unlock.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -1022,6 +1127,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager
+
+**Role:** Owner of a disposable setup target
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Fresh local fixture and supported profile/application kinds; one invalid harmless port/path value.
@@ -1046,6 +1157,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Enter an invalid fixture path or port; the field error appears and no configuration is applied.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -1089,6 +1201,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager and enrolled fixture service
+
+**Role:** Operator of a synthetic health failure
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - One enrolled fixture with actual working state, then known missing path or stopped service; multiple relevant Manager views.
@@ -1113,6 +1231,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Stop the fixture service and compare all relevant views; none may continue to claim current healthy state without a stale label.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -1156,6 +1275,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager
+
+**Role:** Signed-in inventory observer
+
+**Severity:** P2
+
 ### Preconditions / fixtures
 
 - Seed 12 fixture resources on two named machines; one distinctive match, one no-match query.
@@ -1180,6 +1305,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Use a no-match query and clear it; the empty state explains the filter and restores the prior known record.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -1223,6 +1349,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager
+
+**Role:** Authorized fixture operator using keyboard
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - One disposable controlled service and documented supported configuration operation; other resources read-only.
@@ -1247,6 +1379,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Cancel the named action by its visible control or supported Escape; source state stays unchanged and focus returns appropriately.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -1290,6 +1423,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager
+
+**Role:** Operator of a deliberately slow or disconnected fixture
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual running Manager and one disposable reporting resource; controlled test network/service outage only.
@@ -1314,6 +1453,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Disconnect the fixture after a known observation; show stale/unavailable state and timestamp rather than a new healthy result.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -1357,6 +1497,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager
+
+**Role:** Authorized fixture owner on compact viewport and phone
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual running console, desktop and emulated 390x844, 411x814, 749x654; physical phone separately over authorized remote route.
@@ -1381,6 +1527,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Cancel a compact-screen dialog; no fixture mutation occurs and the current page remains navigable with the keyboard open.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -1424,6 +1571,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** true (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager
+
+**Role:** Keyboard-only fixture user and screen-reader tester where available
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual console and fixture form/dialog/status with keyboard and assistive technology where available.
@@ -1448,6 +1601,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Trigger a required-field error and cancel a dialog; the message is discoverable and focus returns without applying a change.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -1491,6 +1645,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager
+
+**Role:** Keyboard user testing supported themes and accessibility settings
+
+**Severity:** P2
+
 ### Preconditions / fixtures
 
 - Actual running console, supported theme(s), OS reduced-motion/forced-colors modes and known state chips.
@@ -1515,6 +1675,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- With supported high-contrast or reduced-motion settings, a disabled action remains distinguishable and cannot be activated.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 
@@ -1558,6 +1719,12 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 **Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
 
+**Products:** Agent Manager
+
+**Role:** Inventory observer using seeded long-content fixtures
+
+**Severity:** P2
+
 ### Preconditions / fixtures
 
 - At least 100 disposable enrolled resource records using documented fixture setup, long Unicode names, paths and URLs.
@@ -1582,6 +1749,7 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 
 ### Negative / recovery cases
 
+- Search for an absent long identifier and clear the filter; the known record and action return without clipping or data loss.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 

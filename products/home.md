@@ -21,6 +21,12 @@ Portable editable agent identity and skills.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Agent Home
+
+**Role:** Local operator creating distinct worker and reviewer Homes
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual Home release/source and disposable owned root, separate worker/reviewer identities with local Git-tracked benign files; supported runtime fixture. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
@@ -85,6 +91,12 @@ Portable editable agent identity and skills.
 **User job:** Adopt reviewed skill safely.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Skillstore, Agent Home, Workboard
+
+**Role:** Reviewer approving a release and worker adopting it
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

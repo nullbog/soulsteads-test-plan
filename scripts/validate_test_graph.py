@@ -7,6 +7,9 @@ import re
 import subprocess
 import sys
 
+sys.dont_write_bytecode = True
+from generate_okf_tests import reference_index
+
 root = Path(__file__).resolve().parents[1]
 required = ('Preconditions / fixtures', 'Steps', 'Expected results', 'Negative / recovery cases', 'Pass criteria', 'Fail criteria', 'Blocked criteria', 'Evidence', 'Cleanup')
 manifest = json.loads(subprocess.check_output([sys.executable, str(root/'scripts/build_test_manifest.py')], text=True))
@@ -19,6 +22,13 @@ if contract.get('version')!=1 or contract.get('required_per_case')!='case-prefli
 for tid,rule in contract.get('cases',{}).items():
     if tid not in by_id or not rule.get('allowed_lanes') or not rule.get('required_receipts') or not rule.get('required_roles'):
         errors.append(f'{tid}: incomplete fixture receipt requirements')
+    if 'variant_model' in rule and set(rule['variant_model']) != set(by_id.get(tid, {}).get('variants', [])):
+        errors.append(f'{tid}: each model variant needs an exact provider ID')
+    for name in ('required_roles', 'required_build_keys', 'required_receipts', 'allowed_lanes'):
+        labels = rule.get(name, [])
+        if (not isinstance(labels, list) or any(not isinstance(k, str) or not k.strip() for k in labels)
+                or len(set(labels)) != len(labels)):
+            errors.append(f'{tid}: invalid or duplicate {name}')
 for tid,item in by_id.items():
     if item.get('fixture_preflight_required') is not True or item.get('fixture_requirements')!=contract.get('cases',{}).get(tid,{}):
         errors.append(f'{tid}: manifest fixture prerequisite mismatch')
@@ -32,6 +42,8 @@ if concepts != set(by_id):
 index_ids = re.findall(r'^\| ([A-Z][A-Z0-9-]*-\d+) \|', (root/'reference/test-index.md').read_text(), re.M)
 if len(index_ids) != len(set(index_ids)) or set(index_ids) != set(by_id):
     errors.append('Test index has duplicate, missing or stale identifiers')
+if (root/'reference/test-index.md').read_text() != reference_index(by_id.values()):
+    errors.append('Stale test index. Run scripts/generate_okf_tests.py')
 
 def get_section(text, name):
     match = re.search(rf'^### {re.escape(name)}\s*\n\n(.*?)(?=\n### |\Z)', text, re.M | re.S)

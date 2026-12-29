@@ -12,8 +12,11 @@ x-soulsteads-automation-class: "human"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Website", "READMEs", "Manager", "Messaging", "Workboard; other products as evaluated"]
+x-soulsteads-role: "Three fresh human testers where available; no coaching until a blocker is recorded."
 x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-20: Human discovery and first-use friction

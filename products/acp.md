@@ -21,6 +21,12 @@ Protocol/client building block for agent hosts.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** ACP, Harness
+
+**Role:** Editor client operator for a disposable granted workspace
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual documented ACP client and compatible Harness or other supported ACP peer in a disposable granted project; exact versions/commit, harmless fixture README, local test profile with no production credentials. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
