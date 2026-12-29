@@ -9,8 +9,8 @@ x-soulsteads-path: "reference/test-index.md"
 
 # Test index
 
-These 286 cases pair 1,505 actions with individual expected results.
-The full plan needs 455 separate [run records](../docs/24-recording-a-run.md).
+These 287 cases pair 1,511 actions with individual expected results.
+The full plan needs 457 separate [run records](../docs/24-recording-a-run.md).
 Record each named variant separately. The dash indicates one record for the case.
 An asterisk next to the method indicates an explicit human gate.
 
@@ -281,7 +281,7 @@ An asterisk next to the method indicates an explicit human gate.
 | SUITE-RUN-05 | [Route real local inference through Messaging and ACP](../tests/SUITE-RUN-05.md) | Soulsteads, Model Router, Agent Messaging, Harness, ACP | P0 | journey | 5 | qwen4, qwen38, halogen-qwen3-8-flash-next |
 | SUITE-RUN-06 | [Publish a local skill with independent author and reviewer identities](../tests/SUITE-RUN-06.md) | Soulsteads, Agent Skillstore | P0 | browser&#42; | 6 | docker, podman |
 | SUITE-RUN-07 | [Complete combined-container browser tasks](../tests/SUITE-RUN-07.md) | Soulsteads, Agent Workboard, Agent Forge, Agent Gateway | P1 | browser | 6 | docker, podman |
-| SUITE-RUN-08 | [Run and recover an isolated background task through the bundled Router](../tests/SUITE-RUN-08.md) | Soulsteads, Harness, Model Router, Agent Messaging, ACP | P0 | journey&#42; | 5 | docker, podman |
+| SUITE-RUN-08 | [Run and recover an isolated background task through the bundled Router](../tests/SUITE-RUN-08.md) | Soulsteads, Harness, Model Router, Agent Messaging, ACP | P0 | journey&#42; | 6 | docker, podman |
 | SUITE-RUN-09 | [Opt into reviewed Messaging files, return to read-only and restore](../tests/SUITE-RUN-09.md) | Soulsteads, Agent Messaging, Harness, Model Router, ACP | P0 | browser&#42; | 6 | docker, podman |
 | WEB-MODE-01 | [Default, opt-out and re-enable](../tests/WEB-MODE-01.md) | Workboard, Skillstore, Forge, Gateway, Model Router | P1 | browser | 6 | workboard, skillstore, skillstore-python, forge, gateway, router |
 | WEB-MODE-02 | [API-only authorization and retained data](../tests/WEB-MODE-02.md) | Workboard, Skillstore, Forge, Gateway, Model Router | P0 | journey | 6 | workboard, skillstore, skillstore-python, forge, gateway, router |
@@ -304,6 +304,7 @@ An asterisk next to the method indicates an explicit human gate.
 | HARN-BG-04 | [Preserve a corrected nine-link task across checkpoints](../tests/HARN-BG-04.md) | Harness | P1 | cli&#42; | 6 | local, provider |
 | HARN-GOAL-01 | [Review an enrolled goal worker and recover authority changes](../tests/HARN-GOAL-01.md) | Harness, Agent Workboard | P0 | cli&#42; | 6 | local, provider |
 | HARN-GOAL-02 | [Charge clean in-run goal checkpoints against the original limits](../tests/HARN-GOAL-02.md) | Harness, Agent Workboard | P0 | cli&#42; | 6 | local, provider |
+| HARN-BG-05 | [Answer an opted-in operator question through standalone container exec](../tests/HARN-BG-05.md) | Harness | P0 | cli&#42; | 5 | docker, podman |
 
 ## Pass criteria
 

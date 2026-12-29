@@ -894,7 +894,8 @@
     "SUITE-RUN-08": {
       "allowed_lanes": ["docker", "podman"],
       "required_receipts": ["dedicated-engine", "approved-local-chat-route", "private-background-workspace",
-                            "held-handoff-control", "independent-request-and-effect-counters", "stopped-restore-target"],
+                            "held-handoff-control", "independent-request-and-effect-counters", "stopped-restore-target",
+                            "question-profile-upgrade"],
       "required_roles": ["operator", "reviewer"],
       "required_build_keys": ["suite", "harness", "model-router", "model-runtime"],
       "variant_is_lane": true,
@@ -1011,6 +1012,15 @@
       "required_roles": ["operator", "reviewer"],
       "required_build_keys": ["harness", "workboard", "model-runtime"],
       "variant_is_lane": true
+    },
+    "HARN-BG-05": {
+      "allowed_lanes": ["docker", "podman"],
+      "required_receipts": ["dedicated-engine", "approved-local-model", "default-and-opted-in-profiles",
+                            "held-question-control", "independent-request-and-effect-counters", "private-volume"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["harness", "harness-image", "model-runtime"],
+      "variant_is_lane": true,
+      "lane_build": true
     },
     "MSG-NATIVE-05": {
       "allowed_lanes": [
