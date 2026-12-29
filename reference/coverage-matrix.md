@@ -50,6 +50,7 @@ For exact per-product first-use requirements, supported surfaces, and observed e
 | Native background tasks, scoped decisions, reviewed Workboard goal workers, charged checkpoints and standalone operator questions | [35](../journeys/35-harness-background.md) | Harness and Workboard on local and authorized hosted lanes, plus standalone Docker and rootless Podman |
 | Locked Connector package and keyless private model setup | [36](../journeys/36-connector-package-private-model.md) | Messaging, Chat Connector, Harness |
 | Slack links and shortcuts, Mattermost aliases and legacy, Discord and Slack owner settings, scoped work, mixed file edits, ACP and Workspace questions, and suite detached recovery | [37](../journeys/37-scoped-chat-and-harness-work.md) | Messaging, Chat Connector, ACP, Harness, Model Router and the suite |
+| Offline and live diagnostics, named child roles and progress, recoverable ACP removal, and full-screen questions | [38](../journeys/38-harness-route-and-recoverable-controls.md) | Harness and ACP |
 
 ## Pass criteria
 

@@ -9,8 +9,8 @@ x-soulsteads-path: "reference/test-index.md"
 
 # Test index
 
-These 300 cases pair 1,581 actions with individual expected results.
-The full plan needs 481 separate [run records](../docs/24-recording-a-run.md).
+These 307 cases pair 1,609 actions with individual expected results.
+The full plan needs 492 separate [run records](../docs/24-recording-a-run.md).
 Record each named variant separately. The dash indicates one record for the case.
 An asterisk next to the method indicates an explicit human gate.
 
@@ -318,6 +318,13 @@ An asterisk next to the method indicates an explicit human gate.
 | HARN-ACP-QUEST-01 | [Negotiate a numbered ACP question without granting file permission](../tests/HARN-ACP-QUEST-01.md) | Harness, ACP | P0 | cli&#42; | 5 | qwen38 |
 | MSG-QUEST-01 | [Answer or decline a Workspace question independently of file review](../tests/MSG-QUEST-01.md) | Agent Messaging, Harness, ACP | P0 | browser&#42; | 6 | qwen38 |
 | SUITE-BG-01 | [Operate detached suite work through review, correction, questions and recovery](../tests/SUITE-BG-01.md) | Soulsteads Suite, Harness, Model Router | P0 | cli&#42; | 6 | docker, podman |
+| HARN-DOCTOR-01 | [Check local readiness without dispatching or revealing private configuration](../tests/HARN-DOCTOR-01.md) | Harness | P0 | cli | 4 | offline |
+| HARN-DOCTOR-02 | [Probe the exact approved local model and distinguish feature results](../tests/HARN-DOCTOR-02.md) | Harness | P1 | cli | 4 | qwen38, qwen4, halogen-qwen3-8-flash-next |
+| HARN-ROLE-01 | [Delegate to a named role with fewer tools and a shared reservation](../tests/HARN-ROLE-01.md) | Harness | P0 | cli | 4 | synthetic |
+| HARN-ROLE-02 | [Observe a named child and deliver a correction to its exact live handle](../tests/HARN-ROLE-02.md) | Harness | P0 | cli | 4 | synthetic |
+| HARN-ACP-REMOVE-01 | [Recover an ACP session after an authorized idle removal](../tests/HARN-ACP-REMOVE-01.md) | Harness, ACP | P0 | cli | 4 | synthetic |
+| HARN-TTY-QUEST-01 | [Answer a numbered full-screen question with separate file approval](../tests/HARN-TTY-QUEST-01.md) | Harness | P0 | cli | 4 | qwen38, qwen4, halogen-qwen3-8-flash-next |
+| HARN-TTY-QUEST-02 | [Keep full-screen question controls bound to their pending attempt](../tests/HARN-TTY-QUEST-02.md) | Harness | P0 | cli | 4 | synthetic |
 
 ## Pass criteria
 

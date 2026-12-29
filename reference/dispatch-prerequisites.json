@@ -1231,6 +1231,50 @@
       "required_build_keys": ["suite", "harness", "model-router", "model-runtime"],
       "variant_is_lane": true,
       "lane_build": true
+    },
+    "HARN-DOCTOR-01": {
+      "allowed_lanes": ["local"],
+      "required_receipts": ["isolated-harness-profile", "private-redaction-markers", "independent-offline-counters"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["harness"]
+    },
+    "HARN-DOCTOR-02": {
+      "allowed_lanes": ["local"],
+      "required_receipts": ["approved-local-model-route", "disposable-doctor-profile", "independent-probe-and-effect-counters"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["harness", "model-runtime"],
+      "variant_model": {"qwen38": "qwen38", "qwen4": "qwen4", "halogen-qwen3-8-flash-next": "halogen-qwen3.8-flash-next"}
+    },
+    "HARN-ROLE-01": {
+      "allowed_lanes": ["local"],
+      "required_receipts": ["isolated-parent-child-workspaces", "named-role-and-invalid-policy-fixtures", "independent-request-and-tool-counters"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["harness"]
+    },
+    "HARN-ROLE-02": {
+      "allowed_lanes": ["local"],
+      "required_receipts": ["held-child-and-foreign-handle-fixtures", "independent-activity-and-correction-evidence", "process-loss-fixture"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["harness"]
+    },
+    "HARN-ACP-REMOVE-01": {
+      "allowed_lanes": ["local"],
+      "required_receipts": ["initialized-acp-peer", "isolated-owned-and-foreign-projects", "busy-and-unresolved-review-fixtures", "before-after-archive-evidence"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["harness", "acp-client"]
+    },
+    "HARN-TTY-QUEST-01": {
+      "allowed_lanes": ["local"],
+      "required_receipts": ["approved-local-model-route", "isolated-fullscreen-pty", "separate-question-and-file-approval"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["harness", "model-runtime"],
+      "variant_model": {"qwen38": "qwen38", "qwen4": "qwen4", "halogen-qwen3-8-flash-next": "halogen-qwen3.8-flash-next"}
+    },
+    "HARN-TTY-QUEST-02": {
+      "allowed_lanes": ["local"],
+      "required_receipts": ["isolated-fullscreen-pty", "synthetic-question-and-review-queue", "retired-control-evidence"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["harness"]
     }
   }
 }

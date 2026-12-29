@@ -147,7 +147,7 @@ class ReadinessTests(unittest.TestCase):
                     without_approval = [record for record in records if record['kind'] != 'human-gate']
                     self.assertFalse(assess(self.cases[case], self.contract, scope, without_approval)['dispatchable'])
 
-    def journey_37_scope(self, case, variant, lane='local'):
+    def scoped_fixture(self, case, variant, lane='local'):
         rule = self.contract['cases'][case]
         scope = self.scope(lane=lane)
         scope['variant'] = variant
@@ -160,7 +160,7 @@ class ReadinessTests(unittest.TestCase):
             scope['model'] = rule['variant_model'][variant]
         return scope
 
-    def journey_37_receipts(self, case, scope):
+    def scoped_receipts(self, case, scope):
         receipts = [self.receipt(scope, 'preflight', case)]
         if self.cases[case]['human_gate']:
             receipts.append(self.receipt(scope, 'human-gate', case, 'approved'))
@@ -181,14 +181,21 @@ class ReadinessTests(unittest.TestCase):
             'HARN-ACP-QUEST-01': ['qwen38'],
             'MSG-QUEST-01': ['qwen38'],
             'SUITE-BG-01': ['docker', 'podman'],
+            'HARN-DOCTOR-01': ['offline'],
+            'HARN-DOCTOR-02': ['qwen38', 'qwen4', 'halogen-qwen3-8-flash-next'],
+            'HARN-ROLE-01': ['synthetic'],
+            'HARN-ROLE-02': ['synthetic'],
+            'HARN-ACP-REMOVE-01': ['synthetic'],
+            'HARN-TTY-QUEST-01': ['qwen38', 'qwen4', 'halogen-qwen3-8-flash-next'],
+            'HARN-TTY-QUEST-02': ['synthetic'],
         }
         for case, selected_variants in variants.items():
             self.assertEqual(self.cases[case]['variants'], selected_variants)
             for variant in selected_variants:
                 with self.subTest(case=case, variant=variant):
                     lane = variant if variant in ('docker', 'podman') else 'local'
-                    scope = self.journey_37_scope(case, variant, lane)
-                    records = self.journey_37_receipts(case, scope)
+                    scope = self.scoped_fixture(case, variant, lane)
+                    records = self.scoped_receipts(case, scope)
                     self.assertTrue(assess(self.cases[case], self.contract, scope, records)['dispatchable'])
                     for index, record in enumerate(records):
                         incomplete = records[:index] + records[index + 1:]
@@ -197,27 +204,37 @@ class ReadinessTests(unittest.TestCase):
                             record['name'],
                         )
 
+    def test_harness_route_and_terminal_require_the_exact_model_id(self):
+        for case in ('HARN-DOCTOR-02', 'HARN-TTY-QUEST-01'):
+            with self.subTest(case=case):
+                variant = 'halogen-qwen3-8-flash-next'
+                scope = self.scoped_fixture(case, variant)
+                self.assertEqual(scope['model'], 'halogen-qwen3.8-flash-next')
+                wrong = dict(scope, model=variant)
+                result = assess(self.cases[case], self.contract, wrong, self.scoped_receipts(case, wrong))
+                self.assertIn('variant requires its exact served model ID', result['blocked'])
+
     def test_suite_work_and_background_require_matching_engine_evidence(self):
         for case in ('SUITE-WORK-01', 'SUITE-BG-01'):
             with self.subTest(case=case):
-                docker = self.journey_37_scope(case, 'docker', 'docker')
-                podman = self.journey_37_scope(case, 'podman', 'podman')
-                docker_results = self.journey_37_receipts(case, docker)
+                docker = self.scoped_fixture(case, 'docker', 'docker')
+                podman = self.scoped_fixture(case, 'podman', 'podman')
+                docker_results = self.scoped_receipts(case, docker)
                 self.assertFalse(assess(self.cases[case], self.contract, podman, docker_results)['dispatchable'])
                 wrong_variant = dict(docker, variant='podman')
                 rejected = assess(self.cases[case], self.contract, wrong_variant,
-                                  self.journey_37_receipts(case, wrong_variant))
+                                  self.scoped_receipts(case, wrong_variant))
                 self.assertIn('variant must match the selected lane', rejected['blocked'])
                 missing_engine = copy.deepcopy(podman)
                 del missing_engine['builds']['podman']
                 rejected = assess(self.cases[case], self.contract, missing_engine,
-                                  self.journey_37_receipts(case, missing_engine))
+                                  self.scoped_receipts(case, missing_engine))
                 self.assertIn('missing build identity for selected engine', rejected['blocked'])
 
     def test_workspace_question_gate_requires_exact_model_and_distinct_decisions(self):
         case = 'MSG-QUEST-01'
-        scope = self.journey_37_scope(case, 'qwen38')
-        records = self.journey_37_receipts(case, scope)
+        scope = self.scoped_fixture(case, 'qwen38')
+        records = self.scoped_receipts(case, scope)
         unrelated = dict(scope, fixture_id='other-browser')
         records = [
             self.receipt(unrelated, 'fixture', record['name'])
@@ -229,7 +246,7 @@ class ReadinessTests(unittest.TestCase):
                       result['blocked'])
         wrong_model = dict(scope, model='some-other-model')
         result = assess(self.cases[case], self.contract, wrong_model,
-                        self.journey_37_receipts(case, wrong_model))
+                        self.scoped_receipts(case, wrong_model))
         self.assertIn('variant requires its exact served model ID', result['blocked'])
 
 if __name__=='__main__':
