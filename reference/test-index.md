@@ -9,8 +9,8 @@ x-soulsteads-path: "reference/test-index.md"
 
 # Test index
 
-These 273 cases pair 1,426 actions with individual expected results.
-The full plan needs 425 separate [run records](../docs/24-recording-a-run.md).
+These 274 cases pair 1,434 actions with individual expected results.
+The full plan needs 431 separate [run records](../docs/24-recording-a-run.md).
 Record each named variant separately. The dash indicates one record for the case.
 An asterisk next to the method indicates an explicit human gate.
 
@@ -291,6 +291,7 @@ An asterisk next to the method indicates an explicit human gate.
 | HARN-LIVE-05 | [Verify official ACP approval, decline and cancel outcomes](../tests/HARN-LIVE-05.md) | Harness | P1 | cli&#42; | 4 | qwen4, qwen38, halogen-qwen3-8-flash-next |
 | HARN-LIVE-06 | [Stash a private draft and review an editor change before sending](../tests/HARN-LIVE-06.md) | Harness | P1 | cli | 5 | qwen4, qwen38, halogen-qwen3-8-flash-next |
 | HARN-LIVE-07 | [Inspect and reverse an approved batch by conversation turn](../tests/HARN-LIVE-07.md) | Harness | P0 | cli&#42; | 6 | qwen4, qwen38, halogen-qwen3-8-flash-next |
+| CHAT-MENU-04 | [Inspect usage and compact only the attached session](../tests/CHAT-MENU-04.md) | Agent Messaging, Chat Connector, ACP, Harness | P1 | chat | 8 | telegram, slack, discord, matrix, mattermost, whatsapp |
 
 ## Pass criteria
 

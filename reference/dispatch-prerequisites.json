@@ -799,6 +799,29 @@
         "adapter"
       ]
     },
+    "CHAT-MENU-04": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "provider-event-fixture",
+        "two-conversation-scopes",
+        "client-capabilities",
+        "seeded-session-journals",
+        "usage-and-compaction-counters",
+        "held-turn"
+      ],
+      "required_roles": [
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "chat-connector",
+        "harness",
+        "adapter"
+      ]
+    },
     "MSG-NATIVE-04": {
       "allowed_lanes": [
         "local"

@@ -41,9 +41,9 @@ Source: [journeys/30-chat-routing-and-settings.md](../journeys/30-chat-routing-a
 
 ### Preconditions / fixtures
 
-- Use a fresh 390×844 owner browser, an integration session and two separate fixture accounts. Include two eligible rooms with the same displayed name, a third manually selected ID, a denied room and one eligible sender. Instrument directory reads, membership changes, prompts and outbound messages independently.
-- For Slack, expose channel, group DM and direct-message memberships with independently controllable read scopes. For Discord include two servers, a hidden channel and a thread. For Matrix include a joined room with no readable name. For Mattermost include at least 26 active channels and one archived channel.
-- For Telegram feed the single running fixture consumer eligible, ignored and duplicate updates, then advance beyond one hour. For WhatsApp use an isolated linked-device capability with two participating groups and recheck without the capability. Do not contact a personal account.
+- Use a fresh 390×844 owner browser, an integration session and two separate fixture accounts. Include at least two eligible rooms with the same displayed name, several records that must be filtered, a manually selected ID and an eligible sender. Instrument directory reads, membership changes, prompts and outgoing messages independently.
+- For Slack, expose types with independent read scopes, a missing scope before a successful typed page and a fixture cursor cycle. For Discord use three guilds, more than 24 visible channels in the first, one guild whose channel read fails, and a later readable guild. Include role and member denies, a duplicate channel label, and an accessible thread. For Matrix include an unjoined room and a joined room without a readable name. For Mattermost use at least 26 active channels across two teams, duplicate channel labels and one archived channel. Test missing team metadata separately.
+- Feed Telegram's single fixture consumer eligible, ignored and duplicate updates, including a private sender name. Reconnect as another fixture bot and advance the clock beyond one hour. For WhatsApp use an isolated linked-device capability with two participating groups, a community parent, and hidden and suspended groups. Recheck while disconnected and on a different device. Use disposable accounts or synthetic provider events for this case.
 
 ### Steps
 
@@ -57,16 +57,17 @@ Source: [journeys/30-chat-routing-and-settings.md](../journeys/30-chat-routing-a
 ### Expected results
 
 1. No directory is read automatically. New unsaved credentials cannot query the previous account. Browsing becomes available after saving the required connection. The previous room and sender policies are unchanged.
-2. Slack separates `D` IDs from channels and group DMs. Discord distinguishes servers and omits hidden channels. Matrix can fall back to a joined ID. Mattermost omits archived entries. Telegram shows only recent admitted IDs and eligible group names, without a second poll. WhatsApp lists groups without querying participants or history.
-3. Search stays local to the loaded pages. Selection survives filtering and pagination. Duplicate names have distinct IDs. No form submission, accidental duplicate or horizontal scrolling occurs.
+2. Slack separates one-to-one `D` IDs and retains the partial indicator after a missing read scope. Discord includes only visible text or announcement channels and labels their guild where available. Matrix shows joined rooms and falls back to an ID for unnamed rooms. Mattermost uses team labels when available, omits archived channels, and hides names in private conversations. Telegram shows only recent admitted rooms for the active bot and excludes private names without starting a second poller. WhatsApp shows ordinary participating groups. Its inventory request asks for neither participants nor descriptions and does not read contacts or history.
+3. Search stays local to the loaded pages. Selection survives filtering and pagination. Duplicate names have distinct IDs and available server or team context. Later guilds remain reachable after an unavailable Discord guild when a continuation exists. No form submission, duplicate selection or horizontal scrolling occurs.
 4. The draft contains the original manual ID and both additions exactly once. No save has occurred. Discard restores the exact baseline. Repeating the selection produces the same draft.
 5. Canonical IDs alone are persisted. Only the three authorized rooms accept the eligible sender, subject to the existing reply policy. A denied sender remains excluded. No DM switch, account grant or connector enablement changed implicitly.
-6. CLI results agree with the eligible inventory in the requested pages and identify any partial result. Listing leaves the manifest unchanged. Telegram directs the owner to links or recent chats, and the previous process’s in-memory list is gone.
+6. CLI results agree with the eligible inventory in the requested pages and identify a partial result. An active WhatsApp directory is available only through its running linked-device capability. Listing leaves the manifest unchanged. Telegram directs the owner to links or the running owner's recent chats. The original in-memory entries are gone after process restart, and a different bot cannot see the previous bot's entries.
 
 ### Negative / recovery cases
 
 - Request the directory from an integration session, with an old revision or using a continuation from a different agent, connector or signed-in browser. None returns a directory page. A fresh owner query recovers.
-- Remove a required read scope, delay the provider and try an unreachable server. Show a partial or unavailable result with the direct link or ID alternative. A failed read, expired continuation or hidden panel cannot replace the existing draft.
+- Remove a read scope, repeat a Slack cursor, delay the provider and try an unreachable server. Show an incomplete or unavailable result with the direct link or ID alternative. A failed read, expired continuation or hidden panel cannot replace the existing draft. A cursor cycle must stop rather than asking for the same page repeatedly.
+- Remove Mattermost's team-name response while retaining channels. The same channel IDs are visible with channel names. On WhatsApp, reject another device's continuation and a disconnected session without connecting or pairing during the lookup.
 - Verify that markup in a synthetic display name renders as text, no room name or provider token is copied to the manifest or general configuration response, and that signing out removes all visible entries.
 - In a scope where an empty list would admit all chats, uncheck the final saved room. The picker must explain the consequence and keep the restriction intact until a deliberate scope change.
 

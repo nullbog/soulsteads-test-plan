@@ -19,8 +19,9 @@ Chat is the wedge and escalation surface. It should not become the only state/au
 | Telegram | Flagship phone wedge | Bot setup, user allowlist, message/reply, approval, attachments |
 | Slack | Team channel | Manifest/app setup, channel/thread mapping, mentions, approvals |
 | Discord | Community/team | Bot permissions, trigger prefix clarity, thread behavior |
-| Matrix/Mattermost | Self-hosted teams | Homeserver/team setup, room mapping, E2EE/limits labeled |
-| WhatsApp | Reach | Off/limited status honest, policy constraints |
+| Matrix | Self-hosted rooms | Joined-room selection, room and thread mapping, encrypted-room capability and reaction metadata disclosure |
+| Mattermost | Self-hosted teams | Team-aware channel selection and a private, original-thread callback |
+| WhatsApp | Linked-device chat | Participating group inventory and scoped self-chat reactions, quoted choices and approvals |
 | WebChat fixture | Developer test bench | Formatting/tools/errors/disconnect/approval scenarios |
 
 ## Chat UX contract
@@ -40,6 +41,8 @@ Chat is the wedge and escalation surface. It should not become the only state/au
 - Bot tokens/user IDs/channel IDs are confusing and secret-bearing.
 - Platform limits differ: threads, buttons, attachments, message edits, rate limits.
 - Private Workspace is one-owner; team chat claims must not overstate it.
+
+Use [the chat routing journey](../journeys/30-chat-routing-and-settings.md) for the six provider fixtures, supported URLs, scope changes, native settings and one-use approvals. Use [session commands](../tests/CHAT-MENU-04.md) to verify usage and compaction against an actual attached Harness session. The [authorized provider round trip](../tests/CHAT-SCOPE-04.md) records real-account delivery separately.
 
 ## Pass criteria
 

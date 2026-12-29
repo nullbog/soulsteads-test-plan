@@ -42,20 +42,20 @@ Source: [journeys/30-chat-routing-and-settings.md](../journeys/30-chat-routing-a
 ### Preconditions / fixtures
 
 - The first part of the variant names the simulated chat app. The second names the actual installed backend or an identified protocol fixture for that client. Record which was used. Use disposable client state and a server that can hold a harmless test turn open.
-- Capture the live client’s advertised commands, configuration options and supported cancellation behavior. Provision only the native entry points from CHAT-MENU-01 and use the app’s documented text prefix where necessary.
+- Capture the live client’s advertised commands, configuration options and supported cancellation behavior. Provision only the native entry points from CHAT-MENU-01 and use the app’s documented text prefix where necessary. A provider test with a stand-in plus a separate installed-client catalog is component evidence. Record a paired observation only when that provider event reaches the stated client.
 
 ### Steps
 
 1. Request help, status, backend information and configuration guidance before a session exists. Ask for the named backend’s command reference.
-2. Attach the selected client with one ordinary turn. Request the current command list and compare its backend options against the client’s actual capability response.
+2. Attach the selected client with one ordinary turn. Request the current command list, then open `!commands all [page]` or the provider's slash equivalent. Compare names, page contents and available settings against the client’s capability response for that session.
 3. Inspect the model, model list, reasoning effort and execution mode. Apply one advertised setting where supported. Check unsupported features on a second reduced-capability session.
-4. Run a benign advertised client command or the documented no-client-command path. Start one separate held turn, request cancellation and inspect its final state.
+4. Run a benign advertised client command or the documented no-client-command path. For Harness usage and compaction also run CHAT-MENU-04. Start one separate held turn, request cancellation and inspect its final state.
 5. Switch to another permitted backend in an isolated conversation. Reopen command help and try the previous client’s option handle.
 
 ### Expected results
 
-1. Help identifies the named backend and distinguishes configuration guidance from live options. Read-only discovery produces no provider inference, implicit client sign-in or unrequested model switch.
-2. The correct client and conversation are identified. The catalog distinguishes shared Messaging commands from client-specific commands and excludes unsupported executable shortcuts.
+1. Help identifies the named backend and distinguishes configuration guidance from live options. Read-only discovery produces no provider inference, implicit client sign-in or unrequested model switch. Lack of authentication is reported as a client prerequisite.
+2. The correct client and conversation are identified. Backend pages correspond to the current advertised commands, with the next page using syntax the provider accepts. The catalog distinguishes shared Messaging commands from client-specific commands and excludes unsupported executable shortcuts.
 3. Only the supported setting changes. Missing effort or model choices produce useful guidance. Plan and Build operate only with the matching Harness pair. No unrelated permission mode is exposed.
 4. A supported native command reaches its documented handler exactly once. If the client advertises none, that state is explicit. The held turn stops or reports its real unsupported outcome without starting a duplicate turn.
 5. The new list matches the newly attached client. A prior picker cannot reconfigure it. The original backend and its previous transcript stay available under their own identity.

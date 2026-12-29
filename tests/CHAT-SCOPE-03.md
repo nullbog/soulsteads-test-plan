@@ -41,7 +41,7 @@ Source: [journeys/30-chat-routing-and-settings.md](../journeys/30-chat-routing-a
 
 ### Preconditions / fixtures
 
-- Use synthetic bot and member identifiers, group A, group B, a thread, a direct conversation and both authorized and unauthorized senders. Enable the fixture events needed to observe unmentioned messages.
+- Use synthetic bot and member identifiers, group A, group B, a thread, a direct conversation and both authorized and unauthorized senders. Prepare Slack message event subscriptions for the conversation types and Discord channel visibility plus Message Content intent for unaddressed guild messages. Exercise missing subscriptions or content separately.
 - Start with a saved legacy trigger and the provider’s original direct-message and thread policy. Record the baseline.
 
 ### Steps

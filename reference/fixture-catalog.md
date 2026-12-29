@@ -22,6 +22,7 @@ x-soulsteads-path: "reference/fixture-catalog.md"
 | Saved account directory | [Browse channels](../tests/CHAT-SCOPE-05.md) | Similar names, distinct IDs, excluded rooms, partial pages and an independent read counter |
 | Provider menu and session | [Provider controls](../tests/CHAT-MENU-01.md), [app and backend matrix](../tests/CHAT-MENU-02.md) | Registered or typed entry point, scoped selection receipt, capability report, inactive session and held turn |
 | Native approvals | [Per-app decisions](../tests/CHAT-MENU-03.md), [local inference and files](../tests/MSG-NATIVE-04.md) | Provider receipt, held turns, wrong requester, expiry, actual allow and deny counts and isolated directory digests |
+| Session usage and context maintenance | [Attached usage and compaction](../tests/CHAT-MENU-04.md) | Known and partial usage counts, preserved original history, exactly one eligible compaction and same-session recovery |
 | Enrolled owner | [Update sign-in](../tests/MSG-SETTINGS-03.md) | Separate browser sessions, recovery key, prior transcript and durable storage |
 | Existing owner Workspace | [Ordinary settings](../tests/MSG-SETTINGS-01.md) | Same onboarding controls, approved directory, write-only settings, cancelled draft, separate existing and new chats |
 | Native agent workspace | [Review file access](../tests/MSG-NATIVE-02.md) | Exact grant boundaries, marker absent from prompt, request count, changed and unchanged files after decisions |

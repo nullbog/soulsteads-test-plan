@@ -26,6 +26,7 @@ x-soulsteads-path: "reference/traceability-matrix.md"
 | --- | --- | --- |
 | Choose conversations using credentials or links | [Directory and multi-select](../tests/CHAT-SCOPE-05.md), [room links](../tests/CHAT-SCOPE-01.md), [mention policy](../tests/CHAT-SCOPE-03.md) | Canonical saved IDs, audience controls, lookup and delivery counts |
 | Control a coding client inside a chat app | [Native interactions](../tests/CHAT-MENU-01.md), [six apps and six backends](../tests/CHAT-MENU-02.md) | Capability response, actual client or simulation, source and destination identities, live readback |
+| Read usage and compact the attached chat session | [Session commands](../tests/CHAT-MENU-04.md) | Attached capability, independent usage and summary counts, checkpoint and restart evidence |
 | Review and authorize one action from chat | [All six decision surfaces](../tests/CHAT-MENU-03.md), [native file outcome](../tests/MSG-NATIVE-04.md) | Distinct requester and reviewer, receipt scope, denied and allowed tool counts, exact workspace bytes |
 | Continue configuring an existing installation | [Regular settings](../tests/MSG-SETTINGS-01.md), [add native Harness](../tests/MSG-SETTINGS-02.md), [sign-in changes](../tests/MSG-SETTINGS-03.md) | Retained history, approved directory and session transitions |
 | Confirm end-to-end delivery | [Real provider checks](../tests/CHAT-SCOPE-04.md), [real model behind a simulated transport](../tests/MSG-NATIVE-03.md) | Record provider authorization separately from model inference evidence |
