@@ -770,28 +770,30 @@ image and an unapproved external request must be reported separately from a loca
 1. Check the active Router and run `soulsteads-suite background list` through `docker exec` or `podman exec`. Locate `/data/background/workspace` and confirm the exact four file grants all require review. Attempt `background worker`, `background start --config …` and `background start --home …` against disposable paths.
 2. Seed a unique marker under the background workspace. Start the real-model task with `engine exec -i CONTAINER soulsteads-suite background start --label 'Review fixture' -`, using the selected engine in place of `engine`. Record the task ID and close the launcher. Observe `list`, `status` and `wait --follow` through fresh exec processes. Use the held control to exercise viewer expiry separately.
 3. Inspect each exact `status --review` proposal before deciding. Deny one proposed write and approve a fresh, expected write. Read the actual result and reconcile it with the owning session and a separate file counter. Confirm similar files in the ACP and Messaging workspaces were untouched.
-4. In scratch branches, revoke or invalidate the saved Router key and alter the fixed background profile. Try a new `start` in each branch while checking model request counts. While the key is unavailable, inspect or cancel the existing held task. Restore the original profile and use a reviewed valid credential only after observing the refusal.
-5. Stop the suite with a held task, preserving its receipt and private journal. Restore the stopped backup to a separate disposable volume and start the same suite revision with its saved ports. Inspect the completed task and its output, then reconcile the interrupted task with the actual files before any deliberate continuation.
+4. On that already initialized volume, start a fresh task with `background start --questions`. Ask for one synthetic clarification with an expected numbered reply. From fresh exec processes, inspect `needs_input`, read the private `background question TASK_ID`, try an unrelated or wrong-type approval, and submit one displayed choice with `background answer TASK_ID REQUEST CHOICE`. Retrieve the actual reply and compare the original profile bytes, existing receipt, question profile grants and owning journal.
+5. In scratch branches, revoke or invalidate the saved Router key and alter the fixed background profile. Try a new `start` in each branch while checking model request counts. While the key is unavailable, inspect or cancel the existing held task. Restore the original profile and use a reviewed valid credential only after observing the refusal.
+6. Stop the suite with a held task, preserving its receipt and private journal. Restore the stopped backup to a separate disposable volume and start the same suite revision with its saved ports. Inspect the completed task and its output, then reconcile the interrupted task with the actual files before any deliberate continuation.
 
 ### Expected results
 
 1. The ready suite resolves the fixed background state and workspace. Only public controls are available. Hidden worker and override attempts create no additional task and send no model request.
 2. The real local route serves the task after the launcher exits. A short viewer timeout leaves the task active. If the launcher reports `unconfirmed`, the original ID is used to check eventual readiness without starting a second task.
 3. The denied proposal does not write. The approved proposal produces one verified result with the expected bytes and an owning run record. The background, Messaging and ACP homes and workspaces stay separate.
-4. A rejected Router credential or changed pinned profile prevents a new model dispatch. The scoped key is never an argument, terminal value or evidence attachment. Local inspection and cancellation remain available when only the Router credential is unavailable.
-5. The completed receipt, journal and verified artifact survive restoration. The active task may report interrupted and requires effect reconciliation. Restoring or starting the suite does not replay it or refresh its limits.
+4. Only the explicit opt-in offers `ask_operator`. The separate questions profile keeps the same file grants and approvals. Original profile bytes and existing receipts remain intact. Ordinary status omits question text; question and answer controls receive no Router key. Wrong task, request and operation types cannot decide the question. The exact selected number is recorded once and the real reply reflects that choice.
+5. A rejected Router credential or changed pinned profile prevents a new model dispatch. The scoped key is never an argument, terminal value or evidence attachment. Local inspection and cancellation remain available when only the Router credential is unavailable.
+6. The completed receipt, journal and verified artifact survive restoration. The active task may report interrupted and requires effect reconciliation. Restoring or starting the suite does not replay it or refresh its limits.
 
 ### Negative / recovery cases
 
-- Check the wrong task ID and wrong approval ID in the disposable suite. Use the exact current ID for a later decision. Compare model requests and effect counts before and after recovery. Distinguish an offline expected refusal or held protocol fixture from a successful real local task.
+- Check the wrong task ID and wrong approval ID in the disposable suite. Try an out-of-range or repeated choice and cancel a separate pending question. Use the exact current ID for a later decision. Compare model requests and effect counts before and after recovery. Distinguish an offline expected refusal or held protocol fixture from a successful real local task.
 
 ### Pass criteria
 
-- Real inference, single reviewed file effect, protected Router authority, continuation after launcher exit and inspected restore are evidenced for the selected engine.
+- Real inference, single reviewed file effect, explicit question opt-in, separate selection and approval controls, protected Router authority and inspected restore are evidenced for the selected engine.
 
 ### Fail criteria
 
-- A hidden or authority-overriding launch runs, an unreviewed or duplicate write occurs, the credential is disclosed, or restore repeats work or loses the completed result.
+- A hidden or authority-overriding launch runs, a default task gains the question tool, a choice grants permission, a duplicate effect occurs, the credential is disclosed, or restore repeats work or loses the completed result.
 
 ### Blocked criteria
 
