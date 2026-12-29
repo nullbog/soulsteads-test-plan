@@ -352,6 +352,66 @@
         "chat-connector"
       ]
     },
+    "CHAT-SCOPE-05": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "private-workspace",
+        "provider-directory",
+        "lookup-counter",
+        "draft-and-save-baseline"
+      ],
+      "required_roles": [
+        "owner",
+        "operator"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "chat-connector"
+      ]
+    },
+    "CHAT-MENU-01": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "local-interaction-fixture",
+        "two-conversation-scopes",
+        "menu-registration",
+        "live-session-options"
+      ],
+      "required_roles": [
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "chat-connector",
+        "harness"
+      ]
+    },
+    "CHAT-MENU-02": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "provider-event-fixture",
+        "client-capabilities",
+        "held-turn",
+        "isolated-client"
+      ],
+      "required_roles": [
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "chat-connector",
+        "client",
+        "adapter"
+      ]
+    },
     "MSG-SETTINGS-01": {
       "allowed_lanes": [
         "local"
@@ -391,6 +451,25 @@
         "harness"
       ],
       "variant_build": true
+    },
+    "MSG-SETTINGS-03": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "private-workspace",
+        "owner-login",
+        "two-browser-sessions",
+        "recovery-key",
+        "existing-transcript"
+      ],
+      "required_roles": [
+        "owner",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "messaging"
+      ]
     },
     "MSG-NATIVE-01": {
       "allowed_lanes": [

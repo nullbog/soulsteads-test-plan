@@ -7,7 +7,7 @@ timestamp: "2026-12-29T04:00:00Z"
 x-soulsteads-test-id: "HARN-LIVE-01"
 x-soulsteads-source: "journeys/33-harness-workflows.md"
 x-soulsteads-phase: "33-harness-workflows"
-x-soulsteads-order: 259
+x-soulsteads-order: 263
 x-soulsteads-automation-class: "api"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []

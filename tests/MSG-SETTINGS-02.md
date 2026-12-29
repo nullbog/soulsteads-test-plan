@@ -7,7 +7,7 @@ timestamp: "2026-12-29T04:00:00Z"
 x-soulsteads-test-id: "MSG-SETTINGS-02"
 x-soulsteads-source: "journeys/30-chat-routing-and-settings.md"
 x-soulsteads-phase: "30-chat-routing-and-settings"
-x-soulsteads-order: 241
+x-soulsteads-order: 244
 x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []
@@ -43,6 +43,7 @@ Source: [journeys/30-chat-routing-and-settings.md](../journeys/30-chat-routing-a
 
 - Use a single-agent standalone installation created with the selected initial client. Confirm a completed original conversation, a saved default and a trusted native Harness launcher.
 - Use an explicit host-approved `HARNESS_BASE_URL`, a disposable compatible protocol fixture and a separate negative fixture with no approved endpoint.
+- For the packaged Pi path, run `node tests/fixtures/browser-container-workspace.mjs ENGINE IMAGE --enroll-native` in the Messaging checkout against the current bundled image. Keep the Pi and native fixture request counts separate.
 
 ### Steps
 

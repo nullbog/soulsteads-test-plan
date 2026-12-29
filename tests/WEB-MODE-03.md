@@ -7,7 +7,7 @@ timestamp: "2026-12-29T04:00:00Z"
 x-soulsteads-test-id: "WEB-MODE-03"
 x-soulsteads-source: "journeys/32-web-ui-controls.md"
 x-soulsteads-phase: "32-web-ui-controls"
-x-soulsteads-order: 256
+x-soulsteads-order: 260
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []

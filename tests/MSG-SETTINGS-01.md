@@ -7,7 +7,7 @@ timestamp: "2026-12-29T04:00:00Z"
 x-soulsteads-test-id: "MSG-SETTINGS-01"
 x-soulsteads-source: "journeys/30-chat-routing-and-settings.md"
 x-soulsteads-phase: "30-chat-routing-and-settings"
-x-soulsteads-order: 240
+x-soulsteads-order: 243
 x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []

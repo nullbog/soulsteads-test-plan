@@ -19,6 +19,9 @@ x-soulsteads-path: "reference/fixture-catalog.md"
 | Manager policy cases | Health/setup | Reachable, missing path, wrong port, unsupported kind |
 | Long-content seed | Scale/UI | Overflow, search, filters, mobile |
 | Six provider fixtures | [Chat routing](../journeys/30-chat-routing-and-settings.md) | Authorized sender and room, distinct excluded sender and room, event replay, typed mention and delivery counts |
+| Saved account directory | [Browse channels](../tests/CHAT-SCOPE-05.md) | Similar names, distinct IDs, excluded rooms, partial pages and an independent read counter |
+| Provider menu and session | [Provider controls](../tests/CHAT-MENU-01.md), [app and backend matrix](../tests/CHAT-MENU-02.md) | Registered or typed entry point, scoped selection receipt, capability report, inactive session and held turn |
+| Enrolled owner | [Update sign-in](../tests/MSG-SETTINGS-03.md) | Separate browser sessions, recovery key, prior transcript and durable storage |
 | Existing owner Workspace | [Ordinary settings](../tests/MSG-SETTINGS-01.md) | Same onboarding controls, approved directory, write-only settings, cancelled draft, separate existing and new chats |
 | Native agent workspace | [Review file access](../tests/MSG-NATIVE-02.md) | Exact grant boundaries, marker absent from prompt, request count, changed and unchanged files after decisions |
 | Engine and isolated volumes | [Installation](../journeys/31-container-installation.md) | Actual architecture, source revisions, image digest, private data, stopped backup, distinct restore destination |
