@@ -37,6 +37,13 @@ Depends on: [FORGE-01](FORGE-01.md)
 3. Pause, resume, run once, edit, delete.
 4. Reload/sign in again.
 
+### Expected results
+
+1. The scheduler saves a fixture entry with the hourly cadence and America/Chicago timezone.
+2. The next due timestamp agrees with the hourly schedule in the named timezone.
+3. Pause and resume update the scheduler state, run once records a run, edits are reflected in the saved definition, and deletion removes future firing while preserving history.
+4. After reload or documented sign-in the schedule's deleted or inactive state and the recorded runs remain intelligible.
+
 ### Negative / recovery cases
 
 - Pause and verify no further expected fixture work until resumed; cancel deletion once then perform only approved fixture removal, verify history remains and no duplicate occurrence.

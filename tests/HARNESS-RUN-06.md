@@ -38,6 +38,14 @@ Depends on: [HARNESS-RUN-05](HARNESS-RUN-05.md)
 4. Return the incomplete packet for correction through the ordinary review workflow; worker adds the missing genuine fixture evidence or marks blocked.
 5. Reopen the review and record final decision, reviewer identity or role and any residual caveat.
 
+### Expected results
+
+1. Each packet lists its case, exact build, claimed outcome and artifact references under the worker identity.
+2. The separate reviewer opens the complete packet and cites specific observed evidence for the named criteria.
+3. The incomplete packet has an explicit unsupported finding naming the missing artifact or criterion.
+4. The returned packet records the correction request and either links genuine new fixture evidence or records the blocker.
+5. The final review shows the decision, reviewer role and caveats while preserving the previous review history.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

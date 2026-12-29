@@ -38,6 +38,14 @@ Depends on: [FORGE-03](FORGE-03.md)
 4. Forge run completes.
 5. Workboard evidence/issue updated.
 
+### Expected results
+
+1. The schedule starts one readiness run with a recorded trigger time and execution ID.
+2. The same run shows it is waiting for the scoped Gateway read, with the pending request identifiable.
+3. The operator's consent records the exact fixture action and links the resulting decision to the request ID.
+4. The Forge run resumes and completes with output or evidence that reflects the approved read.
+5. The Workboard issue shows the corresponding run evidence, and its time and result agree with the Forge and Gateway records.
+
 ### Negative / recovery cases
 
 - Decline a synthetic pending request on an independent fixture run and verify no local receipt and visible incomplete outcome. Approve a separate exact harmless mock read and observe report and Workboard evidence correlate; retain original denial.

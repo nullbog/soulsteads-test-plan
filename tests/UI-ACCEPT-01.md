@@ -46,6 +46,16 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 5. Sign in through the documented private credential route, open Machines, verify local/console. Record first-console time; zero enrolled agents is not a setup failure.
 6. Repeat the same supported installer path on an occupied test home only as documented; verify no silent replacement or duplicate service, and original state remains.
 
+
+### Expected results
+
+1. The selected service installer, platform and prerequisites are identifiable before execution.
+2. The sanitized output and elapsed time show the actual installation result; missing receipt remains unverified.
+3. The receipt, URL, running executable and asset digest identify the selected published release.
+4. A clean browser reaches that test user’s live service and its build-appropriate sign-in screen.
+5. Documented private sign-in reaches Machines with the local console; zero agents is reported honestly.
+6. The documented rerun preserves the original home and avoids silent replacement or duplicate service.
+
 ### Negative / recovery cases
 
 - Run the published CLI-only curl path in a separate fresh fixture; it must not claim to start a service. Compare with the service installer.

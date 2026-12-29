@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. Stop/restart only disposable service using appropriate authorized path; verify status then actual agent readiness separately if supported.
 5. Refresh, filter and reopen profile; verify status and record remain stable.
 
+
+### Expected results
+
+1. The empty view gives the supported enrollment or documentation path without phantom profiles.
+2. The selected fixture has the recorded profile ID, host and service evidence.
+3. Details match the actual service observation and any warning points to its documented repair.
+4. The authorized fixture restart changes observed service state; readiness is checked separately where supported.
+5. Refresh, filtering and reopening preserve the same profile and current status.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

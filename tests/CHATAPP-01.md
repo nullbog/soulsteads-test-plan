@@ -36,6 +36,14 @@ Source: [journeys/18-chat-app-integration.md](../journeys/18-chat-app-integratio
 4. Send a supported small fixture attachment and long formatted reply; inspect actual client spacing/formatting and visible tool status where enabled
 5. Use documented stop or explicit benign local approval fixture when supported, verify outcome; reconnect or refresh and send another harmless message
 
+### Expected results
+
+1. The user can identify the bot credential, permitted user or chat IDs and what happens when no allowed target is selected.
+2. The saved form hides the credential and distinguishes saved settings from a running listener. Any restart instruction is explicit.
+3. Exactly one bot reply appears in the originating private chat. Its correlation marker matches one authorized Workspace turn.
+4. The supported attachment opens correctly. Long text retains its order and readable formatting, and displayed tool states match the turn.
+5. Stop or the fixture decision reaches its documented terminal state. After reconnect the new message receives one reply without replaying the first.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

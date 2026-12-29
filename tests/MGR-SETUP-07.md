@@ -38,6 +38,15 @@ Depends on: [MGR-SETUP-06](MGR-SETUP-06.md)
 4. Run one documented harmless permitted fixture operation and verify actual local response/receipt; inspect separate synthetic pending decision and deny/cancel once
 5. After explicit consent approve a different fixture-only action, verify decision and expected outcome; remove test grant through supported workflow and inspect state
 
+
+### Expected results
+
+1. The recipe identifies the existing fixture route and policy prerequisites.
+2. The preview names the exact target, scope and benign effect before approval.
+3. The test workload credential is privately stored and has the intended role.
+4. The permitted request returns its actual receipt; cancel or denial causes no fixture effect.
+5. Only the separately approved fixture action has its expected result; grant removal is reflected in state.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

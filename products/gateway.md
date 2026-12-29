@@ -33,6 +33,13 @@ Scoped external operations, approvals, audit.
 3. Inspect policy dashboard.
 4. Issue worker key for automatic and approval routes.
 
+### Expected results
+
+1. Startup refuses the missing-bootstrap fixture and identifies the relevant file or environment variable.
+2. After authorized bootstrap and owner creation, the owner can sign in and see the administration surface.
+3. The policy dashboard lists the fixture workloads, allowed operations, destinations and their approval coverage.
+4. The worker key shows the two intended route scopes, expiry and revocation guidance. Its value is displayed only at issuance and kept out of evidence.
+
 ### Negative / recovery cases
 
 - The setup-negative lane is a fresh temporary install with missing required bootstrap/enrollment prerequisite; read its normal diagnostic, then use the documented owner setup. Do not create or advertise a broader scope in order to get the local fixture to work.
@@ -90,6 +97,15 @@ Scoped external operations, approvals, audit.
 4. After explicit consent approve the selected exact benign request once; verify one matching local receipt.
 5. Check ordinary completed/expired or duplicate-receipt fixture states using predesigned documented fixtures; no modified or replayed authorization requests.
 6. Compare audit/status and the separate unresolved control request.
+
+### Expected results
+
+1. Two harmless local requests enter the pending fixture queue with different request IDs.
+2. Each queue entry identifies its own request, creation time, destination and expiry in the visible scope.
+3. The selected preview explains the role, target and consequence. Cancel returns to the unresolved request with no local receipt.
+4. The explicit approval yields one receipt matched to the selected request ID, target and action.
+5. The documented completed, expired or duplicate-receipt fixtures expose the correct existing status without another fixture receipt.
+6. Audit and status agree on which request was resolved, and the separate control request remains visibly unresolved.
 
 ### Negative / recovery cases
 
@@ -149,6 +165,14 @@ Scoped external operations, approvals, audit.
 3. Use documented owner offboarding for the fixture key after explicit approval; verify ordinary status.
 4. Use predesigned harmless local dependency-unavailable acceptance fixtures for each supported failure category; do not probe real destinations.
 5. Inspect actual audit/log/UI, restore fixture and verify an ordinary benign operation.
+
+### Expected results
+
+1. Denial is recorded for the selected request with no mock receipt.
+2. The expiry fixture shows the documented terminal state and removes the request from active approvals.
+3. The fixture key's lifecycle displays its revoked or disabled state after authorized offboarding.
+4. Each dependency fixture reports the expected actionable failure category and has no successful operation receipt.
+5. Logs, audit and visible status identify the failed fixture result. After restore, an ordinary benign operation returns the expected result with its own receipt.
 
 ### Negative / recovery cases
 

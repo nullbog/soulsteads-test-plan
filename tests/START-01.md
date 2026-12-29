@@ -37,6 +37,13 @@ Depends on: [WEB-03](WEB-03.md)
 3. Start product as ordinary user.
 4. Open UI and reach first artifact.
 
+### Expected results
+
+1. Following the public quickstart resolves to one canonical path for the selected product and version.
+2. Platform and runtime prerequisites needed by the fixture are visible before installation, with any late discovery recorded as a gap.
+3. The supported release or labeled source path starts successfully under the documented non-administrator workflow.
+4. The first screen offers a meaningful next action and the tester can open the first actual artifact it produces.
+
 ### Negative / recovery cases
 
 - Check a documented unsupported-prerequisite lane separately without committing changes; missing or incomplete transfer is not success without visible receipt and installed artifact. Restore prerequisite only within isolated host, rerun approved canonical path and verify actual artifact/first operation.

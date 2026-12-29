@@ -69,6 +69,16 @@ For example, after verifying the current public Manager command and inspecting t
 5. Sign in through the documented private credential route, open Machines, verify local/console. Record first-console time; zero enrolled agents is not a setup failure.
 6. Repeat the same supported installer path on an occupied test home only as documented; verify no silent replacement or duplicate service, and original state remains.
 
+
+### Expected results
+
+1. The selected service installer, platform and prerequisites are identifiable before execution.
+2. The sanitized output and elapsed time show the actual installation result; missing receipt remains unverified.
+3. The receipt, URL, running executable and asset digest identify the selected published release.
+4. A clean browser reaches that test user’s live service and its build-appropriate sign-in screen.
+5. Documented private sign-in reaches Machines with the local console; zero agents is reported honestly.
+6. The documented rerun preserves the original home and avoids silent replacement or duplicate service.
+
 ### Negative / recovery cases
 
 - Run the published CLI-only curl path in a separate fresh fixture; it must not claim to start a service. Compare with the service installer.
@@ -133,6 +143,16 @@ For example, after verifying the current public Manager command and inspecting t
 5. Restart service where applicable and open UI with existing credentials; confirm record and service state.
 6. Run documented removal only from disposable fixture; distinguish binary, unit and retained data; verify no running process when removal promises to stop it.
 
+
+### Expected results
+
+1. Each supported path’s receipt, actual digest and service or CLI-only outcome are recorded.
+2. Each unsupported fixture reports its specific blocker and either leaves no unexpected state or identifies partial work.
+3. A partial transfer does not produce a false success receipt; a complete retry gives the documented first-use receipt.
+4. The supported upgrade changes the verified binary while preserving the seed, or safely refuses with an explicit path.
+5. The restarted service accepts the existing credential and shows the seeded record.
+6. Removal affects only the disposable fixture and reports the retained data, removed unit/binary and promised process state.
+
 ### Negative / recovery cases
 
 - Repeat on each supported architecture; unsupported Windows/macOS host runtime paths must be labeled rather than faked.
@@ -196,6 +216,16 @@ For example, after verifying the current public Manager command and inspecting t
 4. Refresh and reopen a tab, sign out, then reload/back; verify no previous private content remains and ordinary login works. Record session persistence policy rather than demanding every product share one session.
 5. Restart exact service with same state, sign in again; verify seeded account and record retained. Attempt new setup from the existing-account screen; no reset of existing record.
 6. Compare actual installed login screens and docs, record missing one-time enrollment as target gap, not release pass.
+
+
+### Expected results
+
+1. Each actual blank login screen and its documented local proof guidance are captured.
+2. A supporting source build accepts the one-time owner proof once and transitions to normal sign-in; legacy-only enrollment is recorded as unavailable.
+3. Invalid credentials reveal no private content and offer recoverable feedback; correct credentials reach the product.
+4. Refresh, tab, sign-out and back follow each product’s documented session policy without exposing stale private content.
+5. Restart retains the seeded account and record; existing-account setup cannot reset them.
+6. Differences between installed screens, documentation and the target enrollment requirement are recorded without claiming a release pass.
 
 ### Negative / recovery cases
 
@@ -269,6 +299,16 @@ For example, after verifying the current public Manager command and inspecting t
 5. From the approved nonmember test device, attempt ordinary navigation only to the disposable private HTTPS URL, if that lane is active; verify the console is not reachable. For the tunnel lane verify only the approved fixture's documented private access arrangement. Record the result separately; no broad network checks or changes.
 6. Disconnect the authorized test client or stop only its disposable proxy; reconnect and confirm persisted inventory and documented session behavior. For the HTTPS trial, restore the fixture's original loopback mode and confirm the original local/tunnel behavior (or verify the unchanged independent tunnel fixture). For phone acceptance, repeat the supported journey on a real authorized phone and record physical device, browser and actual result; emulation and laptop tunnels do not satisfy this requirement.
 
+
+### Expected results
+
+1. The approved host’s console is locally usable, bound to loopback and shows the expected build and inventory.
+2. The authorized device’s private tunnel reaches the same inventory and supports documented reload, sign-out and reconnect behavior.
+3. Only an approved, supported HTTPS fixture is tested; trusted TLS, loopback upstream, native sign-in and expected inventory are observed.
+4. The selected origin survives sign-out and relogin without redirecting to client localhost; rejection of the old HTTP origin alone is not treated as failure.
+5. The approved nonmember cannot reach the active disposable private HTTPS endpoint, or the tunnel arrangement is recorded for its own lane.
+6. Reconnection retains inventory and documented session state; restored loopback and actual authorized phone results are recorded separately.
+
 ### Negative / recovery cases
 
 - No certificate bypass, broad firewall changes, public sharing or pasted keys into URLs. Serve connectivity is not app authorization.
@@ -338,6 +378,16 @@ For example, after verifying the current public Manager command and inspecting t
 5. Pause one disposable native service and refresh Manager; confirm stale/unavailable state and repair path, no misleading green. Restore it and confirm same object.
 6. Repeat for actual phone; specifically test Messaging composer streaming, Workboard issue, Router status, Forge run detail, Skillstore search, Gateway status and Computer viewer if supported.
 
+
+### Expected results
+
+1. Manager identifies the selected app, host, role, status and launch target.
+2. The remote URL reaches the server-side service through a supported route; absent private HTTPS support is recorded as a gap.
+3. Each native UI authenticates by its documented method and opens the registered fixture identity.
+4. Reload, separate tab and native sign-out show understandable app and Manager session boundaries.
+5. The stopped fixture becomes stale or unavailable; restoration returns the same registered object.
+6. Actual phone evidence records the supported native operations for each listed product separately.
+
 ### Negative / recovery cases
 
 - Denied or unavailable native app should not silently reuse another app’s identity; browser navigation only with disposable test roles.
@@ -401,6 +451,16 @@ For example, after verifying the current public Manager command and inspecting t
 4. Open Agents and Machines, compare reporting/reachability/service counts and resource dependencies. Add an observed but unmanaged resource; confirm control is absent or explicitly unavailable.
 5. Open supported Hermes/OpenClaw profile view where present; verify enrolled profile and plugin status are distinguished from discovery and actual running.
 6. Disconnect second fixture host; confirm stale timestamp/reason and restore connection; records remain distinct with no duplicate identity.
+
+
+### Expected results
+
+1. Fresh Overview shows only the local console and the supported setup or machine entry point.
+2. The approved local profile matches the validated preview, resource and displayed owner.
+3. The second host is enrolled with confirmed identity and documented private credential guidance.
+4. Agents and Machines distinguish reporting, dependencies and unmanaged observation from control.
+5. Where supported, the selected profile and plugin status are distinguished from discovery and runtime state.
+6. Disconnect reports stale or unavailable with a timestamp/reason; restore retains distinct stable identities.
 
 ### Negative / recovery cases
 
@@ -466,6 +526,16 @@ For example, after verifying the current public Manager command and inspecting t
 5. Complete ordinary setup for products via documented route; register service/reporting as applicable. Check actual service and app access independently.
 6. Rerun check on same installed package; expected no duplicate install or state loss. Close Manager and use independently installed tools to verify standalone behavior.
 
+
+### Expected results
+
+1. The exact build’s catalog identifies product availability, platform, version, host, action and documentation.
+2. Messaging cancel creates no receipt; the approved staged package receipt matches the executable and digest.
+3. Each supported product’s actual install is recorded; reference-only or unsupported onboarding remains an explicit gap.
+4. Installed items identify their next prerequisites without claiming configuration, runtime or first-use success.
+5. Documented setup is followed by independent service and app access checks.
+6. A repeat check avoids duplicate installation or lost state, and the independently installed tools remain usable without Manager.
+
 ### Negative / recovery cases
 
 - Unavailable platform or missing staged archive: actionable status, no automatic download, broad credential use or mutation.
@@ -528,6 +598,16 @@ For example, after verifying the current public Manager command and inspecting t
 4. Launch native app through documented flow; verify authenticated account/project and sign out of native app without treating Manager as universal SSO.
 5. From Services select only a test service explicitly permitted for control; inspect exact name/target and effect; cancel restart and observe no state change; then approved restart and verify native app first operation.
 6. Open Activity/Overview to compare observed vs desired state, sanitized receipt and any unresolved configuration; repeat after Manager restart.
+
+
+### Expected results
+
+1. The selected job and machine show prerequisites; cancel preserves state and only the confirmed fixture preview is applied.
+2. Registered app addresses correspond to independently responding Workboard and Messaging services; terminal handoffs are recorded.
+3. The disposable Vault locks/unlocks and, where supported, binds only the approved resource; missing/manual states remain visible.
+4. The native app shows its own authenticated identity and can sign out independently of Manager.
+5. Cancel leaves the test service unchanged; the approved restart is confirmed by an actual native operation.
+6. Activity and Overview distinguish observed and desired state and retain sanitized receipts and unresolved configuration after restart.
 
 ### Negative / recovery cases
 
@@ -593,6 +673,16 @@ For example, after verifying the current public Manager command and inspecting t
 5. Reload, switch tab and restart service per test fixture; confirm previous transcript/session according to documented contract and no stale waiting state.
 6. Repeat at desktop, 411x814 folded and 749x654 unfolded emulation and actual phone IME; capture keyboard open, menu selection, streaming and send.
 
+
+### Expected results
+
+1. The empty chat identifies available session context; the unique request reaches a final reply and clears waiting.
+2. The selected model is visibly committed or requires explicit confirmation, and the next request uses the supported selection.
+3. Cancel retains the original chat/backend; confirmation creates the documented new session and yields a real reply.
+4. The bounded job shows its supported progress and stops without duplicate submission; a later turn works with transcript retained.
+5. Reload, tab switch and restart follow the documented transcript/session contract without a stale waiting indicator.
+6. Desktop, both emulated sizes and the actual phone capture usable IME, picker, streaming and send behavior separately.
+
 ### Negative / recovery cases
 
 - Unavailable backend or model shows actionable reason and preserves prior session; tool arguments are not expected unless privacy setting explicitly allows them.
@@ -657,6 +747,16 @@ For example, after verifying the current public Manager command and inspecting t
 5. From fixture authorized user, disconnect/reconnect or rotate test credential through documented flow; verify stale/failed status, repair, and next real reply without unintended session reset.
 6. Repeat for Telegram, Slack, Discord, Matrix, Mattermost, WhatsApp only where supported; record unsupported operations, E2EE/platform limits and official client evidence separately.
 
+
+### Expected results
+
+1. Each advertised connector shows its required fields, provider instructions and actual existing or disabled state; fixture credentials stay private.
+2. Saved configuration reports whether restart or live application is needed; connection is not claimed until observed.
+3. The official test client receives exactly one reply from the expected identity in the intended private destination and thread.
+4. Supported formatting, attachments, status and stop render readably and stay in the intended thread.
+5. The documented disconnect or rotation exposes failure/recovery and the next real reply without unintended session loss.
+6. Each supported provider has separate official-client evidence and explicit unsupported or E2EE/platform limitations.
+
 ### Negative / recovery cases
 
 - Missing token/invalid field or provider connection gives actionable status; no raw secret in UI screenshot or logs. Do not test by sending to unrelated users.
@@ -719,6 +819,16 @@ For example, after verifying the current public Manager command and inspecting t
 4. Sign in independently as reviewer; inspect issue, evidence and criteria, request a harmless revision then approve corrected report. If approval and Done are separate steps, perform and verify each explicitly.
 5. Refresh all roles and reopen direct issue link; check history/next actor and final status agree. Restart service with same database and verify issue/evidence remain.
 6. Repeat main decisions on mobile and keyboard, using filter/no-match and long title to verify board layout.
+
+
+### Expected results
+
+1. The created issue has the recorded ID, supported fields and matching board entry.
+2. The worker’s supported claim/progress is reflected in the owner’s view with correct actor and state.
+3. Required evidence validation preserves the remaining input; valid report evidence is actually submitted.
+4. An independent reviewer can inspect criteria and evidence, request revision and approve the corrected report; Done is separately verified where required.
+5. All role views and the direct link agree on history, next actor and final state; restart retains issue and evidence.
+6. Mobile and keyboard decisions, filtering and long-title layout remain usable without duplicate creation.
 
 ### Negative / recovery cases
 
@@ -783,6 +893,16 @@ For example, after verifying the current public Manager command and inspecting t
 5. Simulate an unavailable fixture endpoint and observe reason/status/fallback only if explicitly configured; restore endpoint and verify next request.
 6. Reload, keyboard navigate, and repeat compact mobile status/route inspection; check dashboard sign out and separate inference API role remain clear.
 
+
+### Expected results
+
+1. A supported empty dashboard explains first endpoint setup, or the release’s documented prerequisite is recorded as a gap.
+2. The approved fixture A route, alias and policy match the reviewed configuration; health is labeled as observation.
+3. The real client response carries the expected fixture marker and matches the visible route/alias; the approved B change produces its own marker.
+4. Navigation preserves documented draft behavior, and cancellation leaves the previous policy active.
+5. The unavailable endpoint has an understandable status and only configured fallback; restoration permits the next request.
+6. Reload, keyboard and compact inspection preserve understandable status, sign-out and separate inference API authority.
+
 ### Negative / recovery cases
 
 - Invalid alias, unavailable route or model lacking tool capability gives meaningful category; no silent route to real or paid provider.
@@ -845,6 +965,16 @@ For example, after verifying the current public Manager command and inspecting t
 4. Open or inspect portable Home via supported interface/CLI, verify file and version, execute only harmless read/checklist use in fixture runtime if available.
 5. Upgrade to second reviewed fixture version then use documented rollback/pin; confirm chosen version/digest and no silently changed Home.
 6. Restart registry, reload catalog, and re-open Home, confirming status and artifacts survive. Repeat relevant browser views at mobile widths.
+
+
+### Expected results
+
+1. The catalog shows the actual role and empty/submission path; the submitted fixture has a recorded version and review status.
+2. The reviewer’s revision and approval apply to the selected version, while other roles do not gain misleading authority.
+3. The reader sees the approved version and digest and installs exactly that version through documented Home setup.
+4. The portable Home contains the expected file/version and any fixture runtime check is harmless and separately recorded.
+5. The supported upgrade and rollback/pin produce the chosen reviewed digest without silent Home changes.
+6. Registry restart and Home reopening retain the observed status and artifacts; mobile evidence is recorded.
 
 ### Negative / recovery cases
 
@@ -909,6 +1039,16 @@ For example, after verifying the current public Manager command and inspecting t
 5. Run a separate harmless fixture that returns a known failure, observe failure reason and supported retry/recovery without claiming undo. Restart actual service/database and verify prior run report remains.
 6. Use keyboard/mobile to find Runs and review the report; distinguish read-only observer view from operator.
 
+
+### Expected results
+
+1. The actual dashboard or documented CLI imports the disposable definition with a verifiable identity.
+2. One submitted run shows its actual step progression and expected final report; CLI evidence is corroborative.
+3. Runs detail and reload show the same outputs, end state, timestamp/timezone and report.
+4. The test schedule has exactly one observed occurrence linked to a real run and can be paused.
+5. The known failure has an understandable reason and supported recovery; restart retains the earlier report without claiming undo.
+6. Keyboard and mobile users can reach Runs and inspect the report with observer and operator roles distinguished.
+
 ### Negative / recovery cases
 
 - Duplicate request key/ordinary repeated submission semantics validated according to docs; no real external effects.
@@ -971,6 +1111,16 @@ For example, after verifying the current public Manager command and inspecting t
 4. Approve the specifically authorized benign fixture request, observe actual single expected fixture response and resulting recorded decision. Compare request ID to approval and audit receipt.
 5. Observe expired/pending test fixture state or stopped local fixture service, verify clear status/error and next action. Restore fixture and check state without broadening policy.
 6. Reload/restart dashboard and check approved/denied status and audit records remain; repeat mobile review and keyboard focus.
+
+
+### Expected results
+
+1. The selected Gateway service, policy scope and route status are identified through documented setup.
+2. The actual pending item matches the benign request ID, action, destination and consequence.
+3. Cancel leaves the first request pending with no effect; the separate denial has a matching status and receipt.
+4. The approved fixture request produces one expected response and matching approval and audit IDs.
+5. Expiry or service failure shows its actual status and next action; restoration does not broaden policy.
+6. Reload/restart retains the decisions and audit evidence; mobile and keyboard review retain context.
 
 ### Negative / recovery cases
 
@@ -1035,6 +1185,16 @@ For example, after verifying the current public Manager command and inspecting t
 5. Close viewer during test takeover and verify documented safe state; reopen and hand back explicitly. Repeat desktop view if supported.
 6. Stop/restart workspace through documented route, reopen report and compare digest; record browser/session continuity only if actually supported. Repeat over private remote route when authorized.
 
+
+### Expected results
+
+1. The private fixture workspace contains the harmless report at the expected path with expected contents.
+2. The authorized viewer shows the actual managed guest browser’s recorded workspace, tab and local marker.
+3. Takeover visibly transfers ownership and the agent pauses before human interaction.
+4. The same tab contains the entered fixture text and the agent resumes only after explicit return of control.
+5. Closing during takeover follows the documented safe state; reopening permits explicit handback where supported.
+6. The report digest survives the documented restart; browser continuity and authorized remote results are recorded only when supported.
+
 ### Negative / recovery cases
 
 - Missing engine, guest launch failure or unavailable KVM is blocked/fail per configuration, never desktop screenshot as browser proof; no disabling sandbox.
@@ -1097,6 +1257,16 @@ For example, after verifying the current public Manager command and inspecting t
 4. Use documented ACP/Chat Connector example or existing test bench for harmless local fixture conversation; note actual terminal/fixture vs official chat app evidence.
 5. For Forge Plugins, inspect version-pinned configured source example and protocol-2 test manifest; if operator runs harmless offline fixture, record real Forge report separately, not plugin package install.
 6. Resize terminal, keyboard navigate, validate readable text and no horizontal clipping at common terminal sizes; document CLI-only limitations and visible help.
+
+
+### Expected results
+
+1. The selected published or source binary/edition and separate Home first-use path are identified without inventing a web UI.
+2. The supported TUI configuration can be canceled without change and then saved using fixture endpoint/model data.
+3. The harmless prompt shows the actual model, progress and result; resumed transcript/goal follows the version’s contract.
+4. The supported local conversation completes and its terminal or fixture evidence is distinguished from an official client.
+5. The pinned plugin example and manifest are identified; any actual offline Forge report is recorded separately from package installation.
+6. Common terminal sizes retain readable text, keyboard access and documented CLI-only limitations.
 
 ### Negative / recovery cases
 
@@ -1164,6 +1334,16 @@ For example, after verifying the current public Manager command and inspecting t
 5. Using authorized phone on private route, open Manager then native views and inspect issue/agent/approval status, confirm correct identity and visible evidence.
 6. Restart relevant test services and reopen actual issue/report, verify durable evidence and next actor. Stop Manager and confirm components independent as documented.
 
+
+### Expected results
+
+1. The actual Manager console and supported Messaging/Workboard registrations are verified before optional components are staged.
+2. Messaging produces a real first reply and Workboard records the issue, acceptance and assigned fixture worker.
+3. The actual worker run produces the recorded harmless artifact and supported evidence link; manual handoff is recorded if needed.
+4. Independent review and documented completion match the report and criteria; optional integrations are claimed only when proved.
+5. The authorized physical phone reaches the correct native identities and visible issue/agent/approval evidence.
+6. After restart the issue, report and next actor remain; independent components continue as documented when Manager stops.
+
 ### Negative / recovery cases
 
 - An unavailable optional integration is not a silently passed bundled feature; mark missing direct handoff target gap and use supported independent workflow for baseline.
@@ -1227,6 +1407,16 @@ For example, after verifying the current public Manager command and inspecting t
 5. Test supported light/dark or default theme, browser zoom 200%, reduced motion and contrast; verify long names, no-match filter, timestamps/timezone and meaningful status text.
 6. Compare actual before/after captures and evidence; record separately visual issue, functional failure, and missing device/assistive technology.
 
+
+### Expected results
+
+1. Each actual viewport capture shows readable primary text and controls without unintended document-level overflow.
+2. Each supported primary action completes on its actual product; unsupported lanes are explicitly recorded.
+3. Keyboard order, named controls, visible focus and dialog return are verified, with assistive announcements where available.
+4. The physical phone can complete or cancel the supported action with keyboard/rotation and documented draft preservation.
+5. Supported themes, 200% zoom, motion and contrast settings keep long content, status and timestamps understandable.
+6. Evidence distinguishes visual defects, functional failures and unavailable device or assistive-technology lanes.
+
 ### Negative / recovery cases
 
 - Emulation demonstrates browser viewport only, not Android IME/fold/hinge behavior; no physical claim without device.
@@ -1289,6 +1479,16 @@ For example, after verifying the current public Manager command and inspecting t
 4. Follow supported private remote access and Manager journey to first actual app action; record what the tester thinks is installed vs ready and why.
 5. Let tester recover one harmless routine issue (invalid form or disconnected test service) with visible instructions, then complete first task.
 6. Compare results across tested people and device lanes; collect specific wording/navigation fixes, not subjective 10/10 without evidence.
+
+
+### Expected results
+
+1. The tester’s unprompted words capture their understanding of the audience, purpose and next click.
+2. The chosen links, product, installer, elapsed time and backtracks are observed and recorded.
+3. The tester reaches actual sign-in from the public instructions and friction counts include questions, CLI escapes and surprises.
+4. The private-access journey reaches an actual app action and records the tester’s distinction between installed and ready.
+5. Visible guidance supports recovery from the harmless issue and the tester completes the first task.
+6. Cross-person and device evidence yields specific wording/navigation findings rather than an unsupported subjective score.
 
 ### Negative / recovery cases
 
@@ -1354,6 +1554,16 @@ For example, after verifying the current public Manager command and inspecting t
 4. Pause or restart the fixture runtime using supported controls, then resume the same task. Observe retained goal, progress and already completed artifact; no duplicated effect or request to re-explain known context.
 5. When the explicitly reserved simulated publication gate is reached, observe one concise request with exact artifact, decision and remaining consequence. Decline or cancel once; approved local work remains intact and no mock publication occurs. On a separate approved fixture, continue and verify the intended local receipt.
 6. Independently inspect changelog, validator output, synthetic evidence and mock receipt. Compare the outcome to acceptance criteria, count user interruptions and repeated prompts, and confirm the final message accurately distinguishes completed, pending and blocked work.
+
+
+### Expected results
+
+1. The agent acknowledges the bounded job and its visible responsibility and status without repeated reminders.
+2. The planned blocker is diagnosed against the correct change; an authorized reversible fix or evidenced separate remediation is made.
+3. At the checkpoint, the recorded progress and concrete artifact demonstrate work beyond a plan or promise.
+4. Supported pause/restart resumes the same goal and completed artifact without duplicate effects or re-explanation.
+5. The reserved gate names the exact artifact and consequence; cancellation has no publication effect and a separately approved fixture yields its receipt.
+6. Independent evidence matches acceptance criteria and the final status accurately separates completed, pending and blocked work with interruption counts.
 
 ### Negative / recovery cases
 

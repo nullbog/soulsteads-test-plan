@@ -39,6 +39,15 @@ Depends on: [JOB-04](JOB-04.md)
 5. Reject one proposed fixture action and verify no closure or external message occurs; approve only separate declared mock decision if needed
 6. Inspect final local issue/evidence status and actual artifact, record unresolved handoff or integration gap
 
+### Expected results
+
+1. The fixture issue has a stable ID, observable agreed reproduction and an identifiable related issue for comparison.
+2. The supported trigger or assignment creates a triage run tied to that issue and limited to the fixture scope.
+3. The summary, proposed label and duplicate rationale cite specific observed evidence or identify where evidence is insufficient.
+4. The owner or reviewer can inspect reproducible notes and distinguish the drafted reply or recommended disposition from an applied action.
+5. The rejected action has no closure or external-message receipt. Any separately authorized mock decision produces only its intended result.
+6. The issue status agrees with the reviewed or still pending disposition, and evidence references resolve to the actual local artifact.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

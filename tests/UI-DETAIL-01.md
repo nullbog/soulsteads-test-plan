@@ -38,6 +38,15 @@ Source: [journeys/27-detailed-ui-state-matrix.md](../journeys/27-detailed-ui-sta
 4. Observe legitimate loading from a slow test fixture and stop/disconnect test service; capture unavailable/stale/error and last observed time.
 5. Restore service or retry and confirm exact prior record, correct status and first action.
 
+
+### Expected results
+
+1. The empty screen explains its state and identifies its first action.
+2. The supported fixture creation produces a visible populated record.
+3. The no-match state is identified as filtered and clearing it restores the record.
+4. Loading is distinct from empty; disconnection shows an error or stale state with last observation.
+5. Recovery shows the same prior record, current status and appropriate action.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

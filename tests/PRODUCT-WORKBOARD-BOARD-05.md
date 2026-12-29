@@ -40,6 +40,14 @@ Depends on: [PRODUCT-WORKBOARD-BOARD-04](PRODUCT-WORKBOARD-BOARD-04.md)
 4. Open issue detail on mobile.
 5. Check last-synced time.
 
+### Expected results
+
+1. The dataset includes at least one distinguishable fixture issue in every documented status, in the intended column.
+2. Agent, type, sprint and open-state filters return the expected records and counts for the prepared dataset.
+3. The navigation control reaches Done and In Review and puts the correct lane and its cards in view.
+4. Mobile detail opens the exact selected card, with readable content and the primary action in reach of normal scroll.
+5. The last-synced label shows a local time with timezone or a relative age that identifies how fresh the board is.
+
 ### Negative / recovery cases
 
 - Filter to no match then clear; confirm count and same known issue restored. Resize or fold, check issue action and observed last-sync state; no actual mobile claim from emulation.

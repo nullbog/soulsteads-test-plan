@@ -28,6 +28,15 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 4. Ask them to distinguish local console from enrolled machines/agents; record uncertainty and exact page location
 5. Ask them what first success looks like before installing, then compare answer with guide
 
+
+### Expected results
+
+1. The tester describes the page purpose and audience in their own recorded words.
+2. The tester identifies an appropriate start for the chat and fleet jobs, or the confusion is recorded.
+3. The linked Manager material exposes the service path, version, platform and prerequisites.
+4. The tester distinguishes the local console from enrolled machines and agents, with uncertainty recorded.
+5. The stated first-success expectation can be compared to the guide’s actual outcome.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -85,6 +94,15 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 4. On separate disposable account run approved service path and inspect receipt and actual local console
 5. Run CLI-only path in another fixture and observe no promised service; compare with predicted outcomes
 
+
+### Expected results
+
+1. Each documented path describes its executable, service and state implications before execution.
+2. The prediction table distinguishes service startup, binary-only installation and sign-in for each path.
+3. The recorded command matches the displayed official source and arguments.
+4. The service receipt and opened console match the selected fixture install.
+5. The separate CLI-only fixture has the expected executable and does not claim a running service.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -140,6 +158,15 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 3. Use separate fixture with unavailable user service manager or unsupported platform; observe precise failure and no state written
 4. Use fixture with occupied test port; observe reason and proposed non-destructive correction
 5. Resolve only that fixture prerequisite or choose documented CLI-only path, retry and verify receipt
+
+
+### Expected results
+
+1. The host’s OS, architecture, runtime and user-session prerequisites can be compared with the documented requirements.
+2. Preflight reports the accepted platform, home and required tools.
+3. The unsupported fixture reports the specific blocker and leaves no unexpected state.
+4. The occupied port is identified with a non-destructive correction.
+5. The corrected or CLI-only path produces its documented receipt without global changes.
 
 ### Negative / recovery cases
 
@@ -197,6 +224,15 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 4. Open printed URL on actual browser and complete the version-appropriate access-key or owner sign-in
 5. Open Machines and verify local/console. Restart test service through documented owner path and check original state
 
+
+### Expected results
+
+1. The copied command identifies the intended official service installation.
+2. The fixture reports a visible success receipt and elapsed time; an absent receipt remains unverified.
+3. Executable path and digest, service, state and URL match the selected release.
+4. The printed local URL opens the actual console and accepts the supported first sign-in.
+5. Machines shows the local console; restarting preserves the original state.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -253,6 +289,15 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 4. In isolated pending fixture exercise ordinary wrong, expired or reissued code input; show clear recovery, then use valid code once
 5. Sign out, relogin and restart same state; existing account remains and setup cannot reset it
 
+
+### Expected results
+
+1. The first-owner screen explains the required host-local proof on a supporting build.
+2. The private command issues a fixture code and the selected account can be created.
+3. Normal owner sign-in reaches the local console after enrollment.
+4. Wrong, expired or replayed proof is refused with recovery guidance; valid proof works once.
+5. Sign-out, relogin and restart retain the existing account without reopening owner setup.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -308,6 +353,14 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 3. Wrong key then correct key
 4. Opt into owner account if offered
 
+
+### Expected results
+
+1. The installed build shows its access-key sign-in screen.
+2. Help identifies the documented private key location and recovery route.
+3. An incorrect key is rejected and the correct fixture key reaches the console.
+4. If the build offers owner enrollment, its opt-in flow and resulting session are identified.
+
 ### Negative / recovery cases
 
 - Enter incorrect disposable key via normal supported UI, verify reason and where to obtain host proof; retry once with correct key privately. If optional owner migration offered, inspect preview/cancel, no real credential replacement.
@@ -360,6 +413,15 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 3. Follow first-team-tool CTA or documented Setup/Software link and identify next fields
 4. Cancel from the setup preview, verify original inventory remains
 5. Use keyboard and compact screen to reach same next action; note if any unsupported UI route requires CLI
+
+
+### Expected results
+
+1. Overview distinguishes a running Manager from an empty team inventory and offers a next action.
+2. Machines identifies the local console and Agents does not invent a profile.
+3. The CTA or documented link reaches a supported first-tool path and its required fields.
+4. Cancel returns to unchanged inventory.
+5. The same next action is reachable by keyboard and compact layout; CLI-only gaps are recorded.
 
 ### Negative / recovery cases
 
@@ -417,6 +479,15 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 4. Compare registered Workboard resource, Apps and Services with actual running Workboard identity
 5. Launch native app, complete normal sign-in and create a harmless issue; read it back after refresh
 
+
+### Expected results
+
+1. The selected machine, Workboard type and address fields identify the intended fixture.
+2. The preview contains valid intended policy; cancel leaves the original inventory unchanged.
+3. Only the approved fixture registration is present after the documented refresh or restart.
+4. Manager’s resource and app records match the actual Workboard identity and service.
+5. The native app requires its normal sign-in and the harmless issue remains after refresh.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -472,6 +543,15 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 3. Register second host via documented hostname/IP or tailnet host route, confirm exact trusted host identity and authorized scope
 4. Inspect both distinct machine/profile records and actual services, explicitly compare observed vs controlled state
 5. Disconnect test host and refresh; restore and verify same machine ID, no duplicate
+
+
+### Expected results
+
+1. Empty views show supported profile and machine enrollment routes.
+2. The preview names the selected local profile and its machine/resource association.
+3. The remote enrollment records the approved host identity and scope.
+4. Distinct records match actual services and distinguish observation from control.
+5. Disconnect shows stale or unavailable state; reconnect restores the same machine ID without duplication.
 
 ### Negative / recovery cases
 
@@ -529,6 +609,15 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 4. Create disposable Vault only when app binding is needed; lock/unlock and bind explicit supported test resource without displaying secret
 5. Launch supported app or follow clearly labeled manual native sign-in and verify a harmless operation
 
+
+### Expected results
+
+1. Software or Setup identifies supported products and applicable installer limits.
+2. The staged archive preview names its target, version, checksum and path; cancel changes nothing.
+3. The approved receipt matches the actual fixture binary path and digest without claiming it is running.
+4. The disposable Vault locks and unlocks and binds only the selected supported resource without revealing its secret.
+5. The native app launches through the supported binding or clearly requires manual sign-in, and the harmless operation succeeds.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -585,6 +674,15 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 4. Open actual console from authorized phone or second laptop and sign in, check local server inventory not client localhost
 5. With ordinary browser from non-tailnet fixture confirm private endpoint unavailable; disconnect/reconnect authorized device and check state
 
+
+### Expected results
+
+1. The local console requires login and its listener and version are recorded.
+2. The approved tunnel reaches the intended upstream through the documented local browser URL.
+3. If qualified, private HTTPS has the expected certificate, origin and loopback upstream and still requires authentication.
+4. The second device sees the intended server inventory after normal sign-in.
+5. The non-tailnet fixture cannot reach the private endpoint; reconnect retains authorized state.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -640,6 +738,15 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 3. Upgrade fixture using supported approach; verify new binary path/digest and existing sign-in/profile, or record explicit refused upgrade
 4. Restore backup into separate disposable state and verify old profile/credential boundary and service operation
 5. Follow documented stop/disable/remove path after fixture consent; confirm service stopped and retained vs removed data clearly labeled
+
+
+### Expected results
+
+1. The fixture profile ID, unit and state manifest are recorded.
+2. The backup is readable and the original state remains intact.
+3. The upgrade either reports a supported refusal or yields the new binary digest with existing sign-in and profile.
+4. The separate restored fixture recovers the expected profile and credential boundary.
+5. The documented removal stops the service and identifies retained and removed fixture data.
 
 ### Negative / recovery cases
 

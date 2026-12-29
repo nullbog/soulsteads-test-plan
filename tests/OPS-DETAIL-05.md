@@ -38,6 +38,14 @@ Depends on: [OPS-DETAIL-04](OPS-DETAIL-04.md)
 4. Restore dependency with supported restart, verify documented recovery/queue behavior and compare original object identity.
 5. Complete or explicitly abandon harmless pending fixture according to supported recovery, then repeat independently for another dependency if authorized.
 
+### Expected results
+
+1. The normal run completes, and the task, queue, stored object and baseline evidence share stable fixture identities.
+2. Only the designated disposable dependency changes lifecycle state, as shown by its documented status or control output.
+3. Dependent work shows its exact pending or failure state and useful recovery guidance, while the independent fixture produces its expected result.
+4. Restoration updates the dependency's health and applies the documented queue behavior to the same original task or object.
+5. The pending task reaches its supported terminal state or is explicitly abandoned with durable evidence. Any additional authorized exercise has its own independent baseline.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

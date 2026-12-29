@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. Stop fixture server and refresh; distinguish unavailable from missing/unknown verification.
 5. Restore server and confirm observed status with a harmless supported capability check, not just port reachability.
 
+
+### Expected results
+
+1. The empty registry identifies supported enrollment or directs the user to documentation.
+2. The approved server is registered under the intended local identity and resource type.
+3. Detail matches the observed port; tools are claimed only when protocol verification actually reports them.
+4. Stopping the fixture is shown as unavailable rather than a verified capability result.
+5. Restoration is followed by both an updated observation and a real supported capability check.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

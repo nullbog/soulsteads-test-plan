@@ -37,6 +37,15 @@ Source: [journeys/06-scheduled-readiness.md](../journeys/06-scheduled-readiness.
 5. Open Workflows and run workflow.
 6. Inspect run detail.
 
+### Expected results
+
+1. The disposable Forge instance initializes with the intended PostgreSQL database and produces a live setup outcome.
+2. The owner or operator reaches the signed-in Forge workspace.
+3. The empty Overview guides the operator toward creating or importing the first workflow.
+4. Dry-run validation identifies release-readiness and its proposed workflow definition, with the import or commit step clearly distinguished.
+5. After the documented import completes, Workflows exposes the selected definition and starts a run with a stable ID.
+6. Run detail shows that ID, its steps, captured output and evidence, and the observed terminal status.
+
 ### Negative / recovery cases
 
 - Preview/dry-run bundle, cancel invalid harmless parameter and verify no unexpected run; correct and re-run supported fixture, compare exact final report.

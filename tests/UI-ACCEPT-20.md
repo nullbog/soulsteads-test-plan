@@ -45,6 +45,16 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 5. Let tester recover one harmless routine issue (invalid form or disconnected test service) with visible instructions, then complete first task.
 6. Compare results across tested people and device lanes; collect specific wording/navigation fixes, not subjective 10/10 without evidence.
 
+
+### Expected results
+
+1. The tester’s unprompted words capture their understanding of the audience, purpose and next click.
+2. The chosen links, product, installer, elapsed time and backtracks are observed and recorded.
+3. The tester reaches actual sign-in from the public instructions and friction counts include questions, CLI escapes and surprises.
+4. The private-access journey reaches an actual app action and records the tester’s distinction between installed and ready.
+5. Visible guidance supports recovery from the harmless issue and the tester completes the first task.
+6. Cross-person and device evidence yields specific wording/navigation findings rather than an unsupported subjective score.
+
 ### Negative / recovery cases
 
 - Explain that an unimplemented desired feature is a usability gap; no tester coerced into workaround that weakens privacy.

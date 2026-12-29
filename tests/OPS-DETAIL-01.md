@@ -35,6 +35,13 @@ Source: [journeys/26-upgrade-backup-observability.md](../journeys/26-upgrade-bac
 3. Upgrade
 4. Rollback/restore
 
+### Expected results
+
+1. The prior release starts in the disposable environment and its installed executable reports the expected version.
+2. The baseline fixture records are visible with stable IDs, timestamps and known data suitable for comparison.
+3. The upgraded release starts at the intended version and opens the same fixture objects with their recorded contents and history.
+4. The documented rollback or restore brings up the intended prior version and returns the baseline fixture data to a usable state.
+
 ### Negative / recovery cases
 
 - Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.

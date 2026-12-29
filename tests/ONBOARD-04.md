@@ -38,6 +38,14 @@ Depends on: [ONBOARD-03](ONBOARD-03.md)
 4. Invite/register second supported identity only through ordinary fixture flow when applicable, record unsupported team role
 5. Reload/return next session and verify task/transcript, measure time and manual CLI/credential handoffs
 
+### Expected results
+
+1. The user finds a route that matches the fixture platform and job. The recorded start time includes time spent reading.
+2. The receipt identifies the installed product and its next step. The expected service is running before the user tries to connect.
+3. A signed-in user receives a correlated agent reply or opens the newly created issue by its assigned key.
+4. The second user receives the intended scope or the single-user constraint is recorded without simulating an invitation.
+5. Reopening shows the same reply or issue. The final timing includes all required terminal, sign-in and credential handoffs.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

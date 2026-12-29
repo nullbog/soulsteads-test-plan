@@ -37,6 +37,13 @@ Depends on: [JOB-12](JOB-12.md)
 3. Follow finding to fix.
 4. Open native apps.
 
+### Expected results
+
+1. Each registered resource appears with its exact machine, app address and management or observation role.
+2. The fixture produces distinguishable findings for the path, service and app address problems with relevant freshness.
+3. The repair link leads to the exact affected configuration or service. After repair the recorded health updates for that resource.
+4. Launching a ready native app reaches its actual registered origin and follows the documented sign-in boundary.
+
 ### Negative / recovery cases
 
 - Stop one disposable enrolled service using normal documented controls, inspect changed reason/freshness and actual app response; repair/restore within explicit fixture consent then recheck same resource identity.

@@ -31,6 +31,15 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 5. Observe focus after completed status/rerender and return navigation; record unreachable controls without mouse workaround
 6. Repeat at compact viewport/browser zoom and verify actual task remains usable
 
+### Expected results
+
+1. Sign-in and primary navigation accept the required keys, follow the reading order and show a visible focus indicator at each target.
+2. The dialog names the selected fixture object and intended action. Escape or Cancel leaves the decision unset and puts focus back on the trigger.
+3. Keyboard-only steps produce the expected review decision, workflow run and skill review in the respective live fixture views.
+4. Keyboard access reaches the specific mock decision and setup preview. Cancel leaves no downstream fixture receipt or applied configuration.
+5. After refresh or completion, focus lands on a coherent control or status and each primary action is reachable without pointer input.
+6. The compact or zoomed view still exposes the needed actions and status, and the supported task reaches the same result using only keys.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -89,6 +98,15 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 5. Review one mock approval through supported fixture flow and observe announcement/context, then cancel or approve only with explicit consent
 6. Reopen result and sign out; verify accessible identity, status and focus remain truthful
 
+### Expected results
+
+1. Landmarks, headings, form inputs and table fields are announced in a usable order with names that identify the relevant objects.
+2. The accessible role and status labels agree with displayed fixture state and carry their meaning without relying on color.
+3. The validation message identifies and is associated with the invalid field. Correcting it produces one successful submission.
+4. The fixture message and Forge run announce meaningful progress and completion, and the pending indicator clears when each task ends.
+5. The approval announcement identifies the fixture action, target and pending decision. The resulting state agrees with the explicit consent or cancellation.
+6. Reopening announces the same result and signed-in identity. Sign-out moves focus to the available sign-in action and ends access to the fixture view.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -145,6 +163,13 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 3. Throttle or stop the service during refresh.
 4. Restore service and refresh.
 
+### Expected results
+
+1. Each actual empty console explains what is absent and offers an authorized first action.
+2. The filtered-empty view identifies the active filter and offers a way to clear it while preserving the baseline records.
+3. A refresh in progress shows loading. When the service cannot respond, the interface labels stale data or disconnection instead of presenting it as current.
+4. After service recovery the new refresh completes, updates freshness and replaces any stale indicator with current state.
+
 ### Negative / recovery cases
 
 - Compare empty dataset versus intentionally unmatched ordinary filter on known seeded data; use planned fixture unavailable state, not traffic or disruption against real services. Restore only the dedicated fixture and verify same known record and current freshness.
@@ -199,6 +224,13 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 2. Count primary nav destinations.
 3. Find approvals, first workflow, first skill review, first team tool, route health.
 4. Check badges/counts for attention queues.
+
+### Expected results
+
+1. The six supported consoles open in their intended fixture roles, with navigation matching the role.
+2. The notes record the actual primary destination count and distinguish ordinary task navigation from advanced configuration.
+3. The tester reaches each supported primary task from a clear label, contextual entry or documented next action.
+4. Attention badges agree with the fixture queue counts, including zero or unavailable state where applicable.
 
 ### Negative / recovery cases
 
@@ -256,6 +288,15 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 4. Watch relevant demo and identify real job/steps and any mentioned setup; compare with actual supported first-use path
 5. Classify each claim/media as release, source, preview, stale or unsupported and propose precise label or placement
 6. Verify actual editable/read-only capability rather than relying on media alone
+
+### Expected results
+
+1. Each artifact is tied to its exact URL, product claim and indicated release, build or date at the adoption point.
+2. The installed release displays observable controls and labels for the same task, with mismatches in the media called out against that build.
+3. The independently run source build records which controls and outcomes differ from the verified release.
+4. The demo's actual task, prerequisites and visible results are mapped to the tested first-use path.
+5. Every media claim has a supportable classification and any mismatch has a precise proposed release, preview or historical label.
+6. The actual fixture operation establishes whether editing is available for that role and build, with the result associated to the corresponding claim.
 
 ### Negative / recovery cases
 
@@ -315,6 +356,15 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 5. Compare same status language across Manager/native apps; identify misleading synonyms or divergent meanings
 6. Capture suggested plain-language clarification and actual navigation consequence
 
+### Expected results
+
+1. The tester can name a meaningful next action from the signed-in view and connect it to their intended first job.
+2. The notes capture the exact terms, surfaces and adjacent labels that the tester encounters for the fixture role.
+3. The tester can connect each explained term to its user-visible task, permission or operational boundary. Unexplained terms are recorded as gaps.
+4. The primary action reaches a meaningful preview or ordinary fixture result. Developer terminology first encountered along the path is identified.
+5. Equivalent states have consistent meaning across the inspected surfaces, and genuinely different states have distinct labels or explanations.
+6. Each proposed plain-language label is tied to the location and the user decision it would clarify.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -372,6 +422,15 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 4. Open record detail, read full text and copy nonsecret stable ID; verify truncated labels have accessible full result
 5. Resize to compact mobile, examine intended internal scroll vs document overflow, reach primary action
 6. Clear filters, refresh/back and compare original counts, record identity and status
+
+### Expected results
+
+1. The baseline lists exact fixture counts and stable IDs, and the long records can be identified independently of display formatting.
+2. The live lists preserve meaningful labels and visible primary actions with the long records present.
+3. Search and supported navigation find the expected stable ID with the correct active filters and result count.
+4. The detail reveals the full fixture text, and the copied nonsecret ID matches the selected record.
+5. At compact width the intended panel scrolls as needed while the primary action remains reachable and the page fits horizontally.
+6. Clearing and reopening restores the baseline record count and preserves the same selected record's identity and status.
 
 ### Negative / recovery cases
 
@@ -431,6 +490,15 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 5. At 200% zoom verify reflow, readable long content and access to dialog controls
 6. Perform real supported fixture operation and compare status transition without relying on color/motion alone
 
+### Expected results
+
+1. The default capture establishes the ground truth for state labels, enabled controls and visible keyboard focus.
+2. Each supported mode presents the same fixture state and available actions. Unavailable settings are recorded separately.
+3. Measured text, control and focus contrast is documented for the sampled states and compared with the declared target.
+4. Forced colors retain meaningful labels and visible focus where supported. Reduced motion preserves the control path and the dialog's actual outcome.
+5. At 200% zoom the long text reflows and the dialog still exposes its committal and dismissal controls.
+6. The operation's result can be identified from its text or accessible status as well as its visual treatment.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -488,6 +556,15 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 4. For a benign test schedule/approval observe displayed due/expiry countdown versus actual documented server-side transition using fixture timing
 5. Restore default zone and reload; compare event order, status and retained date/time labels
 6. Record distinctions between stale observation, event time and current display time
+
+### Expected results
+
+1. The captured labels for the fixture event can be mapped to the logged UTC instant or known relative age on each relevant surface.
+2. After switching timezone, the same event keeps its identity and represents the same instant under the displayed convention.
+3. The refresh records the actual observation timestamp and updates its relative age from that data.
+4. The displayed due or expiry indication agrees with the fixture's observed server transition within the recorded timing tolerance.
+5. Restoring the original zone and reloading preserves the event ordering, identities and status while returning the expected time labels.
+6. The evidence separates when the event happened, when it was last observed and how its current age is displayed.
 
 ### Negative / recovery cases
 

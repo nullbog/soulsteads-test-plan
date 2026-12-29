@@ -38,6 +38,15 @@ Depends on: [MGR-SETUP-01](MGR-SETUP-01.md)
 4. Skip or cancel another finding; verify no policy change, service action or credential discovery
 5. Approve one test enrollment and refresh; confirm only selected resource added and genuine observed status
 
+
+### Expected results
+
+1. The discovery view opens without a change being submitted.
+2. Findings match fixture evidence and distinguish observed from unknown.
+3. The proposal names the exact resource and required owner action.
+4. Skipping or canceling leaves policy, services and credentials untouched.
+5. Only the approved resource is enrolled and its refreshed status reflects observation.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

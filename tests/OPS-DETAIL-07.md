@@ -38,6 +38,14 @@ Depends on: [OPS-DETAIL-06](OPS-DETAIL-06.md)
 4. Run approved supported clean-install path on disposable user, verify exact actual binary path/digest and reported app version; confirm printed success receipt not just pipeline exit.
 5. Complete harmless first operation and record any existing artifact/refusal, missing platform or provenance gap; do not qualify absent artifacts.
 
+### Expected results
+
+1. The release record identifies one exact published version, asset, platform, official source and manifest before retrieval.
+2. The downloaded artifact digest matches the official value. Any observed signature or SBOM is tied to the exact asset that offered it.
+3. The asset name and install path agree with the website or catalog for that release, with source-only and published paths distinguishable.
+4. Clean installation produces the expected receipt and executable at the resolved path, with digest and reported version verified against the release evidence.
+5. The actual first operation succeeds or gives a precise supported refusal. Missing artifacts or provenance gaps remain explicit blockers.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

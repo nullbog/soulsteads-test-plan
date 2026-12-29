@@ -42,6 +42,16 @@ Depends on: [PRODUCT-MANAGER-MGR-03](PRODUCT-MANAGER-MGR-03.md)
 6. Stop one test native service, observe accurate status, restore and return to Manager without losing inventory
 7. Repeat or reopen the named product result independently; compare its own status/fixture IDs with evidence and record any integration not provided by this product.
 
+### Expected results
+
+1. Each ready fixture application's list entry identifies the exact registered object and native product in the tested build.
+2. The launch action exposes the intended host or origin and the documented app-specific access or sign-in requirement.
+3. The link reaches the actual native origin and intended supported role, workspace or object after the documented native login.
+4. Refresh and native sign-out follow the native session rules. Returning through Manager reflects the observed Manager and app identities independently.
+5. From the approved remote device the documented private route reaches the server's native service and produces the expected fixture response.
+6. The stopped service is shown as unavailable or stale. After restoring it, Manager retains the same inventory item and the native app is reachable again.
+7. A fresh launch starts from the same inventory object and resolves to the recorded native service. Manager availability and native sign-in have separate observations.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

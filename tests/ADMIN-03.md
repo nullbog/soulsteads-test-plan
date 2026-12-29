@@ -37,6 +37,13 @@ Depends on: [ADMIN-02](ADMIN-02.md)
 3. Rerun JOB smoke
 4. Rollback
 
+### Expected results
+
+1. The baseline records the running binary versions, database or state format, backup identity and one completed smoke job.
+2. The selected product reports the target version and reopens the existing state. Other products retain their original versions.
+3. The same job can be completed with a new fixture ID. Its receipt, rights and final output match the baseline.
+4. The original version starts with compatible state, using the documented snapshot when required. Its smoke job succeeds and the rollback record accounts for any later changes.
+
 ### Negative / recovery cases
 
 - Keep original backup and unaffected baseline control. If installer refuses incompatible upgrade/downgrade or configuration is unsupported, stop, retain state and follow documented restore only; do not overwrite state or force migration. Rerun same harmless job with matching acceptance record.

@@ -38,6 +38,14 @@ Depends on: [CONTRACT-03](CONTRACT-03.md)
 4. Install or adopt only the reviewed fixture through documented route; inspect resulting local version/digest and verify benign sample behavior.
 5. If supported, restore previous reviewed fixture version using the documented rollback path; otherwise record limitation. Compare registry receipt and installed state.
 
+### Expected results
+
+1. The live registry labels the documented package fields and separates author, review and install workflows.
+2. The valid fixture is accepted, and the invalid fixture receives field-level validation without changing the accepted version or digest.
+3. The separate reviewer records a decision for precisely the accepted version and its digest.
+4. Installation identifies the reviewed version and digest in local state, and the benign sample produces the expected result.
+5. Supported rollback restores the named earlier reviewed version with matching local digest and receipt. An unavailable rollback lane is recorded as a limitation.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

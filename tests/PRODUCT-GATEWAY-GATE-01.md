@@ -37,6 +37,13 @@ Source: [products/gateway.md](../products/gateway.md)
 3. Inspect policy dashboard.
 4. Issue worker key for automatic and approval routes.
 
+### Expected results
+
+1. Startup refuses the missing-bootstrap fixture and identifies the relevant file or environment variable.
+2. After authorized bootstrap and owner creation, the owner can sign in and see the administration surface.
+3. The policy dashboard lists the fixture workloads, allowed operations, destinations and their approval coverage.
+4. The worker key shows the two intended route scopes, expiry and revocation guidance. Its value is displayed only at issuance and kept out of evidence.
+
 ### Negative / recovery cases
 
 - The setup-negative lane is a fresh temporary install with missing required bootstrap/enrollment prerequisite; read its normal diagnostic, then use the documented owner setup. Do not create or advertise a broader scope in order to get the local fixture to work.

@@ -38,6 +38,14 @@ Depends on: [SCALE-02](SCALE-02.md)
 4. Inspect whether conflict, refresh requirement or merge behavior is clearly communicated; follow supported correction.
 5. Reopen object and independently compare final values and history against intended agreed changes.
 
+### Expected results
+
+1. Both editors see the same object and revision, with the expected permissions on the chosen fields.
+2. The first value persists with a new revision, actor and time.
+3. The second save preserves the first change or explicitly identifies a conflict before accepting a replacement.
+4. The second editor can inspect the newer state and choose a supported correction. A merge shows which values will be retained.
+5. The final record matches the agreed field values and history attributes both edits or the rejected attempt correctly.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

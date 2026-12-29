@@ -38,6 +38,14 @@ Depends on: [HARNESS-01](HARNESS-01.md)
 4. Read error/log/dashboard.
 5. Add tools capability and retry.
 
+### Expected results
+
+1. The saved alias advertises text capability and points to the intended fixture route.
+2. A direct text chat completion returns the expected fixture response through that alias.
+3. The tool-calling request is refused with an explicit capability mismatch before a tool can run.
+4. The visible diagnostic identifies the selected alias or route and says that tools capability is missing.
+5. The retry through the corrected route accepts the tool-capable request and returns the expected benign fixture result.
+
 ### Negative / recovery cases
 
 - For ordinary documented capability mismatch verify visible actionable rejection rather than generic provider failure; adjust only approved fixture route/capability, verify actual tool-capable request result.

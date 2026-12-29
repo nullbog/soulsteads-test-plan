@@ -28,6 +28,14 @@ x-soulsteads-path: "journeys/28-docs-examples-and-support.md"
 4. Follow linked help/troubleshooting for missing prerequisite on separate fixture or documented unsupported lane; record actionable outcome.
 5. Repeat separately for advertised release and source where applicable, compare command behavior and labels, and file precise stale-doc observations.
 
+### Expected results
+
+1. The source link, revision and prerequisite list identify what the command is supposed to install and start.
+2. The copied command produces the documented receipt and artifact at the expected location with the recorded exit code.
+3. The new installation completes the stated user task and produces the expected first output without relying on a separately prepared demo.
+4. The help link explains the actual missing dependency, eligible platform or corrective command and prevents a false success claim.
+5. Release and source records identify their own versions and behavior. Each discrepancy points to the precise stale instruction.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -84,6 +92,14 @@ x-soulsteads-path: "journeys/28-docs-examples-and-support.md"
 3. Follow documented safe remediation on fixture, preserving prior state and security settings.
 4. Retry normal harmless operation and verify actual expected outcome; distinguish successful fix from transient message disappearance.
 5. Compare error/recovery across chosen UI and supported CLI path and cite exact builds, recording any message that remains unclear.
+
+### Expected results
+
+1. The fixture record contains a reproducible input category, role and expected operation without private values.
+2. The message identifies the affected object and cause and gives a specific next action within the user's authority.
+3. The correction preserves prior records, permissions and access policy. Only the named missing input or setting changes.
+4. The retry produces the intended receipt or visible outcome once. The preceding error can still be explained.
+5. Both interfaces identify the same cause and offer compatible recovery. Any unclear wording is cited with its build and location.
 
 ### Negative / recovery cases
 
@@ -142,6 +158,14 @@ x-soulsteads-path: "journeys/28-docs-examples-and-support.md"
 4. Complete local support issue template with minimal permitted diagnostic excerpt, reproduction steps, timestamps and build identifier.
 5. Have independent fixture reviewer confirm evidence explains known cause or narrows next action, and that all attachment references are safe. Do not actually submit externally.
 
+### Expected results
+
+1. The report contrasts the intended outcome with the actual failure and includes a repeatable fixture and exact platform and build.
+2. The generated bundle opens locally and its inventory matches the documented categories.
+3. The sanitized copy omits private material and the synthetic credential marker. Original sensitive files stay out of attachments.
+4. A local draft records the minimum reproducible steps, timestamp, build and relevant diagnostic lines, without unrelated data.
+5. The reviewer can explain the failure or identify a specific next check from the sanitized draft. No external submission occurs.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -198,6 +222,14 @@ x-soulsteads-path: "journeys/28-docs-examples-and-support.md"
 3. Follow documented import or manual preparation path for claimed fields/skills, preview changes and retain source copy.
 4. Inspect resulting target artifact/configuration and compare supported fields and excluded items; confirm no assertion of live memory/history or credential import unless explicitly documented and tested.
 5. Run one harmless actual first-use task on target with local fixture backend, read result and verify source remains unchanged; document unsuccessful or manual-only paths.
+
+### Expected results
+
+1. A checklist identifies supported source and target versions, imported data types, manual steps and explicit exclusions.
+2. The source snapshot has recorded identifiers and content markers distinct from the clean target.
+3. The preview names only the intended changes and the documented operation leaves the original copy available.
+4. Supported fields and skill versions match the source. Excluded history, private memory and credentials are absent unless independently covered by an explicit migration contract.
+5. The target produces the expected harmless output, source markers remain unchanged and any incomplete or manual step has a separate result.
 
 ### Negative / recovery cases
 

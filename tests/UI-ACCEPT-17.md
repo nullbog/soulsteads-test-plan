@@ -45,6 +45,16 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 5. For Forge Plugins, inspect version-pinned configured source example and protocol-2 test manifest; if operator runs harmless offline fixture, record real Forge report separately, not plugin package install.
 6. Resize terminal, keyboard navigate, validate readable text and no horizontal clipping at common terminal sizes; document CLI-only limitations and visible help.
 
+
+### Expected results
+
+1. The selected published or source binary/edition and separate Home first-use path are identified without inventing a web UI.
+2. The supported TUI configuration can be canceled without change and then saved using fixture endpoint/model data.
+3. The harmless prompt shows the actual model, progress and result; resumed transcript/goal follows the version’s contract.
+4. The supported local conversation completes and its terminal or fixture evidence is distinguished from an official client.
+5. The pinned plugin example and manifest are identified; any actual offline Forge report is recorded separately from package installation.
+6. Common terminal sizes retain readable text, keyboard access and documented CLI-only limitations.
+
 ### Negative / recovery cases
 
 - Unavailable endpoint/configuration explains failure without losing old session; cancel leaves config unchanged.

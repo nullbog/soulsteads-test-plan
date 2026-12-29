@@ -45,6 +45,16 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 5. Simulate an unavailable fixture endpoint and observe reason/status/fallback only if explicitly configured; restore endpoint and verify next request.
 6. Reload, keyboard navigate, and repeat compact mobile status/route inspection; check dashboard sign out and separate inference API role remain clear.
 
+
+### Expected results
+
+1. A supported empty dashboard explains first endpoint setup, or the release’s documented prerequisite is recorded as a gap.
+2. The approved fixture A route, alias and policy match the reviewed configuration; health is labeled as observation.
+3. The real client response carries the expected fixture marker and matches the visible route/alias; the approved B change produces its own marker.
+4. Navigation preserves documented draft behavior, and cancellation leaves the previous policy active.
+5. The unavailable endpoint has an understandable status and only configured fallback; restoration permits the next request.
+6. Reload, keyboard and compact inspection preserve understandable status, sign-out and separate inference API authority.
+
 ### Negative / recovery cases
 
 - Invalid alias, unavailable route or model lacking tool capability gives meaningful category; no silent route to real or paid provider.

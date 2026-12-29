@@ -38,6 +38,14 @@ Depends on: [OPS-DETAIL-02](OPS-DETAIL-02.md)
 4. Locate documented logs/diagnostics/metrics/export only where offered and correlate timestamps and object IDs.
 5. Restore fixture, perform harmless retry and create local sanitized support summary with build, expected/actual and recovery result.
 
+### Expected results
+
+1. The harmless successful action provides a baseline result and identifiers that can be matched to service evidence.
+2. Validation identifies the offending fixture field, and its associated diagnostic provides the supported reason without exposing sensitive context.
+3. The unavailable service or model produces an identifiable error and guidance that applies to the observed problem.
+4. Available diagnostics link to the actual object and time window. Unsupported exports or metrics are marked separately.
+5. After restoration, the valid retry succeeds and the sanitized support summary records build, expected and observed behavior, and recovery outcome.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

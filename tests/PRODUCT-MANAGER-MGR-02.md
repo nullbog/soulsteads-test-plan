@@ -42,6 +42,16 @@ Depends on: [PRODUCT-MANAGER-MGR-01](PRODUCT-MANAGER-MGR-01.md)
 6. For one approved valid fixture preview apply through documented workflow, reload resource and independently verify actual native service rather than merely valid config
 7. Repeat or reopen the named product result independently; compare its own status/fixture IDs with evidence and record any integration not provided by this product.
 
+### Expected results
+
+1. The offered component kinds and Manager build are captured directly from the actual Setup screen.
+2. For each offered kind the preview ties the entered fields to the selected machine and names the expected operator handoff.
+3. The policy checker accepts the valid fixtures or identifies the exact unsupported kind or invalid resource and field.
+4. A supported app address resolves to the intended origin with either slash form, or reports a specific validation problem for that input.
+5. Cancel exits the preview and the baseline inventory still matches the saved snapshot.
+6. The approved record survives reload with the previewed identity. The native service test supplies separate evidence of actual readiness.
+7. The reopened resource still targets the intended machine, and its service identity matches the independent native response. Unsupported handoffs are identified by component.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

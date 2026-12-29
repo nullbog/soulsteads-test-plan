@@ -42,6 +42,16 @@ Depends on: [PRODUCT-WORKBOARD-BOARD-01](PRODUCT-WORKBOARD-BOARD-01.md)
 6. Filter board to the specified sprint and ensure same record is found
 7. Repeat or reopen the named product result independently; compare its own status/fixture IDs with evidence and record any integration not provided by this product.
 
+### Expected results
+
+1. The create action opens the form with labeled required fields and the correct active project.
+2. The form holds the entered title, description and acceptance criterion along with every supported assignment or planning field. Unsupported fields are recorded by name.
+3. Validation identifies the missing field, keeps the entered values available, and creates no issue.
+4. Saving after correction creates one issue with a stable ID, matching board card, initial state and visible next actor.
+5. The assigned worker opens the same issue, sees the exact saved criterion and supported assignment fields, and sees them again after refresh.
+6. The selected sprint filter returns the same issue ID, and its detail still shows the expected sprint.
+7. A new Workboard session finds the original issue ID with its stored criterion and assignment. Any external agent handoff is evidenced separately.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

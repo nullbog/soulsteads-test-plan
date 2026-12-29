@@ -37,6 +37,13 @@ Depends on: [JOB-13](JOB-13.md)
 3. Complete first job checklist.
 4. Remove/revoke and audit orphan access.
 
+### Expected results
+
+1. The invited human or registered agent appears with a stable identity in the intended team scope.
+2. The recorded assignment identifies the selected project, role and scoped policy or credential without exposing the secret.
+3. The new identity completes the fixture checklist and leaves evidence for the actual first job.
+4. Revocation returns a receipt for that identity, ordinary access reflects removal, and any leftover grant is explicitly identified.
+
 ### Negative / recovery cases
 
 - Check normal role and membership display before and after approved removal; verify removed identity is no longer shown active via documented administrative view. Retain issue/evidence and record orphaned entries as unresolved; do not conduct intrusion testing.

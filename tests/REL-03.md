@@ -38,6 +38,14 @@ Depends on: [REL-02](REL-02.md)
 4. Use the supported owner reclaim/reassignment path for the second test worker, preserving historical attribution.
 5. Complete the harmless task and independently review evidence; compare final owner, claim and status with the actual record.
 
+### Expected results
+
+1. The new issue has a stable key and no active claim.
+2. Only the first worker owns the claim. The UI or CLI shows the effective lease deadline or documented renewal policy.
+3. Once the lease expires the first claim is no longer active. Its worker and timing remain in the history.
+4. The second worker becomes the sole current claimant. The prior assignment and reassignment event remain distinguishable.
+5. Review evidence belongs to the second worker's completed attempt, and the refreshed issue has the correct final status and no stale active lease.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

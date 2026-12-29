@@ -37,6 +37,14 @@ Depends on: [MGR-SETUP-04](MGR-SETUP-04.md)
 3. Optional Telegram/Slack/Discord
 4. Send first message
 
+
+### Expected results
+
+1. Messaging is installed and configured using the supported path.
+2. The selected backend is connected or its blocker is visible.
+3. Any supported optional connector has its own documented setup and identity.
+4. A real harmless message receives the expected first reply with the correct identity and boundary.
+
 ### Negative / recovery cases
 
 - Use local fixture missing backend or invalid published field, observe explicit setup status, correct supported config and obtain actual first reply; optional connector unsupported per lane.

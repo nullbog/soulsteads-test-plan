@@ -38,6 +38,14 @@ Depends on: [CONTRACT-07](CONTRACT-07.md)
 4. Restore approved fixture setup/service and verify the same resource identity is retained, its native UI actually responds and status updates.
 5. Open application through Manager and normal native sign-in, confirming destination and account boundary; compare status API with displayed state using documented read interface.
 
+### Expected results
+
+1. The preview identifies the exact fixture host, app, status kind and proposed registration before applying the change.
+2. The resulting inventory entry matches the registered identity, and the native app independently produces the expected first-use result.
+3. After refresh, the unavailable fixture is labeled with its applicable reason and observation freshness.
+4. The restored resource keeps its stable identity, returns a real native response and gains an updated observed state.
+5. The launch reaches the registered destination and documented native account boundary, and the supported status response agrees with the visible inventory.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

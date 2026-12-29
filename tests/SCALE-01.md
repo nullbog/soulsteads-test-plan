@@ -36,6 +36,14 @@ Source: [journeys/15-scale-and-concurrency.md](../journeys/15-scale-and-concurre
 4. Change supported filters, sort and page or jump controls, then clear them and confirm total returns.
 5. Repeat on narrow viewport and authorized physical phone when available; inspect long title wrapping, reachability and clear empty results.
 
+### Expected results
+
+1. The reference counts distinguish total seeded records from those visible to the selected identity on this build and machine.
+2. The product shows the role's correct total and initial page. Search and filter controls are reachable without opening an edit form.
+3. The known identifier resolves to exactly the seeded record. The absent label produces a clear empty result with a way to reset.
+4. Filters return the predicted subset. Traversing pages in stable order neither skips nor repeats IDs. Clearing filters restores the original visible count.
+5. Long names wrap or expand without covering controls. The user can clear an empty search and reach the next page on each recorded device.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

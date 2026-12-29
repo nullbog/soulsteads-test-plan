@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. Trigger benign validation error/status update, inspect visible and screen-reader announcement once; correct and submit test form.
 5. Refresh/re-render while control is focused, verify predictable focus and continued keyboard task completion.
 
+
+### Expected results
+
+1. Keyboard sign-in exposes visible focus and meaningful field names.
+2. Tab order reaches navigation and the intended detail with contextual button names.
+3. The dialog is operable by keyboard and cancel or Escape returns focus to its opener.
+4. Validation and status are visible and announced where supported; the corrected fixture form submits.
+5. Refresh or rerender leaves focus predictable enough to continue the keyboard task.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

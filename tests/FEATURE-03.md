@@ -39,6 +39,15 @@ Depends on: [FEATURE-02](FEATURE-02.md)
 5. Verify any previously passing primary path still succeeds and do not mark fixed from docs alone
 6. Update result matrix and independent review; unresolved/blocked entries stay visible in release gate
 
+### Expected results
+
+1. Each challenge has an identifier, earlier build, observed outcome and classification as a defect or desired capability.
+2. The selected case recreates the original roles, data and control conditions closely enough to compare outcomes.
+3. The exact trigger produces a recorded result. Where applicable the control still follows the intended successful path.
+4. The comparison ties the candidate result to the prior build and labels its status with evidence for that classification.
+5. The previously working primary task still completes. A resolution requires observed behavior on the candidate build.
+6. The review records the decision and supporting artifacts. Persistent, regressed and blocked challenges remain visible to the release owner.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

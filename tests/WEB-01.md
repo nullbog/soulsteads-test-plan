@@ -36,6 +36,14 @@ Source: [journeys/01-discovery-and-first-entry.md](../journeys/01-discovery-and-
 4. Return to page and follow chosen card/link, verifying real public quickstart and whether it leads to a runnable released product or labeled preview
 5. Record discovery time, unanswered questions and exact page wording; repeat with another tester if available
 
+### Expected results
+
+1. The tester's unprompted description identifies coordinated team or shared agent work, with the first words and any confusion captured verbatim.
+2. The tester identifies a plausible user or team role and one outcome that role can obtain through Soulsteads.
+3. The tester points to an initial action for both a chat with an agent and a shared review task, with any misleading choice recorded separately.
+4. The selected public link reaches documentation for a runnable published first use or identifies the destination as a preview before adoption.
+5. The notes identify time to a plausible action, exact wording that informed it, and any unanswered questions per tester.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

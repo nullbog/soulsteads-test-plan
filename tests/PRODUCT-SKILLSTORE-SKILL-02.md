@@ -41,6 +41,15 @@ Depends on: [PRODUCT-SKILLSTORE-SKILL-01](PRODUCT-SKILLSTORE-SKILL-01.md)
 5. Import into worker Home.
 6. Run worker with skill on Workboard issue.
 
+### Expected results
+
+1. The reviewer opens the pending release with package identity, version, digest and provenance in view.
+2. Approval is an explicit decision, and the recorded reviewer note and receipt belong to the selected version.
+3. The catalog shows the approved version with the same digest and reviewer information.
+4. The staged copy remains outside the worker Home and can be inspected against the approved digest.
+5. The import reports success with the pinned version and digest in the intended worker Home and exposes the documented rollback route.
+6. The worker uses the imported skill on the actual assigned fixture issue and produces the expected task evidence tied to that skill version.
+
 ### Negative / recovery cases
 
 - Reject one fixture revision and verify it remains unapproved; approve different exact version with note; use documented supported pin/rollback for harmless second fixture revision, verify original approved digest retained.

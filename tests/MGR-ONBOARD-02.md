@@ -38,6 +38,15 @@ Depends on: [MGR-ONBOARD-01](MGR-ONBOARD-01.md)
 4. On separate disposable account run approved service path and inspect receipt and actual local console
 5. Run CLI-only path in another fixture and observe no promised service; compare with predicted outcomes
 
+
+### Expected results
+
+1. Each documented path describes its executable, service and state implications before execution.
+2. The prediction table distinguishes service startup, binary-only installation and sign-in for each path.
+3. The recorded command matches the displayed official source and arguments.
+4. The service receipt and opened console match the selected fixture install.
+5. The separate CLI-only fixture has the expected executable and does not claim a running service.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

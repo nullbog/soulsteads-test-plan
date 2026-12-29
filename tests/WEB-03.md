@@ -38,6 +38,14 @@ Depends on: [WEB-02](WEB-02.md)
 4. Repeat 320px width and 200% browser zoom, checking no clipped primary action or unreadable code block
 5. On physical phone if available repeat menu and first click, clearly distinguish emulation from actual device
 
+### Expected results
+
+1. At 390×844 the hero and primary action fit the viewport and the action is reachable by scrolling naturally.
+2. Touch navigation opens and dismisses the compact menu, and focus returns to a usable control on dismissal.
+3. Both quickstart links reach the intended product, and returning lets the tester locate the other link without recovering from hidden navigation.
+4. At 320 px and 200% zoom the primary action remains reachable and code is readable, using internal code scrolling where needed.
+5. The real phone result, when available, records device and browser separately from emulation and confirms the same menu and first-click outcome.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

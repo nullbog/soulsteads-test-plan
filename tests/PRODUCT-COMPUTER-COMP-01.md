@@ -39,6 +39,15 @@ Source: [products/computer.md](../products/computer.md)
 5. Create disposable workspace using documented name and write/read harmless report; confirm actual workspace first use; viewer guest browser separately tested
 6. Repeat or reopen the named product result independently; compare its own status/fixture IDs with evidence and record any integration not provided by this product.
 
+### Expected results
+
+1. The released quickstart distinguishes installing the CLI from providing the supported OS, host engine and image prerequisites.
+2. Doctor identifies the missing engine or image and gives a documented operator next step without changing host permissions.
+3. The typo returns command usage and the help flags return help, with no workspace created for either input.
+4. After loading the approved image on the supported fixture, doctor reports the engine and image requirements satisfied.
+5. The disposable workspace successfully writes and reads the exact report bytes. Any guest viewer evidence is identified separately from the CLI check.
+6. Reopening the same workspace returns its original report and workspace identity. The CLI result makes no claim about unaudited guest integrations.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

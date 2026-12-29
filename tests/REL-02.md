@@ -38,6 +38,14 @@ Depends on: [REL-01](REL-01.md)
 4. Restore healthy fixture service and use one documented recovery choice, recording whether failed task resumes or new task starts.
 5. Confirm resulting message/task status and compare local artifact or Workboard evidence IDs; no duplicate effect.
 
+### Expected results
+
+1. The first turn shows a completed reply, its conversation ID and the expected tool or model event.
+2. The failing turn terminates or offers bounded cancellation at the specified deadline. It records no successful result for unfinished work.
+3. The error distinguishes model and tool failure, retains the previous good turn, and describes which action can be retried safely.
+4. Recovery either resumes the recorded attempt or starts a clearly linked new one. The original failure remains inspectable.
+5. The final transcript and artifact or issue reference agree. Only one completed effect is present for the requested operation.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

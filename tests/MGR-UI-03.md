@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. Apply filter yielding one row then no match; clear it and confirm prior records remain.
 5. Refresh, fix fixture path via supported setup, observe changed metric and timestamp, reload.
 
+
+### Expected results
+
+1. Fresh Overview identifies the local console and explains the empty team inventory.
+2. The first-tool action reaches the documented path; cancel leaves inventory unchanged.
+3. Machine and missing-path metrics agree with the seeded records and their actual state.
+4. A single-result filter and no-match state are distinguishable; clearing restores the records.
+5. The repaired fixture changes the relevant metric and freshness timestamp after refresh and reload.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

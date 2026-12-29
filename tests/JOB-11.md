@@ -37,6 +37,13 @@ Depends on: [JOB-10](JOB-10.md)
 3. Agent proposes patch; reviewer approves.
 4. PR/comment through scoped Gateway.
 
+### Expected results
+
+1. The scheduled checker reports the known fixture drift with the compared source versions and file or dependency evidence.
+2. The created issue links to the drift finding and gives a concrete criterion for the expected correction.
+3. The proposed patch and test results address that criterion, and independent approval identifies the exact reviewed change.
+4. The scoped publish operation produces one authorized result linked to the issue, change and evidence.
+
 ### Negative / recovery cases
 
 - Use an unchanged fixture as negative control; verify checker does not invent drift. For detected mismatch, compare exact file and expected value, run local tests, retain reviewer-observed result. Decline mock publication to prove no effect.

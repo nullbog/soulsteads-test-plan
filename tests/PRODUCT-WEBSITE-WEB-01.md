@@ -39,6 +39,15 @@ Source: [products/website.md](../products/website.md)
 5. Record discovery time, unanswered questions and exact page wording; repeat with another tester if available
 6. Repeat or reopen the named product result independently; compare its own status/fixture IDs with evidence and record any integration not provided by this product.
 
+### Expected results
+
+1. The tester's unprompted description identifies coordinated team or shared agent work, with the first words and any confusion captured verbatim.
+2. The tester identifies a plausible user or team role and one outcome that role can obtain through Soulsteads.
+3. The tester points to an initial action for both a chat with an agent and a shared review task, with any misleading choice recorded separately.
+4. The selected public link reaches documentation for a runnable published first use or identifies the destination as a preview before adoption.
+5. The notes identify time to a plausible action, exact wording that informed it, and any unanswered questions per tester.
+6. Reopening the chosen URL leads to the recorded product and release or preview state. A website visit alone produces no installation result.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

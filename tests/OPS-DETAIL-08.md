@@ -38,6 +38,14 @@ Depends on: [OPS-DETAIL-07](OPS-DETAIL-07.md)
 4. Complete one benign primary action using keyboard only, inspect meaningful focus and controls at zoom and narrow viewport.
 5. Where available use actual assistive technology to observe role/status announcements; label emulation and untested lanes independently.
 
+### Expected results
+
+1. The baseline evidence identifies one exact event and timestamp with its tested build, device, timezone and locale.
+2. Each supported presentation maps to the same event instant with an explicit or documented timezone and understandable freshness.
+3. Changing locale or timezone preserves event identity and instant while rendering the date, numbers and labels in the supported readable convention.
+4. The keyboard-only fixture operation produces its expected result with meaningful focus and reachable controls at both zoom and narrow width.
+5. Actual assistive technology announces the observed role and status where available. Emulated or unavailable lanes have separate evidence labels.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

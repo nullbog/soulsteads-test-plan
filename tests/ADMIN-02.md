@@ -39,6 +39,15 @@ Depends on: [ADMIN-01](ADMIN-01.md)
 5. Compare original and restored record identities, status/history and perform harmless first operation; retain separate original control.
 6. If approved clean up only the dedicated disposable restore instance and verify original fixture remains intact.
 
+### Expected results
+
+1. Each baseline entry has a unique ID, content marker, state and history count for later comparison.
+2. The backup has a successful receipt, readable inventory and all required data stores for the selected product.
+3. The restore destination is separate and empty. The chosen snapshot identity matches the receipt and the original instance remains unchanged.
+4. The restored product starts from that destination and accepts the documented owner sign-in or recovery path.
+5. Restored objects have the recorded IDs, values and history. A new harmless operation succeeds in the restored copy without modifying the original.
+6. The disposable restore instance is gone or its retention is documented. The original still opens its unchanged fixture.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. Enable reduced motion and forced-colors/high-contrast if supported, repeat keyboard and dialog action.
 5. Zoom browser to 200%, verify content/main action reflows and status remains readable.
 
+
+### Expected results
+
+1. The default Overview and detail show readable text, health labels and focus indicators.
+2. Supported theme or OS changes preserve the same fixture state; unsupported options are recorded.
+3. Enabled, disabled, error and status states have readable text or legends in addition to color.
+4. Supported reduced-motion and high-contrast modes retain keyboard and dialog operation.
+5. At 200% zoom the content reflows and the main action and status remain readable.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

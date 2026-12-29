@@ -1,13 +1,36 @@
 #!/usr/bin/env python3
-"""Audit named test detail: duplicate IDs, shallow steps/criteria, missing evidence."""
-from pathlib import Path
-import re, collections, json
-root=Path(__file__).resolve().parents[1]; ids=[]; shallow=[]
-for p in sorted(root.rglob('*.md')):
-    if 'tests' in p.parts: continue
-    s=p.read_text()
-    for m in re.finditer(r'^## ([A-Z][A-Z0-9-]*-\d+): (.+)$',s,re.M):
-        ids.append(m.group(1)); chunk=s[m.end():]; nxt=re.search(r'^## [A-Z][A-Z0-9-]*-\d+:',chunk,re.M); chunk=chunk[:nxt.start() if nxt else len(chunk)]
-        steps=len(re.findall(r'^\d+\.',chunk,re.M)); crit=len(re.findall(r'^- ',chunk,re.M))
-        if steps<4 or crit<6 or 'Evidence:' not in chunk: shallow.append({'id':m.group(1),'file':str(p.relative_to(root)),'steps':steps,'criteria_bullets':crit})
-print(json.dumps({'named_tests':len(ids),'unique_ids':len(set(ids)),'duplicate_ids':{k:v for k,v in collections.Counter(ids).items() if v>1},'shallow_tests':shallow},indent=2))
+"""Count actions separately from expectations and check the detail in each case."""
+import collections
+import json
+import re
+import sys
+
+sys.dont_write_bytecode = True
+from plan import HEADING, ROOT, section, source_paths
+
+ids = []
+shallow = []
+actions = expectations = 0
+for path in source_paths(ROOT):
+    text = path.read_text()
+    headings = list(HEADING.finditer(text))
+    for i, match in enumerate(headings):
+        end = headings[i + 1].start() if i + 1 < len(headings) else len(text)
+        body = text[match.end():end]
+        tid = match[1]
+        ids.append(tid)
+        steps = len(re.findall(r"^\d+\. ", section(body, "Steps"), re.M))
+        results = len(re.findall(r"^\d+\. ", section(body, "Expected results"), re.M))
+        bullets = len(re.findall(r"^- ", body, re.M))
+        actions += steps
+        expectations += results
+        if steps < 4 or steps != results or bullets < 6 or not section(body, "Evidence"):
+            shallow.append({"id": tid, "file": str(path.relative_to(ROOT)), "steps": steps,
+                            "expected_results": results, "criteria_bullets": bullets})
+
+print(json.dumps({
+    "named_tests": len(ids), "unique_ids": len(set(ids)),
+    "steps": actions, "expected_results": expectations,
+    "duplicate_ids": {k: v for k, v in collections.Counter(ids).items() if v > 1},
+    "shallow_tests": shallow,
+}, indent=2))

@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. Repeat compact/mobile menu/filter and scroll; verify intended scroll region and accessible action.
 5. Open record, return, clear filters, refresh data; confirm known records remain and timestamps clear.
 
+
+### Expected results
+
+1. Baseline and seeded counts are recorded with the main action visible.
+2. Exact search and machine filtering identify the intended long-name record and copyable ID.
+3. Desktop detail exposes full truncated content without covering the action.
+4. Compact navigation and the intended scroll region keep the same action reachable.
+5. Returning, clearing and refreshing retains the known records and understandable freshness information.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

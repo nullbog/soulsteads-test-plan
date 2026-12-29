@@ -32,6 +32,14 @@ Computer workspace files and browser control survive chat/session loss.
 4. On supported preapproved engine fixture load documented test image via owner-approved route; repeat doctor and verify requirement satisfied
 5. Create disposable workspace using documented name and write/read harmless report; confirm actual workspace first use; viewer guest browser separately tested
 
+### Expected results
+
+1. The released quickstart distinguishes installing the CLI from providing the supported OS, host engine and image prerequisites.
+2. Doctor identifies the missing engine or image and gives a documented operator next step without changing host permissions.
+3. The typo returns command usage and the help flags return help, with no workspace created for either input.
+4. After loading the approved image on the supported fixture, doctor reports the engine and image requirements satisfied.
+5. The disposable workspace successfully writes and reads the exact report bytes. Any guest viewer evidence is identified separately from the CLI check.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -89,6 +97,15 @@ Computer workspace files and browser control survive chat/session loss.
 4. Stop workspace.
 5. Restart and open report/viewer.
 6. Take browser control and hand back.
+
+### Expected results
+
+1. The workspace initializes and starts with the expected name and running state.
+2. The input file is visible in the workspace with the expected name and contents.
+3. The report exists at the intended location and contains the result derived from the imported input.
+4. Stopping changes the workspace lifecycle state and retains the persistent workspace data.
+5. Restart and viewer access reopen the same report with identical contents through the documented private session scope.
+6. The viewer shows the active controller when the human takes control and again after handback.
 
 ### Negative / recovery cases
 

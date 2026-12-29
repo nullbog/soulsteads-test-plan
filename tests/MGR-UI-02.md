@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. Return to Overview, verify associated status/badge update and no disappearance of an unresolved item.
 5. Repeat phone menu and keyboard navigation; record clicks/time to find item and return.
 
+
+### Expected results
+
+1. Overview identifies navigation, current scope and any actionable finding.
+2. The seeded failure and badge agree with the native source after refresh.
+3. The attention link opens the exact resource and reason, and the approved fixture resolution succeeds.
+4. The resolved badge updates while a separate unresolved item remains visible.
+5. The phone menu and keyboard reach the item and return; clicks and time are recorded.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

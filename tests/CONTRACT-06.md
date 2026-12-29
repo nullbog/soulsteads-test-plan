@@ -37,6 +37,13 @@ Depends on: [CONTRACT-05](CONTRACT-05.md)
 3. Use supported ACP fixture session for a bounded ordinary exchange; record exact session and result.
 4. Use normal supported owner tool revocation after explicit fixture approval; check displayed capabilities and retained prior evidence.
 
+### Expected results
+
+1. Harness lists only the documented fixture MCP tool capabilities admitted by the selected profile.
+2. The assigned A2A fixture peer returns the expected benign result through a traceable task or result identity.
+3. The ACP exchange yields the expected bounded response associated with its actual session ID.
+4. The documented revocation is reflected in the exposed capability list, and prior recorded evidence remains readable.
+
 ### Negative / recovery cases
 
 - Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.

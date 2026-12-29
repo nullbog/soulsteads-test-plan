@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. With permission restart only test service and verify actual service status then native app first operation.
 5. Stop or disconnect fixture and refresh state; restore and confirm same enrollment.
 
+
+### Expected results
+
+1. Service rows identify the actual enrolled service, machine and observed state.
+2. A foreground or non-enrolled process is not falsely represented as an enrolled service.
+3. The restart dialog names the target and shared impact; cancel does not change it.
+4. The authorized restart is confirmed by the service manager and a native app operation.
+5. Disconnect or stop changes the observation; restoration returns the same enrollment.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

@@ -38,6 +38,14 @@ Depends on: [SCALE-01](SCALE-01.md)
 4. On separate fixture run use ordinary cancel control with explicit permission; observe final state and determine what completed before cancel.
 5. Allow baseline run to finish and verify actual result, receipt and durable history; repeat phone status view where available.
 
+### Expected results
+
+1. The initial record has one durable ID, a start time and the expected first stage.
+2. Progress, owner or waiting reason remains visible between observations. Repeated inspection creates no extra run.
+3. Reopening resolves the same job, with completed stages retained and a current state or an explicit recovery action.
+4. The cancellation receipt belongs to the separate run. Its history distinguishes completed effects from stages that never started.
+5. The baseline run reaches its expected terminal state exactly once. Its artifact and receipt remain accessible after refresh and show the same ID on each tested device.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

@@ -29,6 +29,15 @@ x-soulsteads-path: "journeys/20-feature-expectations.md"
 5. Cross-check CLI help, live UI, website card and onboarding guide; map each claim to actual evidence
 6. Record supported/early/source-only/missing/blocked matrix and proposed exact correction
 
+### Expected results
+
+1. Every claim links a product and public source to an observable first action.
+2. The recorded asset digest and executable identify the release, or the unavailable release lane has a specific explanation.
+3. Each tested claim has a reproducible result, an observed missing capability or an identified prerequisite preventing execution.
+4. Source observations include their own revision. Features absent from the release are labelled source-only.
+5. The comparison identifies the exact conflicting label, command or screen for any claim that lacks matching evidence.
+6. Each matrix entry has one status, a linked observation and, where needed, a proposed correction that names the affected build.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -87,6 +96,15 @@ x-soulsteads-path: "journeys/20-feature-expectations.md"
 5. Compare final actual artifact/state with demo, distinguish source-only demo and unavailable dependencies
 6. Repeat corresponding source lane if explicitly needed, label exact build and report actionable copy/setup discrepancy
 
+### Expected results
+
+1. The demo record specifies the product version if visible, starting conditions and the concrete result shown.
+2. The checklist captures all required transitions, including off-screen setup and changes of application.
+3. The clean installation receipt and running executable match the selected release asset.
+4. The same job reaches the demonstrated result or stops at a precisely identified missing step with a reproducible observation.
+5. The comparison distinguishes a release mismatch from missing fixture prerequisites and behavior demonstrated only in source.
+6. The independent source result names its revision and identifies which guide, command or demo claim needs correction.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -144,6 +162,15 @@ x-soulsteads-path: "journeys/20-feature-expectations.md"
 4. Compare previous vs candidate output/role/version, classify resolved, persists, regression or blocked with reason
 5. Verify any previously passing primary path still succeeds and do not mark fixed from docs alone
 6. Update result matrix and independent review; unresolved/blocked entries stay visible in release gate
+
+### Expected results
+
+1. Each challenge has an identifier, earlier build, observed outcome and classification as a defect or desired capability.
+2. The selected case recreates the original roles, data and control conditions closely enough to compare outcomes.
+3. The exact trigger produces a recorded result. Where applicable the control still follows the intended successful path.
+4. The comparison ties the candidate result to the prior build and labels its status with evidence for that classification.
+5. The previously working primary task still completes. A resolution requires observed behavior on the candidate build.
+6. The review records the decision and supporting artifacts. Persistent, regressed and blocked challenges remain visible to the release owner.
 
 ### Negative / recovery cases
 

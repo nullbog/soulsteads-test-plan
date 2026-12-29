@@ -32,6 +32,14 @@ Skillstore submit → reviewer approve → stage → Home import → Harness use
 4. Verify both Homes.
 5. Dry-run launch.
 
+### Expected results
+
+1. The worker Home is created at the selected location with the expected readable, editable, Git-tracked files.
+2. The reviewer Home resides at its own location and shows the intended reviewer identity and files.
+3. The unsafe fixture path is refused with the offending ancestor and a safe path correction.
+4. Both verification runs give a readable verdict and actionable next step for the selected Home.
+5. The dry run shows the chosen Home and resolved launch inputs without starting the actual agent.
+
 ### Negative / recovery cases
 
 - Choose ordinary invalid/disallowed fixture path through documented validation, check explanation and correct owned path; dry-run only does not prove activation.
@@ -86,6 +94,14 @@ Skillstore submit → reviewer approve → stage → Home import → Harness use
 3. Submit package missing root SKILL.md.
 4. Submit valid release-checklist 1.0.0.
 5. Sign in as reviewer and find pending item.
+
+### Expected results
+
+1. The initialized Skillstore opens an empty catalog and offers the documented first submission path.
+2. The worker is signed in with a visible role that can submit packages for review.
+3. The malformed package is refused with the root SKILL.md requirement, without a pending release.
+4. The valid package is accepted as pending under release-checklist version 1.0.0.
+5. The signed-in reviewer can find that exact package and version in the pending queue.
 
 ### Negative / recovery cases
 
@@ -143,6 +159,15 @@ Skillstore submit → reviewer approve → stage → Home import → Harness use
 4. Stage skill outside Home.
 5. Import into worker Home.
 6. Run worker with skill on Workboard issue.
+
+### Expected results
+
+1. The reviewer opens the pending release with package identity, version, digest and provenance in view.
+2. Approval is an explicit decision, and the recorded reviewer note and receipt belong to the selected version.
+3. The catalog shows the approved version with the same digest and reviewer information.
+4. The staged copy remains outside the worker Home and can be inspected against the approved digest.
+5. The import reports success with the pinned version and digest in the intended worker Home and exposes the documented rollback route.
+6. The worker uses the imported skill on the actual assigned fixture issue and produces the expected task evidence tied to that skill version.
 
 ### Negative / recovery cases
 

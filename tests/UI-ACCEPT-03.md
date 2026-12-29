@@ -46,6 +46,16 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 5. Restart exact service with same state, sign in again; verify seeded account and record retained. Attempt new setup from the existing-account screen; no reset of existing record.
 6. Compare actual installed login screens and docs, record missing one-time enrollment as target gap, not release pass.
 
+
+### Expected results
+
+1. Each actual blank login screen and its documented local proof guidance are captured.
+2. A supporting source build accepts the one-time owner proof once and transitions to normal sign-in; legacy-only enrollment is recorded as unavailable.
+3. Invalid credentials reveal no private content and offer recoverable feedback; correct credentials reach the product.
+4. Refresh, tab, sign-out and back follow each product’s documented session policy without exposing stale private content.
+5. Restart retains the seeded account and record; existing-account setup cannot reset them.
+6. Differences between installed screens, documentation and the target enrollment requirement are recorded without claiming a release pass.
+
 ### Negative / recovery cases
 
 - Use only disposable incorrect/expired/reissued codes where supported, no raw secrets in screenshots, logs or URLs.

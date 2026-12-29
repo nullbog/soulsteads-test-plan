@@ -28,6 +28,14 @@ x-soulsteads-path: "journeys/14-reliability-and-recovery.md"
 4. Restore service using its supported lifecycle path; re-open same object and verify original data and outstanding task state.
 5. Complete the harmless task once and compare receipt/state against baseline; repeat in independent lanes for each supported service.
 
+### Expected results
+
+1. The record ID and native state are captured alongside the matching Manager resource and last observation time.
+2. The selected service stops. Its native operation becomes unavailable and Manager reflects the change by the documented refresh deadline.
+3. The last known state has a visible age or stale label. An unavailable service is never represented as an empty, current result.
+4. The original ID resolves again with the same contents, pending action and prior evidence.
+5. Each service lane ends with one new receipt for the completed action and no unexplained change to the baseline record.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -84,6 +92,14 @@ x-soulsteads-path: "journeys/14-reliability-and-recovery.md"
 3. Inspect visible waiting/error category and available ordinary retry/cancel instructions; verify previous successful turn remains visible.
 4. Restore healthy fixture service and use one documented recovery choice, recording whether failed task resumes or new task starts.
 5. Confirm resulting message/task status and compare local artifact or Workboard evidence IDs; no duplicate effect.
+
+### Expected results
+
+1. The first turn shows a completed reply, its conversation ID and the expected tool or model event.
+2. The failing turn terminates or offers bounded cancellation at the specified deadline. It records no successful result for unfinished work.
+3. The error distinguishes model and tool failure, retains the previous good turn, and describes which action can be retried safely.
+4. Recovery either resumes the recorded attempt or starts a clearly linked new one. The original failure remains inspectable.
+5. The final transcript and artifact or issue reference agree. Only one completed effect is present for the requested operation.
 
 ### Negative / recovery cases
 
@@ -142,6 +158,14 @@ x-soulsteads-path: "journeys/14-reliability-and-recovery.md"
 4. Use the supported owner reclaim/reassignment path for the second test worker, preserving historical attribution.
 5. Complete the harmless task and independently review evidence; compare final owner, claim and status with the actual record.
 
+### Expected results
+
+1. The new issue has a stable key and no active claim.
+2. Only the first worker owns the claim. The UI or CLI shows the effective lease deadline or documented renewal policy.
+3. Once the lease expires the first claim is no longer active. Its worker and timing remain in the history.
+4. The second worker becomes the sole current claimant. The prior assignment and reassignment event remain distinguishable.
+5. Review evidence belongs to the second worker's completed attempt, and the refreshed issue has the correct final status and no stale active lease.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -198,6 +222,14 @@ x-soulsteads-path: "journeys/14-reliability-and-recovery.md"
 3. Use the ordinary documented retry or repeated submission path for the same test operation; record visible status.
 4. Refresh owning product and compare resulting issue/run/decision records against the original receipt and expected documented behavior.
 5. If product allows distinct repeat action, run separately labelled benign control to distinguish intended repeat from duplicate.
+
+### Expected results
+
+1. The fixture has one operation identity, one target, a defined retry policy and a recorded initial effect count.
+2. One effect and one traceable operation receipt appear on the intended target.
+3. Retry reports the prior result, in-progress state or documented duplicate refusal. It does not imply a fresh success without a new operation.
+4. The owning store still has the documented effect count. Each retry observation can be linked to the original operation.
+5. A deliberately distinct operation receives its own identity and one additional effect. The original retry count is unchanged.
 
 ### Negative / recovery cases
 

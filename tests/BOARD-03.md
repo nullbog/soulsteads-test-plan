@@ -41,6 +41,17 @@ Depends on: [BOARD-02](BOARD-02.md)
 7. Reviewer approves.
 8. Mark Done.
 
+### Expected results
+
+1. The issue moves to Ready and shows the worker's next allowed action.
+2. The claim appears on the same issue with claimant, lease expiry and in-progress status.
+3. The comment is attached to the claimed issue and shows the worker as its author.
+4. The submitted evidence appears beside the acceptance criterion, with the reviewer identified as the next actor.
+5. The requested changes and reviewer feedback are visible, with the next action back on the worker.
+6. The revised evidence is associated with the same issue and returns it to review with the earlier request visible.
+7. Approval records the reviewer decision and makes the documented Mark Done action available.
+8. The issue appears in Done, clears its attention signal, and removes the completion action from the detail.
+
 ### Negative / recovery cases
 
 - Reviewer requests specific correction; worker resubmits corrected artifact with original issue ID. Verify previous evidence persists and no duplicate issue or misleading Done state before actual review.

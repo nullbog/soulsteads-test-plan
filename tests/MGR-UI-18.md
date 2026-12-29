@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. Clear filters, confirm initial resource and count restored; if supported save/restore scope.
 5. Reload/back or open detail and return, check retained scope as documented; repeat mobile filters.
 
+
+### Expected results
+
+1. The unfiltered count includes the known fixture resource.
+2. Search and machine/status filters return the expected record and count.
+3. No-match copy attributes the result to filters and offers a clear or reset action.
+4. Clearing restores the original records and count; supported saved scope restores the same selection.
+5. Reload, back and detail return follow the documented scope behavior, including on mobile.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

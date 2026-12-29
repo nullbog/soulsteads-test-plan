@@ -38,6 +38,15 @@ Depends on: [MGR-ONBOARD-09](MGR-ONBOARD-09.md)
 4. Create disposable Vault only when app binding is needed; lock/unlock and bind explicit supported test resource without displaying secret
 5. Launch supported app or follow clearly labeled manual native sign-in and verify a harmless operation
 
+
+### Expected results
+
+1. Software or Setup identifies supported products and applicable installer limits.
+2. The staged archive preview names its target, version, checksum and path; cancel changes nothing.
+3. The approved receipt matches the actual fixture binary path and digest without claiming it is running.
+4. The disposable Vault locks and unlocks and binds only the selected supported resource without revealing its secret.
+5. The native app launches through the supported binding or clearly requires manual sign-in, and the harmless operation succeeds.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

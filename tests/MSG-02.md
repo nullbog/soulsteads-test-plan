@@ -37,6 +37,13 @@ Depends on: [MSG-01](MSG-01.md)
 3. Trigger approval-required action if supported.
 4. Deny once; repeat and approve once.
 
+### Expected results
+
+1. The long turn enters a visible running or waiting state and exposes the supported Stop control.
+2. Stopping changes the turn to cancelled or stopped, labels partial output if present, and returns the composer to a usable state.
+3. A supported approval-required action appears as pending with its exact effect. If unavailable, the documented limitation is visible and the lane is recorded as blocked.
+4. The denied request has no fixture effect. A separate approved request produces the expected effect once and leaves a clear decision status.
+
 ### Negative / recovery cases
 
 - Cancel one turn and verify partial output labeled stopped and next prompt usable; for supported benign test decision cancel/deny with no effect, approve separate authorized request only, no real external effects.

@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. Restore connection and refresh; confirm fresh observation of same record; no duplicate status or blank view.
 5. Repeat a failed Manager-side read using approved local fixture or ordinary network disconnect; recover and inspect prior draft/session policy.
 
+
+### Expected results
+
+1. The baseline identifies the last successful observation and the known fixture state.
+2. A slow refresh shows loading without presenting an empty or healthy result as current.
+3. Disconnection shows a stale or unavailable message with relevant freshness information.
+4. Reconnection refreshes the same record without duplicates or a blank view.
+5. A failed Manager-side read exposes recovery and retains the documented draft/session behavior.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

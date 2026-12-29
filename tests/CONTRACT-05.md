@@ -38,6 +38,14 @@ Depends on: [CONTRACT-04](CONTRACT-04.md)
 4. Observe health/readiness from Router and compare with known fixture availability. Stop one fixture through ordinary local controls.
 5. Restore fixture and use the documented route selection or fallback only when explicitly configured; verify next response and visible health state.
 
+### Expected results
+
+1. Registered alias entries identify the intended configured fixtures and the expected response markers are captured separately.
+2. Each valid alias request yields its expected real fixture marker and Router attributes it to the matching route.
+3. The incompatible operation returns the documented capability error for the selected fixture while keeping routing within configured policy.
+4. Observed health agrees with each fixture's availability, including the designated stopped endpoint after a relevant observation.
+5. After restore the next request follows documented route or configured fallback behavior and the observed health reflects the recovered fixture.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

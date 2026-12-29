@@ -45,6 +45,16 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 5. From Services select only a test service explicitly permitted for control; inspect exact name/target and effect; cancel restart and observe no state change; then approved restart and verify native app first operation.
 6. Open Activity/Overview to compare observed vs desired state, sanitized receipt and any unresolved configuration; repeat after Manager restart.
 
+
+### Expected results
+
+1. The selected job and machine show prerequisites; cancel preserves state and only the confirmed fixture preview is applied.
+2. Registered app addresses correspond to independently responding Workboard and Messaging services; terminal handoffs are recorded.
+3. The disposable Vault locks/unlocks and, where supported, binds only the approved resource; missing/manual states remain visible.
+4. The native app shows its own authenticated identity and can sign out independently of Manager.
+5. Cancel leaves the test service unchanged; the approved restart is confirmed by an actual native operation.
+6. Activity and Overview distinguish observed and desired state and retain sanitized receipts and unresolved configuration after restart.
+
 ### Negative / recovery cases
 
 - Wrong credential or locked Vault gives clear manual recovery, no automatic alternate credential. Resource lacking control offers no mutation.

@@ -37,6 +37,13 @@ Depends on: [JOB-07](JOB-07.md)
 3. Observe run evidence and failure escalation.
 4. Pause/resume/delete.
 
+### Expected results
+
+1. The selected workflow is saved and identifies the inputs and first scheduled task.
+2. The schedule lists the correct cadence, timezone and next due time for the fixture.
+3. The scheduled run retains its actual evidence, and a failure identifies its reason and next actor where supported.
+4. Pause and resume change scheduling state, and deletion stops future scheduling while leaving the observed run history available.
+
 ### Negative / recovery cases
 
 - Observe a known failing scheduled run and status without deleting earlier history; repair fixture and verify next scheduled or documented retried result. Pause and resume with visible next due instant; delete only explicitly approved fixture schedule.

@@ -38,6 +38,14 @@ Depends on: [CONTRACT-01](CONTRACT-01.md)
 4. Use the documented pause/resume or retry route if supported; record resulting checkpoint/receipt while preserving original failure history.
 5. Restart the disposable service and read the previous report by supported command or UI; verify run/receipt IDs and retained report bytes.
 
+### Expected results
+
+1. The stored workflow matches the documented fixture inputs and ordered steps with a recognizable definition identity.
+2. The trigger yields one execution ID, visible step progression and report bytes that match the fixture expectation.
+3. The failure fixture shows the expected failed step and reason in both the visible status and durable run record.
+4. The supported recovery produces identifiable checkpoint or retry evidence while the original failure remains visible.
+5. After service restart the prior report opens with matching run and receipt IDs and exact retained bytes.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

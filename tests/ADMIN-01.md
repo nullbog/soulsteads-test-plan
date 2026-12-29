@@ -36,6 +36,14 @@ Source: [journeys/16-admin-lifecycle.md](../journeys/16-admin-lifecycle.md)
 4. Invite/register second test identity using documented scoped role, or explicitly record single-operator limitation.
 5. Complete one harmless shared issue/review or supported single-user control and record actual role boundaries and recovery instructions.
 
+### Expected results
+
+1. The guide identifies a supported platform, required services, sign-in method and limits on adding users for this exact release.
+2. The installed executable matches the selected release. The owning service responds and the operator completes the first documented console action.
+3. The permitted origin prompts for the intended sign-in. A second device qualifies only after it opens the approved route and completes that sign-in.
+4. The invited user receives the specified role and no extra controls. A single-owner product has an explicit limitation in the deployment notes.
+5. The job history attributes the action to the correct user. The guide identifies who can recover access and what state must be saved.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

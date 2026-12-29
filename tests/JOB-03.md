@@ -38,6 +38,14 @@ Depends on: [JOB-02](JOB-02.md)
 4. Post/comment through Gateway-scoped GitHub operations.
 5. Escalate sensitive verdict to human.
 
+### Expected results
+
+1. The documented trigger creates one review run or task tied to the fixture PR and its exact commit.
+2. The worker's claim points to that review task and the isolated checkout matches the intended commit.
+3. The reviewed skill and selected model yield a report with severity, file and line or evidence, confidence and recorded test observations.
+4. The approved fixture posting produces the expected scoped comment and receipt, with merge, push and administrative capabilities outside the credential scope.
+5. The sensitive verdict is visible for human review along with the evidence and decision context. Any reserved effect awaits the documented human decision.
+
 ### Negative / recovery cases
 
 - Introduce a harmless failing fixture test and verify reviewer reports exact observed line, confidence and reproducible evidence. For a simulated commentary handoff use explicit human gate and compare local receipt, not actual publication. Check documented review role scope via capability UI; do not test intrusion.

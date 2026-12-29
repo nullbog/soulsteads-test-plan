@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. Expire/sign out native session, reopen through Manager; show exact native auth/manual recovery or supported explicit Vault handoff.
 5. Stop one disposable app and refresh; check unavailable state, restore, reopen same object.
 
+
+### Expected results
+
+1. The displayed app, machine and URL match the registered fixture.
+2. The launch opens the intended native origin and uses its documented sign-in method.
+3. The approved remote route opens the server’s intended app rather than client-local localhost.
+4. After native sign-out, reopening requires the correct native recovery or explicitly supported Vault handoff.
+5. Stopping the app produces an unavailable observation; restoration reopens the same object.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

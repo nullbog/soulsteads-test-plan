@@ -37,6 +37,13 @@ Depends on: [JOB-06](JOB-06.md)
 3. Install pinned version into Home.
 4. Use in job; rollback bad version.
 
+### Expected results
+
+1. The package enters the submitted state with a version, digest and author provenance.
+2. Independent review displays the proposed changes and provenance, and records approval against the exact package digest.
+3. The Home import confirms the approved version and digest in the selected worker Home.
+4. The benign job uses the selected version. The documented rollback restores the previous reviewed pin and leaves a visible result.
+
 ### Negative / recovery cases
 
 - Submit ordinary metadata validation failure to observe understandable feedback without replacing approved version; if documented rollback exists restore previously approved version and rerun same fixture, otherwise record unsupported.

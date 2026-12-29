@@ -45,6 +45,16 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 5. Test supported light/dark or default theme, browser zoom 200%, reduced motion and contrast; verify long names, no-match filter, timestamps/timezone and meaningful status text.
 6. Compare actual before/after captures and evidence; record separately visual issue, functional failure, and missing device/assistive technology.
 
+
+### Expected results
+
+1. Each actual viewport capture shows readable primary text and controls without unintended document-level overflow.
+2. Each supported primary action completes on its actual product; unsupported lanes are explicitly recorded.
+3. Keyboard order, named controls, visible focus and dialog return are verified, with assistive announcements where available.
+4. The physical phone can complete or cancel the supported action with keyboard/rotation and documented draft preservation.
+5. Supported themes, 200% zoom, motion and contrast settings keep long content, status and timestamps understandable.
+6. Evidence distinguishes visual defects, functional failures and unavailable device or assistive-technology lanes.
+
 ### Negative / recovery cases
 
 - Emulation demonstrates browser viewport only, not Android IME/fold/hinge behavior; no physical claim without device.

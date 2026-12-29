@@ -28,6 +28,15 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 4. Cancel once, verify no policy install or resource mutation
 5. Resume selected path with a supported product and proceed to preview; identify missing advertised job as target gap
 
+
+### Expected results
+
+1. Fresh Overview exposes Setup or the documented job entry point.
+2. Available job choices are identified; missing advertised choices are recorded as gaps.
+3. The selected job identifies actual prerequisites, products and installation/configuration/readiness states.
+4. Cancel leaves policy, installations and resources unchanged.
+5. The supported path reaches a specific preview; unavailable advertised jobs are not invented.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -83,6 +92,15 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 3. Select one proposed supported enrollment, inspect exact resource and owner action needed
 4. Skip or cancel another finding; verify no policy change, service action or credential discovery
 5. Approve one test enrollment and refresh; confirm only selected resource added and genuine observed status
+
+
+### Expected results
+
+1. The discovery view opens without a change being submitted.
+2. Findings match fixture evidence and distinguish observed from unknown.
+3. The proposal names the exact resource and required owner action.
+4. Skipping or canceling leaves policy, services and credentials untouched.
+5. Only the approved resource is enrolled and its refreshed status reflects observation.
 
 ### Negative / recovery cases
 
@@ -140,6 +158,15 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 4. Record actual executable location/digest for each product and confirm package-only stage state
 5. Follow ordinary product setup, service and first-use checks separately; unsupported preview/library lanes are not installed products
 
+
+### Expected results
+
+1. Software identifies the selected host, supported products, versions and external prerequisites.
+2. Each staged approved artifact has a matching checksum and a specific preview.
+3. Cancel creates no receipt or file change; the approved fixture install proceeds separately.
+4. Each receipt matches the actual executable path and digest and describes the package stage.
+5. Native setup, service and first use are verified separately; unsupported lanes remain uninstalled.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -196,6 +223,15 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 4. Correct value; review diff and cancel once, confirm original config unchanged
 5. Approve selected fixture-only change, revalidate and inspect actual app/service result separately
 
+
+### Expected results
+
+1. The chosen recipe and original inventory/policy identity are recorded.
+2. The preview names the intended machine, component IDs, URLs and owner actions and validates.
+3. Invalid input produces actionable feedback without a partial durable change.
+4. The corrected diff is reviewable and cancel preserves the original configuration.
+5. The approved change validates and matches the selected fixture; native service readiness is checked independently.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -251,6 +287,14 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 3. Optional Telegram/Slack/Discord
 4. Send first message
 
+
+### Expected results
+
+1. Messaging is installed and configured using the supported path.
+2. The selected backend is connected or its blocker is visible.
+3. Any supported optional connector has its own documented setup and identity.
+4. A real harmless message receives the expected first reply with the correct identity and boundary.
+
 ### Negative / recovery cases
 
 - Use local fixture missing backend or invalid published field, observe explicit setup status, correct supported config and obtain actual first reply; optional connector unsupported per lane.
@@ -303,6 +347,15 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 3. Open native Workboard with correct owner login; create project/issue with criteria and explicit role guides
 4. Assign/claim using supported worker path, submit real harmless evidence, reviewer independently reviews and completes documented state
 5. Reload Manager and Workboard, compare linked real issue and actual state; count manual operator handoffs
+
+
+### Expected results
+
+1. The recipe distinguishes Workboard dependency, installation and configuration status.
+2. The supported preview and approval name the exact fixture resource.
+3. Native owner sign-in succeeds and the issue records its criteria and roles.
+4. The worker’s evidence and independent review produce the documented issue state.
+5. Reloaded native state and any Manager link agree; manual handoffs are counted.
 
 ### Negative / recovery cases
 
@@ -360,6 +413,15 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 4. Run one documented harmless permitted fixture operation and verify actual local response/receipt; inspect separate synthetic pending decision and deny/cancel once
 5. After explicit consent approve a different fixture-only action, verify decision and expected outcome; remove test grant through supported workflow and inspect state
 
+
+### Expected results
+
+1. The recipe identifies the existing fixture route and policy prerequisites.
+2. The preview names the exact target, scope and benign effect before approval.
+3. The test workload credential is privately stored and has the intended role.
+4. The permitted request returns its actual receipt; cancel or denial causes no fixture effect.
+5. Only the separately approved fixture action has its expected result; grant removal is reflected in state.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -415,6 +477,15 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 3. Submit/review harmless skill and verify approved version; install only that fixture version with documented Home path
 4. Import/run benign two-step Forge workflow, inspect actual report and status
 5. Configure fixture alias through supported Router UI, verify a deterministic real request marker; compare Manager inventory and native readiness
+
+
+### Expected results
+
+1. The recipe identifies component, package and setup prerequisites.
+2. Installed receipts and each running native view are compared without conflating them.
+3. The approved skill version is reviewed and installed into the documented fixture Home.
+4. The two-step Forge run has an inspectable actual report and terminal status.
+5. A real Router request returns the expected marker; Manager inventory and native readiness are distinguished.
 
 ### Negative / recovery cases
 
@@ -472,6 +543,15 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 4. Exercise a harmless known fixture validation failure and observe reason, current owner and recovery instructions
 5. Fix fixture problem within delegated scope and rerun; compare actual output and status, independent review checks result
 
+
+### Expected results
+
+1. The recipe names its prerequisites, products and role assignments.
+2. The actual fixture workflow or issue has recorded IDs in its owning component.
+3. The harmless report has the expected contents/digest and is linked as review evidence.
+4. The known validation failure identifies its reason, owner and recovery.
+5. The authorized fix and rerun produce the expected output and an independently reviewed status.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -527,6 +607,15 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 3. Complete an approved fixture-only staged action, simulate ordinary interruption before next setup step
 4. Resume using displayed status; verify receipt already completed and no duplicate mutation
 5. Fix known fixture path/port/config using documented route and validate; independently verify native app responds
+
+
+### Expected results
+
+1. The selected recipe, host and completed checks are recorded.
+2. Reload shows the documented draft or recovery behavior at the unapproved preview.
+3. The approved action produces its receipt before the simulated interruption.
+4. Resume recognizes the completed receipt and does not repeat the mutation.
+5. The documented repair validates and the native app independently responds.
 
 ### Negative / recovery cases
 
@@ -584,6 +673,15 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 4. Refresh Manager and owning native view, compare status/timestamps and leave one unresolved control item
 5. Repeat from authorized compact/phone view and record navigation/decision friction
 
+
+### Expected results
+
+1. Each synthetic state has an owning product and object ID.
+2. Overview identifies actual aggregates separately from native links and handoffs.
+3. The selected target, reason and owner match the native object and approved resolution.
+4. Source and Manager status/timestamps agree after refresh while the control item remains unresolved.
+5. The compact or phone path reaches the same decision and its friction is recorded.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -638,6 +736,14 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 2. Upgrade one product
 3. Verify recipe
 4. Rollback/remove preserving state
+
+
+### Expected results
+
+1. A readable fixture backup is created without changing the source state.
+2. The selected product upgrades through its documented path or reports a supported refusal.
+3. The recipe’s actual native operation and existing state are checked after the upgrade.
+4. The documented rollback or removal preserves the intended fixture state and reports its outcome.
 
 ### Negative / recovery cases
 

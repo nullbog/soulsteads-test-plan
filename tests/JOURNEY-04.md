@@ -39,6 +39,15 @@ Depends on: [JOURNEY-02](JOURNEY-02.md)
 5. Restart Forge/Router/Messaging test services individually with existing state; reload UI and compare retained records and next action
 6. Retry only safely recoverable fixture operation and count effects/receipts; independently reconcile final job/evidence
 
+### Expected results
+
+1. Each ID opens the intended record. The baseline pairs the service observation time with a successful operation in the owning product.
+2. The stopped service becomes unavailable or stale within its refresh interval. The restored issue retains its ID, state and evidence.
+3. The invalid path produces a resource-specific finding. Restoring the original path clears that finding on refresh and the native check succeeds.
+4. The owner sees why the operation cannot proceed. Recovery restores only the previous scope and preserves the original decision history.
+5. Each product reopens the prior workflow, route or conversation. Pending work remains distinguishable from completed work.
+6. Exactly one intended effect exists. Its receipt resolves to the target job and the final evidence agrees with that job.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

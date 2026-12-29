@@ -38,6 +38,15 @@ Source: [journeys/27-detailed-ui-state-matrix.md](../journeys/27-detailed-ui-sta
 4. Resize desktop and compact/mobile, ensure same action and details accessible.
 5. Clear query, return/reload and re-open same record; compare preserved state.
 
+
+### Expected results
+
+1. The seeded IDs and baseline count match the fixture.
+2. Search and role/state filter return the intended long record and count.
+3. The detail exposes full content and copyable ID; pagination or scrolling remains usable.
+4. The same details and action remain reachable at desktop and compact sizes.
+5. Clearing and reopening returns the same record and preserves documented state.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

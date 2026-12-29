@@ -38,6 +38,14 @@ Depends on: [CONTRACT-06](CONTRACT-06.md)
 4. Stop or disconnect only disposable fixture backend using normal controls; send a distinct harmless message and observe delivery/error state.
 5. Restore service and follow documented retry/cancel behavior; send a fresh message, compare transcript and receipt counts and separate fixture from real provider evidence.
 
+### Expected results
+
+1. The fixture mapping identifies the intended conversation, channel identity, backend and documented delivery lane.
+2. The unique message produces one corresponding reply in that conversation, with matching correlation evidence and retained transcript.
+3. The mock approval, when supported, shows its exact prompt, fixture actor and actual result. An unavailable approval lane is identified explicitly.
+4. The distinct message during the outage appears with the documented delivery, pending or error state for that fixture.
+5. After normal recovery the fresh message produces its expected reply without duplicate receipts, and the evidence keeps fixture activity separate from real provider qualification.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

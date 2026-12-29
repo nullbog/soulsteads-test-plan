@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. If authorized, perform harmless lifecycle operation on test container and confirm actual engine state, not dashboard prediction.
 5. Refresh after container is stopped or unavailable and recover; record status freshness and explanation.
 
+
+### Expected results
+
+1. The empty view explains enrollment and distinguishes observation from available control.
+2. The read-only record matches the fixture engine and offers no unauthorized mutation control.
+3. The lifecycle preview names the exact container, machine and effect; cancel leaves it unchanged.
+4. The authorized fixture operation produces the corresponding actual engine state.
+5. Stopping and restoring the fixture yields understandable status and freshness changes.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

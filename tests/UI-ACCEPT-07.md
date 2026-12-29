@@ -46,6 +46,16 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 5. Complete ordinary setup for products via documented route; register service/reporting as applicable. Check actual service and app access independently.
 6. Rerun check on same installed package; expected no duplicate install or state loss. Close Manager and use independently installed tools to verify standalone behavior.
 
+
+### Expected results
+
+1. The exact build’s catalog identifies product availability, platform, version, host, action and documentation.
+2. Messaging cancel creates no receipt; the approved staged package receipt matches the executable and digest.
+3. Each supported product’s actual install is recorded; reference-only or unsupported onboarding remains an explicit gap.
+4. Installed items identify their next prerequisites without claiming configuration, runtime or first-use success.
+5. Documented setup is followed by independent service and app access checks.
+6. A repeat check avoids duplicate installation or lost state, and the independently installed tools remain usable without Manager.
+
 ### Negative / recovery cases
 
 - Unavailable platform or missing staged archive: actionable status, no automatic download, broad credential use or mutation.

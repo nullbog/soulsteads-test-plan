@@ -37,6 +37,13 @@ Depends on: [MSG-02](MSG-02.md)
 3. Start setup for one connector.
 4. Change backend/model defaults and save.
 
+### Expected results
+
+1. Configuration opens on the actual agent or workspace settings and identifies which connector section is being edited.
+2. Connector rows distinguish built-in, disabled and setup-required states with understandable actions.
+3. The selected connector opens its own setup flow and labels the fields and prerequisites for that connector.
+4. Saving a valid change confirms the chosen active backend and model on the settings or associated chat surface.
+
 ### Negative / recovery cases
 
 - Use harmless missing/invalid required field and verify actionable refusal/no false connected status; correct fixture privately, verify actual first local or approved official-client reply after save. Distinguish restart vs live apply.

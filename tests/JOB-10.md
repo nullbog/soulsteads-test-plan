@@ -37,6 +37,13 @@ Depends on: [JOB-09](JOB-09.md)
 3. Human approves remediation.
 4. Export timeline/audit.
 
+### Expected results
+
+1. The fixture alert generates an incident task linked to the exact alert and occurrence time.
+2. The incident evidence contains scoped status, logs and artifacts whose references resolve to the recorded fixture resources.
+3. The approval shows the exact remediation effect, actor and decision, and the fixture records only the approved result.
+4. The export preserves the incident timeline, affected artifacts and decision order with stable references.
+
 ### Negative / recovery cases
 
 - Reject proposed mock remediation and verify synthetic state unchanged; approve separate benign fixture action after inspecting consequence, confirm exact local receipt. Preserve failure and outcome in timeline.

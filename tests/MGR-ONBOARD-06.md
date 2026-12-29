@@ -37,6 +37,14 @@ Depends on: [MGR-ONBOARD-05](MGR-ONBOARD-05.md)
 3. Wrong key then correct key
 4. Opt into owner account if offered
 
+
+### Expected results
+
+1. The installed build shows its access-key sign-in screen.
+2. Help identifies the documented private key location and recovery route.
+3. An incorrect key is rejected and the correct fixture key reaches the console.
+4. If the build offers owner enrollment, its opt-in flow and resulting session are identified.
+
 ### Negative / recovery cases
 
 - Enter incorrect disposable key via normal supported UI, verify reason and where to obtain host proof; retry once with correct key privately. If optional owner migration offered, inspect preview/cancel, no real credential replacement.

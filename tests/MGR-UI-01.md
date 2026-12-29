@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. For source owner mode, verify reissue or expired/replayed fixture code via ordinary supported UI, then normal sign-in; do not reset existing account.
 5. Reload and open another tab, sign out and reopen; verify documented session lifetime, no stale private state, and normal relogin.
 
+
+### Expected results
+
+1. The running screen identifies its build-specific sign-in methods and help.
+2. The supported proof reaches the correct first account or legacy console.
+3. An incorrect fixture credential is rejected with recoverable feedback; the corrected credential works.
+4. On owner-mode builds, expired, reissued or replayed proof is refused without resetting an existing account.
+5. Reload, another tab and sign-out follow the documented session boundary; normal relogin works.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

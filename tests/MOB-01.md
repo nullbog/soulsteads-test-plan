@@ -39,6 +39,15 @@ Depends on: [JOURNEY-05](JOURNEY-05.md)
 5. Repeat representative action on physical phone and distinguish device evidence; use private authorized route if remote
 6. Review each actual outcome and any unsupported deep-configuration path as explicit limitation
 
+### Expected results
+
+1. The user can identify the active account, reach sign-in and see the primary action at each width without horizontal scrolling.
+2. The selected chat receives one turn and shows its stop state. The review decision persists and Manager displays the intended local resource.
+3. Each supported view displays the selected object's identity and outcome. Unavailable viewer or role fixtures have independent blocked entries.
+4. Cancel returns to the original state. The on-screen keyboard leaves the focused field and submit action reachable, and rotation preserves the documented draft or selection.
+5. The physical-device entry identifies the route and device and contains a completed action verified after refresh. Emulation has a separate record.
+6. Each product has a result for the primary task and a separate list of unsupported or desktop-only operations.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

@@ -38,6 +38,14 @@ Depends on: [OPS-DETAIL-05](OPS-DETAIL-05.md)
 4. After specific owner consent, use documented operation only on selected disposable record, verify visible outcome and normal access/list view.
 5. Check ordinary historical reference behavior, retained audit and unaffected control; record unsupported deletion or retention periods rather than assuming global erasure.
 
+### Expected results
+
+1. The initial inventory identifies the exact fixture objects, their owners and references, with supported retention, export and deletion capabilities recorded.
+2. The private export opens and contains the selected scope and content, and the control record is identifiable independently.
+3. The review specifies the exact target, ordinary access effect, backup limitations and historical audit retention before the decision.
+4. With defined consent, the supported action records the outcome for the selected fixture. Its normal access or list view follows the declared retention behavior.
+5. Historical references show the documented retained or missing state, audit reflects the actual operation, and the unrelated control is intact.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

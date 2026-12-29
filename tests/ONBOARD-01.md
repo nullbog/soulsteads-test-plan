@@ -36,6 +36,14 @@ Source: [journeys/17-install-and-onboarding.md](../journeys/17-install-and-onboa
 4. Open chosen product card and verify published route/expected first-use outcome
 5. Record wrong choices, time, questions and repeat with additional tester where available
 
+### Expected results
+
+1. The tester describes the intended user and a concrete job without being shown product labels or given a hint.
+2. The first click leads to the path for talking to a coding agent. Record the actual choice before correcting it.
+3. The tester chooses the shared board for an issue and identifies how a worker or reviewer would participate.
+4. The selected card resolves to current instructions and explains the visible result of the first supported action.
+5. Each attempt has its own elapsed time, first choice and questions. The initial unprompted result remains visible after coaching.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

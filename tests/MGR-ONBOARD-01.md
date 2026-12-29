@@ -36,6 +36,15 @@ Source: [journeys/21-manager-first-onboarding.md](../journeys/21-manager-first-o
 4. Ask them to distinguish local console from enrolled machines/agents; record uncertainty and exact page location
 5. Ask them what first success looks like before installing, then compare answer with guide
 
+
+### Expected results
+
+1. The tester describes the page purpose and audience in their own recorded words.
+2. The tester identifies an appropriate start for the chat and fleet jobs, or the confusion is recorded.
+3. The linked Manager material exposes the service path, version, platform and prerequisites.
+4. The tester distinguishes the local console from enrolled machines and agents, with uncertainty recorded.
+5. The stated first-success expectation can be compared to the guide’s actual outcome.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

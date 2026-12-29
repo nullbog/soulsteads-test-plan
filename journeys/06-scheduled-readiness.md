@@ -33,6 +33,15 @@ Forge schedule → workflow run → evidence → Workboard/Gateway follow-up.
 5. Open Workflows and run workflow.
 6. Inspect run detail.
 
+### Expected results
+
+1. The disposable Forge instance initializes with the intended PostgreSQL database and produces a live setup outcome.
+2. The owner or operator reaches the signed-in Forge workspace.
+3. The empty Overview guides the operator toward creating or importing the first workflow.
+4. Dry-run validation identifies release-readiness and its proposed workflow definition, with the import or commit step clearly distinguished.
+5. After the documented import completes, Workflows exposes the selected definition and starts a run with a stable ID.
+6. Run detail shows that ID, its steps, captured output and evidence, and the observed terminal status.
+
 ### Negative / recovery cases
 
 - Preview/dry-run bundle, cancel invalid harmless parameter and verify no unexpected run; correct and re-run supported fixture, compare exact final report.
@@ -87,6 +96,13 @@ Forge schedule → workflow run → evidence → Workboard/Gateway follow-up.
 2. Check timing.
 3. Pause, resume, run once, edit, delete.
 4. Reload/sign in again.
+
+### Expected results
+
+1. The scheduler saves a fixture entry with the hourly cadence and America/Chicago timezone.
+2. The next due timestamp agrees with the hourly schedule in the named timezone.
+3. Pause and resume update the scheduler state, run once records a run, edits are reflected in the saved definition, and deletion removes future firing while preserving history.
+4. After reload or documented sign-in the schedule's deleted or inactive state and the recorded runs remain intelligible.
 
 ### Negative / recovery cases
 
@@ -144,6 +160,15 @@ Forge schedule → workflow run → evidence → Workboard/Gateway follow-up.
 5. If supported and explicitly authorized, save a benign local fixture config and verify receipt/selected status; use test run to verify resulting behavior
 6. Return to workflow view and confirm settings mutation is not represented as completed workflow
 
+### Expected results
+
+1. The operator inventory records the exact tabs present and distinguishes unavailable surfaces from pages reached successfully.
+2. Empty views offer relevant first setup actions, while populated views identify actual configured objects and distinguish advanced controls from ordinary workflow work.
+3. The supported configuration location is reachable through visible navigation and labels each required prerequisite before save.
+4. The invalid value is identified by field, and cancel returns to the baseline configuration with the previous values intact.
+5. The approved fixture configuration returns a saved confirmation with its selection. A separate local test run corroborates behavior.
+6. The workflow page continues to identify the actual run outcome and reports configuration activity separately.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -200,6 +225,14 @@ Forge schedule → workflow run → evidence → Workboard/Gateway follow-up.
 3. Operator approves exact request.
 4. Forge run completes.
 5. Workboard evidence/issue updated.
+
+### Expected results
+
+1. The schedule starts one readiness run with a recorded trigger time and execution ID.
+2. The same run shows it is waiting for the scoped Gateway read, with the pending request identifiable.
+3. The operator's consent records the exact fixture action and links the resulting decision to the request ID.
+4. The Forge run resumes and completes with output or evidence that reflects the approved read.
+5. The Workboard issue shows the corresponding run evidence, and its time and result agree with the Forge and Gateway records.
 
 ### Negative / recovery cases
 

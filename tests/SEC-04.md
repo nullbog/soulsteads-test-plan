@@ -38,6 +38,14 @@ Depends on: [SEC-03](SEC-03.md)
 4. Using the ordinary login/use path, check the removed test identity no longer has access as specified for the selected product.
 5. Confirm unaffected control identity still works and historical issue/run/decision evidence retains identity attribution without credentials.
 
+### Expected results
+
+1. Both identities can complete their own permitted operation, with separate records of the session lifetime for each product.
+2. The owner confirmation names only the selected identity, scope and affected product. The control identity remains enrolled.
+3. The receipt identifies the revoked access and its effective time. Independently managed sessions or keys have separately recorded outcomes.
+4. At the documented enforcement point the removed identity cannot reopen the protected view or use the retired grant.
+5. The control user still completes the original action. Older records retain attribution to the removed identity without exposing credentials.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

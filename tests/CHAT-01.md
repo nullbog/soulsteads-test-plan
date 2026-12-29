@@ -39,6 +39,14 @@ Depends on: [MSG-03](MSG-03.md)
 4. Attach file within and over limit.
 5. Clear transcript and repeat on mobile.
 
+### Expected results
+
+1. The first screen identifies the local deterministic fixture and shows an enabled composer.
+2. The fixture transcript displays the prompt and one corresponding reply for the ordinary message.
+3. Formatting renders correctly, parallel tools show their separate outcomes, failed tools and RPC errors are identifiable, streaming finishes visibly, and disconnect shows the interrupted state.
+4. The within-limit file appears as an attachment. The oversized file is refused with a limit message and is absent from the sent request.
+5. Clearing produces an empty transcript, and the repeated mobile exchange reaches completion with the composer still visible.
+
 ### Negative / recovery cases
 
 - Exercise documented error/disconnect scenario and safe within-limit/over-limit synthetic attachment, record user-facing result and restore fixture; unsupported commands visibly labeled.

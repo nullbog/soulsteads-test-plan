@@ -38,6 +38,14 @@ Depends on: [JOURNEY-01](JOURNEY-01.md)
 4. Evidence cites skill version/digest.
 5. Reviewer verifies provenance and approves.
 
+### Expected results
+
+1. The registry records the submitted digest, version, submitter and independent approving reviewer. The approved version is available to install.
+2. Only the selected worker Home gains the approved files. Its recorded digest matches the registry.
+3. The worker's run names the skill and produces the fixture's required output on the selected issue.
+4. The evidence contains a resolvable version and digest that match the installed files and the registry record.
+5. The reviewer can trace the artifact back to that exact approval and the issue history records their decision.
+
 ### Negative / recovery cases
 
 - Submit a second fixture version with one missing required field and observe ordinary validation; retain approved version for successful task, reconcile evidence version/digest against reviewer’s view. If rollback supported, verify previous version separately.

@@ -38,6 +38,14 @@ Depends on: [GATE-02](GATE-02.md)
 4. Use predesigned harmless local dependency-unavailable acceptance fixtures for each supported failure category; do not probe real destinations.
 5. Inspect actual audit/log/UI, restore fixture and verify an ordinary benign operation.
 
+### Expected results
+
+1. Denial is recorded for the selected request with no mock receipt.
+2. The expiry fixture shows the documented terminal state and removes the request from active approvals.
+3. The fixture key's lifecycle displays its revoked or disabled state after authorized offboarding.
+4. Each dependency fixture reports the expected actionable failure category and has no successful operation receipt.
+5. Logs, audit and visible status identify the failed fixture result. After restore, an ordinary benign operation returns the expected result with its own receipt.
+
 ### Negative / recovery cases
 
 - Use only owner-approved documented UI lifecycle and a predesigned dependency fixture which reports labelled failure; do not generate network attack traffic, probe endpoints, customize denial mechanisms or weaken TLS. Read the observed category and restore only the test dependency via its supported control path; stop on unknown outcome.

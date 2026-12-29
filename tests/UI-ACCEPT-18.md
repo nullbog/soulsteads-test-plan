@@ -48,6 +48,16 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 5. Using authorized phone on private route, open Manager then native views and inspect issue/agent/approval status, confirm correct identity and visible evidence.
 6. Restart relevant test services and reopen actual issue/report, verify durable evidence and next actor. Stop Manager and confirm components independent as documented.
 
+
+### Expected results
+
+1. The actual Manager console and supported Messaging/Workboard registrations are verified before optional components are staged.
+2. Messaging produces a real first reply and Workboard records the issue, acceptance and assigned fixture worker.
+3. The actual worker run produces the recorded harmless artifact and supported evidence link; manual handoff is recorded if needed.
+4. Independent review and documented completion match the report and criteria; optional integrations are claimed only when proved.
+5. The authorized physical phone reaches the correct native identities and visible issue/agent/approval evidence.
+6. After restart the issue, report and next actor remain; independent components continue as documented when Manager stops.
+
 ### Negative / recovery cases
 
 - An unavailable optional integration is not a silently passed bundled feature; mark missing direct handoff target gap and use supported independent workflow for baseline.

@@ -38,6 +38,14 @@ Source: [products/skillstore.md](../products/skillstore.md)
 4. Submit valid release-checklist 1.0.0.
 5. Sign in as reviewer and find pending item.
 
+### Expected results
+
+1. The initialized Skillstore opens an empty catalog and offers the documented first submission path.
+2. The worker is signed in with a visible role that can submit packages for review.
+3. The malformed package is refused with the root SKILL.md requirement, without a pending release.
+4. The valid package is accepted as pending under release-checklist version 1.0.0.
+5. The signed-in reviewer can find that exact package and version in the pending queue.
+
 ### Negative / recovery cases
 
 - Submit ordinary documented malformed package missing required root manifest; check clear field/form guidance and unchanged catalog, correct package and submit once for review.

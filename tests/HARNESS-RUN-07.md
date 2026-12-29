@@ -38,6 +38,14 @@ Depends on: [HARNESS-RUN-06](HARNESS-RUN-06.md)
 4. Apply documented release gate: record decision for required failed, blocked and outstanding human-gated cases.
 5. Open representative linked artifacts and check that totals, regressions, baseline issues and final disposition agree; preserve original results.
 
+### Expected results
+
+1. The result inventory reconciles every expected case ID against the plan manifest, including omissions and duplicate reports.
+2. Aggregated counts agree with the underlying case outcomes by product, severity, status and execution lane, with reasons for blocked or unexecuted cases.
+3. Each known failure or regression classification identifies the matching evidence, criterion and build rather than relying on the case title.
+4. The release gate records a disposition for required failures, blocked evidence and outstanding human decisions in accord with its stated criteria.
+5. Sample artifacts open successfully and reconcile the totals, baseline comparisons and final release decision to the original result records.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

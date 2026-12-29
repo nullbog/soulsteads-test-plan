@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. Rotate/resize or unfold, verify current page and draft remain according to documented contract.
 5. On actual phone over authorized private path repeat primary navigation and one action; label physical vs emulated result.
 
+
+### Expected results
+
+1. Desktop and compact sign-in reach an unclipped Overview and usable menu.
+2. Each named view exposes its supported filters, tabs, dialogs and primary action.
+3. The harmless fixture task completes and a separate cancel is a no-op with usable touch controls.
+4. Resize or rotation preserves the current page and draft as documented.
+5. The authorized phone reaches the same supported navigation and action; device evidence is labeled separately.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
