@@ -43,10 +43,10 @@ For exact per-product first-use requirements, supported surfaces, and observed e
 | Docs/examples/support | 28 | Entire suite |
 | UI-first install, Tailscale, full Manager onboarding and real user tasks | [29](../journeys/29-ui-first-acceptance.md) | All supported web products; CLI/libraries separately |
 | Channel discovery, reply policy, provider menus, ordinary owner settings, reviewed native files, active corrections and verified changes | [30](../journeys/30-chat-routing-and-settings.md) | Messaging, Chat Connector, ACP, Harness |
-| Product images, combined browser actions, independent skill review, replacement and restore | [31](../journeys/31-container-installation.md) | Twelve packaged products and the suite |
+| Product images, combined browser actions, independent skill review, suite background tasks, reviewed Messaging opt-in and stored-mode recovery | [31](../journeys/31-container-installation.md) | Twelve packaged products and the suite |
 | Disable and restore UI access, first-use headless setup, API continuity, browser tasks and cross-product session isolation | [32](../journeys/32-web-ui-controls.md) | Service UIs, Manager and explicit viewer exceptions |
 | Plan and Build, effort, turn history, undo and redo, statistics, terminal drafts and permissions | [33](../journeys/33-harness-workflows.md) | Harness, ACP and real local models |
-| Native background tasks, scoped steering and approval, checkpoint limits and corrected continuity | [35](../journeys/35-harness-background.md) | Harness local and explicitly authorized hosted model lanes |
+| Native background tasks, scoped decisions, reviewed Workboard goal workers, charged checkpoints and effect reconciliation | [35](../journeys/35-harness-background.md) | Harness and Workboard on local and explicitly authorized hosted model lanes |
 
 ## Pass criteria
 

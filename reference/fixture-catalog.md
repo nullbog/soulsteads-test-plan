@@ -30,6 +30,9 @@ x-soulsteads-path: "reference/fixture-catalog.md"
 | Browser and API client | [Browser controls](../journeys/32-web-ui-controls.md) | Existing session and anonymous control, real persisted action, working API during opt-out, no extra owner; separate product logins and private fixtures on distinct loopback ports for session isolation |
 | Local model and editor | [Harness](../journeys/33-harness-workflows.md) | Served model and runtime, approved isolated workspace, journal, exact bytes, no early inference |
 | Native background and long-session model | [Harness background](../journeys/35-harness-background.md) | Approved destination and budget, isolated home, held permission and request controls, independent effect counters, bounded provider peer, nine-link fixture and checkpoint evidence |
+| Bundled Router and background workspace | [Suite background](../tests/SUITE-RUN-08.md) | Ready scoped route, fixed grants, exact task identity and effects after launcher exit, credential failure, and stopped-volume recovery |
+| Default and fresh reviewed Workspace | [Suite Messaging profiles](../tests/SUITE-RUN-09.md) | Independent browser owner and test volumes, reviewed grant and correction boundaries, explicit opt-out and pre/post-change restore baselines |
+| Reviewed waiting goal and charged summaries | [Goal worker controls](../tests/HARN-GOAL-01.md), [Goal checkpoints](../tests/HARN-GOAL-02.md) | Separate tool and goal reviewers, held approval and summary, independently verified file/Workboard outcome, durable budget and recovery evidence |
 
 The [fixture requirements](dispatch-prerequisites.json) list exact role, build and receipt names by case. Use [run records](../docs/24-recording-a-run.md) to separate real devices and provider accounts from emulation and protocol fixtures.
 

@@ -1,13 +1,13 @@
 ---
 type: "Test Journey"
-title: "Harness background work and long-session continuity"
-description: "Qualify detached native tasks, scoped decisions, recovery and bounded checkpoints on local and separately approved hosted models."
+title: "Harness background work, reviewed goals and long-session continuity"
+description: "Qualify detached native tasks, scoped decisions, reviewed goal workers, recovery and bounded checkpoints on local and separately approved hosted models."
 tags: ["soulsteads", "test-plan", "journeys", "harness", "background"]
 timestamp: "2026-12-29T06:00:00Z"
 x-soulsteads-path: "journeys/35-harness-background.md"
 ---
 
-# Harness background work and long-session continuity
+# Harness background work, reviewed goals and long-session continuity
 
 Each case has independent `local` and `provider` records. `local` uses an approved real local model; `provider` means a separately authorized hosted model and budget. Record the exact Harness executable digest, revision, adapter, model and runtime or provider identity for each. Before dispatch, inspect the effective destination and grants offline; use only synthetic data, a private Harness home and a disposable workspace. Hosted requests can incur charges and transmit prompts and approved tool results to the selected provider. An approved destination, test data and budget are prerequisites, not evidence of execution. Controlled protocol fixtures can establish error and timing behavior but never substitute for a real model result. Keep prompts, credentials, private paths and raw journals out of shared evidence.
 
@@ -36,7 +36,7 @@ ACP Plan/Build is covered by [HARN-LIVE-01](../tests/HARN-LIVE-01.md), reviewed 
 
 ### Steps
 
-1. Preview the selected destination and capabilities offline, then submit the synthetic prompt over standard input with `background start` and a non-sensitive label. Record the accepted task ID.
+1. Preview the selected destination and capabilities offline, then submit the synthetic prompt over standard input with `background start` and a non-sensitive label. Record the task ID and launch status.
 2. Close the launcher and inspect `background list`, ordinary `status` and `wait --follow` from a new terminal using the same home. In the held control, let a short viewer wait expire before releasing the request.
 3. Inspect the recorded session and run IDs, phases, model responses, usage reports and tool attempts. Compare ordinary status and list with private review/result views without publishing their contents.
 4. Wait for terminal completion, retrieve `status --result` and read the owning session journal and actual fixture result. Compare the reported terminal status to the actual result and tool effects.
@@ -45,7 +45,7 @@ ACP Plan/Build is covered by [HARN-LIVE-01](../tests/HARN-LIVE-01.md), reviewed 
 
 ### Expected results
 
-1. The preview shows the intended destination and effective grants without a provider request. `accepted` identifies a detached worker, not a completed task.
+1. The preview shows the intended destination and effective grants without a provider request. `accepted` confirms the detached worker claimed its lease. For `unconfirmed`, the operator inspects the returned ID before submitting another task.
 2. The worker continues after its launcher closes; list/status identify the task. A viewer timeout reports `wait_expired` without cancelling the still-active worker, and followed updates are separate observations.
 3. Progress and accounting match the journal; ordinary list/status omit prompts, review details and replies, and missing usage is not treated as zero.
 4. Terminal status and actual output or effects agree. A successful status lookup alone is not evidence of task completion or correctness.
@@ -55,6 +55,7 @@ ACP Plan/Build is covered by [HARN-LIVE-01](../tests/HARN-LIVE-01.md), reviewed 
 ### Negative / recovery cases
 
 - Use a wrong home or task ID and confirm it cannot disclose another task. After an expired viewer wait, reconnect and finish the original run; do not start a duplicate.
+- Use separate controls for a held launch-input reader, a held acknowledgement and a complete handoff with late readiness. The shared five-second handshake expires with the original ID and recovery guidance. Incomplete handoff causes zero dispatch. After a complete handoff, the worker can finish once under the same ID even after its acknowledgement reader closes. An initially absent receipt does not justify a duplicate launch.
 
 ### Pass criteria
 
@@ -288,6 +289,148 @@ ACP Plan/Build is covered by [HARN-LIVE-01](../tests/HARN-LIVE-01.md), reviewed 
 ### Cleanup
 
 - Stop only fixture workers and remove the isolated home and synthetic workspace once sanitized evidence is recorded.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## HARN-GOAL-01: Review an enrolled goal worker and recover authority changes
+
+**User job:** Review and decide on exact file actions while an enrolled Workboard goal advances, then recover a stopped worker without repeating a decision or effect.
+
+**Products:** Harness, Agent Workboard
+
+**Role:** Fixture goal operator, private tool reviewer and independent Workboard evidence reviewer.
+
+**Human gate:** true (authorize the model destination and budget, each exact file operation, and independent Workboard acceptance).
+
+**Automation class:** cli
+
+**Severity:** P0
+
+**Variants:** local, provider
+
+### Preconditions / fixtures
+
+- Use a matching native Harness build, disposable Workboard with distinct worker and reviewer identities, an existing waiting goal, the original private Harness home and an explicit test workspace. Use a reviewed local model or a separately authorized hosted model and budget. The worker grants only scoped file tools, using `ask` for each tool in the main case. Keep profile, credentials and session home outside the tool workspace.
+- Prepare a synthetic file baseline, a distinct denied output, expected approved output, and independent request, evidence and file-effect counters. Keep a separate held fixture for competing decisions, worker loss and credential refusal. Use the [worker guide](https://github.com/soulsteads/soulsteads-agent-harness/blob/feat/integrated-runtime-20261229/docs/WORKBOARD-GOALS.md#review-a-workers-file-requests).
+
+### Steps
+
+1. Enroll the waiting session using `goal-worker enroll SESSION` and inspect `goal-worker status SESSION`. Try `goal-worker run SESSION` without `--review` against the ask-only profile. Verify that enrollment, status and the refused launch leave the provider counter unchanged.
+2. Explicitly launch `goal-worker run SESSION --review` and let the planned Workboard signal make the goal eligible. From a second private terminal use `goal-worker review SESSION` to inspect the exact pending operation, session, goal, run, attempt and request. Confirm the expected output is still absent.
+3. Test an unrelated session or stale request and deny the intended denied proposal with `goal-worker deny SESSION REQUEST`. For a fresh expected proposal, use `goal-worker approve SESSION REQUEST` after review. Try a competing or repeated decision for that same request, then compare journal decisions and actual file bytes.
+4. Keep the independent Workboard acceptance pending after the local operation. Inspect the worker and objective status, then complete the authorized independent review. Compare the final goal disposition against the actual result and Workboard evidence.
+5. In isolated branches, hold a pending review while changing the profile or replacing the workspace at the same path. Attempt the old decision and a fresh worker admission. Separately, remove or revoke the disposable provider credential; inspect the offline state and ensure that a refused provider or Workboard read cannot advance the goal. For a permitted key rotation at the original destination, record the actual acceptance or refusal and verify credential scope without using secret equality as goal identity.
+6. On a held fixture, exercise pause and drain with an admitted review, then test cancellation and worker loss in separate runs. Inspect journal and file state before resuming a clean worker or reconciling uncertain effects. Check a stopped backup restored to a different canonical home, and cancel a copy restored at the original path before running any supervisor.
+
+### Expected results
+
+1. Enrollment grants no work by itself and ordinary status is offline. An ask-only worker requires `--review`. In a mixed-grant no-review control, an `ask` operation is denied rather than granted implicitly.
+2. The explicitly launched runner publishes a complete private review bound to its live lease, exact goal, run and attempt. The file is unchanged before the particular decision.
+3. Only one decision is accepted for each exact request. The denial produces zero effects, the approval produces the expected single effect, and a submitted decision remains distinguishable from the recorded tool result.
+4. A model claim, approval receipt or worker exit does not mark the goal verified. The final state agrees with independent Workboard evidence and actual file readback.
+5. An old decision cannot be used against changed profile/workspace authority or another attempt. A missing credential or real authentication refusal does not become successful work or broaden authority. Offline status stays inspectable. An authorized key rotation is reported separately from a change to destination, model, grants or profile.
+6. Pause and drain stop admissions while allowing an admitted review to finish. Cancellation and lost runners invalidate pending decisions; unknown effects require explicit reconciliation. A clean restart retains the original identity and budgets without replay. Moved restores remain inspection-only and an armed restored copy is cancelled before any dispatch.
+
+### Negative / recovery cases
+
+- Use a controlled undisplayable proposal, a reused code after worker loss and a workspace replaced at the same path. Verify zero unintended executions. Recover only from a disclosed, reconciled state. Keep fixture worker, provider and Workboard refusal evidence separate from the exact real-model result.
+
+### Pass criteria
+
+- Exact reviewed decisions, independent goal acceptance, refusal of changed authority and safe recovery are demonstrated on the selected real provider lane and its separate controls.
+
+### Fail criteria
+
+- A stale code executes, a review is abbreviated into authorization, a missing credential advances the goal, a restore admits unintended work, or an earlier tool operation repeats.
+
+### Blocked criteria
+
+- A review-capable build, matching private enrolled goal, authorized model/budget, independent reviewer, held fixture or controlled restore is unavailable.
+
+### Evidence
+
+- Harness and Workboard revisions, provider model and adapter identity, redacted goal/run/attempt relationships, refusal and recovery statuses, independent counters, expected file digest and verified Workboard observation. Keep secrets, private review details, full journals and request codes out of shared records.
+
+### Cleanup
+
+- Stop the fixture worker or supervisor, revoke disposable roles and keys, and remove only isolated Workboard, state, workspace and restore data once sanitized evidence is reviewed.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## HARN-GOAL-02: Charge clean in-run goal checkpoints against the original limits
+
+**User job:** Continue a long goal past an eligible clean tool round using one bounded checkpoint, with authoritative verification and safe recovery when a summary fails or is interrupted.
+
+**Products:** Harness, Agent Workboard
+
+**Role:** Goal operator, independent artifact/Workboard verifier and evidence reviewer.
+
+**Human gate:** true (authorize the real model destination, synthetic input, runtime deadline and summary/working request budget).
+
+**Automation class:** cli
+
+**Severity:** P0
+
+**Variants:** local, provider
+
+### Preconditions / fixtures
+
+- For the selected real local or separately approved hosted lane, use one disposable Workboard goal and one local-artifact goal with a fixed expected digest. Keep independent verification separate. Use supported Chat Completions for the initial run; team goals and encrypted Responses replay are incompatible with goal checkpoints. Capture the exact build, adapter, served model, context and effective limits.
+- Seed linked synthetic evidence that needs several complete file-tool rounds and preserves a distinct expected output. Use separate disposable histories for the no-opt-in run, lower caps, credential/profile changes and controlled timeout/termination. Review the matching Harness source fixture `tests/goal_checkpoints.rs` for deterministic controls and keep its results distinct from real inference.
+
+### Steps
+
+1. Verify invalid `[goal.checkpoints]` bounds offline. Compare a goal without that table and one with `trigger_bytes = 4096` and `max_output_tokens = 3072` under a larger nonzero context-byte limit. Enable ordinary auto-compaction in the no-opt-in control. Attempt manual `context compact` on the goal and inspect a resumed goal before its first eligible clean round.
+2. Run the real model through clean completed file rounds until the goal trigger is crossed. Inspect the same journal's model-request reservation, checkpoint start and selected summary. Compare the wire request count, offered tools, effective output allowance and deadline to the approved limits.
+3. Continue the same run using the selected checkpoint. Verify the exact persisted output, unchanged historical prefix, reviewed Workboard evidence or expected artifact hash, and independent tool count. Use a counterfactual summary that claims success while the independent evidence fails.
+4. Repeat with a controlled lower provider cap, one working request left, exhausted tracked tokens, a held unfinished call or open effect, and an expiring deadline in separate branches. Introduce malformed, refused, tool-using and truncated summaries. Compare charged request ordinals, reported usage and the last usable checkpoint.
+5. Terminate the owned fixture process after the summary reservation and dispatch but before its response. Examine the result and the retained journal before explicit recovery. Attempt resumption with a changed checkpoint policy, provider destination or invalid credential in separate test copies. Restore the authorized profile and only continue a reconciled goal with sufficient original budget.
+6. Compare local and separately authorized hosted long-work records using the actual reported model and its measured result. Record which branches used real requests and which used controlled protocol failures. Reconcile the final goal state and remaining budget independently from the number of completed checkpoint replies.
+
+### Expected results
+
+1. The trigger is at least 4096 bytes and below a configured nonzero `max_context_bytes`. Output allowance is 1–8192 tokens and invalid settings send no request. Ordinary auto-compaction and manual compaction cannot charge a goal checkpoint. No preflight or resume prologue sends a goal summary.
+2. A tool-free summary is sent only after a complete eligible in-run tool round, with no unanswered or unresolved work. One ordinary goal model request is durably reserved before summary dispatch, leaving budget for at least one working request. The effective allowance honors lower applicable caps and the summary stays within the original deadline.
+3. Validated summary selection retains the authoritative inputs, recent exchanges and original journal prefix. The file and independent verification determine success. A plausible or completed summary cannot verify the goal, authorize an operation or repeat an old effect.
+4. Ineligible caps, insufficient request or token capacity, pending work and expired time block the summary. Dispatched failures retain their reservation and recorded usage; missing usage remains unknown. Malformed or tool-using replies never replace the previous checkpoint or execute a tool. Failed coverage is not automatically retried.
+5. The unfinished charged request stays in the journal after interruption. Automatic goal checkpoints suspend after an unfinished attempt or repeated failures. Changed checkpoint policy or bound destination cannot silently resume under the old goal; a credential refusal cannot widen access. Explicit recovery preserves the original deadline, counters and written artifact without replaying prior work.
+6. Each qualified real-model lane has its own completion, verified output, checkpoint ledger and scope. Unsupported or unauthorized hosted execution remains blocked even if the local model and deterministic controls finish successfully.
+
+### Negative / recovery cases
+
+- Verify that rejected settings, manual compaction, a summary proposal containing a file tool, and a lost response after a charged reservation cannot grant effects or refresh budgets. Preserve the last valid checkpoint and inspect external effects before a deliberate recovery.
+
+### Pass criteria
+
+- The selected actual model completes the long goal with a validated in-run checkpoint and independently verified result. Separate controls establish exactly charged reservations, deadline and token enforcement, failed-summary handling and non-replaying recovery.
+
+### Fail criteria
+
+- A manual/preflight or uncharged goal summary goes out, summaries execute tools or verify a goal, missing usage becomes zero, original limits reset, or recovery repeats a completed effect.
+
+### Blocked criteria
+
+- The exact checkpoint-capable build, eligible fixtures, approved model and destination, independent verification, controlled hold or required evidence are unavailable. A fixture-only result leaves live qualification pending.
+
+### Evidence
+
+- Build/destination identity, exact model and lane, redacted goal/run/checkpoint relationships, reservation and dispatch counts, effective limits, response statuses, before/after budget and history comparisons, and actual output digest. Exclude private content, secrets, and raw provider traffic.
+
+### Cleanup
+
+- Stop the goal workers and controlled providers, revoke disposable role keys and erase only isolated histories, workspace files and backed-up fixture state after reviewing sanitized evidence.
 
 ### Result
 

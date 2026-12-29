@@ -7,7 +7,7 @@ timestamp: "2026-12-29T04:00:00Z"
 x-soulsteads-test-id: "HARN-BG-02"
 x-soulsteads-source: "journeys/35-harness-background.md"
 x-soulsteads-phase: "35-harness-background"
-x-soulsteads-order: 280
+x-soulsteads-order: 282
 x-soulsteads-automation-class: "cli"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []

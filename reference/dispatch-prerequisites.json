@@ -891,6 +891,24 @@
       "variant_is_lane": true,
       "lane_build": true
     },
+    "SUITE-RUN-08": {
+      "allowed_lanes": ["docker", "podman"],
+      "required_receipts": ["dedicated-engine", "approved-local-chat-route", "private-background-workspace",
+                            "held-handoff-control", "independent-request-and-effect-counters", "stopped-restore-target"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["suite", "harness", "model-router", "model-runtime"],
+      "variant_is_lane": true,
+      "lane_build": true
+    },
+    "SUITE-RUN-09": {
+      "allowed_lanes": ["docker", "podman"],
+      "required_receipts": ["dedicated-engine", "approved-local-chat-route", "private-owner-browser",
+                            "fresh-default-and-reviewed-volumes", "held-tool-review", "independent-restore-targets"],
+      "required_roles": ["owner", "operator", "reviewer"],
+      "required_build_keys": ["suite", "messaging", "harness", "model-router", "model-runtime"],
+      "variant_is_lane": true,
+      "lane_build": true
+    },
     "HARN-BG-01": {
       "allowed_lanes": [
         "local",
@@ -900,6 +918,7 @@
         "approved-model-destination",
         "private-harness-home",
         "delay-control",
+        "held-handoff-control",
         "journal-and-result"
       ],
       "required_roles": [
@@ -973,6 +992,24 @@
         "harness",
         "model-runtime"
       ],
+      "variant_is_lane": true
+    },
+    "HARN-GOAL-01": {
+      "allowed_lanes": ["local", "provider"],
+      "required_receipts": ["approved-model-destination-and-budget", "private-enrolled-workboard-goal",
+                            "independent-workboard-review", "held-goal-worker-review", "credential-and-profile-controls",
+                            "independent-effect-counter", "stopped-restore-target"],
+      "required_roles": ["operator", "tool-reviewer", "workboard-reviewer"],
+      "required_build_keys": ["harness", "workboard", "model-runtime"],
+      "variant_is_lane": true
+    },
+    "HARN-GOAL-02": {
+      "allowed_lanes": ["local", "provider"],
+      "required_receipts": ["approved-model-destination-and-budget", "eligible-clean-goal-rounds",
+                            "independent-artifact-and-workboard-verification", "held-summary-control",
+                            "checkpoint-and-goal-charge-counter", "recovery-baseline"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["harness", "workboard", "model-runtime"],
       "variant_is_lane": true
     },
     "MSG-NATIVE-05": {

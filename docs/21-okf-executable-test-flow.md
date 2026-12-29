@@ -61,7 +61,9 @@ The graph determines ordering, not whether an environment is capable of executin
 
 [`reference/dispatch-prerequisites.json`](../reference/dispatch-prerequisites.json) supplies explicit receipt requirements for all named variants in journeys 30–33 and for UI-ACCEPT-05 (actual authorized private Manager route and selected registered native app fixtures) and UI-ACCEPT-18 (qualified install lane, private route, distinct team roles and physical phone). These are *fixture* requirements, not blanket dependencies on every product test. A separately qualified fixture or applicable upstream result can supply a receipt if its exact scope matches and its evidence is reviewed. An install capability preflight may qualify equivalent build/host readiness for a planned fresh fixture; do not substitute an already-installed console for the clean-machine action. For UI-ACCEPT-05 remote desktop and physical phone are separate lanes; don't block a remote desktop observation on an unrelated optional phone/app. For the combined UI-ACCEPT-18 case, an actual physical phone is required; if unavailable, retain any local sub-observations without passing the combined result.
 
-Use the metadata-only reference check:
+The engine-specific suite cases in journey 31 require receipts for the matching engine and the appropriate stopped restore target. Journey 35 records local and hosted goal-work variants independently and requires approval for the selected destination and budget. A local receipt cannot establish readiness for the hosted lane.
+
+Use the metadata-only reference check.
 
 ```bash
 python3 scripts/build_test_manifest.py > /tmp/test-manifest.json
