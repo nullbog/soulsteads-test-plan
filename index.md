@@ -21,6 +21,7 @@ license: "Apache-2.0"
 - [Harness workflows on real local models](journeys/33-harness-workflows.md)
 - [Native background work and reviewed goals](journeys/35-harness-background.md)
 - [Connector package and reviewed private models](journeys/36-connector-package-private-model.md)
+- [Scoped native chat controls and recoverable Harness work](journeys/37-scoped-chat-and-harness-work.md)
 - [Record and review a test run](docs/24-recording-a-run.md)
 
 ## Pass criteria

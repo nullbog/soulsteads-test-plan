@@ -33,6 +33,12 @@ x-soulsteads-path: "reference/traceability-matrix.md"
 | Qualify the distributable SDK and actual consumer | [Connector package and Messaging](../tests/CHAT-PACKAGE-01.md) | Exact archive digest, locked consumer and dry-run evidence |
 | Connect a reviewed keyless private model | [Private model setup](../tests/MSG-PRIVATE-01.md) | Approved address class, no-key peer observation and profile isolation |
 | Control the intended native chat session | [Scoped native actions](../tests/CHAT-MENU-05.md) | Actor, session and one-use outcomes with independent counters |
+| Target the exact Slack or Mattermost thread | [Slack links and shortcuts](../tests/CHAT-SLACK-01.md), [Mattermost legacy and aliases](../tests/CHAT-MM-01.md) | Verified installation or private proxy, thread root, requester and independent counts |
+| Configure provider menus after owner enrollment | [Discord bindings](../tests/MSG-DISCORD-01.md), [Slack native models](../tests/MSG-SLACK-01.md) | Ordinary settings, denied legacy save, durable binding and distinct browser, provider and model evidence |
+| Inspect work by project | [Harness inventory](../tests/HARN-WORK-01.md), [suite inventory](../tests/SUITE-WORK-01.md) | Exact project, bounded and redacted output, stale evidence, saved state and unchanged provider counts |
+| Review mixed changes and their inverse | [File creation and replacement](../tests/HARN-EDIT-01.md) | Exact review, identity and absence checks, partial outcome and independent undo and redo |
+| Clarify a task before reviewing a file effect | [ACP form negotiation](../tests/HARN-ACP-QUEST-01.md), [Workspace questions](../tests/MSG-QUEST-01.md) | Answer and decline, retired controls, exact attempt binding and distinct file approval |
+| Return to detached suite work | [Detached review, correction and recovery](../tests/SUITE-BG-01.md) | Same task after launcher exit, independent decision counts, correction delivery and engine-scoped recovery |
 
 ## Pass criteria
 

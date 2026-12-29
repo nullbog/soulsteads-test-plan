@@ -9,8 +9,8 @@ x-soulsteads-path: "reference/test-index.md"
 
 # Test index
 
-These 290 cases pair 1,529 actions with individual expected results.
-The full plan needs 467 separate [run records](../docs/24-recording-a-run.md).
+These 300 cases pair 1,581 actions with individual expected results.
+The full plan needs 481 separate [run records](../docs/24-recording-a-run.md).
 Record each named variant separately. The dash indicates one record for the case.
 An asterisk next to the method indicates an explicit human gate.
 
@@ -308,6 +308,16 @@ An asterisk next to the method indicates an explicit human gate.
 | HARN-BG-05 | [Answer an opted-in operator question through standalone container exec](../tests/HARN-BG-05.md) | Harness | P0 | cli&#42; | 5 | docker, podman |
 | CHAT-PACKAGE-01 | [Qualify the source crate with the real Messaging consumer](../tests/CHAT-PACKAGE-01.md) | Chat Connector, Agent Messaging | P0 | cli | 6 | local |
 | MSG-PRIVATE-01 | [Review and activate a keyless private model server](../tests/MSG-PRIVATE-01.md) | Agent Messaging, Harness | P0 | browser&#42; | 6 | rfc1918, cgnat, ula |
+| CHAT-SLACK-01 | [Open the exact Slack thread from a linked slash command or shortcut](../tests/CHAT-SLACK-01.md) | Agent Messaging, Chat Connector, Harness | P0 | chat | 5 | linked-slash, message-shortcut |
+| CHAT-MM-01 | [Preserve legacy Mattermost controls alongside optional aliases](../tests/CHAT-MM-01.md) | Agent Messaging, Chat Connector, Harness | P0 | chat | 5 | legacy, aliases |
+| MSG-DISCORD-01 | [Import Discord native command bindings from ordinary owner settings](../tests/MSG-DISCORD-01.md) | Agent Messaging, Chat Connector | P1 | browser | 5 | local |
+| MSG-SLACK-01 | [Enable Slack native model menus through normal Workspace settings](../tests/MSG-SLACK-01.md) | Agent Messaging, Chat Connector, Harness | P1 | browser&#42; | 5 | qwen38 |
+| HARN-WORK-01 | [Inspect exact-project Harness work without starting an engine](../tests/HARN-WORK-01.md) | Harness | P1 | cli | 5 | local |
+| SUITE-WORK-01 | [Inspect suite background work with the Router and services stopped](../tests/SUITE-WORK-01.md) | Soulsteads Suite, Harness, Model Router | P1 | cli | 4 | docker, podman |
+| HARN-EDIT-01 | [Approve one mixed file batch and review its inverse before undo and redo](../tests/HARN-EDIT-01.md) | Harness, ACP | P0 | cli&#42; | 6 | qwen38 |
+| HARN-ACP-QUEST-01 | [Negotiate a numbered ACP question without granting file permission](../tests/HARN-ACP-QUEST-01.md) | Harness, ACP | P0 | cli&#42; | 5 | qwen38 |
+| MSG-QUEST-01 | [Answer or decline a Workspace question independently of file review](../tests/MSG-QUEST-01.md) | Agent Messaging, Harness, ACP | P0 | browser&#42; | 6 | qwen38 |
+| SUITE-BG-01 | [Operate detached suite work through review, correction, questions and recovery](../tests/SUITE-BG-01.md) | Soulsteads Suite, Harness, Model Router | P0 | cli&#42; | 6 | docker, podman |
 
 ## Pass criteria
 

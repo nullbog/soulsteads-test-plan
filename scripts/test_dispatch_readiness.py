@@ -147,5 +147,90 @@ class ReadinessTests(unittest.TestCase):
                     without_approval = [record for record in records if record['kind'] != 'human-gate']
                     self.assertFalse(assess(self.cases[case], self.contract, scope, without_approval)['dispatchable'])
 
+    def journey_37_scope(self, case, variant, lane='local'):
+        rule = self.contract['cases'][case]
+        scope = self.scope(lane=lane)
+        scope['variant'] = variant
+        build_keys = [*rule['required_build_keys']]
+        if rule.get('lane_build'):
+            build_keys.append(lane)
+        scope['builds'] = {key: f'fixture-{key}' for key in build_keys}
+        scope['roles'] = {role: f'fixture-{role}' for role in rule['required_roles']}
+        if 'variant_model' in rule:
+            scope['model'] = rule['variant_model'][variant]
+        return scope
+
+    def journey_37_receipts(self, case, scope):
+        receipts = [self.receipt(scope, 'preflight', case)]
+        if self.cases[case]['human_gate']:
+            receipts.append(self.receipt(scope, 'human-gate', case, 'approved'))
+        return receipts + [
+            self.receipt(scope, 'fixture', key)
+            for key in self.contract['cases'][case]['required_receipts']
+        ]
+
+    def test_scoped_chat_and_harness_cases_require_each_fixture(self):
+        variants = {
+            'CHAT-SLACK-01': ['linked-slash', 'message-shortcut'],
+            'CHAT-MM-01': ['legacy', 'aliases'],
+            'MSG-DISCORD-01': ['local'],
+            'MSG-SLACK-01': ['qwen38'],
+            'HARN-WORK-01': ['local'],
+            'SUITE-WORK-01': ['docker', 'podman'],
+            'HARN-EDIT-01': ['qwen38'],
+            'HARN-ACP-QUEST-01': ['qwen38'],
+            'MSG-QUEST-01': ['qwen38'],
+            'SUITE-BG-01': ['docker', 'podman'],
+        }
+        for case, selected_variants in variants.items():
+            self.assertEqual(self.cases[case]['variants'], selected_variants)
+            for variant in selected_variants:
+                with self.subTest(case=case, variant=variant):
+                    lane = variant if variant in ('docker', 'podman') else 'local'
+                    scope = self.journey_37_scope(case, variant, lane)
+                    records = self.journey_37_receipts(case, scope)
+                    self.assertTrue(assess(self.cases[case], self.contract, scope, records)['dispatchable'])
+                    for index, record in enumerate(records):
+                        incomplete = records[:index] + records[index + 1:]
+                        self.assertFalse(
+                            assess(self.cases[case], self.contract, scope, incomplete)['dispatchable'],
+                            record['name'],
+                        )
+
+    def test_suite_work_and_background_require_matching_engine_evidence(self):
+        for case in ('SUITE-WORK-01', 'SUITE-BG-01'):
+            with self.subTest(case=case):
+                docker = self.journey_37_scope(case, 'docker', 'docker')
+                podman = self.journey_37_scope(case, 'podman', 'podman')
+                docker_results = self.journey_37_receipts(case, docker)
+                self.assertFalse(assess(self.cases[case], self.contract, podman, docker_results)['dispatchable'])
+                wrong_variant = dict(docker, variant='podman')
+                rejected = assess(self.cases[case], self.contract, wrong_variant,
+                                  self.journey_37_receipts(case, wrong_variant))
+                self.assertIn('variant must match the selected lane', rejected['blocked'])
+                missing_engine = copy.deepcopy(podman)
+                del missing_engine['builds']['podman']
+                rejected = assess(self.cases[case], self.contract, missing_engine,
+                                  self.journey_37_receipts(case, missing_engine))
+                self.assertIn('missing build identity for selected engine', rejected['blocked'])
+
+    def test_workspace_question_gate_requires_exact_model_and_distinct_decisions(self):
+        case = 'MSG-QUEST-01'
+        scope = self.journey_37_scope(case, 'qwen38')
+        records = self.journey_37_receipts(case, scope)
+        unrelated = dict(scope, fixture_id='other-browser')
+        records = [
+            self.receipt(unrelated, 'fixture', record['name'])
+            if record['name'] == 'independent-question-and-file-approval' else record
+            for record in records
+        ]
+        result = assess(self.cases[case], self.contract, scope, records)
+        self.assertIn('matching passed fixture receipt missing: independent-question-and-file-approval',
+                      result['blocked'])
+        wrong_model = dict(scope, model='some-other-model')
+        result = assess(self.cases[case], self.contract, wrong_model,
+                        self.journey_37_receipts(case, wrong_model))
+        self.assertIn('variant requires its exact served model ID', result['blocked'])
+
 if __name__=='__main__':
     unittest.main()
