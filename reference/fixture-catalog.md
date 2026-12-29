@@ -33,7 +33,14 @@ The [fixture requirements](dispatch-prerequisites.json) list exact role, build a
 
 ## Chat controls and installed clients
 
-Start with [CHAT-MENU-02](../tests/CHAT-MENU-02.md). The Messaging `telegram_model_menu` integration test has an opt-in `installed_clients_use_the_private_telegram_controls` case. Provide `SOULSTEADS_CHAT_TEST_CONFIGS` as a private JSON file mapping backend names to the corresponding `acp.backends` entries for disposable clients. Run it with `cargo test --test telegram_model_menu installed_clients_use_the_private_telegram_controls -- --ignored --nocapture`. This uses the Telegram API wire fixture and actual client processes. It checks help, command discovery, model readout, and eligible mode and effort menus.
+Start with [CHAT-MENU-02](../tests/CHAT-MENU-02.md). Set `SOULSTEADS_CHAT_TEST_CONFIGS` to a private JSON file mapping backend names to the corresponding Messaging `acp.backends` entries for disposable clients. Run the selected fixture from the Messaging checkout.
+
+```sh
+cargo test --test telegram_model_menu installed_clients_use_the_private_telegram_controls -- --ignored --nocapture
+cargo test --test wire_api_replay installed_clients_use_threaded_socket_chat_controls -- --ignored --nocapture
+```
+
+The first test uses a Telegram API fixture and checks help, command discovery, model readout, and eligible mode and effort menus. The second uses verified Slack Socket Mode and a Discord Gateway fixture to check typed settings and command discovery within the originating chat scope. Both start the configured client process.
 
 Record the actual installed client or the identified ACP stand-in for each provider variant. A provider fixture against a stand-in establishes transport behavior. A direct client probe establishes the advertised capabilities. The paired record needs evidence from the same provider event and attached client. Record settings, approved harmless native commands, held-turn cancellation and previous-picker behavior separately. If an isolated client requires unavailable authentication, record the blocker and leave its live session steps pending.
 
