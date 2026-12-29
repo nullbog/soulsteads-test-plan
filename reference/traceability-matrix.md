@@ -33,6 +33,8 @@ x-soulsteads-path: "reference/traceability-matrix.md"
 | Qualify the distributable SDK and actual consumer | [Connector package and Messaging](../tests/CHAT-PACKAGE-01.md) | Exact archive digest, locked consumer and dry-run evidence |
 | Verify the released SDK before registry publication | [Release evidence](../tests/CHAT-PACKAGE-02.md) | Tagged source, four native targets, seven checksums, published assets and skipped upload jobs |
 | Ship the reviewed upstream notices for Apple dependencies | [Native packages](../tests/NATIVE-NOTICES-01.md) | Product-specific lock and origin checks, exact license bytes, Linux comparisons and both native Apple archives |
+| Stage the correct private service on each platform | [Router service](../tests/ROUTER-SERVICE-01.md) | Native launchd and systemd checks, long temporary paths, deliberate socket path rejection and unchanged user services |
+| Check chat settings before startup | [Messaging configuration](../tests/MSG-CONFIG-01.md) | All six provider blocks, private diagnostic markers, corrected input and zero provider traffic in both feature sets |
 | Connect a reviewed keyless private model | [Private model setup](../tests/MSG-PRIVATE-01.md) | Approved address class, no-key peer observation and profile isolation |
 | Control the intended native chat session | [Scoped native actions](../tests/CHAT-MENU-05.md) | Actor, session and one-use outcomes with independent counters |
 | Target the exact Slack or Mattermost thread | [Slack links and shortcuts](../tests/CHAT-SLACK-01.md), [Mattermost legacy and aliases](../tests/CHAT-MM-01.md) | Verified installation or private proxy, thread root, requester and independent counts |

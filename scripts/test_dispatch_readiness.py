@@ -175,6 +175,23 @@ class ReadinessTests(unittest.TestCase):
         result = assess(self.cases[case], self.contract, scope, self.scoped_receipts(case, scope))
         self.assertIn('required product build identities missing', result['blocked'])
 
+    def test_configuration_checks_keep_native_and_feature_variants_separate(self):
+        for case, variants in [('ROUTER-SERVICE-01', ('linux', 'macos')),
+                               ('MSG-CONFIG-01', ('default', 'reduced'))]:
+            self.assertEqual(self.cases[case]['variants'], list(variants))
+            for variant, other in [variants, variants[::-1]]:
+                with self.subTest(case=case, variant=variant):
+                    scope = self.scoped_fixture(case, variant)
+                    receipts = self.scoped_receipts(case, scope)
+                    self.assertTrue(assess(self.cases[case], self.contract, scope, receipts)['dispatchable'])
+                    for record in receipts:
+                        if record['kind'] == 'fixture':
+                            record['scope']['variant'] = other
+                            result = assess(self.cases[case], self.contract, scope, receipts)
+                            self.assertIn('matching passed fixture receipt missing: ' + record['name'],
+                                          result['blocked'])
+                            record['scope']['variant'] = variant
+
     def test_native_notice_evidence_is_product_specific(self):
         case = 'NATIVE-NOTICES-01'
         for variant in ('forge', 'gateway', 'manager', 'messaging', 'router', 'workboard'):

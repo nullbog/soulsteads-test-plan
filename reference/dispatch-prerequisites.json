@@ -1137,6 +1137,18 @@
       "required_roles": ["operator", "reviewer"],
       "required_build_keys": ["chat-connector", "messaging"]
     },
+    "ROUTER-SERVICE-01": {
+      "allowed_lanes": ["local"],
+      "required_receipts": ["native-runner-and-service-baseline", "isolated-short-and-long-paths", "loopback-fixture-ports"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["router"]
+    },
+    "MSG-CONFIG-01": {
+      "allowed_lanes": ["local"],
+      "required_receipts": ["locked-feature-build", "disposable-chat-settings", "local-request-counters"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["messaging", "chat-connector"]
+    },
     "NATIVE-NOTICES-01": {
       "allowed_lanes": ["local"],
       "variant_build": true,

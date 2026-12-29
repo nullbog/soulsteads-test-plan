@@ -9,8 +9,8 @@ x-soulsteads-path: "reference/test-index.md"
 
 # Test index
 
-These 311 cases pair 1,641 actions with individual expected results.
-The full plan needs 502 separate [run records](../docs/24-recording-a-run.md).
+These 313 cases pair 1,651 actions with individual expected results.
+The full plan needs 506 separate [run records](../docs/24-recording-a-run.md).
 Record each named variant separately. The dash indicates one record for the case.
 An asterisk next to the method indicates an explicit human gate.
 
@@ -329,6 +329,8 @@ An asterisk next to the method indicates an explicit human gate.
 | CHAT-PACKAGE-02 | [Verify the GitHub SDK release and anonymous registry qualification](../tests/CHAT-PACKAGE-02.md) | Chat Connector | P0 | cli | 7 | first-release |
 | CHAT-PACKAGE-03 | [Verify the compact registry SDK and a locked Messaging consumer](../tests/CHAT-PACKAGE-03.md) | Chat Connector, Agent Messaging | P0 | cli | 8 | local |
 | NATIVE-NOTICES-01 | [Confirm the right license text reaches each native package](../tests/NATIVE-NOTICES-01.md) | Forge, Gateway, Manager, Agent Messaging, Model Router, Workboard | P0 | cli | 5 | forge, gateway, manager, messaging, router, workboard |
+| ROUTER-SERVICE-01 | [Stage a private user service with a long temporary path](../tests/ROUTER-SERVICE-01.md) | Model Router | P1 | cli | 5 | linux, macos |
+| MSG-CONFIG-01 | [Check chat settings and diagnose invalid configuration privately](../tests/MSG-CONFIG-01.md) | Agent Messaging, Chat Connector | P0 | cli | 5 | default, reduced |
 
 ## Pass criteria
 
