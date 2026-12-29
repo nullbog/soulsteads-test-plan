@@ -9,7 +9,7 @@ x-soulsteads-path: "products/harness.md"
 
 # Agent Harness
 
-Inspectable agent sessions, tools, journal, goal status.
+Inspect sessions, tools, journals and goal status. The [session handoff case](../tests/HARN-HANDOFF-01.md) checks privacy and offline transfer with ordinary and symlinked workspace paths.
 
 
 

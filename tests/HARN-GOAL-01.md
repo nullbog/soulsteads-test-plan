@@ -17,7 +17,7 @@ x-soulsteads-role: "Fixture goal operator, private tool reviewer and independent
 x-soulsteads-severity: "P0"
 x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
-x-soulsteads-fixture-requirements: {"allowed_lanes": ["local", "provider"], "required_receipts": ["approved-model-destination-and-budget", "private-enrolled-workboard-goal", "independent-workboard-review", "held-goal-worker-review", "credential-and-profile-controls", "independent-effect-counter", "stopped-restore-target"], "required_roles": ["operator", "tool-reviewer", "workboard-reviewer"], "required_build_keys": ["harness", "workboard", "model-runtime"], "variant_is_lane": true}
+x-soulsteads-fixture-requirements: {"allowed_lanes": ["local", "provider"], "required_receipts": ["approved-model-destination-and-budget", "private-enrolled-workboard-goal", "independent-workboard-review", "held-goal-worker-review", "credential-and-profile-controls", "controlled-admission-and-workboard-restart", "independent-effect-counter", "stopped-restore-target"], "required_roles": ["operator", "tool-reviewer", "workboard-reviewer"], "required_build_keys": ["harness", "workboard", "model-runtime"], "variant_is_lane": true}
 x-soulsteads-variants: ["local", "provider"]
 ---
 
@@ -52,6 +52,8 @@ Source: [journeys/35-harness-background.md](../journeys/35-harness-background.md
 4. Keep the independent Workboard acceptance pending after the local operation. Inspect the worker and objective status, then complete the authorized independent review. Compare the final goal disposition against the actual result and Workboard evidence.
 5. In isolated branches, hold a pending review while changing the profile or replacing the workspace at the same path. Attempt the old decision and a fresh worker admission. Separately, remove or revoke the disposable provider credential; inspect the offline state and ensure that a refused provider or Workboard read cannot advance the goal. For a permitted key rotation at the original destination, record the actual acceptance or refusal and verify credential scope without using secret equality as goal identity.
 6. On a held fixture, exercise pause and drain with an admitted review, then test cancellation and worker loss in separate runs. Inspect journal and file state before resuming a clean worker or reconciling uncertain effects. Check a stopped backup restored to a different canonical home, and cancel a copy restored at the original path before running any supervisor.
+7. In a separate controlled fixture, hold the worker admission lock before the worker publishes an offer. Run `goal-worker review SESSION`. Compare the offer file, model request count and workspace with the baseline before releasing the lock.
+8. Publish an offer, stop its worker before deciding, and attempt to read and approve that stale request. On restart, have the Workboard fixture return a goal still in review, followed by HTTP 503 on the next read. Inspect the offer, journal, request sequence, model counter and file. Reproduce these controls with `cargo test --locked --test goal_boundary worker_reviews::` in the matching Harness checkout.
 
 ### Expected results
 
@@ -61,6 +63,8 @@ Source: [journeys/35-harness-background.md](../journeys/35-harness-background.md
 4. A model claim, approval receipt or worker exit does not mark the goal verified. The final state agrees with independent Workboard evidence and actual file readback.
 5. An old decision cannot be used against changed profile/workspace authority or another attempt. A missing credential or real authentication refusal does not become successful work or broaden authority. Offline status stays inspectable. An authorized key rotation is reported separately from a change to destination, model, grants or profile.
 6. Pause and drain stop admissions while allowing an admitted review to finish. Cancellation and lost runners invalidate pending decisions; unknown effects require explicit reconciliation. A clean restart retains the original identity and budgets without replay. Moved restores remain inspection-only and an armed restored copy is cancelled before any dispatch.
+7. The poll reports `no pending review` while the admission lock is held. It creates no offer, makes no additional model request and leaves the workspace unchanged.
+8. The stopped worker's offer cannot be read or approved. Restart reports the still-waiting goal and then unavailable evidence, removes the stale offer, records the attempt as `not_executed` without a tool attempt, and makes no new model request or file write.
 
 ### Negative / recovery cases
 

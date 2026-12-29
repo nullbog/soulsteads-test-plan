@@ -9,8 +9,8 @@ x-soulsteads-path: "reference/test-index.md"
 
 # Test index
 
-These 309 cases pair 1,622 actions with individual expected results.
-The full plan needs 499 separate [run records](../docs/24-recording-a-run.md).
+These 310 cases pair 1,632 actions with individual expected results.
+The full plan needs 501 separate [run records](../docs/24-recording-a-run.md).
 Record each named variant separately. The dash indicates one record for the case.
 An asterisk next to the method indicates an explicit human gate.
 
@@ -303,7 +303,7 @@ An asterisk next to the method indicates an explicit human gate.
 | HARN-BG-02 | [Bind approval, correction and interruption to the active run](../tests/HARN-BG-02.md) | Harness | P0 | cli&#42; | 6 | local, provider |
 | HARN-BG-03 | [Bound summary budgets and provider limits](../tests/HARN-BG-03.md) | Harness | P1 | cli&#42; | 6 | local, provider |
 | HARN-BG-04 | [Preserve a corrected nine-link task across checkpoints](../tests/HARN-BG-04.md) | Harness | P1 | cli&#42; | 6 | local, provider |
-| HARN-GOAL-01 | [Review an enrolled goal worker and recover authority changes](../tests/HARN-GOAL-01.md) | Harness, Agent Workboard | P0 | cli&#42; | 6 | local, provider |
+| HARN-GOAL-01 | [Review an enrolled goal worker and recover authority changes](../tests/HARN-GOAL-01.md) | Harness, Agent Workboard | P0 | cli&#42; | 8 | local, provider |
 | HARN-GOAL-02 | [Charge clean in-run goal checkpoints against the original limits](../tests/HARN-GOAL-02.md) | Harness, Agent Workboard | P0 | cli&#42; | 6 | local, provider |
 | HARN-BG-05 | [Answer an opted-in operator question through standalone container exec](../tests/HARN-BG-05.md) | Harness | P0 | cli&#42; | 5 | docker, podman |
 | CHAT-PACKAGE-01 | [Qualify the source crate with the real Messaging consumer](../tests/CHAT-PACKAGE-01.md) | Chat Connector, Agent Messaging | P0 | cli | 6 | local |
@@ -325,6 +325,7 @@ An asterisk next to the method indicates an explicit human gate.
 | HARN-ACP-REMOVE-01 | [Recover an ACP session after an authorized idle removal](../tests/HARN-ACP-REMOVE-01.md) | Harness, ACP | P0 | cli | 4 | synthetic |
 | HARN-TTY-QUEST-01 | [Answer a numbered full-screen question with separate file approval](../tests/HARN-TTY-QUEST-01.md) | Harness | P0 | cli | 4 | qwen38, qwen4, halogen-qwen3-8-flash-next |
 | HARN-TTY-QUEST-02 | [Keep full-screen question controls bound to their pending attempt](../tests/HARN-TTY-QUEST-02.md) | Harness | P0 | cli | 4 | synthetic |
+| HARN-HANDOFF-01 | [Transfer reviewed session text without leaking local paths](../tests/HARN-HANDOFF-01.md) | Harness | P0 | cli&#42; | 8 | standard, symlinked |
 | CHAT-PACKAGE-02 | [Verify the GitHub SDK release and anonymous registry qualification](../tests/CHAT-PACKAGE-02.md) | Chat Connector | P0 | cli | 7 | first-release |
 | NATIVE-NOTICES-01 | [Confirm the right license text reaches each native package](../tests/NATIVE-NOTICES-01.md) | Forge, Gateway, Manager, Agent Messaging, Model Router, Workboard | P0 | cli | 5 | forge, gateway, manager, messaging, router, workboard |
 
