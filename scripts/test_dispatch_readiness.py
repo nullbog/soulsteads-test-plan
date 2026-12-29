@@ -128,5 +128,24 @@ class ReadinessTests(unittest.TestCase):
         result = assess(self.cases[case], self.contract, mismatched, receipts)
         self.assertIn('variant must match the selected lane', result['blocked'])
 
+    def test_new_package_private_and_session_cases_require_scoped_fixtures(self):
+        for case, variant in [('CHAT-PACKAGE-01', 'local'), ('MSG-PRIVATE-01', 'ula'), ('CHAT-MENU-05', 'matrix')]:
+            with self.subTest(case=case):
+                rule = self.contract['cases'][case]
+                scope = self.scope(lane='local')
+                scope['variant'] = variant
+                scope['builds'] = {name: f'fixture-{name}' for name in rule['required_build_keys']}
+                scope['roles'] = {name: f'fixture-{name}' for name in rule['required_roles']}
+                records = [self.receipt(scope, 'preflight', case)]
+                if self.cases[case]['human_gate']:
+                    records.append(self.receipt(scope, 'human-gate', case, 'approved'))
+                records += [self.receipt(scope, 'fixture', key) for key in rule['required_receipts']]
+                self.assertTrue(assess(self.cases[case], self.contract, scope, records)['dispatchable'])
+                self.assertFalse(assess(self.cases[case], self.contract, scope, records[:-1])['dispatchable'])
+                self.assertFalse(assess(self.cases[case], self.contract, dict(scope, variant='wrong'), records)['dispatchable'])
+                if self.cases[case]['human_gate']:
+                    without_approval = [record for record in records if record['kind'] != 'human-gate']
+                    self.assertFalse(assess(self.cases[case], self.contract, scope, without_approval)['dispatchable'])
+
 if __name__=='__main__':
     unittest.main()
