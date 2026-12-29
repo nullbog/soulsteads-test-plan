@@ -48,6 +48,16 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 5. Pause one disposable native service and refresh Manager; confirm stale/unavailable state and repair path, no misleading green. Restore it and confirm same object.
 6. Repeat for actual phone; specifically test Messaging composer streaming, Workboard issue, Router status, Forge run detail, Skillstore search, Gateway status and Computer viewer if supported.
 
+
+### Expected results
+
+1. Manager identifies the selected app, host, role, status and launch target.
+2. The remote URL reaches the server-side service through a supported route; absent private HTTPS support is recorded as a gap.
+3. Each native UI authenticates by its documented method and opens the registered fixture identity.
+4. Reload, separate tab and native sign-out show understandable app and Manager session boundaries.
+5. The stopped fixture becomes stale or unavailable; restoration returns the same registered object.
+6. Actual phone evidence records the supported native operations for each listed product separately.
+
 ### Negative / recovery cases
 
 - Denied or unavailable native app should not silently reuse another app’s identity; browser navigation only with disposable test roles.

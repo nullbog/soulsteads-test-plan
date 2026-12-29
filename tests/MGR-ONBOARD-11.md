@@ -38,6 +38,15 @@ Depends on: [MGR-ONBOARD-10](MGR-ONBOARD-10.md)
 4. Open actual console from authorized phone or second laptop and sign in, check local server inventory not client localhost
 5. With ordinary browser from non-tailnet fixture confirm private endpoint unavailable; disconnect/reconnect authorized device and check state
 
+
+### Expected results
+
+1. The local console requires login and its listener and version are recorded.
+2. The approved tunnel reaches the intended upstream through the documented local browser URL.
+3. If qualified, private HTTPS has the expected certificate, origin and loopback upstream and still requires authentication.
+4. The second device sees the intended server inventory after normal sign-in.
+5. The non-tailnet fixture cannot reach the private endpoint; reconnect retains authorized state.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

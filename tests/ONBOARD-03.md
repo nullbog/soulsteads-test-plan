@@ -38,6 +38,14 @@ Depends on: [ONBOARD-02](ONBOARD-02.md)
 4. Open actual app or first CLI action using printed instructions; confirm version-specific sign-in
 5. Compare alternate Homebrew/archive route separately; record conflicting links or version pins
 
+### Expected results
+
+1. The product page has one identifiable primary install route and explains whether it installs a CLI, prepares state or starts a service.
+2. The approved command completes with a product-specific receipt, elapsed time and an actual installation path.
+3. The installed file matches its release digest or recorded source build. Only the service path claims a running listener.
+4. The printed command or address works on that build, and the documented sign-in or first CLI operation succeeds.
+5. Each alternative has independent version and outcome evidence. Divergent pins and broken instructions are visible in the comparison.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

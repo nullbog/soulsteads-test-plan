@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. Approve validated fixture-only change, then reload records and verify exact new enrollment matches preview.
 5. Open target app/service and check actual first operation independently; distinguish policy accepted from running.
 
+
+### Expected results
+
+1. Setup identifies the chosen job, machine, component and actual defaults.
+2. The invalid path, port or kind receives a field-level explanation with no applied configuration.
+3. The corrected preview validates and its diff matches the intended change; cancel preserves inventory.
+4. The approved fixture enrollment matches the preview after reload.
+5. A native operation separately establishes whether the target actually runs.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

@@ -38,6 +38,15 @@ Depends on: [MGR-SETUP-10](MGR-SETUP-10.md)
 4. Refresh Manager and owning native view, compare status/timestamps and leave one unresolved control item
 5. Repeat from authorized compact/phone view and record navigation/decision friction
 
+
+### Expected results
+
+1. Each synthetic state has an owning product and object ID.
+2. Overview identifies actual aggregates separately from native links and handoffs.
+3. The selected target, reason and owner match the native object and approved resolution.
+4. Source and Manager status/timestamps agree after refresh while the control item remains unresolved.
+5. The compact or phone path reaches the same decision and its friction is recorded.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

@@ -37,6 +37,13 @@ Source: [products/acp.md](../products/acp.md)
 3. Ask a harmless bounded question and observe one actual session response and tool receipt where supported.
 4. Use ordinary supported permission dialog/deny and cancel paths; record that no fixture effect occurs. Inspect built-in invalid configuration fixture if available rather than attempting outside-workspace access.
 
+### Expected results
+
+1. The actual fixture initializes with the expected workspace and capability list, including its documented tool and permission boundary.
+2. A normal read inside the workspace returns the exact benign fixture data for that session.
+3. The client shows the question's response in the correct session and links any tool receipt to the observed action.
+4. Deny and cancel both produce distinguishable outcomes with no fixture mutation. If used, the documented invalid configuration fixture identifies the cwd or grant problem.
+
 ### Negative / recovery cases
 
 - Use harmless project directories and documented permission UI only. Confirm ordinary approval denial/cancellation and incorrect configuration produce explicit guidance, no effect, and allow normal reconfiguration/retry.

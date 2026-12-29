@@ -36,6 +36,14 @@ Source: [journeys/14-reliability-and-recovery.md](../journeys/14-reliability-and
 4. Restore service using its supported lifecycle path; re-open same object and verify original data and outstanding task state.
 5. Complete the harmless task once and compare receipt/state against baseline; repeat in independent lanes for each supported service.
 
+### Expected results
+
+1. The record ID and native state are captured alongside the matching Manager resource and last observation time.
+2. The selected service stops. Its native operation becomes unavailable and Manager reflects the change by the documented refresh deadline.
+3. The last known state has a visible age or stale label. An unavailable service is never represented as an empty, current result.
+4. The original ID resolves again with the same contents, pending action and prior evidence.
+5. Each service lane ends with one new receipt for the completed action and no unexplained change to the baseline record.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

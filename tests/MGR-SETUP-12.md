@@ -37,6 +37,14 @@ Depends on: [MGR-SETUP-11](MGR-SETUP-11.md)
 3. Verify recipe
 4. Rollback/remove preserving state
 
+
+### Expected results
+
+1. A readable fixture backup is created without changing the source state.
+2. The selected product upgrades through its documented path or reports a supported refusal.
+3. The recipe’s actual native operation and existing state are checked after the upgrade.
+4. The documented rollback or removal preserves the intended fixture state and reports its outcome.
+
 ### Negative / recovery cases
 
 - Preview existing installation and documented maintenance/rollback implications, then operate only on intended fixture after explicit consent. If Manager does not support maintenance for a particular product/build, record truthful limitation and documented owner steps instead of assuming authority. Compare record/credentials and actual recipe after restore.

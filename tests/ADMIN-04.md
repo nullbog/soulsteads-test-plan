@@ -38,6 +38,14 @@ Depends on: [ADMIN-03](ADMIN-03.md)
 4. Review output for private fields and retain sanitized copy; compare against native record and note unsupported fields.
 5. Reopen completed job and verify exported evidence can identify it without relying on secret values or unexplained references.
 
+### Expected results
+
+1. The local job has a stable ID and the recorded actor, decision, time and final result.
+2. The history shows the selected action. The operator can tell which fields, roles and time span the export covers or see that export is unsupported.
+3. The private export can be read in its advertised format and its entries agree with the selected decision.
+4. The sanitized copy preserves the record identity and outcome without secrets. Any missing fields have an explicit explanation.
+5. A reviewer can use the exported identifier to locate the same final job and match its decision without separate private context.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

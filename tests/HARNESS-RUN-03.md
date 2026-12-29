@@ -38,6 +38,14 @@ Depends on: [HARNESS-RUN-02](HARNESS-RUN-02.md)
 4. Compare artifacts to named criteria and mark each individual result pass, fail or blocked with reason; associate every result to its session and test ID.
 5. Export the documented structured result format and independently open evidence references to confirm linkage and time ordering.
 
+### Expected results
+
+1. The four manifest cases are identifiable by ID and report their distinct execution type, acceptance criteria and human gate before work.
+2. Each admitted run records the correct fixture prerequisites, build or document SHA, session ID and timestamp.
+3. Observations from the designated interface identify each action's actual outcome with resolving logs, response evidence or live UI captures.
+4. Each case has one explicit pass, fail or blocked result supported by its named criteria, with a reason tied to the session ID.
+5. The structured export can be read independently and its artifact references resolve to the same case, session and event order.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

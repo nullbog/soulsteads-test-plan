@@ -38,6 +38,14 @@ Depends on: [CHATAPP-01](CHATAPP-01.md)
 4. Start second fixture thread/channel if supported and verify independent history/mapping; test formatting and normal client button/menu behavior
 5. For approved benign fixture decision follow supported approval or denial UI, verify actual record; disconnect/reconnect and repeat ordinary message
 
+### Expected results
+
+1. Slack and Discord each have their own integration identity, test group and permission record. One platform's success cannot qualify the other.
+2. The allowed channel and thread are unambiguous, credentials remain masked, and the running state reflects the actual connection.
+3. The intended bot responds once in the selected channel or thread. Its marker occurs once in the corresponding Workspace conversation.
+4. The second thread starts independently and shows no first-thread context. The supported formatting and controls remain usable in the real client.
+5. The native decision and chat update refer to the same request. A fresh message after reconnect receives one reply without repeating the decision.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

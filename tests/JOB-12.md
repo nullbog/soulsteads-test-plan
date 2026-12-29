@@ -37,6 +37,13 @@ Depends on: [JOB-11](JOB-11.md)
 3. Stop/restart workspace.
 4. Human opens viewer, takes control, hands back, exports artifact.
 
+### Expected results
+
+1. The expected input bytes are available at the documented workspace path.
+2. The agent creates the report in the intended workspace and its content derives from the fixture input.
+3. Restart opens the same workspace and the report's content matches its pre-stop bytes.
+4. The viewer identifies the active controller at each transfer, and the exported artifact matches the persisted report.
+
 ### Negative / recovery cases
 
 - Stop/restart same disposable workspace and verify report digest. If guest browser cannot launch under supported isolation, mark actual viewer/handoff blocked, retain file persistence evidence, never substitute host browser or weaken sandbox.

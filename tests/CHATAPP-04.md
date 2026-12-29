@@ -38,6 +38,14 @@ Depends on: [CHATAPP-03](CHATAPP-03.md)
 4. For separate fixture request explicitly approve only declared harmless operation, confirm one expected local result and correct chat update
 5. Open durable native audit or Workboard reference by exact ID, compare decision/result; repeat mobile where available
 
+### Expected results
+
+1. The chat shows one pending decision and enough context to identify the exact local request.
+2. The decision screen identifies the same object, destination, requested action, expiry and deciding role.
+3. The denied request stays denied after refresh. The local target remains unchanged and both surfaces show the disposition.
+4. The second request produces one authorized local effect and one matching update in the original conversation.
+5. The decision, result and native reference agree on the ID and actor. The mobile record, where available, resolves to the same decision.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

@@ -39,6 +39,15 @@ Depends on: [FORGE-02](FORGE-02.md)
 5. If supported and explicitly authorized, save a benign local fixture config and verify receipt/selected status; use test run to verify resulting behavior
 6. Return to workflow view and confirm settings mutation is not represented as completed workflow
 
+### Expected results
+
+1. The operator inventory records the exact tabs present and distinguishes unavailable surfaces from pages reached successfully.
+2. Empty views offer relevant first setup actions, while populated views identify actual configured objects and distinguish advanced controls from ordinary workflow work.
+3. The supported configuration location is reachable through visible navigation and labels each required prerequisite before save.
+4. The invalid value is identified by field, and cancel returns to the baseline configuration with the previous values intact.
+5. The approved fixture configuration returns a saved confirmation with its selection. A separate local test run corroborates behavior.
+6. The workflow page continues to identify the actual run outcome and reports configuration activity separately.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

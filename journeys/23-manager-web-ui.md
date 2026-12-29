@@ -30,6 +30,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 4. For source owner mode, verify reissue or expired/replayed fixture code via ordinary supported UI, then normal sign-in; do not reset existing account.
 5. Reload and open another tab, sign out and reopen; verify documented session lifetime, no stale private state, and normal relogin.
 
+
+### Expected results
+
+1. The running screen identifies its build-specific sign-in methods and help.
+2. The supported proof reaches the correct first account or legacy console.
+3. An incorrect fixture credential is rejected with recoverable feedback; the corrected credential works.
+4. On owner-mode builds, expired, reissued or replayed proof is refused without resetting an existing account.
+5. Reload, another tab and sign-out follow the documented session boundary; normal relogin works.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
@@ -87,6 +96,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 3. Open attention item through navigation, follow exact resource and reason; resolve only the disposable finding using documented action.
 4. Return to Overview, verify associated status/badge update and no disappearance of an unresolved item.
 5. Repeat phone menu and keyboard navigation; record clicks/time to find item and return.
+
+
+### Expected results
+
+1. Overview identifies navigation, current scope and any actionable finding.
+2. The seeded failure and badge agree with the native source after refresh.
+3. The attention link opens the exact resource and reason, and the approved fixture resolution succeeds.
+4. The resolved badge updates while a separate unresolved item remains visible.
+5. The phone menu and keyboard reach the item and return; clicks and time are recorded.
 
 ### Negative / recovery cases
 
@@ -146,6 +164,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 4. Apply filter yielding one row then no match; clear it and confirm prior records remain.
 5. Refresh, fix fixture path via supported setup, observe changed metric and timestamp, reload.
 
+
+### Expected results
+
+1. Fresh Overview identifies the local console and explains the empty team inventory.
+2. The first-tool action reaches the documented path; cancel leaves inventory unchanged.
+3. Machine and missing-path metrics agree with the seeded records and their actual state.
+4. A single-result filter and no-match state are distinguishable; clearing restores the records.
+5. The repaired fixture changes the relevant metric and freshness timestamp after refresh and reload.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
@@ -203,6 +230,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 3. Follow one missing-path finding to the exact machine/resource and documented repair guidance.
 4. Open shared service action and cancel; verify impact context is sufficient and service unchanged.
 5. Refresh and return after fixture repair, ensuring resource identity/finding still matches.
+
+
+### Expected results
+
+1. Known profiles show their fixture names, kinds, machines and observation/control labels.
+2. Each profile’s resource groups and the shared service match the seeded associations.
+3. The missing-path finding identifies the correct machine and resource with documented repair guidance.
+4. The action identifies its shared-service impact; cancel leaves the service unchanged.
+5. After repair, refresh retains the same resource identity and reports its current finding state.
 
 ### Negative / recovery cases
 
@@ -262,6 +298,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 4. Disconnect test machine normally, wait documented refresh interval, verify stale vs unavailable state and reason.
 5. Reconnect and refresh; confirm same record returns reporting, no duplicate or false ready.
 
+
+### Expected results
+
+1. Machine names, addresses, observation times and statuses match the local and remote fixtures.
+2. The supported form identifies required owner and host identity fields and validates input.
+3. The approved enrollment creates one stable machine record with its displayed identity.
+4. Disconnect produces the documented stale or unavailable state and reason after the observation interval.
+5. Reconnect returns that same record to reporting without a duplicate or unsupported readiness claim.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
@@ -319,6 +364,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 3. Search existing path and missing path; no-match clear action restores records.
 4. Follow missing path finding to exact resource and safe fix guidance; do not create arbitrary host paths.
 5. Correct the fixture through documented registration or local owner action and refresh, compare status and timestamp.
+
+
+### Expected results
+
+1. The empty Storage view identifies its supported registration path or documentation.
+2. The populated observation identifies the fixture machine, path, free space/existence and scope accurately.
+3. Search returns matching records and a no-match state; clearing restores the list.
+4. The missing-path finding opens its exact resource and safe repair guidance.
+5. The documented correction changes the observed status and freshness timestamp on refresh.
 
 ### Negative / recovery cases
 
@@ -378,6 +432,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 4. If authorized, perform harmless lifecycle operation on test container and confirm actual engine state, not dashboard prediction.
 5. Refresh after container is stopped or unavailable and recover; record status freshness and explanation.
 
+
+### Expected results
+
+1. The empty view explains enrollment and distinguishes observation from available control.
+2. The read-only record matches the fixture engine and offers no unauthorized mutation control.
+3. The lifecycle preview names the exact container, machine and effect; cancel leaves it unchanged.
+4. The authorized fixture operation produces the corresponding actual engine state.
+5. Stopping and restoring the fixture yields understandable status and freshness changes.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
@@ -435,6 +498,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 3. Open controlled fixture restart dialog, inspect exact target and shared dependencies, cancel and confirm no change.
 4. With permission restart only test service and verify actual service status then native app first operation.
 5. Stop or disconnect fixture and refresh state; restore and confirm same enrollment.
+
+
+### Expected results
+
+1. Service rows identify the actual enrolled service, machine and observed state.
+2. A foreground or non-enrolled process is not falsely represented as an enrolled service.
+3. The restart dialog names the target and shared impact; cancel does not change it.
+4. The authorized restart is confirmed by the service manager and a native app operation.
+5. Disconnect or stop changes the observation; restoration returns the same enrollment.
 
 ### Negative / recovery cases
 
@@ -494,6 +566,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 4. Expire/sign out native session, reopen through Manager; show exact native auth/manual recovery or supported explicit Vault handoff.
 5. Stop one disposable app and refresh; check unavailable state, restore, reopen same object.
 
+
+### Expected results
+
+1. The displayed app, machine and URL match the registered fixture.
+2. The launch opens the intended native origin and uses its documented sign-in method.
+3. The approved remote route opens the server’s intended app rather than client-local localhost.
+4. After native sign-out, reopening requires the correct native recovery or explicitly supported Vault handoff.
+5. Stopping the app produces an unavailable observation; restoration reopens the same object.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
@@ -551,6 +632,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 3. After explicit fixture consent apply package install; compare actual installed executable/digest and record receipt.
 4. Open installed product; follow real configure/start/sign-in and first-use steps; record manual setup vs Manager action separately.
 5. Select unsupported platform/missing artifact and verify actionable refusal; repeat check on existing install without duplicate mutation.
+
+
+### Expected results
+
+1. The catalog identifies the selected host, product state and release/source maturity.
+2. The preview names the supported package, version, platform and path; cancel creates no receipt.
+3. The approved fixture install receipt matches the actual executable and digest.
+4. Configuration, startup, sign-in and first use are verified independently of package installation.
+5. Unsupported or missing artifacts produce a useful refusal without duplicating an existing install.
 
 ### Negative / recovery cases
 
@@ -610,6 +700,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 4. Stop fixture server and refresh; distinguish unavailable from missing/unknown verification.
 5. Restore server and confirm observed status with a harmless supported capability check, not just port reachability.
 
+
+### Expected results
+
+1. The empty registry identifies supported enrollment or directs the user to documentation.
+2. The approved server is registered under the intended local identity and resource type.
+3. Detail matches the observed port; tools are claimed only when protocol verification actually reports them.
+4. Stopping the fixture is shown as unavailable rather than a verified capability result.
+5. Restoration is followed by both an updated observation and a real supported capability check.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
@@ -667,6 +766,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 3. Inspect plugins list and available lifecycle controls; distinguish installed, enabled configuration and actually loaded runtime state.
 4. For fixture-only supported plugin control, preview exact plugin/impact; cancel; if permission granted, apply and verify separate runtime restart if documentation requires.
 5. Refresh profile and shared gateway status; compare source state and no unintended changes to unrelated agents.
+
+
+### Expected results
+
+1. The empty Hermes view explains the supported enrollment or discovery path.
+2. The selected fixture profile and service dependencies match their actual identity.
+3. The view distinguishes installed plugins, enabled configuration and runtime-loaded state where reported.
+4. The preview names the plugin and impact; cancel is a no-op and an approved change includes any required restart.
+5. Refresh reflects the source state and unrelated agent records remain unchanged.
 
 ### Negative / recovery cases
 
@@ -726,6 +834,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 4. Stop/restart only disposable service using appropriate authorized path; verify status then actual agent readiness separately if supported.
 5. Refresh, filter and reopen profile; verify status and record remain stable.
 
+
+### Expected results
+
+1. The empty view gives the supported enrollment or documentation path without phantom profiles.
+2. The selected fixture has the recorded profile ID, host and service evidence.
+3. Details match the actual service observation and any warning points to its documented repair.
+4. The authorized fixture restart changes observed service state; readiness is checked separately where supported.
+5. Refresh, filtering and reopening preserve the same profile and current status.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
@@ -783,6 +900,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 3. Cancel a preview and observe no mutation; record whether cancel is auditable per build.
 4. Filter outcome/time/machine, open exact failure detail and correlate to known fixture reason.
 5. Refresh/export if supported, inspect redacted outcome and reopen link; verify no raw secret and scope label.
+
+
+### Expected results
+
+1. Activity labels Manager-owned evidence separately from linked product activity.
+2. The benign operation has an identifiable actor, object and actual receipt.
+3. Cancel produces no mutation; the build’s actual audit treatment of cancellation is recorded.
+4. Filters locate the specific fixture failure and its matching reason.
+5. Refresh or supported export preserves the scope and redacts secrets while the link remains usable.
 
 ### Negative / recovery cases
 
@@ -842,6 +968,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 4. Launch supported fixture app using documented bound credential flow, verify correct native identity; unsupported app shows manual/missing state.
 5. Lock or sign out of Vault, reopen app and Manager; verify documented session boundary and no unintended credential reuse.
 
+
+### Expected results
+
+1. The empty Vault explains creation/unlock and recovery limits and accepts the disposable setup.
+2. Locked state conceals protected details; authorized unlock restores the permitted view.
+3. The dummy credential has the intended label and explicit binding without displaying its value.
+4. The supported fixture launch reaches the expected native identity; unsupported bindings are labeled.
+5. Lock or sign-out enforces the documented boundary without unintended credential reuse.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
@@ -899,6 +1034,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 3. Correct details and inspect generated preview/diff; validate using documented operation. Cancel once and compare prior inventory.
 4. Approve validated fixture-only change, then reload records and verify exact new enrollment matches preview.
 5. Open target app/service and check actual first operation independently; distinguish policy accepted from running.
+
+
+### Expected results
+
+1. Setup identifies the chosen job, machine, component and actual defaults.
+2. The invalid path, port or kind receives a field-level explanation with no applied configuration.
+3. The corrected preview validates and its diff matches the intended change; cancel preserves inventory.
+4. The approved fixture enrollment matches the preview after reload.
+5. A native operation separately establishes whether the target actually runs.
 
 ### Negative / recovery cases
 
@@ -958,6 +1102,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 4. Repair via documented authorized fixture step, independently check native response.
 5. Refresh all views after repair; verify each status describes its scope/freshness and no unresolved finding lost.
 
+
+### Expected results
+
+1. Each view identifies the same fixture and its observation scope and timestamp.
+2. The harmless stop or missing-path condition is present in the fixture source.
+3. Refreshed views show the appropriate observed, stale or unavailable reason against the correct record.
+4. The documented repair succeeds and the native response independently confirms recovery.
+5. All refreshed views describe their own current scope and retain any unresolved finding.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
@@ -1015,6 +1168,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 3. Search no-match, confirm empty copy distinguishes filters from no inventory and offers clear/reset.
 4. Clear filters, confirm initial resource and count restored; if supported save/restore scope.
 5. Reload/back or open detail and return, check retained scope as documented; repeat mobile filters.
+
+
+### Expected results
+
+1. The unfiltered count includes the known fixture resource.
+2. Search and machine/status filters return the expected record and count.
+3. No-match copy attributes the result to filters and offers a clear or reset action.
+4. Clearing restores the original records and count; supported saved scope restores the same selection.
+5. Reload, back and detail return follow the documented scope behavior, including on mobile.
 
 ### Negative / recovery cases
 
@@ -1074,6 +1236,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 4. With explicit fixture consent apply only the benign selected action; compare actual state and Manager receipt.
 5. On a read-only resource check visible disabled/unavailable explanation; refresh and ensure no misleading pending state.
 
+
+### Expected results
+
+1. The dialog names the selected target, impact and cancellation control.
+2. Cancel creates no mutation receipt and returns focus to the invoking control.
+3. Supported Escape and compact-layout review preserve the ability to inspect or cancel the action.
+4. The approved benign action yields matching real state and Manager receipt.
+5. Read-only resources explain unavailable controls and refresh shows no false pending action.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
@@ -1131,6 +1302,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 3. Stop or disconnect only fixture remote resource, wait normal observation interval, record unavailable/stale message and timestamp.
 4. Restore connection and refresh; confirm fresh observation of same record; no duplicate status or blank view.
 5. Repeat a failed Manager-side read using approved local fixture or ordinary network disconnect; recover and inspect prior draft/session policy.
+
+
+### Expected results
+
+1. The baseline identifies the last successful observation and the known fixture state.
+2. A slow refresh shows loading without presenting an empty or healthy result as current.
+3. Disconnection shows a stale or unavailable message with relevant freshness information.
+4. Reconnection refreshes the same record without duplicates or a blank view.
+5. A failed Manager-side read exposes recovery and retains the documented draft/session behavior.
 
 ### Negative / recovery cases
 
@@ -1190,6 +1370,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 4. Rotate/resize or unfold, verify current page and draft remain according to documented contract.
 5. On actual phone over authorized private path repeat primary navigation and one action; label physical vs emulated result.
 
+
+### Expected results
+
+1. Desktop and compact sign-in reach an unclipped Overview and usable menu.
+2. Each named view exposes its supported filters, tabs, dialogs and primary action.
+3. The harmless fixture task completes and a separate cancel is a no-op with usable touch controls.
+4. Resize or rotation preserves the current page and draft as documented.
+5. The authorized phone reaches the same supported navigation and action; device evidence is labeled separately.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
@@ -1247,6 +1436,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 3. Open fixture confirmation dialog, Tab across controls, Escape/cancel; verify focus returns to invoking control.
 4. Trigger benign validation error/status update, inspect visible and screen-reader announcement once; correct and submit test form.
 5. Refresh/re-render while control is focused, verify predictable focus and continued keyboard task completion.
+
+
+### Expected results
+
+1. Keyboard sign-in exposes visible focus and meaningful field names.
+2. Tab order reaches navigation and the intended detail with contextual button names.
+3. The dialog is operable by keyboard and cancel or Escape returns focus to its opener.
+4. Validation and status are visible and announced where supported; the corrected fixture form submits.
+5. Refresh or rerender leaves focus predictable enough to continue the keyboard task.
 
 ### Negative / recovery cases
 
@@ -1306,6 +1504,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 4. Enable reduced motion and forced-colors/high-contrast if supported, repeat keyboard and dialog action.
 5. Zoom browser to 200%, verify content/main action reflows and status remains readable.
 
+
+### Expected results
+
+1. The default Overview and detail show readable text, health labels and focus indicators.
+2. Supported theme or OS changes preserve the same fixture state; unsupported options are recorded.
+3. Enabled, disabled, error and status states have readable text or legends in addition to color.
+4. Supported reduced-motion and high-contrast modes retain keyboard and dialog operation.
+5. At 200% zoom the content reflows and the main action and status remain readable.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
@@ -1363,6 +1570,15 @@ x-soulsteads-path: "journeys/23-manager-web-ui.md"
 3. Inspect table/detail at desktop width; ensure truncated text has readable detail without swallowing action.
 4. Repeat compact/mobile menu/filter and scroll; verify intended scroll region and accessible action.
 5. Open record, return, clear filters, refresh data; confirm known records remain and timestamps clear.
+
+
+### Expected results
+
+1. Baseline and seeded counts are recorded with the main action visible.
+2. Exact search and machine filtering identify the intended long-name record and copyable ID.
+3. Desktop detail exposes full truncated content without covering the action.
+4. Compact navigation and the intended scroll region keep the same action reachable.
+5. Returning, clearing and refreshing retains the known records and understandable freshness information.
 
 ### Negative / recovery cases
 

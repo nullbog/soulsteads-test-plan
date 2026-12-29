@@ -38,6 +38,15 @@ Depends on: [MGR-SETUP-02](MGR-SETUP-02.md)
 4. Record actual executable location/digest for each product and confirm package-only stage state
 5. Follow ordinary product setup, service and first-use checks separately; unsupported preview/library lanes are not installed products
 
+
+### Expected results
+
+1. Software identifies the selected host, supported products, versions and external prerequisites.
+2. Each staged approved artifact has a matching checksum and a specific preview.
+3. Cancel creates no receipt or file change; the approved fixture install proceeds separately.
+4. Each receipt matches the actual executable path and digest and describes the package stage.
+5. Native setup, service and first use are verified separately; unsupported lanes remain uninstalled.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

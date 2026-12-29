@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. With explicit fixture consent apply only the benign selected action; compare actual state and Manager receipt.
 5. On a read-only resource check visible disabled/unavailable explanation; refresh and ensure no misleading pending state.
 
+
+### Expected results
+
+1. The dialog names the selected target, impact and cancellation control.
+2. Cancel creates no mutation receipt and returns focus to the invoking control.
+3. Supported Escape and compact-layout review preserve the ability to inspect or cancel the action.
+4. The approved benign action yields matching real state and Manager receipt.
+5. Read-only resources explain unavailable controls and refresh shows no false pending action.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

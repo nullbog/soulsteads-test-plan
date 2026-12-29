@@ -35,6 +35,15 @@ Discovery and catalog truth.
 5. Record discovery time, unanswered questions and exact page wording; repeat with another tester if available
 6. Repeat or reopen the named product result independently; compare its own status/fixture IDs with evidence and record any integration not provided by this product.
 
+### Expected results
+
+1. The tester's unprompted description identifies coordinated team or shared agent work, with the first words and any confusion captured verbatim.
+2. The tester identifies a plausible user or team role and one outcome that role can obtain through Soulsteads.
+3. The tester points to an initial action for both a chat with an agent and a shared review task, with any misleading choice recorded separately.
+4. The selected public link reaches documentation for a runnable published first use or identifies the destination as a preview before adoption.
+5. The notes identify time to a plausible action, exact wording that informed it, and any unanswered questions per tester.
+6. Reopening the chosen URL leads to the recorded product and release or preview state. A website visit alone produces no installation result.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -99,6 +108,16 @@ Discovery and catalog truth.
 6. At adoption point locate actual demo/screenshot or documented example and its version/context
 7. Repeat or reopen the named product result independently; compare its own status/fixture IDs with evidence and record any integration not provided by this product.
 
+### Expected results
+
+1. The unfiltered inventory records the complete visible card identities and total before any selection.
+2. Each selected filter shows the expected products for its documented task and an accurate count. Clearing restores the original inventory.
+3. The card selected for each fixture task leads to the corresponding install or usage documentation.
+4. Verified release behavior supports the card's platform, version and first-use claims, including whether editing is available in the tested Workboard build.
+5. The source-only run is recorded on a separately named build with each observed difference from the released path.
+6. The adoption point presents a usable example or actual product proof with a version or context that lets the reader tell which build it represents.
+7. The independently opened product card still targets the recorded version and documentation. The website result distinguishes links from verified product behavior.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -160,6 +179,15 @@ Discovery and catalog truth.
 4. Repeat 320px width and 200% browser zoom, checking no clipped primary action or unreadable code block
 5. On physical phone if available repeat menu and first click, clearly distinguish emulation from actual device
 6. Repeat or reopen the named product result independently; compare its own status/fixture IDs with evidence and record any integration not provided by this product.
+
+### Expected results
+
+1. At 390×844 the hero and primary action fit the viewport and the action is reachable by scrolling naturally.
+2. Touch navigation opens and dismisses the compact menu, and focus returns to a usable control on dismissal.
+3. Both quickstart links reach the intended product, and returning lets the tester locate the other link without recovering from hidden navigation.
+4. At 320 px and 200% zoom the primary action remains reachable and code is readable, using internal code scrolling where needed.
+5. The real phone result, when available, records device and browser separately from emulation and confirms the same menu and first-click outcome.
+6. In a fresh mobile tab both recorded destinations still open their respective quickstarts. The record identifies the device, viewport and builds actually seen.
 
 ### Negative / recovery cases
 

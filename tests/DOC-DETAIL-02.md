@@ -38,6 +38,14 @@ Depends on: [DOC-DETAIL-01](DOC-DETAIL-01.md)
 4. Retry normal harmless operation and verify actual expected outcome; distinguish successful fix from transient message disappearance.
 5. Compare error/recovery across chosen UI and supported CLI path and cite exact builds, recording any message that remains unclear.
 
+### Expected results
+
+1. The fixture record contains a reproducible input category, role and expected operation without private values.
+2. The message identifies the affected object and cause and gives a specific next action within the user's authority.
+3. The correction preserves prior records, permissions and access policy. Only the named missing input or setting changes.
+4. The retry produces the intended receipt or visible outcome once. The preceding error can still be explained.
+5. Both interfaces identify the same cause and offer compatible recovery. Any unclear wording is cited with its build and location.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

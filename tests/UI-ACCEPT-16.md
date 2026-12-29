@@ -45,6 +45,16 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 5. Close viewer during test takeover and verify documented safe state; reopen and hand back explicitly. Repeat desktop view if supported.
 6. Stop/restart workspace through documented route, reopen report and compare digest; record browser/session continuity only if actually supported. Repeat over private remote route when authorized.
 
+
+### Expected results
+
+1. The private fixture workspace contains the harmless report at the expected path with expected contents.
+2. The authorized viewer shows the actual managed guest browser’s recorded workspace, tab and local marker.
+3. Takeover visibly transfers ownership and the agent pauses before human interaction.
+4. The same tab contains the entered fixture text and the agent resumes only after explicit return of control.
+5. Closing during takeover follows the documented safe state; reopening permits explicit handback where supported.
+6. The report digest survives the documented restart; browser continuity and authorized remote results are recorded only when supported.
+
 ### Negative / recovery cases
 
 - Missing engine, guest launch failure or unavailable KVM is blocked/fail per configuration, never desktop screenshot as browser proof; no disabling sandbox.

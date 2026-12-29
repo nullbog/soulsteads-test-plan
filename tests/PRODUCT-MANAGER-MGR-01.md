@@ -37,6 +37,13 @@ Source: [products/manager.md](../products/manager.md)
 3. Read Overview.
 4. Click Register Workboard.
 
+### Expected results
+
+1. The fresh Overview identifies Manager as running and lists only the registered Manager entry.
+2. The wrong key receives a usable refusal with documented key-location guidance. The correct key opens the owner view.
+3. Overview offers the visible starting actions for Workboard, Software or adding a machine as applicable to the current build.
+4. Register Workboard opens Setup for the existing local machine, with the Workboard kind, name, port and app URL shown for review.
+
 ### Negative / recovery cases
 
 - Use documented wrong disposable credential, verify useful help and no state disclosure; correct sign-in; cancel Workboard preview and confirm no inventory change.

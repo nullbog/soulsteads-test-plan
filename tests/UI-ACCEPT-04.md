@@ -54,6 +54,16 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 5. From the approved nonmember test device, attempt ordinary navigation only to the disposable private HTTPS URL, if that lane is active; verify the console is not reachable. For the tunnel lane verify only the approved fixture's documented private access arrangement. Record the result separately; no broad network checks or changes.
 6. Disconnect the authorized test client or stop only its disposable proxy; reconnect and confirm persisted inventory and documented session behavior. For the HTTPS trial, restore the fixture's original loopback mode and confirm the original local/tunnel behavior (or verify the unchanged independent tunnel fixture). For phone acceptance, repeat the supported journey on a real authorized phone and record physical device, browser and actual result; emulation and laptop tunnels do not satisfy this requirement.
 
+
+### Expected results
+
+1. The approved host’s console is locally usable, bound to loopback and shows the expected build and inventory.
+2. The authorized device’s private tunnel reaches the same inventory and supports documented reload, sign-out and reconnect behavior.
+3. Only an approved, supported HTTPS fixture is tested; trusted TLS, loopback upstream, native sign-in and expected inventory are observed.
+4. The selected origin survives sign-out and relogin without redirecting to client localhost; rejection of the old HTTP origin alone is not treated as failure.
+5. The approved nonmember cannot reach the active disposable private HTTPS endpoint, or the tunnel arrangement is recorded for its own lane.
+6. Reconnection retains inventory and documented session state; restored loopback and actual authorized phone results are recorded separately.
+
 ### Negative / recovery cases
 
 - No certificate bypass, broad firewall changes, public sharing or pasted keys into URLs. Serve connectivity is not app authorization.

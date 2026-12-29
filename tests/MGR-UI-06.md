@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. Follow missing path finding to exact resource and safe fix guidance; do not create arbitrary host paths.
 5. Correct the fixture through documented registration or local owner action and refresh, compare status and timestamp.
 
+
+### Expected results
+
+1. The empty Storage view identifies its supported registration path or documentation.
+2. The populated observation identifies the fixture machine, path, free space/existence and scope accurately.
+3. Search returns matching records and a no-match state; clearing restores the list.
+4. The missing-path finding opens its exact resource and safe repair guidance.
+5. The documented correction changes the observed status and freshness timestamp on refresh.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

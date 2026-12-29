@@ -38,6 +38,14 @@ Depends on: [MOB-01](MOB-01.md)
 4. Open the approved private fixture viewer and verify that visible URL and ordinary status information contain no secret material.
 5. After sign-out, inspect sanitized support evidence and record whether credential fields remain masked or appropriately absent.
 
+### Expected results
+
+1. The test inventory maps each credential category to its product, issuing role, lifetime and permitted surface, without storing values.
+2. The two accounts have distinct roles. Setup describes each grant and makes one-time display and recovery behavior clear.
+3. The operator can identify the intended actor and pending operation without revealing stored keys, passwords or provider values.
+4. The approved viewer opens on the expected workspace. Its visible address, title and status omit the credential.
+5. After sign-out the private fields are unavailable. The reviewed support artifact has only non-sensitive identifiers and masked or absent values.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

@@ -37,6 +37,13 @@ Depends on: [JOB-08](JOB-08.md)
 3. Human edits/approves/sends.
 4. Outcome recorded.
 
+### Expected results
+
+1. The fixture ticket appears in the intended queue with its stable identity and the responsible next actor.
+2. The draft is attached to that ticket and shows the reviewed skill, source evidence and any stated confidence or uncertainty.
+3. The final text reflects the human's edits and the recorded send approval, with one authorized sent receipt for the fixture.
+4. The ticket history links the draft, edits, decision and sent result to the corresponding outcome.
+
 ### Negative / recovery cases
 
 - Decline mock send once; no synthetic sent receipt should appear, draft edits remain. Approve separate review-ready mock action and compare exact reviewed draft against one local receipt.

@@ -38,6 +38,15 @@ Depends on: [MGR-ONBOARD-06](MGR-ONBOARD-06.md)
 4. Cancel from the setup preview, verify original inventory remains
 5. Use keyboard and compact screen to reach same next action; note if any unsupported UI route requires CLI
 
+
+### Expected results
+
+1. Overview distinguishes a running Manager from an empty team inventory and offers a next action.
+2. Machines identifies the local console and Agents does not invent a profile.
+3. The CTA or documented link reaches a supported first-tool path and its required fields.
+4. Cancel returns to unchanged inventory.
+5. The same next action is reachable by keyboard and compact layout; CLI-only gaps are recorded.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

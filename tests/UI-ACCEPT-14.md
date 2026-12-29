@@ -45,6 +45,16 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 5. Run a separate harmless fixture that returns a known failure, observe failure reason and supported retry/recovery without claiming undo. Restart actual service/database and verify prior run report remains.
 6. Use keyboard/mobile to find Runs and review the report; distinguish read-only observer view from operator.
 
+
+### Expected results
+
+1. The actual dashboard or documented CLI imports the disposable definition with a verifiable identity.
+2. One submitted run shows its actual step progression and expected final report; CLI evidence is corroborative.
+3. Runs detail and reload show the same outputs, end state, timestamp/timezone and report.
+4. The test schedule has exactly one observed occurrence linked to a real run and can be paused.
+5. The known failure has an understandable reason and supported recovery; restart retains the earlier report without claiming undo.
+6. Keyboard and mobile users can reach Runs and inspect the report with observer and operator roles distinguished.
+
 ### Negative / recovery cases
 
 - Duplicate request key/ordinary repeated submission semantics validated according to docs; no real external effects.

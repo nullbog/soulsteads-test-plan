@@ -38,6 +38,14 @@ Source: [products/home.md](../products/home.md)
 4. Verify both Homes.
 5. Dry-run launch.
 
+### Expected results
+
+1. The worker Home is created at the selected location with the expected readable, editable, Git-tracked files.
+2. The reviewer Home resides at its own location and shows the intended reviewer identity and files.
+3. The unsafe fixture path is refused with the offending ancestor and a safe path correction.
+4. Both verification runs give a readable verdict and actionable next step for the selected Home.
+5. The dry run shows the chosen Home and resolved launch inputs without starting the actual agent.
+
 ### Negative / recovery cases
 
 - Choose ordinary invalid/disallowed fixture path through documented validation, check explanation and correct owned path; dry-run only does not prove activation.

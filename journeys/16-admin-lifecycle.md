@@ -28,6 +28,14 @@ x-soulsteads-path: "journeys/16-admin-lifecycle.md"
 4. Invite/register second test identity using documented scoped role, or explicitly record single-operator limitation.
 5. Complete one harmless shared issue/review or supported single-user control and record actual role boundaries and recovery instructions.
 
+### Expected results
+
+1. The guide identifies a supported platform, required services, sign-in method and limits on adding users for this exact release.
+2. The installed executable matches the selected release. The owning service responds and the operator completes the first documented console action.
+3. The permitted origin prompts for the intended sign-in. A second device qualifies only after it opens the approved route and completes that sign-in.
+4. The invited user receives the specified role and no extra controls. A single-owner product has an explicit limitation in the deployment notes.
+5. The job history attributes the action to the correct user. The guide identifies who can recover access and what state must be saved.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -86,6 +94,15 @@ x-soulsteads-path: "journeys/16-admin-lifecycle.md"
 5. Compare original and restored record identities, status/history and perform harmless first operation; retain separate original control.
 6. If approved clean up only the dedicated disposable restore instance and verify original fixture remains intact.
 
+### Expected results
+
+1. Each baseline entry has a unique ID, content marker, state and history count for later comparison.
+2. The backup has a successful receipt, readable inventory and all required data stores for the selected product.
+3. The restore destination is separate and empty. The chosen snapshot identity matches the receipt and the original instance remains unchanged.
+4. The restored product starts from that destination and accepts the documented owner sign-in or recovery path.
+5. Restored objects have the recorded IDs, values and history. A new harmless operation succeeds in the restored copy without modifying the original.
+6. The disposable restore instance is gone or its retention is documented. The original still opens its unchanged fixture.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -142,6 +159,13 @@ x-soulsteads-path: "journeys/16-admin-lifecycle.md"
 3. Rerun JOB smoke
 4. Rollback
 
+### Expected results
+
+1. The baseline records the running binary versions, database or state format, backup identity and one completed smoke job.
+2. The selected product reports the target version and reopens the existing state. Other products retain their original versions.
+3. The same job can be completed with a new fixture ID. Its receipt, rights and final output match the baseline.
+4. The original version starts with compatible state, using the documented snapshot when required. Its smoke job succeeds and the rollback record accounts for any later changes.
+
 ### Negative / recovery cases
 
 - Keep original backup and unaffected baseline control. If installer refuses incompatible upgrade/downgrade or configuration is unsupported, stop, retain state and follow documented restore only; do not overwrite state or force migration. Rerun same harmless job with matching acceptance record.
@@ -193,6 +217,14 @@ x-soulsteads-path: "journeys/16-admin-lifecycle.md"
 3. Export into private test evidence location only if supported and compare visible actor, object ID, time, decision and result.
 4. Review output for private fields and retain sanitized copy; compare against native record and note unsupported fields.
 5. Reopen completed job and verify exported evidence can identify it without relying on secret values or unexplained references.
+
+### Expected results
+
+1. The local job has a stable ID and the recorded actor, decision, time and final result.
+2. The history shows the selected action. The operator can tell which fields, roles and time span the export covers or see that export is unsupported.
+3. The private export can be read in its advertised format and its entries agree with the selected decision.
+4. The sanitized copy preserves the record identity and outcome without secrets. Any missing fields have an explicit explanation.
+5. A reviewer can use the exported identifier to locate the same final job and match its decision without separate private context.
 
 ### Negative / recovery cases
 

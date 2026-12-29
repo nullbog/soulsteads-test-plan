@@ -38,6 +38,14 @@ Depends on: [DOC-DETAIL-03](DOC-DETAIL-03.md)
 4. Inspect resulting target artifact/configuration and compare supported fields and excluded items; confirm no assertion of live memory/history or credential import unless explicitly documented and tested.
 5. Run one harmless actual first-use task on target with local fixture backend, read result and verify source remains unchanged; document unsuccessful or manual-only paths.
 
+### Expected results
+
+1. A checklist identifies supported source and target versions, imported data types, manual steps and explicit exclusions.
+2. The source snapshot has recorded identifiers and content markers distinct from the clean target.
+3. The preview names only the intended changes and the documented operation leaves the original copy available.
+4. Supported fields and skill versions match the source. Excluded history, private memory and credentials are absent unless independently covered by an explicit migration contract.
+5. The target produces the expected harmless output, source markers remain unchanged and any incomplete or manual step has a separate result.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

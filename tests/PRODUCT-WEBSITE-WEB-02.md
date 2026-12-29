@@ -42,6 +42,16 @@ Depends on: [PRODUCT-WEBSITE-WEB-01](PRODUCT-WEBSITE-WEB-01.md)
 6. At adoption point locate actual demo/screenshot or documented example and its version/context
 7. Repeat or reopen the named product result independently; compare its own status/fixture IDs with evidence and record any integration not provided by this product.
 
+### Expected results
+
+1. The unfiltered inventory records the complete visible card identities and total before any selection.
+2. Each selected filter shows the expected products for its documented task and an accurate count. Clearing restores the original inventory.
+3. The card selected for each fixture task leads to the corresponding install or usage documentation.
+4. Verified release behavior supports the card's platform, version and first-use claims, including whether editing is available in the tested Workboard build.
+5. The source-only run is recorded on a separately named build with each observed difference from the released path.
+6. The adoption point presents a usable example or actual product proof with a version or context that lets the reader tell which build it represents.
+7. The independently opened product card still targets the recorded version and documentation. The website result distinguishes links from verified product behavior.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

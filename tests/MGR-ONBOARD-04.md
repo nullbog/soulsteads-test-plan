@@ -38,6 +38,15 @@ Depends on: [MGR-ONBOARD-03](MGR-ONBOARD-03.md)
 4. Open printed URL on actual browser and complete the version-appropriate access-key or owner sign-in
 5. Open Machines and verify local/console. Restart test service through documented owner path and check original state
 
+
+### Expected results
+
+1. The copied command identifies the intended official service installation.
+2. The fixture reports a visible success receipt and elapsed time; an absent receipt remains unverified.
+3. Executable path and digest, service, state and URL match the selected release.
+4. The printed local URL opens the actual console and accepts the supported first sign-in.
+5. Machines shows the local console; restarting preserves the original state.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

@@ -45,6 +45,16 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 5. Refresh all roles and reopen direct issue link; check history/next actor and final status agree. Restart service with same database and verify issue/evidence remain.
 6. Repeat main decisions on mobile and keyboard, using filter/no-match and long title to verify board layout.
 
+
+### Expected results
+
+1. The created issue has the recorded ID, supported fields and matching board entry.
+2. The worker’s supported claim/progress is reflected in the owner’s view with correct actor and state.
+3. Required evidence validation preserves the remaining input; valid report evidence is actually submitted.
+4. An independent reviewer can inspect criteria and evidence, request revision and approve the corrected report; Done is separately verified where required.
+5. All role views and the direct link agree on history, next actor and final state; restart retains issue and evidence.
+6. Mobile and keyboard decisions, filtering and long-title layout remain usable without duplicate creation.
+
 ### Negative / recovery cases
 
 - Observer can inspect only documented visibility and cannot perform normal owner actions. Use sanctioned roles, not technical bypasses.

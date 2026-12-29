@@ -36,6 +36,14 @@ Source: [journeys/03-talk-to-an-agent.md](../journeys/03-talk-to-an-agent.md)
 4. Watch progress and completion.
 5. Reload.
 
+### Expected results
+
+1. Private Workspace reports the selected Harness backend and local fixture workspace before the first message.
+2. The signed-in view identifies the agent and shows an available composer for the fixture conversation.
+3. The message appears once in the selected thread, and any citation in the reply corresponds to a recorded read of README.md.
+4. Progress indicates an active turn and updates to a completed reply with waiting cleared. Agent, backend, model or alias, workspace and observed tool state can be identified.
+5. Reload shows the original prompt and reply together in the same conversation with their completed state.
+
 ### Negative / recovery cases
 
 - Use a documented unavailable fixture backend/model or cancel ordinary new-chat prompt; preserve transcript/selected identity and correct config through supported UI.

@@ -35,6 +35,13 @@ Source: [journeys/12-desired-team-jobs.md](../journeys/12-desired-team-jobs.md)
 3. Sign in and send a file-aware prompt.
 4. Reload, stop a long turn, handle approval if triggered.
 
+### Expected results
+
+1. The selected released or source installation reports its actual version and opens the documented local starting surface.
+2. The existing agent backend is selectable with an identifiable model, workspace and configured tool scope.
+3. The signed-in conversation receives a reply derived from the fixture file's unique marker, with the intended agent identity visible.
+4. Reload retains the conversation, Stop clears a long turn's waiting state, and any mock approval displays the exact effect and resulting decision.
+
 ### Negative / recovery cases
 
 - Try a documented unavailable fixture backend or ordinary cancellation of a long harmless turn; check waiting clears with meaningful status, then restore backend and verify earlier transcript and marker-based reply remain. Only exercise supported mock approvals with declared outcome.

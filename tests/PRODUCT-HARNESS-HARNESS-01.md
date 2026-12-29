@@ -38,6 +38,14 @@ Source: [products/harness.md](../products/harness.md)
 4. List sessions and open human summary.
 5. Check goal status for goal and non-goal sessions.
 
+### Expected results
+
+1. The configured alias and advertised capabilities match the model and tool requirements of the fixture task.
+2. The one-shot command returns an outcome and records an identifiable session with observable tool activity where the task requires it.
+3. The chat commands provide usable help, session and status information, expose the documented skill action, and exit cleanly.
+4. The selected session's human summary shows its agent, model, workspace, tool outcomes, state and reported usage.
+5. Goal status identifies the selected fixture goal and its disposition. The non-goal lookup reports its absence clearly.
+
 ### Negative / recovery cases
 
 - Try documented unavailable fixture alias or invalid config, record plain-language error and session state; correct via supported path and complete harmless prompt, reopen same session.

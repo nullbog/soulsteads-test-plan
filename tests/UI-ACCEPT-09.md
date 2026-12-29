@@ -46,6 +46,16 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 5. Reload, switch tab and restart service per test fixture; confirm previous transcript/session according to documented contract and no stale waiting state.
 6. Repeat at desktop, 411x814 folded and 749x654 unfolded emulation and actual phone IME; capture keyboard open, menu selection, streaming and send.
 
+
+### Expected results
+
+1. The empty chat identifies available session context; the unique request reaches a final reply and clears waiting.
+2. The selected model is visibly committed or requires explicit confirmation, and the next request uses the supported selection.
+3. Cancel retains the original chat/backend; confirmation creates the documented new session and yields a real reply.
+4. The bounded job shows its supported progress and stops without duplicate submission; a later turn works with transcript retained.
+5. Reload, tab switch and restart follow the documented transcript/session contract without a stale waiting indicator.
+6. Desktop, both emulated sizes and the actual phone capture usable IME, picker, streaming and send behavior separately.
+
 ### Negative / recovery cases
 
 - Unavailable backend or model shows actionable reason and preserves prior session; tool arguments are not expected unless privacy setting explicitly allows them.

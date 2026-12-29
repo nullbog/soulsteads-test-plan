@@ -38,6 +38,15 @@ Depends on: [MGR-ONBOARD-07](MGR-ONBOARD-07.md)
 4. Compare registered Workboard resource, Apps and Services with actual running Workboard identity
 5. Launch native app, complete normal sign-in and create a harmless issue; read it back after refresh
 
+
+### Expected results
+
+1. The selected machine, Workboard type and address fields identify the intended fixture.
+2. The preview contains valid intended policy; cancel leaves the original inventory unchanged.
+3. Only the approved fixture registration is present after the documented refresh or restart.
+4. Manager’s resource and app records match the actual Workboard identity and service.
+5. The native app requires its normal sign-in and the harmless issue remains after refresh.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

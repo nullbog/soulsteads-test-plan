@@ -38,6 +38,15 @@ Source: [journeys/27-detailed-ui-state-matrix.md](../journeys/27-detailed-ui-sta
 4. Cancel one edit and compare stored record; reopen and correct, save once.
 5. Refresh and verify exact record and success toast, no duplicate; test compact viewport and keyboard.
 
+
+### Expected results
+
+1. A required-field error identifies the missing field while retaining valid partial input.
+2. The duplicate or invalid value receives non-destructive feedback and the draft remains.
+3. Back or reload behaves according to the documented draft/warning contract.
+4. Cancel leaves the stored record unchanged; the corrected edit saves once.
+5. Refresh shows the exact saved record and success feedback without duplication; keyboard and compact use remain possible.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

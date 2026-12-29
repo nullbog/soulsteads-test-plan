@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. Launch supported fixture app using documented bound credential flow, verify correct native identity; unsupported app shows manual/missing state.
 5. Lock or sign out of Vault, reopen app and Manager; verify documented session boundary and no unintended credential reuse.
 
+
+### Expected results
+
+1. The empty Vault explains creation/unlock and recovery limits and accepts the disposable setup.
+2. Locked state conceals protected details; authorized unlock restores the permitted view.
+3. The dummy credential has the intended label and explicit binding without displaying its value.
+4. The supported fixture launch reaches the expected native identity; unsupported bindings are labeled.
+5. Lock or sign-out enforces the documented boundary without unintended credential reuse.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

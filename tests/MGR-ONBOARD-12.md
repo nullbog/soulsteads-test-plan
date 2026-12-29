@@ -38,6 +38,15 @@ Depends on: [MGR-ONBOARD-11](MGR-ONBOARD-11.md)
 4. Restore backup into separate disposable state and verify old profile/credential boundary and service operation
 5. Follow documented stop/disable/remove path after fixture consent; confirm service stopped and retained vs removed data clearly labeled
 
+
+### Expected results
+
+1. The fixture profile ID, unit and state manifest are recorded.
+2. The backup is readable and the original state remains intact.
+3. The upgrade either reports a supported refusal or yields the new binary digest with existing sign-in and profile.
+4. The separate restored fixture recovers the expected profile and credential boundary.
+5. The documented removal stops the service and identifies retained and removed fixture data.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

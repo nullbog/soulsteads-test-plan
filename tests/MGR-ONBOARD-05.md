@@ -38,6 +38,15 @@ Depends on: [MGR-ONBOARD-04](MGR-ONBOARD-04.md)
 4. In isolated pending fixture exercise ordinary wrong, expired or reissued code input; show clear recovery, then use valid code once
 5. Sign out, relogin and restart same state; existing account remains and setup cannot reset it
 
+
+### Expected results
+
+1. The first-owner screen explains the required host-local proof on a supporting build.
+2. The private command issues a fixture code and the selected account can be created.
+3. Normal owner sign-in reaches the local console after enrollment.
+4. Wrong, expired or replayed proof is refused with recovery guidance; valid proof works once.
+5. Sign-out, relogin and restart retain the existing account without reopening owner setup.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

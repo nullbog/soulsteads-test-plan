@@ -1,45 +1,82 @@
 ---
 type: "Test Template"
 title: "TEST-ID: Title"
-description: "Soulsteads test plan concept: TEST-ID: Title."
+description: "Author a test with numbered actions and observable expected results."
 tags: ["soulsteads", "test-plan", "templates"]
-timestamp: "2026-12-24T23:02:00Z"
+timestamp: "2026-12-29T04:00:00Z"
 x-soulsteads-path: "templates/test-case.md"
 ---
 
-# TEST-ID: Title
+# Test author checklist
 
-**User job:**
+Copy the block below into a journey. Replace every placeholder, choose one automation class, and list the exact independent variants. Add a named fixture rule in `reference/dispatch-prerequisites.json`. Use one outcome per action and four or more actions. Leave actual results blank in the plan.
 
-**Products:**
+```markdown
+## <TEST-ID>: <Observable goal>
 
-**Role:**
+**User job:** <goal in the actor's words>
+**Products:** <components and interfaces>
+**Role:** <authorized actor>
+**Automation class:** <browser, chat, cli, api, journey, human or static>
+**Human gate:** <true or false>
+**Severity:** <P0 to P3>
+**Variants:** <distinct lowercase names separated by commas>
 
-**Preconditions:**
+### Preconditions / fixtures
 
-## Steps
+- <exact build, isolated baseline, role, data, time limit and ready signal>
 
-1.
+### Steps
 
-## Pass criteria
+1. <capture the baseline>
+2. <perform the bounded action>
+3. <exercise a failure or cancellation>
+4. <reload or independently verify the final state>
 
--
+### Expected results
 
-## Fail criteria
+1. <observable starting state and stable identifier>
+2. <specific value, count or response>
+3. <failure visible to the user and effects that must be absent>
+4. <expected persisted state and identity>
 
--
+### Negative / recovery cases
 
-## Evidence
+- <negative input, recovery action and its observable result>
 
-- Screenshot before:
-- Screenshot after:
-- Console/log:
-- Reload result:
+### Pass criteria
 
-## Result
+- <conditions that all must hold>
+
+### Fail criteria
+
+- <specific failure or unexpected effect>
+
+### Blocked criteria
+
+- <missing prerequisite and evidence to resume>
+
+### Evidence
+
+- <redacted references for each positive and negative observation>
+
+### Cleanup
+
+- <owned resources to restore or remove and how to confirm>
+
+### Result
 
 - [ ] Pass
 - [ ] Fail
 - [ ] Blocked
-- Severity:
+- Evidence:
 - Notes:
+```
+
+## Pass criteria
+
+- The case has all required fields, numbered outcomes and a fixture rule for its variants.
+
+## Fail criteria
+
+- Missing or ambiguous observations, placeholders, or a prefilled result.

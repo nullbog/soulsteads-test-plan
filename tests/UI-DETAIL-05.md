@@ -38,6 +38,15 @@ Source: [journeys/27-detailed-ui-state-matrix.md](../journeys/27-detailed-ui-sta
 4. Open ordinary supported separate read-only identity; verify allowed view and actions correctly labeled.
 5. Delete/archive only benign fixture via explicit owner approval or use nonexistent fixture ID supported by UI; verify not-found/recovery and back navigation.
 
+
+### Expected results
+
+1. The list opens the known object and its documented link identifies it.
+2. A new authorized tab reaches the same object or its expected login gate.
+3. After sign-out and same-user sign-in, navigation returns to the intended object.
+4. The read-only identity sees only its permitted view and clearly labeled actions.
+5. The absent or approved archived fixture shows a recoverable not-found state and back navigation works.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

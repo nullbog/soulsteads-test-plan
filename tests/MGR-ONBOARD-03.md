@@ -38,6 +38,15 @@ Depends on: [MGR-ONBOARD-02](MGR-ONBOARD-02.md)
 4. Use fixture with occupied test port; observe reason and proposed non-destructive correction
 5. Resolve only that fixture prerequisite or choose documented CLI-only path, retry and verify receipt
 
+
+### Expected results
+
+1. The host’s OS, architecture, runtime and user-session prerequisites can be compared with the documented requirements.
+2. Preflight reports the accepted platform, home and required tools.
+3. The unsupported fixture reports the specific blocker and leaves no unexpected state.
+4. The occupied port is identified with a non-destructive correction.
+5. The corrected or CLI-only path produces its documented receipt without global changes.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

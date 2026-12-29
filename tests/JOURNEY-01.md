@@ -39,6 +39,17 @@ Source: [journeys/10-recovery-privacy-and-release-truth.md](../journeys/10-recov
 7. Mark Done.
 8. Manager links to tools/final state.
 
+### Expected results
+
+1. The worker and reviewer have distinct Home paths and identities. Each opens its own instructions and workspace.
+2. Router reports the chosen model, Harness completes a harmless turn, and Messaging shows its reply in the intended conversation.
+3. The TEAM board shows one sprint and one issue with the recorded key, acceptance criteria and initial state.
+4. The issue displays the worker as claimant. The agent reply addresses the same issue key and reaches only the worker's conversation.
+5. The review view shows each submitted artifact on that issue with the worker's identity and submission time.
+6. The first decision and reason stay in history. The new submission has a separate revision, and the reviewer approves that revision.
+7. The board persists Done after reload, with no outstanding claim or unresolved review requirement.
+8. Manager identifies the enrolled services and the links return the reviewer to the same final issue and evidence. Record missing deep links separately from service availability.
+
 ### Negative / recovery cases
 
 - Have reviewer request a concrete local revision, preserve first submission/evidence and then verify resubmission and approval. Restart relevant fixture service and reopen same issue; record any manual reconciliation as friction or failure against claimed integration.

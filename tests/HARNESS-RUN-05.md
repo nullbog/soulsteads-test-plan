@@ -38,6 +38,14 @@ Depends on: [HARNESS-RUN-04](HARNESS-RUN-04.md)
 4. Select a case whose required local database, engine or model fixture is unavailable; record prerequisite and blocked status before execution.
 5. Restore the required fixture through its normal supported path and rerun; verify actual result and preserve earlier blocked record.
 
+### Expected results
+
+1. The reserved mock action displays its exact target and intended effect and is awaiting the named human decision.
+2. The decline records a decision with no synthetic receipt, and the baseline authorized work remains readable.
+3. The second consent produces exactly one matching receipt for its declared fixture effect.
+4. The missing prerequisite is identified by name and the affected case is marked blocked before any substantive work.
+5. Restoring the fixture enables a new measurable run, and the evidence distinguishes its result from the earlier blocked attempt.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

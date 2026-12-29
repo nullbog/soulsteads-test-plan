@@ -38,6 +38,15 @@ Depends on: [MGR-ONBOARD-08](MGR-ONBOARD-08.md)
 4. Inspect both distinct machine/profile records and actual services, explicitly compare observed vs controlled state
 5. Disconnect test host and refresh; restore and verify same machine ID, no duplicate
 
+
+### Expected results
+
+1. Empty views show supported profile and machine enrollment routes.
+2. The preview names the selected local profile and its machine/resource association.
+3. The remote enrollment records the approved host identity and scope.
+4. Distinct records match actual services and distinguish observation from control.
+5. Disconnect shows stale or unavailable state; reconnect restores the same machine ID without duplication.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

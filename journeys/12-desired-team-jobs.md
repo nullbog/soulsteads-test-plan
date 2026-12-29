@@ -29,6 +29,13 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 3. Sign in and send a file-aware prompt.
 4. Reload, stop a long turn, handle approval if triggered.
 
+### Expected results
+
+1. The selected released or source installation reports its actual version and opens the documented local starting surface.
+2. The existing agent backend is selectable with an identifiable model, workspace and configured tool scope.
+3. The signed-in conversation receives a reply derived from the fixture file's unique marker, with the intended agent identity visible.
+4. Reload retains the conversation, Stop clears a long turn's waiting state, and any mock approval displays the exact effect and resulting decision.
+
 ### Negative / recovery cases
 
 - Try a documented unavailable fixture backend or ordinary cancellation of a long harmless turn; check waiting clears with meaningful status, then restore backend and verify earlier transcript and marker-based reply remain. Only exercise supported mock approvals with declared outcome.
@@ -82,6 +89,15 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 4. Submit evidence with exact report digest and reviewer requests correction or approves as supported
 5. Reviewer independently checks criteria and evidence; owner completes Done if distinct from approval
 6. Reload all supported role views and verify item history, status, evidence and next actor; acknowledge manual integrations
+
+### Expected results
+
+1. The disposable project and sprint exist and the owner, worker and reviewer have distinct documented roles with private credential values.
+2. One board entry appears with the assigned worker, exact acceptance criteria and a stable issue ID.
+3. The worker uses the same issue to claim the task and produce the expected local report, with the claim and any supported lease or next actor visible.
+4. The recorded submission points to the exact report digest, and the reviewer decision or requested correction is tied to that submission.
+5. Independent review verifies the criterion against the artifact. Any separate Done transition appears under the intended owner role.
+6. Each reopened role view shows the same item, evidence and decision history with the state and next actor appropriate to that role.
 
 ### Negative / recovery cases
 
@@ -140,6 +156,14 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 4. Post/comment through Gateway-scoped GitHub operations.
 5. Escalate sensitive verdict to human.
 
+### Expected results
+
+1. The documented trigger creates one review run or task tied to the fixture PR and its exact commit.
+2. The worker's claim points to that review task and the isolated checkout matches the intended commit.
+3. The reviewed skill and selected model yield a report with severity, file and line or evidence, confidence and recorded test observations.
+4. The approved fixture posting produces the expected scoped comment and receipt, with merge, push and administrative capabilities outside the credential scope.
+5. The sensitive verdict is visible for human review along with the evidence and decision context. Any reserved effect awaits the documented human decision.
+
 ### Negative / recovery cases
 
 - Introduce a harmless failing fixture test and verify reviewer reports exact observed line, confidence and reproducible evidence. For a simulated commentary handoff use explicit human gate and compare local receipt, not actual publication. Check documented review role scope via capability UI; do not test intrusion.
@@ -195,6 +219,14 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 4. Approve sensitive Gateway checks.
 5. Record go/no-go decision.
 
+### Expected results
+
+1. The release issue appears on the intended board and identifies its scope and acceptance criteria.
+2. The reviewed checklist version associated with the release is visible and matches the approved digest or version.
+3. The Forge run or scheduled trigger is traceable to that checklist and release issue with its execution ID.
+4. Consent is recorded for the exact sensitive fixture checks, and Gateway receipts link each approved action to the corresponding run.
+5. The recorded go/no-go decision aligns with the visible checklist outcomes, blockers and approvals across the products.
+
 ### Negative / recovery cases
 
 - Produce a known missing artifact fixture and one declined synthetic pending check; record that readiness remains incomplete with blocker visible. Restore artifact, rerun documented checks, record decision separately from original failure.
@@ -247,6 +279,15 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 4. Review reproduction notes/results and drafted reply or closure recommendation in owner/reviewer view
 5. Reject one proposed fixture action and verify no closure or external message occurs; approve only separate declared mock decision if needed
 6. Inspect final local issue/evidence status and actual artifact, record unresolved handoff or integration gap
+
+### Expected results
+
+1. The fixture issue has a stable ID, observable agreed reproduction and an identifiable related issue for comparison.
+2. The supported trigger or assignment creates a triage run tied to that issue and limited to the fixture scope.
+3. The summary, proposed label and duplicate rationale cite specific observed evidence or identify where evidence is insufficient.
+4. The owner or reviewer can inspect reproducible notes and distinguish the drafted reply or recommended disposition from an applied action.
+5. The rejected action has no closure or external-message receipt. Any separately authorized mock decision produces only its intended result.
+6. The issue status agrees with the reviewed or still pending disposition, and evidence references resolve to the actual local artifact.
 
 ### Negative / recovery cases
 
@@ -306,6 +347,15 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 5. Cancel/deny one fixture request and verify no effect; approve explicitly authorized different benign fixture request and compare single local result to audit
 6. Remove test grant using documented owner lifecycle and inspect ordinary user-visible state; retain independent receipt proof
 
+### Expected results
+
+1. The declared workload and local fixture target match the documented benign action and intended scope.
+2. The test worker credential shows the intended scope and lifetime, with its value kept private in the evidence.
+3. The ordinary allowed operation produces the expected local response and a matching audit receipt.
+4. The pending request preview differentiates its ID, action, destination, expiry and consequence from other fixtures.
+5. The cancelled or denied request has no fixture effect. The separate approved request has one matching local receipt and audit entry.
+6. After removal the grant is shown as revoked or inactive through the ordinary lifecycle view, and the earlier receipt remains available for verification.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -362,6 +412,13 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 3. Install pinned version into Home.
 4. Use in job; rollback bad version.
 
+### Expected results
+
+1. The package enters the submitted state with a version, digest and author provenance.
+2. Independent review displays the proposed changes and provenance, and records approval against the exact package digest.
+3. The Home import confirms the approved version and digest in the selected worker Home.
+4. The benign job uses the selected version. The documented rollback restores the previous reviewed pin and leaves a visible result.
+
 ### Negative / recovery cases
 
 - Submit ordinary metadata validation failure to observe understandable feedback without replacing approved version; if documented rollback exists restore previously approved version and rerun same fixture, otherwise record unsupported.
@@ -412,6 +469,13 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 2. Set schedule/timezone and check timing.
 3. Observe run evidence and failure escalation.
 4. Pause/resume/delete.
+
+### Expected results
+
+1. The selected workflow is saved and identifies the inputs and first scheduled task.
+2. The schedule lists the correct cadence, timezone and next due time for the fixture.
+3. The scheduled run retains its actual evidence, and a failure identifies its reason and next actor where supported.
+4. Pause and resume change scheduling state, and deletion stops future scheduling while leaving the observed run history available.
 
 ### Negative / recovery cases
 
@@ -464,6 +528,13 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 3. Human edits/approves/sends.
 4. Outcome recorded.
 
+### Expected results
+
+1. The fixture ticket appears in the intended queue with its stable identity and the responsible next actor.
+2. The draft is attached to that ticket and shows the reviewed skill, source evidence and any stated confidence or uncertainty.
+3. The final text reflects the human's edits and the recorded send approval, with one authorized sent receipt for the fixture.
+4. The ticket history links the draft, edits, decision and sent result to the corresponding outcome.
+
 ### Negative / recovery cases
 
 - Decline mock send once; no synthetic sent receipt should appear, draft edits remain. Approve separate review-ready mock action and compare exact reviewed draft against one local receipt.
@@ -514,6 +585,13 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 2. Agent collects scoped status/logs/artifacts.
 3. Human approves remediation.
 4. Export timeline/audit.
+
+### Expected results
+
+1. The fixture alert generates an incident task linked to the exact alert and occurrence time.
+2. The incident evidence contains scoped status, logs and artifacts whose references resolve to the recorded fixture resources.
+3. The approval shows the exact remediation effect, actor and decision, and the fixture records only the approved result.
+4. The export preserves the incident timeline, affected artifacts and decision order with stable references.
 
 ### Negative / recovery cases
 
@@ -566,6 +644,13 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 3. Agent proposes patch; reviewer approves.
 4. PR/comment through scoped Gateway.
 
+### Expected results
+
+1. The scheduled checker reports the known fixture drift with the compared source versions and file or dependency evidence.
+2. The created issue links to the drift finding and gives a concrete criterion for the expected correction.
+3. The proposed patch and test results address that criterion, and independent approval identifies the exact reviewed change.
+4. The scoped publish operation produces one authorized result linked to the issue, change and evidence.
+
 ### Negative / recovery cases
 
 - Use an unchanged fixture as negative control; verify checker does not invent drift. For detected mismatch, compare exact file and expected value, run local tests, retain reviewer-observed result. Decline mock publication to prove no effect.
@@ -617,6 +702,13 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 3. Stop/restart workspace.
 4. Human opens viewer, takes control, hands back, exports artifact.
 
+### Expected results
+
+1. The expected input bytes are available at the documented workspace path.
+2. The agent creates the report in the intended workspace and its content derives from the fixture input.
+3. Restart opens the same workspace and the report's content matches its pre-stop bytes.
+4. The viewer identifies the active controller at each transfer, and the exported artifact matches the persisted report.
+
 ### Negative / recovery cases
 
 - Stop/restart same disposable workspace and verify report digest. If guest browser cannot launch under supported isolation, mark actual viewer/handoff blocked, retain file persistence evidence, never substitute host browser or weaken sandbox.
@@ -667,6 +759,13 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 2. Break path/service/app URL.
 3. Follow finding to fix.
 4. Open native apps.
+
+### Expected results
+
+1. Each registered resource appears with its exact machine, app address and management or observation role.
+2. The fixture produces distinguishable findings for the path, service and app address problems with relevant freshness.
+3. The repair link leads to the exact affected configuration or service. After repair the recorded health updates for that resource.
+4. Launching a ready native app reaches its actual registered origin and follows the documented sign-in boundary.
 
 ### Negative / recovery cases
 
@@ -720,6 +819,13 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 3. Complete first job checklist.
 4. Remove/revoke and audit orphan access.
 
+### Expected results
+
+1. The invited human or registered agent appears with a stable identity in the intended team scope.
+2. The recorded assignment identifies the selected project, role and scoped policy or credential without exposing the secret.
+3. The new identity completes the fixture checklist and leaves evidence for the actual first job.
+4. Revocation returns a receipt for that identity, ordinary access reflects removal, and any leftover grant is explicitly identified.
+
 ### Negative / recovery cases
 
 - Check normal role and membership display before and after approved removal; verify removed identity is no longer shown active via documented administrative view. Retain issue/evidence and record orphaned entries as unresolved; do not conduct intrusion testing.
@@ -770,6 +876,13 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 2. Back up Workboard, Forge, Skillstore, Home, Gateway, Manager.
 3. Upgrade and rerun smoke journey.
 4. Restore/rollback and verify.
+
+### Expected results
+
+1. The baseline records exact product versions and stable fixture objects with enough evidence to compare after recovery.
+2. Each supported backup produces a readable receipt or artifact covering its declared fixture data.
+3. The upgraded instances identify their new versions and reproduce each required smoke result with the baseline records present.
+4. The documented restore or rollback returns to the intended version and produces matching durable fixture objects and a successful smoke result.
 
 ### Negative / recovery cases
 

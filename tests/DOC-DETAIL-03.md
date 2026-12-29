@@ -38,6 +38,14 @@ Depends on: [DOC-DETAIL-02](DOC-DETAIL-02.md)
 4. Complete local support issue template with minimal permitted diagnostic excerpt, reproduction steps, timestamps and build identifier.
 5. Have independent fixture reviewer confirm evidence explains known cause or narrows next action, and that all attachment references are safe. Do not actually submit externally.
 
+### Expected results
+
+1. The report contrasts the intended outcome with the actual failure and includes a repeatable fixture and exact platform and build.
+2. The generated bundle opens locally and its inventory matches the documented categories.
+3. The sanitized copy omits private material and the synthetic credential marker. Original sensitive files stay out of attachments.
+4. A local draft records the minimum reproducible steps, timestamp, build and relevant diagnostic lines, without unrelated data.
+5. The reviewer can explain the failure or identify a specific next check from the sanitized draft. No external submission occurs.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

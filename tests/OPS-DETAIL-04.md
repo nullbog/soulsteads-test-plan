@@ -38,6 +38,14 @@ Depends on: [OPS-DETAIL-03](OPS-DETAIL-03.md)
 4. Repeat equivalent path on narrow viewport or real phone where available and record device/network.
 5. Summarize median/range, slow operations, timeout/partial results and any evidence of unbounded data UI, comparing to declared targets.
 
+### Expected results
+
+1. A recorded pre-test baseline identifies data volume, task operations, timing boundaries and any provisional targets.
+2. The first usable cold-start view has a captured elapsed time with its measured build, fixture and status.
+3. Repeated searches and detail opens return the correct target and count, each with its own measured latency or failure.
+4. The equivalent compact or physical-device path is measurable and attributed to its actual viewport, device and network lane.
+5. The summary compares observed median, range, failures and partial loads with the declared targets, including any unusable controls or unbounded data behavior.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

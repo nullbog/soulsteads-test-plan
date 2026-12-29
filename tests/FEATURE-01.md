@@ -37,6 +37,15 @@ Source: [journeys/20-feature-expectations.md](../journeys/20-feature-expectation
 5. Cross-check CLI help, live UI, website card and onboarding guide; map each claim to actual evidence
 6. Record supported/early/source-only/missing/blocked matrix and proposed exact correction
 
+### Expected results
+
+1. Every claim links a product and public source to an observable first action.
+2. The recorded asset digest and executable identify the release, or the unavailable release lane has a specific explanation.
+3. Each tested claim has a reproducible result, an observed missing capability or an identified prerequisite preventing execution.
+4. Source observations include their own revision. Features absent from the release are labelled source-only.
+5. The comparison identifies the exact conflicting label, command or screen for any claim that lacks matching evidence.
+6. Each matrix entry has one status, a linked observation and, where needed, a proposed correction that names the affected build.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

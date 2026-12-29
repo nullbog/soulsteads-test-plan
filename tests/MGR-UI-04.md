@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. Open shared service action and cancel; verify impact context is sufficient and service unchanged.
 5. Refresh and return after fixture repair, ensuring resource identity/finding still matches.
 
+
+### Expected results
+
+1. Known profiles show their fixture names, kinds, machines and observation/control labels.
+2. Each profile’s resource groups and the shared service match the seeded associations.
+3. The missing-path finding identifies the correct machine and resource with documented repair guidance.
+4. The action identifies its shared-service impact; cancel leaves the service unchanged.
+5. After repair, refresh retains the same resource identity and reports its current finding state.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

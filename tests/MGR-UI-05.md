@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. Disconnect test machine normally, wait documented refresh interval, verify stale vs unavailable state and reason.
 5. Reconnect and refresh; confirm same record returns reporting, no duplicate or false ready.
 
+
+### Expected results
+
+1. Machine names, addresses, observation times and statuses match the local and remote fixtures.
+2. The supported form identifies required owner and host identity fields and validates input.
+3. The approved enrollment creates one stable machine record with its displayed identity.
+4. Disconnect produces the documented stale or unavailable state and reason after the observation interval.
+5. Reconnect returns that same record to reporting without a duplicate or unsupported readiness claim.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

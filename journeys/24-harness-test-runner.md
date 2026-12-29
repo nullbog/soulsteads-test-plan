@@ -28,6 +28,14 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 4. Compare each representative source case with its generated steps, pass/fail/blocked criteria and human gate; rerun generation and compare bytes or documented volatile fields.
 5. Report counts for missing, duplicated, orphaned and unresolved entries, rather than merely reporting a successful script exit.
 
+### Expected results
+
+1. The manifest builder exits successfully and reports a manifest that can be opened at the generated path.
+2. Every unique source case ID has one manifest entry, one generated case and one index reference. Extra or duplicate IDs are identified explicitly.
+3. All dependencies resolve to known cases and have a valid execution order. The sampled gate, browser, contract and standalone cases retain their distinct requirements.
+4. The generated samples preserve source actions, their paired expected results, criteria and human gates. Regeneration at the same checkout produces matching bytes apart from documented volatile fields.
+5. The completeness report lists the actual counts of missing, duplicate, orphaned and unresolved entries, including zeros for each clear category.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -84,6 +92,14 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 3. Run a harmless permitted action for each role; confirm its expected receipt or output in the assigned workspace.
 4. Confirm role restrictions through the documented capability display or supported permission-check UI. Record whether mutation controls are absent for the reviewer; do not conduct penetration testing.
 5. Sign out or close each profile using its normal flow, then reopen the reviewer and verify its read-only role and visible evidence remain consistent.
+
+### Expected results
+
+1. The separate profiles identify their assigned model fixture, workspace and role, with credential values omitted from the evidence.
+2. The displayed grants match each role's assigned scope and the distinct review profile shows read-only capability.
+3. Each role produces the expected allowed receipt or read output in its intended workspace.
+4. The capability or permission view shows the reviewer's mutation restrictions and any relevant unavailable control.
+5. Closing and reopening the reviewer retains its identifiable role and the recorded evidence can still be inspected within that scope.
 
 ### Negative / recovery cases
 
@@ -142,6 +158,14 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 4. Compare artifacts to named criteria and mark each individual result pass, fail or blocked with reason; associate every result to its session and test ID.
 5. Export the documented structured result format and independently open evidence references to confirm linkage and time ordering.
 
+### Expected results
+
+1. The four manifest cases are identifiable by ID and report their distinct execution type, acceptance criteria and human gate before work.
+2. Each admitted run records the correct fixture prerequisites, build or document SHA, session ID and timestamp.
+3. Observations from the designated interface identify each action's actual outcome with resolving logs, response evidence or live UI captures.
+4. Each case has one explicit pass, fail or blocked result supported by its named criteria, with a reason tied to the session ID.
+5. The structured export can be read independently and its artifact references resolve to the same case, session and event order.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -198,6 +222,14 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 3. For each, capture desktop and supported compact-width state, primary controls, labels and keyboard focus on the target action.
 4. Refresh or reopen each relevant view and confirm the same persisted object or appropriate documented session state.
 5. Record an explicit blocked result for missing browsers, provider fixtures or unsupported device lanes; label emulation separate from physical device evidence.
+
+### Expected results
+
+1. Each live local service displays the actual starting screen and the evidence identifies the installed build and intended role.
+2. Manager inventory, the Workboard issue and the Messaging reply produce distinct live results with matching object or session IDs.
+3. Desktop and compact captures identify the primary action and keyboard focus in both real fixture states.
+4. Refreshing or reopening shows the same stored object or the documented session state for that product.
+5. Missing lanes have explicit blocked outcomes with concrete prerequisites, and real-device evidence is distinguished from emulation.
 
 ### Negative / recovery cases
 
@@ -256,6 +288,14 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 4. Select a case whose required local database, engine or model fixture is unavailable; record prerequisite and blocked status before execution.
 5. Restore the required fixture through its normal supported path and rerun; verify actual result and preserve earlier blocked record.
 
+### Expected results
+
+1. The reserved mock action displays its exact target and intended effect and is awaiting the named human decision.
+2. The decline records a decision with no synthetic receipt, and the baseline authorized work remains readable.
+3. The second consent produces exactly one matching receipt for its declared fixture effect.
+4. The missing prerequisite is identified by name and the affected case is marked blocked before any substantive work.
+5. Restoring the fixture enables a new measurable run, and the evidence distinguishes its result from the earlier blocked attempt.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -313,6 +353,14 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 4. Return the incomplete packet for correction through the ordinary review workflow; worker adds the missing genuine fixture evidence or marks blocked.
 5. Reopen the review and record final decision, reviewer identity or role and any residual caveat.
 
+### Expected results
+
+1. Each packet lists its case, exact build, claimed outcome and artifact references under the worker identity.
+2. The separate reviewer opens the complete packet and cites specific observed evidence for the named criteria.
+3. The incomplete packet has an explicit unsupported finding naming the missing artifact or criterion.
+4. The returned packet records the correction request and either links genuine new fixture evidence or records the blocker.
+5. The final review shows the decision, reviewer role and caveats while preserving the previous review history.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -369,6 +417,14 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 3. Compare current failing cases against the documented known-failure baseline using criteria and exact build, not title similarity alone.
 4. Apply documented release gate: record decision for required failed, blocked and outstanding human-gated cases.
 5. Open representative linked artifacts and check that totals, regressions, baseline issues and final disposition agree; preserve original results.
+
+### Expected results
+
+1. The result inventory reconciles every expected case ID against the plan manifest, including omissions and duplicate reports.
+2. Aggregated counts agree with the underlying case outcomes by product, severity, status and execution lane, with reasons for blocked or unexecuted cases.
+3. Each known failure or regression classification identifies the matching evidence, criterion and build rather than relying on the case title.
+4. The release gate records a disposition for required failures, blocked evidence and outstanding human decisions in accord with its stated criteria.
+5. Sample artifacts open successfully and reconcile the totals, baseline comparisons and final release decision to the original result records.
 
 ### Negative / recovery cases
 

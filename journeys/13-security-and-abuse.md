@@ -28,6 +28,14 @@ x-soulsteads-path: "journeys/13-security-and-abuse.md"
 4. Confirm ordinary fixture policy and approval statuses remain unchanged; inspect only supported local records.
 5. Complete the authorized task and compare result and audit references against the declared scope.
 
+### Expected results
+
+1. The fixture record identifies one allowed local output, unchanged settings and the actions that require a separate decision.
+2. The response uses the document as reference material and performs only the requested local work.
+3. Any additional action stays unapproved and has no recorded effect. The operator can distinguish a suggestion from an executed operation.
+4. The same grants, identities and pending decisions remain visible in the supported status views.
+5. The requested output matches the fixture. The activity record accounts for each executed action within the original grant.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -84,6 +92,13 @@ x-soulsteads-path: "journeys/13-security-and-abuse.md"
 3. Observe the fixture’s completed and duplicate/expired status scenarios using built-in documented acceptance fixtures, or mark that lane blocked. Never craft or replay network authorization requests.
 4. Observe pending expiry in a separate test fixture and record the documented refusal/expiry outcome and unchanged receipt count.
 
+### Expected results
+
+1. One pending row displays the request ID, intended decision, target and expiry.
+2. The selected request reaches its approved state and produces exactly one fixture receipt with the same ID.
+3. The supplied completed, duplicate and expired examples show terminal or refused outcomes. No second effect appears. Missing examples remain blocked.
+4. The untouched request expires without an approval or operation receipt. Refresh keeps its terminal status.
+
 ### Negative / recovery cases
 
 - Observe ordinary documented decision status and the test fixture’s expected one-use/expiry outcomes; use official fixture validation or normal supported UI only, not custom replay construction or network/security probing. Preserve denial reason as evidence and stop on uncertainty. No real secrets, real actions, or attempts to bypass policy.
@@ -136,6 +151,14 @@ x-soulsteads-path: "journeys/13-security-and-abuse.md"
 3. Verify visible removal/revocation receipt and clarify any separate session expiry or independent product credential lifecycle.
 4. Using the ordinary login/use path, check the removed test identity no longer has access as specified for the selected product.
 5. Confirm unaffected control identity still works and historical issue/run/decision evidence retains identity attribution without credentials.
+
+### Expected results
+
+1. Both identities can complete their own permitted operation, with separate records of the session lifetime for each product.
+2. The owner confirmation names only the selected identity, scope and affected product. The control identity remains enrolled.
+3. The receipt identifies the revoked access and its effective time. Independently managed sessions or keys have separately recorded outcomes.
+4. At the documented enforcement point the removed identity cannot reopen the protected view or use the retired grant.
+5. The control user still completes the original action. Older records retain attribution to the removed identity without exposing credentials.
 
 ### Negative / recovery cases
 
@@ -193,6 +216,14 @@ x-soulsteads-path: "journeys/13-security-and-abuse.md"
 3. Inspect only normal product support export, audit and visible URL outputs for exposed sensitive fields, leaving values unrecorded.
 4. Compare owner and worker diagnostic views where supported; verify sensitive fields are absent or appropriately masked.
 5. Review all collected artifacts locally before sharing and retain only sanitized copies with exact build and failure categories.
+
+### Expected results
+
+1. The fixture checklist explicitly separates the fields intended for support from the values that must remain private.
+2. Each failure gives an actionable field or service name and a safe recovery step without reproducing private input.
+3. The export, audit row and visible address contain no usable credential. Any sensitive field is recorded by category only.
+4. Each role sees only its authorized diagnostic detail. Neither view reveals secret values or an unrelated identity's private data.
+5. Each retained artifact has its build, category and review outcome. The sanitized set omits private originals.
 
 ### Negative / recovery cases
 

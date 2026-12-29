@@ -39,6 +39,15 @@ Depends on: [JOURNEY-04](JOURNEY-04.md)
 5. Check docs links/card text and demo scope against observed differences; classify supported, source-only, missing or blocked with concrete gap
 6. Verify no candidate or preview behavior is attributed to released package in final evidence table
 
+### Expected results
+
+1. Each download has an asset name, platform, version and verified digest that identify the installed executable.
+2. The released lane has its own issue, review decision and outcome. Each unavailable handoff names the step where it stopped.
+3. The source lane reproduces the same fixture with separate state, new IDs and its own recorded commit.
+4. The comparison shows the actual command or screen and matching build for every claimed capability, including products with no web surface.
+5. Every claim has a working reference or a recorded discrepancy, maturity classification and missing prerequisite where applicable.
+6. All release claims resolve to release evidence. Preview results appear only beside the corresponding source or candidate build.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

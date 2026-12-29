@@ -8,13 +8,13 @@ import subprocess
 import sys
 
 root = Path(__file__).resolve().parents[1]
-required = ('Preconditions / fixtures', 'Steps', 'Negative / recovery cases', 'Pass criteria', 'Fail criteria', 'Blocked criteria', 'Evidence', 'Cleanup')
+required = ('Preconditions / fixtures', 'Steps', 'Expected results', 'Negative / recovery cases', 'Pass criteria', 'Fail criteria', 'Blocked criteria', 'Evidence', 'Cleanup')
 manifest = json.loads(subprocess.check_output([sys.executable, str(root/'scripts/build_test_manifest.py')], text=True))
 audit = json.loads(subprocess.check_output([sys.executable, str(root/'scripts/audit_test_quality.py')], text=True))
 by_id = {item['test_id']: item for item in manifest['tests']}
 errors = []
 contract=json.loads((root/'reference/dispatch-prerequisites.json').read_text())
-if contract.get('version')!=1 or contract.get('required_per_case')!='case-preflight' or set(contract.get('cases',{}))!={'UI-ACCEPT-05','UI-ACCEPT-18'}:
+if contract.get('version')!=1 or contract.get('required_per_case')!='case-preflight' or not {'UI-ACCEPT-05','UI-ACCEPT-18'} <= set(contract.get('cases',{})):
     errors.append('Invalid fixture prerequisites contract')
 for tid,rule in contract.get('cases',{}).items():
     if tid not in by_id or not rule.get('allowed_lanes') or not rule.get('required_receipts') or not rule.get('required_roles'):
@@ -38,6 +38,8 @@ def get_section(text, name):
     return match.group(1).strip() if match else ''
 
 for tid,item in by_id.items():
+    if item["variants"] and tid not in contract["cases"]:
+        errors.append(f"{tid}: missing fixture requirements for variants")
     p = root / item['concept_file']
     if not p.exists(): continue
     s = p.read_text()

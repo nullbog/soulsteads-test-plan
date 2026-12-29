@@ -38,6 +38,14 @@ Depends on: [REL-03](REL-03.md)
 4. Refresh owning product and compare resulting issue/run/decision records against the original receipt and expected documented behavior.
 5. If product allows distinct repeat action, run separately labelled benign control to distinguish intended repeat from duplicate.
 
+### Expected results
+
+1. The fixture has one operation identity, one target, a defined retry policy and a recorded initial effect count.
+2. One effect and one traceable operation receipt appear on the intended target.
+3. Retry reports the prior result, in-progress state or documented duplicate refusal. It does not imply a fresh success without a new operation.
+4. The owning store still has the documented effect count. Each retry observation can be linked to the original operation.
+5. A deliberately distinct operation receives its own identity and one additional effect. The original retry count is unchanged.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

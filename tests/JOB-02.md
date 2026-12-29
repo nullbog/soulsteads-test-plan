@@ -39,6 +39,15 @@ Depends on: [JOB-01](JOB-01.md)
 5. Reviewer independently checks criteria and evidence; owner completes Done if distinct from approval
 6. Reload all supported role views and verify item history, status, evidence and next actor; acknowledge manual integrations
 
+### Expected results
+
+1. The disposable project and sprint exist and the owner, worker and reviewer have distinct documented roles with private credential values.
+2. One board entry appears with the assigned worker, exact acceptance criteria and a stable issue ID.
+3. The worker uses the same issue to claim the task and produce the expected local report, with the claim and any supported lease or next actor visible.
+4. The recorded submission points to the exact report digest, and the reviewer decision or requested correction is tied to that submission.
+5. Independent review verifies the criterion against the artifact. Any separate Done transition appears under the intended owner role.
+6. Each reopened role view shows the same item, evidence and decision history with the state and next actor appropriate to that role.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

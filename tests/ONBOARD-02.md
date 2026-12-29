@@ -38,6 +38,14 @@ Depends on: [ONBOARD-01](ONBOARD-01.md)
 4. Use isolated unsupported fixture or documentation review if no host exists; confirm no install attempt counted as success
 5. On corrected supported fixture verify actual receipt and user first-operation prerequisite
 
+### Expected results
+
+1. Each listed product has an explicit OS, architecture, runtime dependency and installation route or a recorded omission.
+2. The host comparison names every unmet prerequisite and distinguishes a usable binary from a source-only build.
+3. The preflight accepts the matching fixture or names the specific unsupported platform or missing dependency.
+4. The unsupported case has no success receipt or misleading install claim. A documentation-only observation stays separate from a live rejection.
+5. The corrected fixture produces the documented receipt and the required service, model or first-use command is identifiable.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

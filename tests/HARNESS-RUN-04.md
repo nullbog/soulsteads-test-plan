@@ -38,6 +38,14 @@ Depends on: [HARNESS-RUN-03](HARNESS-RUN-03.md)
 4. Refresh or reopen each relevant view and confirm the same persisted object or appropriate documented session state.
 5. Record an explicit blocked result for missing browsers, provider fixtures or unsupported device lanes; label emulation separate from physical device evidence.
 
+### Expected results
+
+1. Each live local service displays the actual starting screen and the evidence identifies the installed build and intended role.
+2. Manager inventory, the Workboard issue and the Messaging reply produce distinct live results with matching object or session IDs.
+3. Desktop and compact captures identify the primary action and keyboard focus in both real fixture states.
+4. Refreshing or reopening shows the same stored object or the documented session state for that product.
+5. Missing lanes have explicit blocked outcomes with concrete prerequisites, and real-device evidence is distinguished from emulation.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

@@ -32,6 +32,14 @@ Workboard issue → worker → evidence → reviewer → Done.
 4. Register worker/reviewer agents.
 5. Issue separate keys.
 
+### Expected results
+
+1. The signed-in owner can open the project management actions for the fixture workspace.
+2. The new TEAM project appears in the project selector and becomes the selected project with visible creation feedback.
+3. The Launch sprint belongs to TEAM, appears in its sprint controls, and is selected or linked after creation.
+4. The worker and reviewer appear as distinct registered agents with their assigned roles visible.
+5. Separate keys are issued for the two fixture agents with documented scope and custody guidance, including the warning against sharing an owner key.
+
 ### Negative / recovery cases
 
 - Cancel one registration or key issuance preview and confirm no record created; if unsupported UI registration use documented local operator handoff and label it. No owner key reuse.
@@ -87,6 +95,15 @@ Workboard issue → worker → evidence → reviewer → Done.
 4. Correct and save once; record issue ID, board card, initial state and visible next actor
 5. Open issue detail as supported assigned worker and verify exact criteria/assignee/sprint; refresh and compare persisted values
 6. Filter board to the specified sprint and ensure same record is found
+
+### Expected results
+
+1. The create action opens the form with labeled required fields and the correct active project.
+2. The form holds the entered title, description and acceptance criterion along with every supported assignment or planning field. Unsupported fields are recorded by name.
+3. Validation identifies the missing field, keeps the entered values available, and creates no issue.
+4. Saving after correction creates one issue with a stable ID, matching board card, initial state and visible next actor.
+5. The assigned worker opens the same issue, sees the exact saved criterion and supported assignment fields, and sees them again after refresh.
+6. The selected sprint filter returns the same issue ID, and its detail still shows the expected sprint.
 
 ### Negative / recovery cases
 
@@ -148,6 +165,17 @@ Workboard issue → worker → evidence → reviewer → Done.
 7. Reviewer approves.
 8. Mark Done.
 
+### Expected results
+
+1. The issue moves to Ready and shows the worker's next allowed action.
+2. The claim appears on the same issue with claimant, lease expiry and in-progress status.
+3. The comment is attached to the claimed issue and shows the worker as its author.
+4. The submitted evidence appears beside the acceptance criterion, with the reviewer identified as the next actor.
+5. The requested changes and reviewer feedback are visible, with the next action back on the worker.
+6. The revised evidence is associated with the same issue and returns it to review with the earlier request visible.
+7. Approval records the reviewer decision and makes the documented Mark Done action available.
+8. The issue appears in Done, clears its attention signal, and removes the completion action from the detail.
+
 ### Negative / recovery cases
 
 - Reviewer requests specific correction; worker resubmits corrected artifact with original issue ID. Verify previous evidence persists and no duplicate issue or misleading Done state before actual review.
@@ -208,6 +236,15 @@ Workboard issue → worker → evidence → reviewer → Done.
 5. Open issue/reviewer view and compare evidence reference, summary and expected digest; verify workflow state and next actor
 6. Reload issue and check no duplicate evidence or silent lost submission
 
+### Expected results
+
+1. The assigned issue identifies the submitter, the expected evidence fields and the next reviewer.
+2. The form shows the entered summary and first evidence reference and description exactly as entered.
+3. An untouched optional row is omitted from a successful submission, or the form focuses the invalid row with an actionable message.
+4. After any validation error the earlier values remain visible. Correcting the extra row results in a single accepted submission.
+5. The reviewer sees the stored summary, matching evidence reference and expected digest, with the issue in its review state.
+6. After reload the issue has one submission with the same evidence and review state.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -264,6 +301,14 @@ Workboard issue → worker → evidence → reviewer → Done.
 3. Jump to Done/In review.
 4. Open issue detail on mobile.
 5. Check last-synced time.
+
+### Expected results
+
+1. The dataset includes at least one distinguishable fixture issue in every documented status, in the intended column.
+2. Agent, type, sprint and open-state filters return the expected records and counts for the prepared dataset.
+3. The navigation control reaches Done and In Review and puts the correct lane and its cards in view.
+4. Mobile detail opens the exact selected card, with readable content and the primary action in reach of normal scroll.
+5. The last-synced label shows a local time with timezone or a relative age that identifies how fresh the board is.
 
 ### Negative / recovery cases
 

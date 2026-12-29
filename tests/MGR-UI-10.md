@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. Open installed product; follow real configure/start/sign-in and first-use steps; record manual setup vs Manager action separately.
 5. Select unsupported platform/missing artifact and verify actionable refusal; repeat check on existing install without duplicate mutation.
 
+
+### Expected results
+
+1. The catalog identifies the selected host, product state and release/source maturity.
+2. The preview names the supported package, version, platform and path; cancel creates no receipt.
+3. The approved fixture install receipt matches the actual executable and digest.
+4. Configuration, startup, sign-in and first use are verified independently of package installation.
+5. Unsupported or missing artifacts produce a useful refusal without duplicating an existing install.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

@@ -42,6 +42,16 @@ Depends on: [PRODUCT-WORKBOARD-BOARD-03](PRODUCT-WORKBOARD-BOARD-03.md)
 6. Reload issue and check no duplicate evidence or silent lost submission
 7. Repeat or reopen the named product result independently; compare its own status/fixture IDs with evidence and record any integration not provided by this product.
 
+### Expected results
+
+1. The assigned issue identifies the submitter, the expected evidence fields and the next reviewer.
+2. The form shows the entered summary and first evidence reference and description exactly as entered.
+3. An untouched optional row is omitted from a successful submission, or the form focuses the invalid row with an actionable message.
+4. After any validation error the earlier values remain visible. Correcting the extra row results in a single accepted submission.
+5. The reviewer sees the stored summary, matching evidence reference and expected digest, with the issue in its review state.
+6. After reload the issue has one submission with the same evidence and review state.
+7. An independent reviewer reload confirms the same submission ID, evidence digest and issue state. Any external evidence hosting has its own availability result.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

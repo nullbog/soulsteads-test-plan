@@ -37,6 +37,13 @@ Depends on: [MGR-04](MGR-04.md)
 3. Open MCP Registry empty state.
 4. Create Vault passphrase.
 
+### Expected results
+
+1. Software displays the single local machine as the applicable target and distinguishes catalog versions from installed state.
+2. The installed check reports actual local versions or missing product status for that target.
+3. An empty MCP Registry explains that no entries are enrolled and offers the documented next action.
+4. Vault setup confirms both passphrase fields, shows the consequence of losing it and completes fixture initialization when valid.
+
 ### Negative / recovery cases
 
 - Cancel staged install/credential preview, inspect unchanged state; verify ordinary mismatched passphrase feedback without storing real secret, correct then lock/unlock. Unsupported MCP capability not assumed from observed port.

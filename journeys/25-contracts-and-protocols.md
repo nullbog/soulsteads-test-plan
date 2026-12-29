@@ -28,6 +28,14 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 4. Submit ordinary invalid required-field input in a separate test case using documented validation behavior; confirm clear feedback and preservation of existing issue.
 5. Repeat a supported read and, where documented, idempotent submission; confirm response schema and no unexpected extra issue or evidence receipt.
 
+### Expected results
+
+1. The captured contract matches the tested build and identifies the operation schemas, versions and roles used by the fixture.
+2. The created issue has one stable ID and the read response and live detail agree on the submitted fields.
+3. The claim, evidence and review states are reflected under the correct fixture roles with durable audit or reviewed evidence entries for the same issue.
+4. The invalid input yields a clear required-field error, and the separate existing issue still matches its baseline fields.
+5. Repeat reads agree with the expected schema. A documented idempotent submission returns its prior outcome without another issue or evidence receipt.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -84,6 +92,14 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 3. Use the local known-failure fixture for a separate run; compare visible failed step, reason and durable run record.
 4. Use the documented pause/resume or retry route if supported; record resulting checkpoint/receipt while preserving original failure history.
 5. Restart the disposable service and read the previous report by supported command or UI; verify run/receipt IDs and retained report bytes.
+
+### Expected results
+
+1. The stored workflow matches the documented fixture inputs and ordered steps with a recognizable definition identity.
+2. The trigger yields one execution ID, visible step progression and report bytes that match the fixture expectation.
+3. The failure fixture shows the expected failed step and reason in both the visible status and durable run record.
+4. The supported recovery produces identifiable checkpoint or retry evidence while the original failure remains visible.
+5. After service restart the prior report opens with matching run and receipt IDs and exact retained bytes.
 
 ### Negative / recovery cases
 
@@ -142,6 +158,14 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 4. For separate preapproved harmless mock request, approve its exact visible action and observe one local receipt and corresponding audit record.
 5. Inspect normal documented completed/expired request UI or status after the fixture run and confirm it is not still pending; no security probing.
 
+### Expected results
+
+1. The workload view identifies the approved local target, purpose and exact scope for the fixture.
+2. The created request has a visible stable ID, the declared local target and a pending approval state.
+3. The denied request shows an audit decision with no local effect receipt for that ID.
+4. The explicitly approved request produces one matching local receipt, and the audit records its exact action and decision.
+5. The supported status view reflects each fixture's terminal state and clears it from pending approvals.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -198,6 +222,14 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 3. Review accepted fixture version using separate role and capture its decision, version and digest.
 4. Install or adopt only the reviewed fixture through documented route; inspect resulting local version/digest and verify benign sample behavior.
 5. If supported, restore previous reviewed fixture version using the documented rollback path; otherwise record limitation. Compare registry receipt and installed state.
+
+### Expected results
+
+1. The live registry labels the documented package fields and separates author, review and install workflows.
+2. The valid fixture is accepted, and the invalid fixture receives field-level validation without changing the accepted version or digest.
+3. The separate reviewer records a decision for precisely the accepted version and its digest.
+4. Installation identifies the reviewed version and digest in local state, and the benign sample produces the expected result.
+5. Supported rollback restores the named earlier reviewed version with matching local digest and receipt. An unavailable rollback lane is recorded as a limitation.
 
 ### Negative / recovery cases
 
@@ -256,6 +288,14 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 4. Observe health/readiness from Router and compare with known fixture availability. Stop one fixture through ordinary local controls.
 5. Restore fixture and use the documented route selection or fallback only when explicitly configured; verify next response and visible health state.
 
+### Expected results
+
+1. Registered alias entries identify the intended configured fixtures and the expected response markers are captured separately.
+2. Each valid alias request yields its expected real fixture marker and Router attributes it to the matching route.
+3. The incompatible operation returns the documented capability error for the selected fixture while keeping routing within configured policy.
+4. Observed health agrees with each fixture's availability, including the designated stopped endpoint after a relevant observation.
+5. After restore the next request follows documented route or configured fallback behavior and the observed health reflects the recovered fixture.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -312,6 +352,13 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 3. Use supported ACP fixture session for a bounded ordinary exchange; record exact session and result.
 4. Use normal supported owner tool revocation after explicit fixture approval; check displayed capabilities and retained prior evidence.
 
+### Expected results
+
+1. Harness lists only the documented fixture MCP tool capabilities admitted by the selected profile.
+2. The assigned A2A fixture peer returns the expected benign result through a traceable task or result identity.
+3. The ACP exchange yields the expected bounded response associated with its actual session ID.
+4. The documented revocation is reflected in the exposed capability list, and prior recorded evidence remains readable.
+
 ### Negative / recovery cases
 
 - Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.
@@ -363,6 +410,14 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 3. Exercise documented local mock approval if supported, recording exact prompt, actor and resulting fixture status; otherwise label unavailable.
 4. Stop or disconnect only disposable fixture backend using normal controls; send a distinct harmless message and observe delivery/error state.
 5. Restore service and follow documented retry/cancel behavior; send a fresh message, compare transcript and receipt counts and separate fixture from real provider evidence.
+
+### Expected results
+
+1. The fixture mapping identifies the intended conversation, channel identity, backend and documented delivery lane.
+2. The unique message produces one corresponding reply in that conversation, with matching correlation evidence and retained transcript.
+3. The mock approval, when supported, shows its exact prompt, fixture actor and actual result. An unavailable approval lane is identified explicitly.
+4. The distinct message during the outage appears with the documented delivery, pending or error state for that fixture.
+5. After normal recovery the fresh message produces its expected reply without duplicate receipts, and the evidence keeps fixture activity separate from real provider qualification.
 
 ### Negative / recovery cases
 
@@ -420,6 +475,14 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 3. Stop only disposable registered service through supported control, or use documented unavailable test fixture; refresh inventory and compare reason/freshness.
 4. Restore approved fixture setup/service and verify the same resource identity is retained, its native UI actually responds and status updates.
 5. Open application through Manager and normal native sign-in, confirming destination and account boundary; compare status API with displayed state using documented read interface.
+
+### Expected results
+
+1. The preview identifies the exact fixture host, app, status kind and proposed registration before applying the change.
+2. The resulting inventory entry matches the registered identity, and the native app independently produces the expected first-use result.
+3. After refresh, the unavailable fixture is labeled with its applicable reason and observation freshness.
+4. The restored resource keeps its stable identity, returns a real native response and gains an updated observed state.
+5. The launch reaches the registered destination and documented native account boundary, and the supported status response agrees with the visible inventory.
 
 ### Negative / recovery cases
 

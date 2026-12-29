@@ -39,6 +39,15 @@ Depends on: [FEATURE-01](FEATURE-01.md)
 5. Compare final actual artifact/state with demo, distinguish source-only demo and unavailable dependencies
 6. Repeat corresponding source lane if explicitly needed, label exact build and report actionable copy/setup discrepancy
 
+### Expected results
+
+1. The demo record specifies the product version if visible, starting conditions and the concrete result shown.
+2. The checklist captures all required transitions, including off-screen setup and changes of application.
+3. The clean installation receipt and running executable match the selected release asset.
+4. The same job reaches the demonstrated result or stops at a precisely identified missing step with a reproducible observation.
+5. The comparison distinguishes a release mismatch from missing fixture prerequisites and behavior demonstrated only in source.
+6. The independent source result names its revision and identifies which guide, command or demo claim needs correction.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

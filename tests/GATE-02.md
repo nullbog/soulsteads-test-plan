@@ -39,6 +39,15 @@ Depends on: [GATE-01](GATE-01.md)
 5. Check ordinary completed/expired or duplicate-receipt fixture states using predesigned documented fixtures; no modified or replayed authorization requests.
 6. Compare audit/status and the separate unresolved control request.
 
+### Expected results
+
+1. Two harmless local requests enter the pending fixture queue with different request IDs.
+2. Each queue entry identifies its own request, creation time, destination and expiry in the visible scope.
+3. The selected preview explains the role, target and consequence. Cancel returns to the unresolved request with no local receipt.
+4. The explicit approval yields one receipt matched to the selected request ID, target and action.
+5. The documented completed, expired or duplicate-receipt fixtures expose the correct existing status without another fixture receipt.
+6. Audit and status agree on which request was resolved, and the separate control request remains visibly unresolved.
+
 ### Negative / recovery cases
 
 - Use the normal fixture approval UI to inspect/cancel/approve it. For repeated or changed-request behavior, rely on a predesigned local acceptance fixture and its published contract; observe ordinary status and expected inert receipt count, not custom request crafting or bypass attempts. Stop after denial, error, or unknown outcome.

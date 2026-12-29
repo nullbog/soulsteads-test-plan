@@ -38,6 +38,14 @@ Depends on: [CHATAPP-02](CHATAPP-02.md)
 4. Exercise supported Markdown/tool status/attachment formatting and check long content wrap; compare actual client to WebChat fixture lane separately
 5. Disconnect only test connector or fixture backend, observe failure guidance, restore and confirm new ordinary reply; record unsupported encryption/delivery modes
 
+### Expected results
+
+1. Each provider exposes the relevant server address, account, credential and room or channel settings for its own deployment.
+2. The saved target belongs to the chosen server or team. The operator can identify encryption and delivery limitations before sending.
+3. The originating room receives exactly one reply containing its marker. The matching transcript names that same provider and target.
+4. Text remains readable and supported artifacts and statuses are visible in the official client. Synthetic WebChat observations have a separate result.
+5. The interruption is visible, recovery produces one fresh reply and no earlier message is repeated. Unsupported modes remain explicitly listed.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

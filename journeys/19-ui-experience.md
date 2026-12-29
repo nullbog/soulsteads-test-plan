@@ -28,6 +28,15 @@ x-soulsteads-path: "journeys/19-ui-experience.md"
 4. Resolve an authorized harmless fixture item, refresh and compare native status with queue; leave one unresolved
 5. Repeat compact/mobile and keyboard review; inspect count and clear filters
 
+
+### Expected results
+
+1. Each fixture has a recorded source ID, owner and initial status.
+2. The queue or overview identifies which items are aggregated and which require a native link.
+3. The link opens the same item with its available age, reason, owner and next action.
+4. The resolved item reflects its source status after refresh; the unresolved item remains.
+5. Counts and cleared filters match the fixture, and the queue is reachable by keyboard and at compact width.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -83,6 +92,15 @@ x-soulsteads-path: "journeys/19-ui-experience.md"
 3. Switch to independent fixture role/backend through supported flow and compare identity/status before/after
 4. Sign out and reopen native app from Manager; confirm correct login/role rather than assumed inherited identity
 5. Refresh and inspect error/unsupported action label; compare all identity observations with actual fixture config
+
+
+### Expected results
+
+1. The first usable screen identifies the signed-in account, role, app and applicable project.
+2. Relevant agent, backend, model and workspace labels match the open object or session.
+3. The supported switch changes the displayed identity or status to the selected fixture.
+4. The native app shows its own appropriate sign-in or role after Manager handoff.
+5. Identity and unsupported-action labels agree with fixture configuration after refresh; unknown values are explicit.
 
 ### Negative / recovery cases
 
@@ -140,6 +158,15 @@ x-soulsteads-path: "journeys/19-ui-experience.md"
 4. Filter to no-match and clear; compare empty copy with true new setup
 5. Stop/reconnect fixture service and verify unavailable copy differs from empty; repeat mobile
 
+
+### Expected results
+
+1. The blank home explains its empty state and presents a reachable first action.
+2. The CTA opens the intended flow with prerequisites; cancel leaves state unchanged.
+3. The completed fixture action appears in the populated view.
+4. A no-match filter is identified as filtered; clearing it restores the record and differs from new setup.
+5. Disconnect and recovery produce unavailable and restored states distinct from empty, including on mobile.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -196,6 +223,15 @@ x-soulsteads-path: "journeys/19-ui-experience.md"
 4. Retry only safe fixture operation and verify actual result, preserving previous state
 5. Revisit UI status and confirm message cleared or blocker retained; test compact viewport
 
+
+### Expected results
+
+1. Each triggered failure produces a user-visible message for the selected fixture.
+2. The record captures the literal message, affected object, responsible owner and recovery, without exposing secrets.
+3. The documented repair corrects the selected input or prerequisite without reducing protection.
+4. The safe retry reports its actual outcome and preserves unrelated prior state.
+5. The repaired message clears or an unresolved blocker remains explicit, including at compact width.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -251,6 +287,15 @@ x-soulsteads-path: "journeys/19-ui-experience.md"
 3. Complete a comparable harmless form or review dialog with keyboard in two products; cancel once and verify no mutation
 4. Inspect navigation/filters and app-specific identity, compare supported theme/viewport behavior
 5. Record inconsistencies as concrete usability defects with exact build/screens, without requiring identical implementation
+
+
+### Expected results
+
+1. Each product exposes its actual sign-in proof, invalid-input feedback and sign-out behavior.
+2. Equivalent views show identifiable headings, actions, state and timestamps, with differences recorded.
+3. Keyboard use reaches the controls; cancel leaves the selected fixture unchanged.
+4. Navigation, filters, identities and supported theme/viewport behavior can be compared per product.
+5. Each reported inconsistency identifies a build and screen and is backed by a real action.
 
 ### Negative / recovery cases
 

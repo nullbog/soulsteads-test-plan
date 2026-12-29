@@ -38,6 +38,15 @@ Depends on: [MGR-SETUP-03](MGR-SETUP-03.md)
 4. Correct value; review diff and cancel once, confirm original config unchanged
 5. Approve selected fixture-only change, revalidate and inspect actual app/service result separately
 
+
+### Expected results
+
+1. The chosen recipe and original inventory/policy identity are recorded.
+2. The preview names the intended machine, component IDs, URLs and owner actions and validates.
+3. Invalid input produces actionable feedback without a partial durable change.
+4. The corrected diff is reviewable and cancel preserves the original configuration.
+5. The approved change validates and matches the selected fixture; native service readiness is checked independently.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

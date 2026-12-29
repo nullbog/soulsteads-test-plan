@@ -36,6 +36,14 @@ Source: [journeys/25-contracts-and-protocols.md](../journeys/25-contracts-and-pr
 4. Submit ordinary invalid required-field input in a separate test case using documented validation behavior; confirm clear feedback and preservation of existing issue.
 5. Repeat a supported read and, where documented, idempotent submission; confirm response schema and no unexpected extra issue or evidence receipt.
 
+### Expected results
+
+1. The captured contract matches the tested build and identifies the operation schemas, versions and roles used by the fixture.
+2. The created issue has one stable ID and the read response and live detail agree on the submitted fields.
+3. The claim, evidence and review states are reflected under the correct fixture roles with durable audit or reviewed evidence entries for the same issue.
+4. The invalid input yields a clear required-field error, and the separate existing issue still matches its baseline fields.
+5. Repeat reads agree with the expected schema. A documented idempotent submission returns its prior outcome without another issue or evidence receipt.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

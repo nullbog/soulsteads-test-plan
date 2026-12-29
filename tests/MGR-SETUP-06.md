@@ -38,6 +38,15 @@ Depends on: [MGR-SETUP-05](MGR-SETUP-05.md)
 4. Assign/claim using supported worker path, submit real harmless evidence, reviewer independently reviews and completes documented state
 5. Reload Manager and Workboard, compare linked real issue and actual state; count manual operator handoffs
 
+
+### Expected results
+
+1. The recipe distinguishes Workboard dependency, installation and configuration status.
+2. The supported preview and approval name the exact fixture resource.
+3. Native owner sign-in succeeds and the issue records its criteria and roles.
+4. The worker’s evidence and independent review produce the documented issue state.
+5. Reloaded native state and any Manager link agree; manual handoffs are counted.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

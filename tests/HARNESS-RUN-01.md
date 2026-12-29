@@ -36,6 +36,14 @@ Source: [journeys/24-harness-test-runner.md](../journeys/24-harness-test-runner.
 4. Compare each representative source case with its generated steps, pass/fail/blocked criteria and human gate; rerun generation and compare bytes or documented volatile fields.
 5. Report counts for missing, duplicated, orphaned and unresolved entries, rather than merely reporting a successful script exit.
 
+### Expected results
+
+1. The manifest builder exits successfully and reports a manifest that can be opened at the generated path.
+2. Every unique source case ID has one manifest entry, one generated case and one index reference. Extra or duplicate IDs are identified explicitly.
+3. All dependencies resolve to known cases and have a valid execution order. The sampled gate, browser, contract and standalone cases retain their distinct requirements.
+4. The generated samples preserve source actions, their paired expected results, criteria and human gates. Regeneration at the same checkout produces matching bytes apart from documented volatile fields.
+5. The completeness report lists the actual counts of missing, duplicate, orphaned and unresolved entries, including zeros for each clear category.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

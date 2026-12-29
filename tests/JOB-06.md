@@ -39,6 +39,15 @@ Depends on: [JOB-05](JOB-05.md)
 5. Cancel/deny one fixture request and verify no effect; approve explicitly authorized different benign fixture request and compare single local result to audit
 6. Remove test grant using documented owner lifecycle and inspect ordinary user-visible state; retain independent receipt proof
 
+### Expected results
+
+1. The declared workload and local fixture target match the documented benign action and intended scope.
+2. The test worker credential shows the intended scope and lifetime, with its value kept private in the evidence.
+3. The ordinary allowed operation produces the expected local response and a matching audit receipt.
+4. The pending request preview differentiates its ID, action, destination, expiry and consequence from other fixtures.
+5. The cancelled or denied request has no fixture effect. The separate approved request has one matching local receipt and audit entry.
+6. After removal the grant is shown as revoked or inactive through the ordinary lifecycle view, and the earlier receipt remains available for verification.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

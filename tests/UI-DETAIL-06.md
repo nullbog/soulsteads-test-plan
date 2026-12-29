@@ -38,6 +38,15 @@ Source: [journeys/27-detailed-ui-state-matrix.md](../journeys/27-detailed-ui-sta
 4. Zoom to 200%, reduce motion, and use long content seed; verify reflow, readability and known action.
 5. Run actual primary operation, compare visual before/after and observed state, record new regressions without snapshot-only pass.
 
+
+### Expected results
+
+1. Captures record the actual build, role, browser, viewport and DPR for the same fixture.
+2. Compact and supported theme captures retain reachable primary controls and readable status.
+3. Keyboard focus, labels and available status announcements are identifiable.
+4. At 200% zoom and reduced motion, long content reflows and the known action remains usable.
+5. The actual operation produces the expected state change; visual regressions are recorded separately from functionality.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

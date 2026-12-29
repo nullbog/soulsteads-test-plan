@@ -38,6 +38,15 @@ Source: [journeys/27-detailed-ui-state-matrix.md](../journeys/27-detailed-ui-sta
 4. Resolve the harmless fixture through approved local action; confirm actual source status then refreshed attention.
 5. Leave another fixture unresolved and compare counts/stale state; repeat from mobile.
 
+
+### Expected results
+
+1. Each fixture item has a source app, ID and initial state.
+2. The attention view distinguishes actual aggregation from native links or manual handoffs.
+3. The target, owner, age, reason and next action agree with the linked native item.
+4. The approved resolution changes the source first and is reflected after attention refresh.
+5. The unresolved control remains visible with consistent count/staleness, including on mobile.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

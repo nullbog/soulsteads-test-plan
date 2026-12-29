@@ -35,6 +35,17 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 7. Mark Done.
 8. Manager links to tools/final state.
 
+### Expected results
+
+1. The worker and reviewer have distinct Home paths and identities. Each opens its own instructions and workspace.
+2. Router reports the chosen model, Harness completes a harmless turn, and Messaging shows its reply in the intended conversation.
+3. The TEAM board shows one sprint and one issue with the recorded key, acceptance criteria and initial state.
+4. The issue displays the worker as claimant. The agent reply addresses the same issue key and reaches only the worker's conversation.
+5. The review view shows each submitted artifact on that issue with the worker's identity and submission time.
+6. The first decision and reason stay in history. The new submission has a separate revision, and the reviewer approves that revision.
+7. The board persists Done after reload, with no outstanding claim or unresolved review requirement.
+8. Manager identifies the enrolled services and the links return the reviewer to the same final issue and evidence. Record missing deep links separately from service availability.
+
 ### Negative / recovery cases
 
 - Have reviewer request a concrete local revision, preserve first submission/evidence and then verify resubmission and approval. Restart relevant fixture service and reopen same issue; record any manual reconciliation as friction or failure against claimed integration.
@@ -89,6 +100,14 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 4. Evidence cites skill version/digest.
 5. Reviewer verifies provenance and approves.
 
+### Expected results
+
+1. The registry records the submitted digest, version, submitter and independent approving reviewer. The approved version is available to install.
+2. Only the selected worker Home gains the approved files. Its recorded digest matches the registry.
+3. The worker's run names the skill and produces the fixture's required output on the selected issue.
+4. The evidence contains a resolvable version and digest that match the installed files and the registry record.
+5. The reviewer can trace the artifact back to that exact approval and the issue history records their decision.
+
 ### Negative / recovery cases
 
 - Submit a second fixture version with one missing required field and observe ordinary validation; retain approved version for successful task, reconcile evidence version/digest against reviewer’s view. If rollback supported, verify previous version separately.
@@ -141,6 +160,15 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 4. Use ordinary fixture key/approval lifecycle through supported owner UI, observe clear expired/revoked status, follow documented recovery without broadening access
 5. Restart Forge/Router/Messaging test services individually with existing state; reload UI and compare retained records and next action
 6. Retry only safely recoverable fixture operation and count effects/receipts; independently reconcile final job/evidence
+
+### Expected results
+
+1. Each ID opens the intended record. The baseline pairs the service observation time with a successful operation in the owning product.
+2. The stopped service becomes unavailable or stale within its refresh interval. The restored issue retains its ID, state and evidence.
+3. The invalid path produces a resource-specific finding. Restoring the original path clears that finding on refresh and the native check succeeds.
+4. The owner sees why the operation cannot proceed. Recovery restores only the previous scope and preserves the original decision history.
+5. Each product reopens the prior workflow, route or conversation. Pending work remains distinguishable from completed work.
+6. Exactly one intended effect exists. Its receipt resolves to the target job and the final evidence agrees with that job.
 
 ### Negative / recovery cases
 
@@ -200,6 +228,15 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 5. Check docs links/card text and demo scope against observed differences; classify supported, source-only, missing or blocked with concrete gap
 6. Verify no candidate or preview behavior is attributed to released package in final evidence table
 
+### Expected results
+
+1. Each download has an asset name, platform, version and verified digest that identify the installed executable.
+2. The released lane has its own issue, review decision and outcome. Each unavailable handoff names the step where it stopped.
+3. The source lane reproduces the same fixture with separate state, new IDs and its own recorded commit.
+4. The comparison shows the actual command or screen and matching build for every claimed capability, including products with no web surface.
+5. Every claim has a working reference or a recorded discrepancy, maturity classification and missing prerequisite where applicable.
+6. All release claims resolve to release evidence. Preview results appear only beside the corresponding source or candidate build.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -258,6 +295,15 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 5. Repeat representative action on physical phone and distinguish device evidence; use private authorized route if remote
 6. Review each actual outcome and any unsupported deep-configuration path as explicit limitation
 
+### Expected results
+
+1. The user can identify the active account, reach sign-in and see the primary action at each width without horizontal scrolling.
+2. The selected chat receives one turn and shows its stop state. The review decision persists and Manager displays the intended local resource.
+3. Each supported view displays the selected object's identity and outcome. Unavailable viewer or role fixtures have independent blocked entries.
+4. Cancel returns to the original state. The on-screen keyboard leaves the focused field and submit action reachable, and rotation preserves the documented draft or selection.
+5. The physical-device entry identifies the route and device and contains a completed action verified after refresh. Emulation has a separate record.
+6. Each product has a result for the primary task and a separate list of unsupported or desktop-only operations.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -314,6 +360,14 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 3. Open the documented Vault and benign Gateway decision UI, inspect role labels and masked fields without recording credentials.
 4. Open the approved private fixture viewer and verify that visible URL and ordinary status information contain no secret material.
 5. After sign-out, inspect sanitized support evidence and record whether credential fields remain masked or appropriately absent.
+
+### Expected results
+
+1. The test inventory maps each credential category to its product, issuing role, lifetime and permitted surface, without storing values.
+2. The two accounts have distinct roles. Setup describes each grant and makes one-time display and recovery behavior clear.
+3. The operator can identify the intended actor and pending operation without revealing stored keys, passwords or provider values.
+4. The approved viewer opens on the expected workspace. Its visible address, title and status omit the credential.
+5. After sign-out the private fields are unavailable. The reviewed support artifact has only non-sensitive identifiers and masked or absent values.
 
 ### Negative / recovery cases
 

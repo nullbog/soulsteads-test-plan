@@ -37,6 +37,13 @@ Depends on: [OPS-DETAIL-01](OPS-DETAIL-01.md)
 3. Restore
 4. Run smoke jobs
 
+### Expected results
+
+1. Each supported product backup returns an artifact or receipt whose identity, schema or version and expected scope can be checked.
+2. The explicit fixture cleanup removes only the selected disposable data, with the protected backups still readable.
+3. Restoring from the recorded artifacts recovers the intended service identities, fixture records and associated evidence.
+4. The restored products complete their selected smoke jobs and the resulting fixture state matches the baseline data it should have retained.
+
 ### Negative / recovery cases
 
 - Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.

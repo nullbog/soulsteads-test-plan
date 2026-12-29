@@ -34,6 +34,14 @@ Alias, route eligibility, capacity, operator dashboard.
 4. Read error/log/dashboard.
 5. Add tools capability and retry.
 
+### Expected results
+
+1. The saved alias advertises text capability and points to the intended fixture route.
+2. A direct text chat completion returns the expected fixture response through that alias.
+3. The tool-calling request is refused with an explicit capability mismatch before a tool can run.
+4. The visible diagnostic identifies the selected alias or route and says that tools capability is missing.
+5. The retry through the corrected route accepts the tool-capable request and returns the expected benign fixture result.
+
 ### Negative / recovery cases
 
 - For ordinary documented capability mismatch verify visible actionable rejection rather than generic provider failure; adjust only approved fixture route/capability, verify actual tool-capable request result.
@@ -91,6 +99,14 @@ Alias, route eligibility, capacity, operator dashboard.
 3. Try inference key in dashboard.
 4. Try dashboard credential for inference.
 5. Reload/sign out/mobile.
+
+### Expected results
+
+1. Owner enrollment completes through the supported first-run path and the dashboard identifies the owner role.
+2. Operator-key creation shows the intended scope and the documented storage or recovery guidance, with the secret excluded from evidence.
+3. The inference key is refused by dashboard sign-in with a usable explanation of the expected credential.
+4. Inference rejects the dashboard credential and returns a credential-scope error without running the request.
+5. Reload and sign-out follow the documented lifetime, and the compact viewport keeps sign-in and recovery reachable.
 
 ### Negative / recovery cases
 

@@ -37,6 +37,13 @@ Depends on: [SEC-02](SEC-02.md)
 3. Observe the fixture’s completed and duplicate/expired status scenarios using built-in documented acceptance fixtures, or mark that lane blocked. Never craft or replay network authorization requests.
 4. Observe pending expiry in a separate test fixture and record the documented refusal/expiry outcome and unchanged receipt count.
 
+### Expected results
+
+1. One pending row displays the request ID, intended decision, target and expiry.
+2. The selected request reaches its approved state and produces exactly one fixture receipt with the same ID.
+3. The supplied completed, duplicate and expired examples show terminal or refused outcomes. No second effect appears. Missing examples remain blocked.
+4. The untouched request expires without an approval or operation receipt. Refresh keeps its terminal status.
+
 ### Negative / recovery cases
 
 - Observe ordinary documented decision status and the test fixture’s expected one-use/expiry outcomes; use official fixture validation or normal supported UI only, not custom replay construction or network/security probing. Preserve denial reason as evidence and stop on uncertainty. No real secrets, real actions, or attempts to bypass policy.

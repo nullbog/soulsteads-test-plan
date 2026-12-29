@@ -34,6 +34,14 @@ Private Workspace/chat access to backend agents.
 4. Watch progress and completion.
 5. Reload.
 
+### Expected results
+
+1. Private Workspace reports the selected Harness backend and local fixture workspace before the first message.
+2. The signed-in view identifies the agent and shows an available composer for the fixture conversation.
+3. The message appears once in the selected thread, and any citation in the reply corresponds to a recorded read of README.md.
+4. Progress indicates an active turn and updates to a completed reply with waiting cleared. Agent, backend, model or alias, workspace and observed tool state can be identified.
+5. Reload shows the original prompt and reply together in the same conversation with their completed state.
+
 ### Negative / recovery cases
 
 - Use a documented unavailable fixture backend/model or cancel ordinary new-chat prompt; preserve transcript/selected identity and correct config through supported UI.
@@ -91,6 +99,13 @@ Private Workspace/chat access to backend agents.
 3. Trigger approval-required action if supported.
 4. Deny once; repeat and approve once.
 
+### Expected results
+
+1. The long turn enters a visible running or waiting state and exposes the supported Stop control.
+2. Stopping changes the turn to cancelled or stopped, labels partial output if present, and returns the composer to a usable state.
+3. A supported approval-required action appears as pending with its exact effect. If unavailable, the documented limitation is visible and the lane is recorded as blocked.
+4. The denied request has no fixture effect. A separate approved request produces the expected effect once and leaves a clear decision status.
+
 ### Negative / recovery cases
 
 - Cancel one turn and verify partial output labeled stopped and next prompt usable; for supported benign test decision cancel/deny with no effect, approve separate authorized request only, no real external effects.
@@ -147,6 +162,13 @@ Private Workspace/chat access to backend agents.
 2. Inspect each connector state.
 3. Start setup for one connector.
 4. Change backend/model defaults and save.
+
+### Expected results
+
+1. Configuration opens on the actual agent or workspace settings and identifies which connector section is being edited.
+2. Connector rows distinguish built-in, disabled and setup-required states with understandable actions.
+3. The selected connector opens its own setup flow and labels the fields and prerequisites for that connector.
+4. Saving a valid change confirms the chosen active backend and model on the settings or associated chat surface.
 
 ### Negative / recovery cases
 

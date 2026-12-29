@@ -46,6 +46,16 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 5. From fixture authorized user, disconnect/reconnect or rotate test credential through documented flow; verify stale/failed status, repair, and next real reply without unintended session reset.
 6. Repeat for Telegram, Slack, Discord, Matrix, Mattermost, WhatsApp only where supported; record unsupported operations, E2EE/platform limits and official client evidence separately.
 
+
+### Expected results
+
+1. Each advertised connector shows its required fields, provider instructions and actual existing or disabled state; fixture credentials stay private.
+2. Saved configuration reports whether restart or live application is needed; connection is not claimed until observed.
+3. The official test client receives exactly one reply from the expected identity in the intended private destination and thread.
+4. Supported formatting, attachments, status and stop render readably and stay in the intended thread.
+5. The documented disconnect or rotation exposes failure/recovery and the next real reply without unintended session loss.
+6. Each supported provider has separate official-client evidence and explicit unsupported or E2EE/platform limitations.
+
 ### Negative / recovery cases
 
 - Missing token/invalid field or provider connection gives actionable status; no raw secret in UI screenshot or logs. Do not test by sending to unrelated users.

@@ -41,6 +41,15 @@ Depends on: [PRODUCT-COMPUTER-COMP-01](PRODUCT-COMPUTER-COMP-01.md)
 5. Restart and open report/viewer.
 6. Take browser control and hand back.
 
+### Expected results
+
+1. The workspace initializes and starts with the expected name and running state.
+2. The input file is visible in the workspace with the expected name and contents.
+3. The report exists at the intended location and contains the result derived from the imported input.
+4. Stopping changes the workspace lifecycle state and retains the persistent workspace data.
+5. Restart and viewer access reopen the same report with identical contents through the documented private session scope.
+6. The viewer shows the active controller when the human takes control and again after handback.
+
 ### Negative / recovery cases
 
 - Close viewer during explicit human control and verify documented state remains safe; restore viewer and return control through supported UI. If guest browser unsupported, no new tab/mock substituted.

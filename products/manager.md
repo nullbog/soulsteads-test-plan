@@ -33,6 +33,13 @@ Inventory, health, setup, app links, Software/MCP/Vault.
 3. Read Overview.
 4. Click Register Workboard.
 
+### Expected results
+
+1. The fresh Overview identifies Manager as running and lists only the registered Manager entry.
+2. The wrong key receives a usable refusal with documented key-location guidance. The correct key opens the owner view.
+3. Overview offers the visible starting actions for Workboard, Software or adding a machine as applicable to the current build.
+4. Register Workboard opens Setup for the existing local machine, with the Workboard kind, name, port and app URL shown for review.
+
 ### Negative / recovery cases
 
 - Use documented wrong disposable credential, verify useful help and no state disclosure; correct sign-in; cancel Workboard preview and confirm no inventory change.
@@ -92,6 +99,16 @@ Inventory, health, setup, app links, Software/MCP/Vault.
 5. Cancel invalid or unwanted preview and confirm existing inventory unchanged
 6. For one approved valid fixture preview apply through documented workflow, reload resource and independently verify actual native service rather than merely valid config
 7. Repeat or reopen the named product result independently; compare its own status/fixture IDs with evidence and record any integration not provided by this product.
+
+### Expected results
+
+1. The offered component kinds and Manager build are captured directly from the actual Setup screen.
+2. For each offered kind the preview ties the entered fields to the selected machine and names the expected operator handoff.
+3. The policy checker accepts the valid fixtures or identifies the exact unsupported kind or invalid resource and field.
+4. A supported app address resolves to the intended origin with either slash form, or reports a specific validation problem for that input.
+5. Cancel exits the preview and the baseline inventory still matches the saved snapshot.
+6. The approved record survives reload with the previewed identity. The native service test supplies separate evidence of actual readiness.
+7. The reopened resource still targets the intended machine, and its service identity matches the independent native response. Unsupported handoffs are identified by component.
 
 ### Negative / recovery cases
 
@@ -154,6 +171,13 @@ Inventory, health, setup, app links, Software/MCP/Vault.
 3. Compare Overview, Agents, Machines, Services, Applications.
 4. Follow finding fix links.
 
+### Expected results
+
+1. Each fixture component appears under its exact inventory identity and associated machine or app link.
+2. The stopped service, unreadable path and invalid URL each show their own detectable condition.
+3. All applicable views agree on the affected resource and distinguish native reachability from systemd control or an observation.
+4. Each finding leads to guidance for the actual failed resource or configuration field with a concrete next action.
+
 ### Negative / recovery cases
 
 - Stop only approved fixture service or change benign fixture path through documented workflow; verify status difference, restore original state and native first operation.
@@ -212,6 +236,16 @@ Inventory, health, setup, app links, Software/MCP/Vault.
 5. On approved remote device repeat launch using documented private route; confirm it reaches server rather than client-local localhost
 6. Stop one test native service, observe accurate status, restore and return to Manager without losing inventory
 7. Repeat or reopen the named product result independently; compare its own status/fixture IDs with evidence and record any integration not provided by this product.
+
+### Expected results
+
+1. Each ready fixture application's list entry identifies the exact registered object and native product in the tested build.
+2. The launch action exposes the intended host or origin and the documented app-specific access or sign-in requirement.
+3. The link reaches the actual native origin and intended supported role, workspace or object after the documented native login.
+4. Refresh and native sign-out follow the native session rules. Returning through Manager reflects the observed Manager and app identities independently.
+5. From the approved remote device the documented private route reaches the server's native service and produces the expected fixture response.
+6. The stopped service is shown as unavailable or stale. After restoring it, Manager retains the same inventory item and the native app is reachable again.
+7. A fresh launch starts from the same inventory object and resolves to the recorded native service. Manager availability and native sign-in have separate observations.
 
 ### Negative / recovery cases
 
@@ -272,6 +306,13 @@ Inventory, health, setup, app links, Software/MCP/Vault.
 2. Check local installs.
 3. Open MCP Registry empty state.
 4. Create Vault passphrase.
+
+### Expected results
+
+1. Software displays the single local machine as the applicable target and distinguishes catalog versions from installed state.
+2. The installed check reports actual local versions or missing product status for that target.
+3. An empty MCP Registry explains that no entries are enrolled and offers the documented next action.
+4. Vault setup confirms both passphrase fields, shows the consequence of losing it and completes fixture initialization when valid.
 
 ### Negative / recovery cases
 

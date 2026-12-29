@@ -38,6 +38,15 @@ Depends on: [MGR-SETUP-09](MGR-SETUP-09.md)
 4. Resume using displayed status; verify receipt already completed and no duplicate mutation
 5. Fix known fixture path/port/config using documented route and validate; independently verify native app responds
 
+
+### Expected results
+
+1. The selected recipe, host and completed checks are recorded.
+2. Reload shows the documented draft or recovery behavior at the unapproved preview.
+3. The approved action produces its receipt before the simulated interruption.
+4. Resume recognizes the completed receipt and does not repeat the mutation.
+5. The documented repair validates and the native app independently responds.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

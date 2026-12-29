@@ -27,6 +27,13 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 3. Upgrade
 4. Rollback/restore
 
+### Expected results
+
+1. The prior release starts in the disposable environment and its installed executable reports the expected version.
+2. The baseline fixture records are visible with stable IDs, timestamps and known data suitable for comparison.
+3. The upgraded release starts at the intended version and opens the same fixture objects with their recorded contents and history.
+4. The documented rollback or restore brings up the intended prior version and returns the baseline fixture data to a usable state.
+
 ### Negative / recovery cases
 
 - Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.
@@ -79,6 +86,13 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 3. Restore
 4. Run smoke jobs
 
+### Expected results
+
+1. Each supported product backup returns an artifact or receipt whose identity, schema or version and expected scope can be checked.
+2. The explicit fixture cleanup removes only the selected disposable data, with the protected backups still readable.
+3. Restoring from the recorded artifacts recovers the intended service identities, fixture records and associated evidence.
+4. The restored products complete their selected smoke jobs and the resulting fixture state matches the baseline data it should have retained.
+
 ### Negative / recovery cases
 
 - Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.
@@ -130,6 +144,14 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 3. Observe stopped fixture service or known model error; capture exact visible failure and expected remediation.
 4. Locate documented logs/diagnostics/metrics/export only where offered and correlate timestamps and object IDs.
 5. Restore fixture, perform harmless retry and create local sanitized support summary with build, expected/actual and recovery result.
+
+### Expected results
+
+1. The harmless successful action provides a baseline result and identifiers that can be matched to service evidence.
+2. Validation identifies the offending fixture field, and its associated diagnostic provides the supported reason without exposing sensitive context.
+3. The unavailable service or model produces an identifiable error and guidance that applies to the observed problem.
+4. Available diagnostics link to the actual object and time window. Unsupported exports or metrics are marked separately.
+5. After restoration, the valid retry succeeds and the sanitized support summary records build, expected and observed behavior, and recovery outcome.
 
 ### Negative / recovery cases
 
@@ -188,6 +210,14 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 4. Repeat equivalent path on narrow viewport or real phone where available and record device/network.
 5. Summarize median/range, slow operations, timeout/partial results and any evidence of unbounded data UI, comparing to declared targets.
 
+### Expected results
+
+1. A recorded pre-test baseline identifies data volume, task operations, timing boundaries and any provisional targets.
+2. The first usable cold-start view has a captured elapsed time with its measured build, fixture and status.
+3. Repeated searches and detail opens return the correct target and count, each with its own measured latency or failure.
+4. The equivalent compact or physical-device path is measurable and attributed to its actual viewport, device and network lane.
+5. The summary compares observed median, range, failures and partial loads with the declared targets, including any unusable controls or unbounded data behavior.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -244,6 +274,14 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 3. Observe product status and clear explanation; check unaffected fixture product and record pending work state.
 4. Restore dependency with supported restart, verify documented recovery/queue behavior and compare original object identity.
 5. Complete or explicitly abandon harmless pending fixture according to supported recovery, then repeat independently for another dependency if authorized.
+
+### Expected results
+
+1. The normal run completes, and the task, queue, stored object and baseline evidence share stable fixture identities.
+2. Only the designated disposable dependency changes lifecycle state, as shown by its documented status or control output.
+3. Dependent work shows its exact pending or failure state and useful recovery guidance, while the independent fixture produces its expected result.
+4. Restoration updates the dependency's health and applies the documented queue behavior to the same original task or object.
+5. The pending task reaches its supported terminal state or is explicitly abandoned with durable evidence. Any additional authorized exercise has its own independent baseline.
 
 ### Negative / recovery cases
 
@@ -302,6 +340,14 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 4. After specific owner consent, use documented operation only on selected disposable record, verify visible outcome and normal access/list view.
 5. Check ordinary historical reference behavior, retained audit and unaffected control; record unsupported deletion or retention periods rather than assuming global erasure.
 
+### Expected results
+
+1. The initial inventory identifies the exact fixture objects, their owners and references, with supported retention, export and deletion capabilities recorded.
+2. The private export opens and contains the selected scope and content, and the control record is identifiable independently.
+3. The review specifies the exact target, ordinary access effect, backup limitations and historical audit retention before the decision.
+4. With defined consent, the supported action records the outcome for the selected fixture. Its normal access or list view follows the declared retention behavior.
+5. Historical references show the documented retained or missing state, audit reflects the actual operation, and the unrelated control is intact.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -359,6 +405,14 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 4. Run approved supported clean-install path on disposable user, verify exact actual binary path/digest and reported app version; confirm printed success receipt not just pipeline exit.
 5. Complete harmless first operation and record any existing artifact/refusal, missing platform or provenance gap; do not qualify absent artifacts.
 
+### Expected results
+
+1. The release record identifies one exact published version, asset, platform, official source and manifest before retrieval.
+2. The downloaded artifact digest matches the official value. Any observed signature or SBOM is tied to the exact asset that offered it.
+3. The asset name and install path agree with the website or catalog for that release, with source-only and published paths distinguishable.
+4. Clean installation produces the expected receipt and executable at the resolved path, with digest and reported version verified against the release evidence.
+5. The actual first operation succeeds or gives a precise supported refusal. Missing artifacts or provenance gaps remain explicit blockers.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -415,6 +469,14 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 3. Use supported device timezone/locale change in test browser, compare displayed same event with original timestamp; ensure number/date formats readable.
 4. Complete one benign primary action using keyboard only, inspect meaningful focus and controls at zoom and narrow viewport.
 5. Where available use actual assistive technology to observe role/status announcements; label emulation and untested lanes independently.
+
+### Expected results
+
+1. The baseline evidence identifies one exact event and timestamp with its tested build, device, timezone and locale.
+2. Each supported presentation maps to the same event instant with an explicit or documented timezone and understandable freshness.
+3. Changing locale or timezone preserves event identity and instant while rendering the date, numbers and labels in the supported readable convention.
+4. The keyboard-only fixture operation produces its expected result with meaningful focus and reachable controls at both zoom and narrow width.
+5. Actual assistive technology announces the observed role and status where available. Emulated or unavailable lanes have separate evidence labels.
 
 ### Negative / recovery cases
 

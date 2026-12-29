@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. Repair via documented authorized fixture step, independently check native response.
 5. Refresh all views after repair; verify each status describes its scope/freshness and no unresolved finding lost.
 
+
+### Expected results
+
+1. Each view identifies the same fixture and its observation scope and timestamp.
+2. The harmless stop or missing-path condition is present in the fixture source.
+3. Refreshed views show the appropriate observed, stale or unavailable reason against the correct record.
+4. The documented repair succeeds and the native response independently confirms recovery.
+5. All refreshed views describe their own current scope and retain any unresolved finding.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

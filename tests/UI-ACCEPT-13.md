@@ -45,6 +45,16 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 5. Upgrade to second reviewed fixture version then use documented rollback/pin; confirm chosen version/digest and no silently changed Home.
 6. Restart registry, reload catalog, and re-open Home, confirming status and artifacts survive. Repeat relevant browser views at mobile widths.
 
+
+### Expected results
+
+1. The catalog shows the actual role and empty/submission path; the submitted fixture has a recorded version and review status.
+2. The reviewer’s revision and approval apply to the selected version, while other roles do not gain misleading authority.
+3. The reader sees the approved version and digest and installs exactly that version through documented Home setup.
+4. The portable Home contains the expected file/version and any fixture runtime check is harmless and separately recorded.
+5. The supported upgrade and rollback/pin produce the chosen reviewed digest without silent Home changes.
+6. Registry restart and Home reopening retain the observed status and artifacts; mobile evidence is recorded.
+
 ### Negative / recovery cases
 
 - Unapproved version remains unapproved; invalid package input gives actionable error, no silent trust. Do not install unknown executable plugins.

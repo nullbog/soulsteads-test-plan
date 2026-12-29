@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. Filter outcome/time/machine, open exact failure detail and correlate to known fixture reason.
 5. Refresh/export if supported, inspect redacted outcome and reopen link; verify no raw secret and scope label.
 
+
+### Expected results
+
+1. Activity labels Manager-owned evidence separately from linked product activity.
+2. The benign operation has an identifiable actor, object and actual receipt.
+3. Cancel produces no mutation; the build’s actual audit treatment of cancellation is recorded.
+4. Filters locate the specific fixture failure and its matching reason.
+5. Refresh or supported export preserves the scope and redacts secrets while the link remains usable.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

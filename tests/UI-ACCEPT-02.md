@@ -46,6 +46,16 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 5. Restart service where applicable and open UI with existing credentials; confirm record and service state.
 6. Run documented removal only from disposable fixture; distinguish binary, unit and retained data; verify no running process when removal promises to stop it.
 
+
+### Expected results
+
+1. Each supported path’s receipt, actual digest and service or CLI-only outcome are recorded.
+2. Each unsupported fixture reports its specific blocker and either leaves no unexpected state or identifies partial work.
+3. A partial transfer does not produce a false success receipt; a complete retry gives the documented first-use receipt.
+4. The supported upgrade changes the verified binary while preserving the seed, or safely refuses with an explicit path.
+5. The restarted service accepts the existing credential and shows the seeded record.
+6. Removal affects only the disposable fixture and reports the retained data, removed unit/binary and promised process state.
+
 ### Negative / recovery cases
 
 - Repeat on each supported architecture; unsupported Windows/macOS host runtime paths must be labeled rather than faked.

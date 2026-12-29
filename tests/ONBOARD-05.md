@@ -38,6 +38,14 @@ Depends on: [ONBOARD-04](ONBOARD-04.md)
 4. Check its progress and exact installed executable/receipt, then open actual app and complete harmless first operation
 5. Inspect final message against observed state, note user interruptions and genuine blocked prerequisite
 
+### Expected results
+
+1. The setup goal identifies the host, product and measurable completion condition in the user's words.
+2. The chosen command matches the documented platform and release. Any request for approval names the exact operation and its effect.
+3. The agent identifies the recoverable cause, corrects it within scope and resumes without asking the user to restate the next step.
+4. The executable and receipt identify the installed artifact. The actual product produces the intended harmless result.
+5. The report distinguishes installed, running, authenticated and verified states. Any unresolved dependency has a concrete reason and a recorded interruption.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

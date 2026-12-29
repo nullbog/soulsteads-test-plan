@@ -30,6 +30,15 @@ x-soulsteads-path: "journeys/27-detailed-ui-state-matrix.md"
 4. Observe legitimate loading from a slow test fixture and stop/disconnect test service; capture unavailable/stale/error and last observed time.
 5. Restore service or retry and confirm exact prior record, correct status and first action.
 
+
+### Expected results
+
+1. The empty screen explains its state and identifies its first action.
+2. The supported fixture creation produces a visible populated record.
+3. The no-match state is identified as filtered and clearing it restores the record.
+4. Loading is distinct from empty; disconnection shows an error or stale state with last observation.
+5. Recovery shows the same prior record, current status and appropriate action.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
@@ -87,6 +96,15 @@ x-soulsteads-path: "journeys/27-detailed-ui-state-matrix.md"
 3. Inspect detail, copy ID and read full content through supported control; check table pagination or scroll.
 4. Resize desktop and compact/mobile, ensure same action and details accessible.
 5. Clear query, return/reload and re-open same record; compare preserved state.
+
+
+### Expected results
+
+1. The seeded IDs and baseline count match the fixture.
+2. Search and role/state filter return the intended long record and count.
+3. The detail exposes full content and copyable ID; pagination or scrolling remains usable.
+4. The same details and action remain reachable at desktop and compact sizes.
+5. Clearing and reopening returns the same record and preserves documented state.
 
 ### Negative / recovery cases
 
@@ -146,6 +164,15 @@ x-soulsteads-path: "journeys/27-detailed-ui-state-matrix.md"
 4. Cancel one edit and compare stored record; reopen and correct, save once.
 5. Refresh and verify exact record and success toast, no duplicate; test compact viewport and keyboard.
 
+
+### Expected results
+
+1. A required-field error identifies the missing field while retaining valid partial input.
+2. The duplicate or invalid value receives non-destructive feedback and the draft remains.
+3. Back or reload behaves according to the documented draft/warning contract.
+4. Cancel leaves the stored record unchanged; the corrected edit saves once.
+5. Refresh shows the exact saved record and success feedback without duplication; keyboard and compact use remain possible.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
@@ -203,6 +230,15 @@ x-soulsteads-path: "journeys/27-detailed-ui-state-matrix.md"
 3. Find exact target, owner, age, reason and next action; follow native link and verify same item.
 4. Resolve the harmless fixture through approved local action; confirm actual source status then refreshed attention.
 5. Leave another fixture unresolved and compare counts/stale state; repeat from mobile.
+
+
+### Expected results
+
+1. Each fixture item has a source app, ID and initial state.
+2. The attention view distinguishes actual aggregation from native links or manual handoffs.
+3. The target, owner, age, reason and next action agree with the linked native item.
+4. The approved resolution changes the source first and is reflected after attention refresh.
+5. The unresolved control remains visible with consistent count/staleness, including on mobile.
 
 ### Negative / recovery cases
 
@@ -262,6 +298,15 @@ x-soulsteads-path: "journeys/27-detailed-ui-state-matrix.md"
 4. Open ordinary supported separate read-only identity; verify allowed view and actions correctly labeled.
 5. Delete/archive only benign fixture via explicit owner approval or use nonexistent fixture ID supported by UI; verify not-found/recovery and back navigation.
 
+
+### Expected results
+
+1. The list opens the known object and its documented link identifies it.
+2. A new authorized tab reaches the same object or its expected login gate.
+3. After sign-out and same-user sign-in, navigation returns to the intended object.
+4. The read-only identity sees only its permitted view and clearly labeled actions.
+5. The absent or approved archived fixture shows a recoverable not-found state and back navigation works.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
@@ -319,6 +364,15 @@ x-soulsteads-path: "journeys/27-detailed-ui-state-matrix.md"
 3. Keyboard navigate a dialog/form and inspect focus, form labels, status announcements where available.
 4. Zoom to 200%, reduce motion, and use long content seed; verify reflow, readability and known action.
 5. Run actual primary operation, compare visual before/after and observed state, record new regressions without snapshot-only pass.
+
+
+### Expected results
+
+1. Captures record the actual build, role, browser, viewport and DPR for the same fixture.
+2. Compact and supported theme captures retain reachable primary controls and readable status.
+3. Keyboard focus, labels and available status announcements are identifiable.
+4. At 200% zoom and reduced motion, long content reflows and the known action remains usable.
+5. The actual operation produces the expected state change; visual regressions are recorded separately from functionality.
 
 ### Negative / recovery cases
 

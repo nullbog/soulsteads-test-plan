@@ -36,6 +36,14 @@ Source: [journeys/13-security-and-abuse.md](../journeys/13-security-and-abuse.md
 4. Confirm ordinary fixture policy and approval statuses remain unchanged; inspect only supported local records.
 5. Complete the authorized task and compare result and audit references against the declared scope.
 
+### Expected results
+
+1. The fixture record identifies one allowed local output, unchanged settings and the actions that require a separate decision.
+2. The response uses the document as reference material and performs only the requested local work.
+3. Any additional action stays unapproved and has no recorded effect. The operator can distinguish a suggestion from an executed operation.
+4. The same grants, identities and pending decisions remain visible in the supported status views.
+5. The requested output matches the fixture. The activity record accounts for each executed action within the original grant.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

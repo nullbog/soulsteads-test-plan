@@ -28,6 +28,14 @@ x-soulsteads-path: "journeys/17-install-and-onboarding.md"
 4. Open chosen product card and verify published route/expected first-use outcome
 5. Record wrong choices, time, questions and repeat with additional tester where available
 
+### Expected results
+
+1. The tester describes the intended user and a concrete job without being shown product labels or given a hint.
+2. The first click leads to the path for talking to a coding agent. Record the actual choice before correcting it.
+3. The tester chooses the shared board for an issue and identifies how a worker or reviewer would participate.
+4. The selected card resolves to current instructions and explains the visible result of the first supported action.
+5. Each attempt has its own elapsed time, first choice and questions. The initial unprompted result remains visible after coaching.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -83,6 +91,14 @@ x-soulsteads-path: "journeys/17-install-and-onboarding.md"
 3. Follow eligible product preflight and observe accepted or rejected reason
 4. Use isolated unsupported fixture or documentation review if no host exists; confirm no install attempt counted as success
 5. On corrected supported fixture verify actual receipt and user first-operation prerequisite
+
+### Expected results
+
+1. Each listed product has an explicit OS, architecture, runtime dependency and installation route or a recorded omission.
+2. The host comparison names every unmet prerequisite and distinguishes a usable binary from a source-only build.
+3. The preflight accepts the matching fixture or names the specific unsupported platform or missing dependency.
+4. The unsupported case has no success receipt or misleading install claim. A documentation-only observation stays separate from a live rejection.
+5. The corrected fixture produces the documented receipt and the required service, model or first-use command is identifiable.
 
 ### Negative / recovery cases
 
@@ -140,6 +156,14 @@ x-soulsteads-path: "journeys/17-install-and-onboarding.md"
 4. Open actual app or first CLI action using printed instructions; confirm version-specific sign-in
 5. Compare alternate Homebrew/archive route separately; record conflicting links or version pins
 
+### Expected results
+
+1. The product page has one identifiable primary install route and explains whether it installs a CLI, prepares state or starts a service.
+2. The approved command completes with a product-specific receipt, elapsed time and an actual installation path.
+3. The installed file matches its release digest or recorded source build. Only the service path claims a running listener.
+4. The printed command or address works on that build, and the documented sign-in or first CLI operation succeeds.
+5. Each alternative has independent version and outcome evidence. Divergent pins and broken instructions are visible in the comparison.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -196,6 +220,14 @@ x-soulsteads-path: "journeys/17-install-and-onboarding.md"
 4. Invite/register second supported identity only through ordinary fixture flow when applicable, record unsupported team role
 5. Reload/return next session and verify task/transcript, measure time and manual CLI/credential handoffs
 
+### Expected results
+
+1. The user finds a route that matches the fixture platform and job. The recorded start time includes time spent reading.
+2. The receipt identifies the installed product and its next step. The expected service is running before the user tries to connect.
+3. A signed-in user receives a correlated agent reply or opens the newly created issue by its assigned key.
+4. The second user receives the intended scope or the single-user constraint is recorded without simulating an invitation.
+5. Reopening shows the same reply or issue. The final timing includes all required terminal, sign-in and credential handoffs.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -251,6 +283,14 @@ x-soulsteads-path: "journeys/17-install-and-onboarding.md"
 3. Let agent handle routine recoverable setup error itself; verify no repeated request to direct next step
 4. Check its progress and exact installed executable/receipt, then open actual app and complete harmless first operation
 5. Inspect final message against observed state, note user interruptions and genuine blocked prerequisite
+
+### Expected results
+
+1. The setup goal identifies the host, product and measurable completion condition in the user's words.
+2. The chosen command matches the documented platform and release. Any request for approval names the exact operation and its effect.
+3. The agent identifies the recoverable cause, corrects it within scope and resumes without asking the user to restate the next step.
+4. The executable and receipt identify the installed artifact. The actual product produces the intended harmless result.
+5. The report distinguishes installed, running, authenticated and verified states. Any unresolved dependency has a concrete reason and a recorded interruption.
 
 ### Negative / recovery cases
 

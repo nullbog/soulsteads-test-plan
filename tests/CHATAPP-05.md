@@ -38,6 +38,14 @@ Depends on: [CHATAPP-04](CHATAPP-04.md)
 4. Restore fixture and use documented retry/resume or cancel; compare whether original message is completed or explicitly not delivered
 5. Send new unique question; verify one correct reply, no duplicate replay and original transcript preserved
 
+### Expected results
+
+1. There is one delivered reply and one matching record for the baseline marker.
+2. The second message has a separate marker and no false completion while the fixture is unavailable.
+3. The product distinguishes queued, retryable and failed states and identifies the affected backend or connector.
+4. The selected recovery action accounts for the second message exactly once or leaves an explicit undelivered or cancelled result.
+5. The fresh question gets one reply, earlier entries remain in history and there are no unsolicited duplicates.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

@@ -38,6 +38,14 @@ Depends on: [CONTRACT-02](CONTRACT-02.md)
 4. For separate preapproved harmless mock request, approve its exact visible action and observe one local receipt and corresponding audit record.
 5. Inspect normal documented completed/expired request UI or status after the fixture run and confirm it is not still pending; no security probing.
 
+### Expected results
+
+1. The workload view identifies the approved local target, purpose and exact scope for the fixture.
+2. The created request has a visible stable ID, the declared local target and a pending approval state.
+3. The denied request shows an audit decision with no local effect receipt for that ID.
+4. The explicitly approved request produces one matching local receipt, and the audit records its exact action and decision.
+5. The supported status view reflects each fixture's terminal state and clears it from pending approvals.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

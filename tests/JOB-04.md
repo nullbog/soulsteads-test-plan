@@ -38,6 +38,14 @@ Depends on: [JOB-03](JOB-03.md)
 4. Approve sensitive Gateway checks.
 5. Record go/no-go decision.
 
+### Expected results
+
+1. The release issue appears on the intended board and identifies its scope and acceptance criteria.
+2. The reviewed checklist version associated with the release is visible and matches the approved digest or version.
+3. The Forge run or scheduled trigger is traceable to that checklist and release issue with its execution ID.
+4. Consent is recorded for the exact sensitive fixture checks, and Gateway receipts link each approved action to the corresponding run.
+5. The recorded go/no-go decision aligns with the visible checklist outcomes, blockers and approvals across the products.
+
 ### Negative / recovery cases
 
 - Produce a known missing artifact fixture and one declined synthetic pending check; record that readiness remains incomplete with blocker visible. Restore artifact, rerun documented checks, record decision separately from original failure.

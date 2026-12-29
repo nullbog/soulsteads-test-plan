@@ -45,6 +45,16 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 5. Observe expired/pending test fixture state or stopped local fixture service, verify clear status/error and next action. Restore fixture and check state without broadening policy.
 6. Reload/restart dashboard and check approved/denied status and audit records remain; repeat mobile review and keyboard focus.
 
+
+### Expected results
+
+1. The selected Gateway service, policy scope and route status are identified through documented setup.
+2. The actual pending item matches the benign request ID, action, destination and consequence.
+3. Cancel leaves the first request pending with no effect; the separate denial has a matching status and receipt.
+4. The approved fixture request produces one expected response and matching approval and audit IDs.
+5. Expiry or service failure shows its actual status and next action; restoration does not broaden policy.
+6. Reload/restart retains the decisions and audit evidence; mobile and keyboard review retain context.
+
 ### Negative / recovery cases
 
 - Only benign fixture operations; no live third-party actions or permission expansion. Unsupported approval surface is target fail rather than substitute API-only proof.

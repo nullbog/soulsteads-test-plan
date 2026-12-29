@@ -40,6 +40,13 @@ Depends on: [PRODUCT-MANAGER-MGR-02](PRODUCT-MANAGER-MGR-02.md)
 3. Compare Overview, Agents, Machines, Services, Applications.
 4. Follow finding fix links.
 
+### Expected results
+
+1. Each fixture component appears under its exact inventory identity and associated machine or app link.
+2. The stopped service, unreadable path and invalid URL each show their own detectable condition.
+3. All applicable views agree on the affected resource and distinguish native reachability from systemd control or an observation.
+4. Each finding leads to guidance for the actual failed resource or configuration field with a concrete next action.
+
 ### Negative / recovery cases
 
 - Stop only approved fixture service or change benign fixture path through documented workflow; verify status difference, restore original state and native first operation.

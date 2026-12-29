@@ -36,6 +36,15 @@ Source: [journeys/22-manager-guided-setup.md](../journeys/22-manager-guided-setu
 4. Cancel once, verify no policy install or resource mutation
 5. Resume selected path with a supported product and proceed to preview; identify missing advertised job as target gap
 
+
+### Expected results
+
+1. Fresh Overview exposes Setup or the documented job entry point.
+2. Available job choices are identified; missing advertised choices are recorded as gaps.
+3. The selected job identifies actual prerequisites, products and installation/configuration/readiness states.
+4. Cancel leaves policy, installations and resources unchanged.
+5. The supported path reaches a specific preview; unavailable advertised jobs are not invented.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

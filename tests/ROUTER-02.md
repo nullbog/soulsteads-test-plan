@@ -38,6 +38,14 @@ Depends on: [ROUTER-01](ROUTER-01.md)
 4. Try dashboard credential for inference.
 5. Reload/sign out/mobile.
 
+### Expected results
+
+1. Owner enrollment completes through the supported first-run path and the dashboard identifies the owner role.
+2. Operator-key creation shows the intended scope and the documented storage or recovery guidance, with the secret excluded from evidence.
+3. The inference key is refused by dashboard sign-in with a usable explanation of the expected credential.
+4. Inference rejects the dashboard credential and returns a credential-scope error without running the request.
+5. Reload and sign-out follow the documented lifetime, and the compact viewport keeps sign-in and recovery reachable.
+
 ### Negative / recovery cases
 
 - Use normal product sign-in and supported inference test operations with mismatched fixture credential types as ordinary role validation; expect explicit refusal without mutation, recover via appropriate documented sign-in.

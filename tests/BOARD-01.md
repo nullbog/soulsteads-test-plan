@@ -36,6 +36,14 @@ Source: [journeys/04-shared-team-job.md](../journeys/04-shared-team-job.md)
 4. Register worker/reviewer agents.
 5. Issue separate keys.
 
+### Expected results
+
+1. The signed-in owner can open the project management actions for the fixture workspace.
+2. The new TEAM project appears in the project selector and becomes the selected project with visible creation feedback.
+3. The Launch sprint belongs to TEAM, appears in its sprint controls, and is selected or linked after creation.
+4. The worker and reviewer appear as distinct registered agents with their assigned roles visible.
+5. Separate keys are issued for the two fixture agents with documented scope and custody guidance, including the warning against sharing an owner key.
+
 ### Negative / recovery cases
 
 - Cancel one registration or key issuance preview and confirm no record created; if unsupported UI registration use documented local operator handoff and label it. No owner key reuse.

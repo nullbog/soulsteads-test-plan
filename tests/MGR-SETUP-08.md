@@ -38,6 +38,15 @@ Depends on: [MGR-SETUP-07](MGR-SETUP-07.md)
 4. Import/run benign two-step Forge workflow, inspect actual report and status
 5. Configure fixture alias through supported Router UI, verify a deterministic real request marker; compare Manager inventory and native readiness
 
+
+### Expected results
+
+1. The recipe identifies component, package and setup prerequisites.
+2. Installed receipts and each running native view are compared without conflating them.
+3. The approved skill version is reviewed and installed into the documented fixture Home.
+4. The two-step Forge run has an inspectable actual report and terminal status.
+5. A real Router request returns the expected marker; Manager inventory and native readiness are distinguished.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

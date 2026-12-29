@@ -38,6 +38,15 @@ Depends on: [MGR-SETUP-08](MGR-SETUP-08.md)
 4. Exercise a harmless known fixture validation failure and observe reason, current owner and recovery instructions
 5. Fix fixture problem within delegated scope and rerun; compare actual output and status, independent review checks result
 
+
+### Expected results
+
+1. The recipe names its prerequisites, products and role assignments.
+2. The actual fixture workflow or issue has recorded IDs in its owning component.
+3. The harmless report has the expected contents/digest and is linked as review evidence.
+4. The known validation failure identifies its reason, owner and recovery.
+5. The authorized fix and rerun produce the expected output and an independently reviewed status.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

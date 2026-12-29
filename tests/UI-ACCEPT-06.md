@@ -46,6 +46,16 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 5. Open supported Hermes/OpenClaw profile view where present; verify enrolled profile and plugin status are distinguished from discovery and actual running.
 6. Disconnect second fixture host; confirm stale timestamp/reason and restore connection; records remain distinct with no duplicate identity.
 
+
+### Expected results
+
+1. Fresh Overview shows only the local console and the supported setup or machine entry point.
+2. The approved local profile matches the validated preview, resource and displayed owner.
+3. The second host is enrolled with confirmed identity and documented private credential guidance.
+4. Agents and Machines distinguish reporting, dependencies and unmanaged observation from control.
+5. Where supported, the selected profile and plugin status are distinguished from discovery and runtime state.
+6. Disconnect reports stale or unavailable with a timestamp/reason; restore retains distinct stable identities.
+
 ### Negative / recovery cases
 
 - Invalid hostname or unsupported component kind handled by validation, with no partial mutation or silent substitution.

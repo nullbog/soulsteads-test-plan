@@ -37,6 +37,13 @@ Depends on: [JOB-14](JOB-14.md)
 3. Upgrade and rerun smoke journey.
 4. Restore/rollback and verify.
 
+### Expected results
+
+1. The baseline records exact product versions and stable fixture objects with enough evidence to compare after recovery.
+2. Each supported backup produces a readable receipt or artifact covering its declared fixture data.
+3. The upgraded instances identify their new versions and reproduce each required smoke result with the baseline records present.
+4. The documented restore or rollback returns to the intended version and produces matching durable fixture objects and a successful smoke result.
+
 ### Negative / recovery cases
 
 - Upgrade a supported fixture one product at a time; if compatibility or restore is not established, record the specific blocked product rather than taking a risky action. Run restore on separate disposable state and rerun the same harmless job. Do not treat install receipts alone as restored usability.

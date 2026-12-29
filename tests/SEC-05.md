@@ -38,6 +38,14 @@ Depends on: [SEC-04](SEC-04.md)
 4. Compare owner and worker diagnostic views where supported; verify sensitive fields are absent or appropriately masked.
 5. Review all collected artifacts locally before sharing and retain only sanitized copies with exact build and failure categories.
 
+### Expected results
+
+1. The fixture checklist explicitly separates the fields intended for support from the values that must remain private.
+2. Each failure gives an actionable field or service name and a safe recovery step without reproducing private input.
+3. The export, audit row and visible address contain no usable credential. Any sensitive field is recorded by category only.
+4. Each role sees only its authorized diagnostic detail. Neither view reveals secret values or an unrelated identity's private data.
+5. Each retained artifact has its build, category and review outcome. The sanitized set omits private originals.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

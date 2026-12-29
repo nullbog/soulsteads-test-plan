@@ -38,6 +38,15 @@ Source: [journeys/23-manager-web-ui.md](../journeys/23-manager-web-ui.md)
 4. For fixture-only supported plugin control, preview exact plugin/impact; cancel; if permission granted, apply and verify separate runtime restart if documentation requires.
 5. Refresh profile and shared gateway status; compare source state and no unintended changes to unrelated agents.
 
+
+### Expected results
+
+1. The empty Hermes view explains the supported enrollment or discovery path.
+2. The selected fixture profile and service dependencies match their actual identity.
+3. The view distinguishes installed plugins, enabled configuration and runtime-loaded state where reported.
+4. The preview names the plugin and impact; cancel is a no-op and an approved change includes any required restart.
+5. Refresh reflects the source state and unrelated agent records remain unchanged.
+
 ### Negative / recovery cases
 
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.

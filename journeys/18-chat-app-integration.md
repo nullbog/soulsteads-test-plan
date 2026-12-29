@@ -28,6 +28,14 @@ x-soulsteads-path: "journeys/18-chat-app-integration.md"
 4. Send a supported small fixture attachment and long formatted reply; inspect actual client spacing/formatting and visible tool status where enabled
 5. Use documented stop or explicit benign local approval fixture when supported, verify outcome; reconnect or refresh and send another harmless message
 
+### Expected results
+
+1. The user can identify the bot credential, permitted user or chat IDs and what happens when no allowed target is selected.
+2. The saved form hides the credential and distinguishes saved settings from a running listener. Any restart instruction is explicit.
+3. Exactly one bot reply appears in the originating private chat. Its correlation marker matches one authorized Workspace turn.
+4. The supported attachment opens correctly. Long text retains its order and readable formatting, and displayed tool states match the turn.
+5. Stop or the fixture decision reaches its documented terminal state. After reconnect the new message receives one reply without replaying the first.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -83,6 +91,14 @@ x-soulsteads-path: "journeys/18-chat-app-integration.md"
 3. From actual client mention/send unique harmless question in allowed channel/thread; compare response target and exactly one reply with workspace record
 4. Start second fixture thread/channel if supported and verify independent history/mapping; test formatting and normal client button/menu behavior
 5. For approved benign fixture decision follow supported approval or denial UI, verify actual record; disconnect/reconnect and repeat ordinary message
+
+### Expected results
+
+1. Slack and Discord each have their own integration identity, test group and permission record. One platform's success cannot qualify the other.
+2. The allowed channel and thread are unambiguous, credentials remain masked, and the running state reflects the actual connection.
+3. The intended bot responds once in the selected channel or thread. Its marker occurs once in the corresponding Workspace conversation.
+4. The second thread starts independently and shows no first-thread context. The supported formatting and controls remain usable in the real client.
+5. The native decision and chat update refer to the same request. A fresh message after reconnect receives one reply without repeating the decision.
 
 ### Negative / recovery cases
 
@@ -140,6 +156,14 @@ x-soulsteads-path: "journeys/18-chat-app-integration.md"
 4. Exercise supported Markdown/tool status/attachment formatting and check long content wrap; compare actual client to WebChat fixture lane separately
 5. Disconnect only test connector or fixture backend, observe failure guidance, restore and confirm new ordinary reply; record unsupported encryption/delivery modes
 
+### Expected results
+
+1. Each provider exposes the relevant server address, account, credential and room or channel settings for its own deployment.
+2. The saved target belongs to the chosen server or team. The operator can identify encryption and delivery limitations before sending.
+3. The originating room receives exactly one reply containing its marker. The matching transcript names that same provider and target.
+4. Text remains readable and supported artifacts and statuses are visible in the official client. Synthetic WebChat observations have a separate result.
+5. The interruption is visible, recovery produces one fresh reply and no earlier message is repeated. Unsupported modes remain explicitly listed.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -196,6 +220,14 @@ x-soulsteads-path: "journeys/18-chat-app-integration.md"
 4. For separate fixture request explicitly approve only declared harmless operation, confirm one expected local result and correct chat update
 5. Open durable native audit or Workboard reference by exact ID, compare decision/result; repeat mobile where available
 
+### Expected results
+
+1. The chat shows one pending decision and enough context to identify the exact local request.
+2. The decision screen identifies the same object, destination, requested action, expiry and deciding role.
+3. The denied request stays denied after refresh. The local target remains unchanged and both surfaces show the disposition.
+4. The second request produces one authorized local effect and one matching update in the original conversation.
+5. The decision, result and native reference agree on the ID and actor. The mobile record, where available, resolves to the same decision.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
@@ -251,6 +283,14 @@ x-soulsteads-path: "journeys/18-chat-app-integration.md"
 3. Observe visible status/reason and whether queued, failed or retryable; never infer delivery from client sent indicator
 4. Restore fixture and use documented retry/resume or cancel; compare whether original message is completed or explicitly not delivered
 5. Send new unique question; verify one correct reply, no duplicate replay and original transcript preserved
+
+### Expected results
+
+1. There is one delivered reply and one matching record for the baseline marker.
+2. The second message has a separate marker and no false completion while the fixture is unavailable.
+3. The product distinguishes queued, retryable and failed states and identifies the affected backend or connector.
+4. The selected recovery action accounts for the second message exactly once or leaves an explicit undelivered or cancelled result.
+5. The fresh question gets one reply, earlier entries remain in history and there are no unsolicited duplicates.
 
 ### Negative / recovery cases
 

@@ -38,6 +38,14 @@ Depends on: [HARNESS-RUN-01](HARNESS-RUN-01.md)
 4. Confirm role restrictions through the documented capability display or supported permission-check UI. Record whether mutation controls are absent for the reviewer; do not conduct penetration testing.
 5. Sign out or close each profile using its normal flow, then reopen the reviewer and verify its read-only role and visible evidence remain consistent.
 
+### Expected results
+
+1. The separate profiles identify their assigned model fixture, workspace and role, with credential values omitted from the evidence.
+2. The displayed grants match each role's assigned scope and the distinct review profile shows read-only capability.
+3. Each role produces the expected allowed receipt or read output in its intended workspace.
+4. The capability or permission view shows the reviewer's mutation restrictions and any relevant unavailable control.
+5. Closing and reopening the reviewer retains its identifiable role and the recorded evidence can still be inspected within that scope.
+
 ### Negative / recovery cases
 
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.

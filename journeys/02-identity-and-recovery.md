@@ -31,6 +31,13 @@ Users know who they are, which credential they hold, what it can do, how long se
 3. Read error and help.
 4. Submit correct credential.
 
+### Expected results
+
+1. Empty input shows which credential field is required and leaves the sign-in form ready for correction.
+2. The wrong fixture credential is rejected, with an error that does not identify any protected account or resource.
+3. The help locates the authorized credential source and identifies which key applies to the current role and surface.
+4. The correct fixture credential signs in from the same form and shows the intended identity or role.
+
 ### Negative / recovery cases
 
 - Only exercise the ordinary sign-in form with empty and designated incorrect test input; use the documented correct credential route once. Do not enumerate, guess or repeatedly try credentials. If the product has an explicit lockout or delay, stop and record it rather than circumventing it.
@@ -87,6 +94,14 @@ Users know who they are, which credential they hold, what it can do, how long se
 4. Restart service.
 5. Sign out and press Back.
 
+### Expected results
+
+1. Successful sign-in displays the intended identity or role and admits the authorized view.
+2. Reload either retains the same authorized session or presents the documented reauthentication state without losing the intended destination.
+3. The new tab or copied link opens the intended authorized view or asks for sign-in as documented for that session.
+4. After restart the retained or expired session is apparent and agrees with the stated session lifetime.
+5. After sign-out the browser's Back navigation returns to an unauthenticated or blocked state with edit access refused.
+
 ### Negative / recovery cases
 
 - Use normal refresh, new tab and navigation controls, then ordinary sign-out; check expected signed-out state through regular app navigation. Restart only the explicitly approved disposable service. If session persistence is not documented, record actual behavior rather than assuming it is a defect.
@@ -141,6 +156,13 @@ Users know who they are, which credential they hold, what it can do, how long se
 2. Check whether write/approval/key/policy controls are correctly absent or visibly disabled for that role.
 3. Use documented session/offboarding flow for separate fixture identity and observe normal sign-in result; no unauthorized data probing.
 4. Reopen an ordinary authorized fixture link and record role-aware landing and any documented access refusal.
+
+### Expected results
+
+1. The observer view identifies its role and permits reading the fixture records within that role's documented scope.
+2. Restricted controls are absent or disabled with visible role guidance where applicable.
+3. The offboarded fixture identity receives the ordinary refusal for a missing or revoked session, with private resources omitted from the response.
+4. An authorized link reaches the expected fixture view for the current role, or provides the documented refusal without disclosing private project details.
 
 ### Negative / recovery cases
 
