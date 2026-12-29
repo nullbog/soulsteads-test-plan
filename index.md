@@ -22,6 +22,7 @@ license: "Apache-2.0"
 - [Native background work and reviewed goals](journeys/35-harness-background.md)
 - [Connector package and reviewed private models](journeys/36-connector-package-private-model.md)
 - [Scoped native chat controls and recoverable Harness work](journeys/37-scoped-chat-and-harness-work.md)
+- [Harness route checks, named children and recoverable controls](journeys/38-harness-route-and-recoverable-controls.md)
 - [Record and review a test run](docs/24-recording-a-run.md)
 
 ## Pass criteria

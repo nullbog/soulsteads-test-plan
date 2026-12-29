@@ -38,6 +38,10 @@ x-soulsteads-path: "reference/traceability-matrix.md"
 | Inspect work by project | [Harness inventory](../tests/HARN-WORK-01.md), [suite inventory](../tests/SUITE-WORK-01.md) | Exact project, bounded and redacted output, stale evidence, saved state and unchanged provider counts |
 | Review mixed changes and their inverse | [File creation and replacement](../tests/HARN-EDIT-01.md) | Exact review, identity and absence checks, partial outcome and independent undo and redo |
 | Clarify a task before reviewing a file effect | [ACP form negotiation](../tests/HARN-ACP-QUEST-01.md), [Workspace questions](../tests/MSG-QUEST-01.md) | Answer and decline, retired controls, exact attempt binding and distinct file approval |
+| Verify the selected Harness route | [Offline readiness](../tests/HARN-DOCTOR-01.md), [live probes](../tests/HARN-DOCTOR-02.md) | Redaction, zero offline effects, feature-specific observations and exact model IDs |
+| Reuse and observe a named child | [Role grants](../tests/HARN-ROLE-01.md), [child activity](../tests/HARN-ROLE-02.md) | Tool subset, parent-scoped budget and historical identity, bounded activity and exact live correction |
+| Remove and recover editor work | [ACP archive and restore](../tests/HARN-ACP-REMOVE-01.md) | Advertised removal, exact owned idle scope, same history after restore and refusal during held work |
+| Clarify a task in full-screen chat | [Route variants](../tests/HARN-TTY-QUEST-01.md), [terminal controls](../tests/HARN-TTY-QUEST-02.md) | Numbered answer, independent file review, stale input, decline and cancellation |
 | Return to detached suite work | [Detached review, correction and recovery](../tests/SUITE-BG-01.md) | Same task after launcher exit, independent decision counts, correction delivery and engine-scoped recovery |
 
 ## Pass criteria

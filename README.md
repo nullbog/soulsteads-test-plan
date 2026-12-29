@@ -79,6 +79,7 @@ Start with the [test index](reference/test-index.md) to find the product, severi
 - [Native background work and reviewed goals on local and hosted models](journeys/35-harness-background.md)
 - [Connector package and reviewed private model setup](journeys/36-connector-package-private-model.md)
 - [Scoped native chat controls and recoverable Harness work](journeys/37-scoped-chat-and-harness-work.md)
+- [Harness route checks, named children and recoverable controls](journeys/38-harness-route-and-recoverable-controls.md)
 
 ## Product test pages
 
