@@ -82,6 +82,7 @@ Start with the [test index](reference/test-index.md) to find the product, severi
 - [Harness route checks, named children and recoverable controls](journeys/38-harness-route-and-recoverable-controls.md)
 - [Chat Connector release and crates.io qualification](journeys/39-connector-release.md)
 - [Native package dependency notices](journeys/40-native-notices.md)
+- [Check configuration before starting services](journeys/41-configuration-checks.md)
 
 ## Product test pages
 

@@ -53,6 +53,7 @@ For exact per-product first-use requirements, supported surfaces, and observed e
 | Offline and live diagnostics, named child roles and progress, recoverable ACP removal, full-screen questions, and offline session handoff privacy | [38](../journeys/38-harness-route-and-recoverable-controls.md) | Harness and ACP |
 | Four-platform GitHub release, historical anonymous qualification, public registry SDK and safe future publication rehearsal | [39](../journeys/39-connector-release.md) | Chat Connector |
 | Native package provenance, omitted dependency licenses and Linux notice comparisons | [40](../journeys/40-native-notices.md) | Forge, Gateway, Manager, Messaging, Router and Workboard |
+| Native service paths and permissions, private diagnostics and saved chat controls | [41](../journeys/41-configuration-checks.md) | Model Router, Agent Messaging and Chat Connector |
 
 ## Pass criteria
 
