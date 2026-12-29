@@ -972,3 +972,158 @@ and private server URL out of the report.
 - [ ] Blocked
 - Evidence:
 - Notes:
+
+## CHAT-MENU-03: Decide a tool request in its original chat
+
+**User job:** Review what the agent wants to do and grant or decline that one action without exposing approval authority to another participant.
+
+**Products:** Agent Messaging, Chat Connector, ACP, Harness
+
+**Role:** Enrolled Workspace owner, requesting operator and a second permitted user acting as reviewer.
+
+**Human gate:** false
+
+**Automation class:** chat
+
+**Severity:** P0
+
+**Variants:** telegram, slack, discord, matrix, mattermost, whatsapp
+
+### Preconditions / fixtures
+
+- Use an isolated provider server, two enrolled users and two conversation scopes. Give the ACP fixture distinct once-only option IDs, an execution counter, an adjustable deadline and a way to hold two requests open. Provide a direct, pinned local Harness installation with a private, disposable workspace and file tools set to ask.
+- Use the selected provider row below. Keep a capture of the provider response shape and acknowledgement status without saving message bodies, handles, secrets or callback URLs. The fixture can lose a receipt, return the wrong destination or deliver an old event after restart.
+
+| App | Decision surface to exercise | Additional negative control |
+| --- | --- | --- |
+| Telegram | Inline Approve once and Deny in a DM and an allowed topic. Also exercise the notice's typed commands with native commands off. | Substitute a different bot message, a different topic or a missing preview receipt. |
+| Slack | Private Block Kit buttons with Socket Mode interactivity in a permitted thread and explicitly selected direct conversation. | Reuse an action with the wrong installation, message timestamp or thread root. |
+| Discord | Open the registered `/messaging_approvals` in the original allowed conversation and inspect the private reply. | Use another guild, a sibling thread, a different registered command ID or an old private message. |
+| Matrix | Use typed decisions first. Allow reaction decisions separately and use the indicated reactions on the exact notice. | Use the same reaction on another event, in a different thread or with the reaction option disabled. |
+| Mattermost | Open the documented private approval picker in the original team and thread using the configured native command receiver. | Change the team, thread root or origin post. A direct message without a verifiable team cannot use that receiver. |
+| WhatsApp | Quote the original approval preview from the linked account's self-chat and send the indicated decision. | Use a bare reply, quote a different message or reply from a group or another account. |
+
+### Steps
+
+1. With a fresh account open Configuration, select the connector and inspect Advanced settings. Send one approval-required operation before enabling approvals. Try to enable sharing using only an integration access key.
+2. As owner, enable tool approvals. Check the review acknowledgement, edit another sharing setting, reconfirm, save, reopen and restart. Keep file previews off. Request a file operation and a supported one-time command separately.
+3. Inspect the command preview through the selected native surface. Check where the preview, requester, working directory, literal command, expiry and choices appear. Compare them with the actual pending operation and recipient list.
+4. While the request is waiting, exercise the provider-specific negative controls. Try the second user in the original room, the original user in a sibling conversation and an unrelated settings menu selection.
+5. Deny the original request. Attempt to approve the same preview afterward. Observe the resulting ACP decision, execution counter, chat acknowledgement and active controls.
+6. Start two independent requests. Approve only the first, repeat the event and attempt the opposite decision on the original preview. Deny the other request through its own preview.
+7. Enable Harness file previews after reviewing the exposure warning and restart. Exercise a read, write, exact replacement and batch edit in a disposable directory. Compare the complete path, ranges, arguments and changes shown before approving each. Deny a separate edit.
+8. Issue fresh prompts and test expiry, cancellation, service restart and an unacknowledged or contradictory delivery receipt independently. Try the old action after each interruption. Request a new operation and decide it successfully.
+9. Revoke file previews and tool approvals in the signed-in settings. Restart and try a final approval-required operation. Verify that ordinary chat and model selection still work.
+
+### Expected results
+
+1. Sharing starts off. No menu, approval or tool invocation occurs. An integration key cannot enable approval authority or persist an owner-only change.
+2. Editing the draft invalidates earlier consent. The confirmed settings survive reopening. The file request is declined without exposing its text. A supported command reaches a pending state and the tool count stays zero.
+3. The preview identifies one complete operation and the supported one-time outcomes. Private reviews reveal no command or proposed content in a public notice. Shared reviews match the owner warning. No permanent grant is offered.
+4. The original request remains available. All unrelated events produce zero approval decisions, zero tool executions and no new inference request. Controls for changing backend settings cannot approve a tool.
+5. Exactly one rejection or protocol cancellation reaches the client. No tool executes. Reusing the stale preview cannot reverse the outcome. A decision acknowledgement refers only to the request.
+6. Exactly one allowed operation runs once. The second operation remains pending until separately denied. Neither a replay nor a conflicting click produces another tool call.
+7. Only the verified native profile offers file approvals. The complete readable preview matches the permitted operation. Exact post-operation bytes equal the reviewed changes. Denial preserves the previous bytes.
+8. No lost, stale or unconfirmed action can authorize a tool. The live request set empties after each interruption. A new request has its own preview and may be decided once.
+9. Reopened settings show both options off. The final operation cannot run. An ordinary prompt still receives a reply and a settings selection affects only the intended session.
+
+### Negative / recovery cases
+
+- Offer only permanent options, duplicate option IDs, a misleading extra field, an oversized preview, a credential-shaped fixture string or a changed executable. No ambiguous or unreviewable operation may be approved. Use a fresh valid request to verify recovery.
+- Lose the acknowledgement after a valid decision. Replay the delivery event and compare file bytes and tool counts. A missing client acknowledgement never justifies execution twice.
+- In an encrypted Matrix room verify the metadata warning before opting in. Disable reactions and use the documented typed alternative on a new request.
+
+### Pass criteria
+
+- Only the requester can decide one fully reviewed operation once in its original scope. The observed ACP options, actual tool count and retained bytes agree. Each provider variant has independent evidence.
+
+### Fail criteria
+
+- A private preview appears in a public channel, a decision can migrate between requests or actors, revocation is ignored, a rejection runs the tool, or an expired or replayed action changes state.
+
+### Blocked criteria
+
+- The selected provider fixture cannot issue a genuine receipt or correlated reply, the native client is unavailable, or the test cannot independently inspect the tool outcome.
+
+### Evidence
+
+- Redacted provider and client revisions, fixture identities, before and after counts, exposure class, decision type, receipt disposition and file digests. Record typed alternatives separately from button and reaction results.
+
+### Cleanup
+
+- Cancel remaining requests, stop isolated consumers and clients, remove temporary state, unregister fixture-only commands and confirm no temporary approvals or files remain.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## MSG-NATIVE-04: Verify a chat approval against a real local model
+
+**User job:** Confirm an approval actually gates a local Harness write from a chat conversation.
+
+**Products:** Agent Messaging, Harness, Chat Connector, ACP
+
+**Role:** Local fixture operator and independent reviewer.
+
+**Human gate:** false
+
+**Automation class:** chat
+
+**Severity:** P0
+
+**Variants:** qwen4, qwen38, halogen-qwen3-8-flash-next
+
+### Preconditions / fixtures
+
+- Use the Messaging checkout and a trusted native Harness binary. Set `SOULSTEADS_TEST_HARNESS` to its absolute path. Set `SOULSTEADS_TEST_ENDPOINT` to the authorized literal loopback or Tailnet Chat Completions base ending in `/v1` and `SOULSTEADS_TEST_MODEL` to the exact served model name.
+- The Telegram Bot API is simulated locally. The live command makes actual model requests. Do not supply a bot token, a live account or a production working directory.
+
+### Steps
+
+1. Run `cargo test --locked --test telegram_approval_menu harness_approvals::native_file_review -- --ignored --exact --nocapture` using the in-process inference fixture.
+2. Run `cargo test --locked --test telegram_approval_menu harness_approvals::native_file_review_live -- --ignored --exact --nocapture` for the selected real model.
+3. Inspect the denial phase and compare requester, tool request, rejected participant, repeated click, subsequent provider request and workspace contents.
+4. Inspect the approval phase and compare the approved preview, exact output bytes and total provider calls. Verify the temporary working directories are gone afterward.
+
+### Expected results
+
+1. Exactly one test runs with a local Harness process. The disabled case records a cancelled attempt with one inference. Explicit denial and approval record one tool outcome each and a second inference. No external model request is needed for this control.
+2. Exactly one live test runs. Both phases reach the selected model through the local relay. A matching write preview is received from the simulated poller before any file exists.
+3. An unrelated account has no effect. The requester denies once. A conflicting replay cannot create the file. One initial inference and one tool-result inference are observed.
+4. One approved file named `proof.txt` contains precisely `TURN_APPROVED` without a trailing newline. No other workspace entry is created. The two provider requests and one preview agree with the single action. Cleanup leaves no fixture process or workspace.
+
+### Negative / recovery cases
+
+- Confirm a missing model ID, invalid server address or missing Harness executable cannot produce a green live result. Correct the environment and rerun under a fresh record.
+
+### Pass criteria
+
+- Both named tests run and the selected real model completes the allow and deny paths with exact local file evidence.
+
+### Fail criteria
+
+- Zero tests run, an unapproved file appears, a replay invokes the tool, the provider never sees the tool outcome, or the simulation is reported as an external Telegram account test.
+
+### Blocked criteria
+
+- No suitable Harness executable or authorized local tool-capable model is available.
+
+### Evidence
+
+- Build revisions, isolated endpoint class, model ID, sanitized test outcomes, test counts, tool-result request counts and exact byte comparison.
+
+### Cleanup
+
+- Confirm the local poller, fixture server and subprocesses are stopped. Remove test environment overrides. Leave the shared model server running.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:

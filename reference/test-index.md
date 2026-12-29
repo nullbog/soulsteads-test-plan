@@ -9,8 +9,8 @@ x-soulsteads-path: "reference/test-index.md"
 
 # Test index
 
-These 269 cases pair 1,401 actions with individual expected results.
-The full plan needs 412 separate [run records](../docs/24-recording-a-run.md).
+These 271 cases pair 1,414 actions with individual expected results.
+The full plan needs 421 separate [run records](../docs/24-recording-a-run.md).
 Record each named variant separately. The dash indicates one record for the case.
 An asterisk next to the method indicates an explicit human gate.
 
@@ -266,6 +266,8 @@ An asterisk next to the method indicates an explicit human gate.
 | MSG-NATIVE-01 | [Verify native first reply, correction and recall after replacement](../tests/MSG-NATIVE-01.md) | Agent Messaging, Harness | P0 | browser | 6 | qwen4, qwen38, halogen-qwen3-8-flash-next |
 | MSG-NATIVE-02 | [Review file access and in-session controls from the browser](../tests/MSG-NATIVE-02.md) | Agent Messaging, Harness | P0 | browser&#42; | 6 | qwen4, qwen38, halogen-qwen3-8-flash-next |
 | MSG-NATIVE-03 | [Bridge local Mattermost events to a real native model](../tests/MSG-NATIVE-03.md) | Agent Messaging, Harness, Chat Connector | P0 | chat | 4 | qwen4, qwen38, halogen-qwen3-8-flash-next |
+| CHAT-MENU-03 | [Decide a tool request in its original chat](../tests/CHAT-MENU-03.md) | Agent Messaging, Chat Connector, ACP, Harness | P0 | chat | 9 | telegram, slack, discord, matrix, mattermost, whatsapp |
+| MSG-NATIVE-04 | [Verify a chat approval against a real local model](../tests/MSG-NATIVE-04.md) | Agent Messaging, Harness, Chat Connector, ACP | P0 | chat | 4 | qwen4, qwen38, halogen-qwen3-8-flash-next |
 | IMAGE-DOCKER-01 | [Build, operate and replace each standalone image on Docker](../tests/IMAGE-DOCKER-01.md) | ACP, Agent Computer, Agent Forge, Agent Gateway, Harness, Agent Home, Agent Manager, Agent Messaging, Agent Skillstore, Agent Workboard, Chat Connector, Model Router | P0 | cli | 6 | acp, computer, forge, gateway, harness, home, manager, messaging, skillstore, workboard, chat-connector, router |
 | IMAGE-PODMAN-01 | [Build, operate and replace each standalone image on rootless Podman](../tests/IMAGE-PODMAN-01.md) | ACP, Agent Computer, Agent Forge, Agent Gateway, Harness, Agent Home, Agent Manager, Agent Messaging, Agent Skillstore, Agent Workboard, Chat Connector, Model Router | P0 | cli | 6 | acp, computer, forge, gateway, harness, home, manager, messaging, skillstore, workboard, chat-connector, router |
 | IMAGE-MSG-01 | [Qualify each packaged Messaging client and preserve a usable Workspace](../tests/IMAGE-MSG-01.md) | Agent Messaging, Harness, Chat Connector | P0 | browser | 5 | docker-runtime, docker-harnesses, docker-harnesses-current, docker-harnesses-with-soulsteads, podman-runtime, podman-harnesses, podman-harnesses-current, podman-harnesses-with-soulsteads |
