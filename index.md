@@ -19,6 +19,7 @@ license: "Apache-2.0"
 - [Standalone images, bundled clients and the single-container suite](journeys/31-container-installation.md)
 - [Web UI defaults, opt-outs and user actions](journeys/32-web-ui-controls.md)
 - [Harness workflows on real local models](journeys/33-harness-workflows.md)
+- [Native background work and reviewed goals](journeys/35-harness-background.md)
 - [Record and review a test run](docs/24-recording-a-run.md)
 
 ## Pass criteria

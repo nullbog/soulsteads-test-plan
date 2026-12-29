@@ -89,5 +89,44 @@ class ReadinessTests(unittest.TestCase):
         receipts=self.approved(case,s)+[self.receipt(s,'fixture',key) for key in self.contract['cases'][case]['required_receipts']]
         self.assertFalse(assess(self.cases[case],self.contract,s,receipts)['dispatchable'])
 
+    def test_local_goal_receipts_cannot_qualify_the_hosted_lane(self):
+        case = 'HARN-GOAL-02'
+        local = self.scope(lane='local')
+        local.update(variant='local', model='fixture-local-model')
+        local['builds'] = {name: f'synthetic-{name}' for name in self.contract['cases'][case]['required_build_keys']}
+        local['roles'] = {'operator': 'fixture-operator', 'reviewer': 'fixture-reviewer'}
+        requirements = self.contract['cases'][case]['required_receipts']
+        local_receipts = self.approved(case, local) + [self.receipt(local, 'fixture', key) for key in requirements]
+        self.assertTrue(assess(self.cases[case], self.contract, local, local_receipts)['dispatchable'])
+
+        hosted = copy.deepcopy(local)
+        hosted.update(lane='provider', variant='provider', model='fixture-hosted-model')
+        hosted_receipts = self.approved(case, hosted) + [
+            self.receipt(hosted, 'fixture', key) for key in requirements if key != 'approved-model-destination-and-budget'
+        ]
+        result = assess(self.cases[case], self.contract, hosted, local_receipts + hosted_receipts)
+        self.assertFalse(result['dispatchable'])
+        self.assertIn('matching passed fixture receipt missing: approved-model-destination-and-budget', result['blocked'])
+
+    def test_reviewed_suite_restore_requires_the_selected_engine_and_restore_fixture(self):
+        case = 'SUITE-RUN-09'
+        scope = self.scope(lane='podman')
+        scope['variant'] = 'podman'
+        rule = self.contract['cases'][case]
+        scope['builds'] = {name: f'synthetic-{name}' for name in [*rule['required_build_keys'], 'podman']}
+        scope['roles'] = {name: f'fixture-{name}' for name in rule['required_roles']}
+        receipts = self.approved(case, scope) + [
+            self.receipt(scope, 'fixture', key) for key in rule['required_receipts'] if key != 'independent-restore-targets'
+        ]
+        result = assess(self.cases[case], self.contract, scope, receipts)
+        self.assertFalse(result['dispatchable'])
+        self.assertIn('matching passed fixture receipt missing: independent-restore-targets', result['blocked'])
+        receipts.append(self.receipt(scope, 'fixture', 'independent-restore-targets'))
+        self.assertTrue(assess(self.cases[case], self.contract, scope, receipts)['dispatchable'])
+
+        mismatched = dict(scope, variant='docker')
+        result = assess(self.cases[case], self.contract, mismatched, receipts)
+        self.assertIn('variant must match the selected lane', result['blocked'])
+
 if __name__=='__main__':
     unittest.main()
