@@ -9,8 +9,8 @@ x-soulsteads-path: "reference/test-index.md"
 
 # Test index
 
-These 271 cases pair 1,414 actions with individual expected results.
-The full plan needs 421 separate [run records](../docs/24-recording-a-run.md).
+These 273 cases pair 1,426 actions with individual expected results.
+The full plan needs 425 separate [run records](../docs/24-recording-a-run.md).
 Record each named variant separately. The dash indicates one record for the case.
 An asterisk next to the method indicates an explicit human gate.
 
@@ -277,11 +277,13 @@ An asterisk next to the method indicates an explicit human gate.
 | SUITE-RUN-04 | [Restore a stopped full backup on a separate volume](../tests/SUITE-RUN-04.md) | ACP, Agent Computer, Agent Forge, Agent Gateway, Harness, Agent Home, Agent Manager, Agent Messaging, Agent Skillstore, Agent Workboard, Chat Connector, Model Router | P0 | journey | 6 | docker, podman |
 | SUITE-RUN-05 | [Route real local inference through Messaging and ACP](../tests/SUITE-RUN-05.md) | Soulsteads, Model Router, Agent Messaging, Harness, ACP | P0 | journey | 5 | qwen4, qwen38, halogen-qwen3-8-flash-next |
 | SUITE-RUN-06 | [Publish a local skill with independent author and reviewer identities](../tests/SUITE-RUN-06.md) | Soulsteads, Agent Skillstore | P0 | browser&#42; | 6 | docker, podman |
+| SUITE-RUN-07 | [Complete combined-container browser tasks](../tests/SUITE-RUN-07.md) | Soulsteads, Agent Workboard, Agent Forge, Agent Gateway | P1 | browser | 6 | docker, podman |
 | WEB-MODE-01 | [Default, opt-out and re-enable](../tests/WEB-MODE-01.md) | Workboard, Skillstore, Forge, Gateway, Model Router | P1 | browser | 6 | workboard, skillstore, skillstore-python, forge, gateway, router |
 | WEB-MODE-02 | [API-only authorization and retained data](../tests/WEB-MODE-02.md) | Workboard, Skillstore, Forge, Gateway, Model Router | P0 | journey | 6 | workboard, skillstore, skillstore-python, forge, gateway, router |
 | WEB-MODE-03 | [Explicit listener exceptions and connector continuity](../tests/WEB-MODE-03.md) | Messaging, Chat Connector, Agent Manager, Agent Computer | P1 | journey | 6 | messaging, chat-connector, manager, computer |
 | WEB-MODE-04 | [Real browser action in each service](../tests/WEB-MODE-04.md) | Workboard, Skillstore, Forge, Gateway, Model Router | P1 | browser | 6 | workboard, skillstore, skillstore-python, forge, gateway, router |
 | WEB-MODE-05 | [Real action in Workspace, Manager and local viewers](../tests/WEB-MODE-05.md) | Messaging, Chat Connector, Agent Manager, Agent Computer | P1 | browser | 6 | messaging, chat-connector, manager, computer |
+| WEB-MODE-06 | [Isolate concurrent product browser sessions](../tests/WEB-MODE-06.md) | Workboard, Skillstore, Forge, Gateway, Model Router, Messaging | P0 | browser | 6 | chromium, webkit |
 | HARN-LIVE-01 | [Investigate in Plan and apply one approved change in Build](../tests/HARN-LIVE-01.md) | Harness | P1 | api&#42; | 5 | qwen4, qwen38, halogen-qwen3-8-flash-next |
 | HARN-LIVE-02 | [Select declared reasoning effort from an editor](../tests/HARN-LIVE-02.md) | Harness | P2 | api | 5 | qwen4, qwen38, halogen-qwen3-8-flash-next |
 | HARN-LIVE-03 | [Apply, undo and redo one reviewed edit](../tests/HARN-LIVE-03.md) | Harness | P1 | cli&#42; | 6 | qwen4, qwen38, halogen-qwen3-8-flash-next |
