@@ -161,6 +161,20 @@ class ReadinessTests(unittest.TestCase):
                 self.assertFalse(result['dispatchable'])
                 self.assertIn('matching passed fixture receipt missing: ' + key, result['blocked'])
 
+    def test_release_tracks_workflow_revision_separately_from_sdk(self):
+        case = 'CHAT-PACKAGE-02'
+        scope = self.scoped_fixture(case, 'first-release')
+        receipts = self.scoped_receipts(case, scope)
+        self.assertNotEqual(scope['builds']['qualification-workflow'], scope['builds']['chat-connector'])
+        self.assertTrue(assess(self.cases[case], self.contract, scope, receipts)['dispatchable'])
+        qualification = next(r for r in receipts if r['name'] == 'qualification-only-run')
+        qualification['scope']['builds']['qualification-workflow'] = 'old-workflow'
+        result = assess(self.cases[case], self.contract, scope, receipts)
+        self.assertIn('matching passed fixture receipt missing: qualification-only-run', result['blocked'])
+        del scope['builds']['qualification-workflow']
+        result = assess(self.cases[case], self.contract, scope, self.scoped_receipts(case, scope))
+        self.assertIn('required product build identities missing', result['blocked'])
+
     def test_native_notice_evidence_is_product_specific(self):
         case = 'NATIVE-NOTICES-01'
         for variant in ('forge', 'gateway', 'manager', 'messaging', 'router', 'workboard'):

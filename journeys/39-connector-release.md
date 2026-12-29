@@ -29,7 +29,7 @@ Inspect existing release evidence in a disposable local directory. This case per
 
 ### Preconditions / fixtures
 
-- Obtain the exact release commit, version, tag and independently reviewed source crate digest. Use the release commit’s own `docs/RELEASES.md` and `docs/REGISTRY-PUBLISH.md`.
+- Obtain the exact release commit, version, tag and independently reviewed source crate digest. Read `docs/RELEASES.md` at the tagged SDK commit and `docs/REGISTRY-PUBLISH.md` at the qualification workflow commit. Record both revisions even when they match.
 - Record the official GitHub repository, manual native run ID and attempt, GitHub release ID and qualification-only run ID. Use a local digest tool, the GitHub CLI and the versioned verification scripts. Do not start a workflow or approve a deployment in this test.
 
 ### Steps
@@ -38,8 +38,9 @@ Inspect existing release evidence in a disposable local directory. This case per
 2. Download that attempt’s verified aggregate ZIP. Compare its length and SHA-256 with GitHub artifact metadata before extraction. Inspect the file list and run `sha256sum --strict -c SHA256SUMS` in its isolated output directory.
 3. Compare the source archive with the reviewed package digest and inspect its embedded Git revision. Check platform names, the native smoke results and the installed Debian fixture comparisons.
 4. In the matching checkout run `python3 -B scripts/release-manifest.py verify-published TAG REPOSITORY RELEASE_ID COMMIT`. Download all release attachments separately and compare each byte with its aggregate counterpart. Inspect the published-event workflow.
-5. Inspect the **First crates.io publication** dispatch, its source version, native run and attempt, upload option, job results and summary. Compare the SHA-256 value shown for the qualified source with the reviewed crate.
-6. Run `python3 -B tests/registry_publish_policy.py` on the reviewed source. In a separate local copy change one payload byte, then repeat the checksum check. Compare the original archive with its initial digest.
+5. Inspect the **First crates.io publication** dispatch. Compare its workflow revision with upstream main at dispatch. Independently match the SDK revision, version, native run and attempt to the public release. Check the upload option and job results.
+6. Check the qualification log for a fresh Cargo home, a full locked fetch, offline consumer results and the Cargo dry run. Compare the source checksum before and after the dry run with the published crate. Check the workflow summary.
+7. Run `python3 -B tests/registry_publish_policy.py` at the reviewed workflow commit. In a separate local copy change one payload byte, then repeat the checksum check. Compare the original archive with its initial digest.
 
 ### Expected results
 
@@ -47,12 +48,14 @@ Inspect existing release evidence in a disposable local directory. This case per
 2. The ZIP length and digest agree. The only files are the checksum manifest and its seven unique, verified payloads. The manifest covers four native archives, two Debian packages and one source crate.
 3. The source digest and revision match the independent local record. Linux x86-64, Linux ARM64, macOS Intel and Apple silicon have separate successful native smoke results. Both Debian installs match the corresponding binaries.
 4. The verifier accepts the exact public tag, release and channel. All eight attachments match the aggregate, including the manifest. The publication event verifies existing assets without rebuilding them.
-5. The workflow uses the same source, native run and attempt with `publish` false. The `qualify` job verifies the aggregate and name availability, exercises the packaged consumers, passes the Cargo dry run and reports the exact source digest. The `credential_scope`, `publish` and `verify` jobs are skipped.
-6. Policy tests pass, including refusal of a mismatched run or digest and checks of the default upload option. The changed copy fails checksum verification and the original remains byte-identical.
+5. A fresh manual dispatch uses the reviewed main workflow and `publish` false. The SDK retains its tagged source revision even if the workflow has changed. The `qualify` job verifies the native aggregate and name availability. The `credential_scope`, `publish` and `verify` jobs are skipped.
+6. The fetch includes locked test dependencies such as `axum`. The default SDK, both Matrix modes and the multi-provider examples and tests work offline. Cargo stops at the dry run. Both checksum checks and the summary identify the exact released crate.
+7. Policy tests pass, including refusal of a moved tag, stale workflow, mismatched run or digest and checks of the default upload option. The changed copy fails checksum verification and the original remains byte-identical.
 
 ### Negative / recovery cases
 
 - Record a queued runner, draft-only release or missing qualification as blocked. If a job fails, retain its observed failure. Inspect an ambiguous upload separately without retrying it or supplying credentials.
+- A missing offline dependency is a failed qualification even when the provider libraries compiled. Keep the failed run and the successful retest separate. A local run or PR rehearsal cannot establish a successful main dispatch.
 
 ### Pass criteria
 
@@ -68,7 +71,7 @@ Inspect existing release evidence in a disposable local directory. This case per
 
 ### Evidence
 
-- Repository, version, tag, commit, workflow URLs and attempts, release ID, aggregate ZIP digest, source crate digest, per-file verification results and job conclusions. Exclude private URLs and credentials.
+- Repository, version, tag, SDK commit, qualification workflow commit, workflow URLs and attempts, release ID, aggregate ZIP digest, source crate digest, cold-cache results, per-file verification results and job conclusions. Exclude private URLs and credentials.
 
 ### Cleanup
 
