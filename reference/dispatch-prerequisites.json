@@ -1131,6 +1131,12 @@
       "required_roles": ["operator", "reviewer"],
       "required_build_keys": ["chat-connector", "native-aggregate", "qualification-workflow"]
     },
+    "CHAT-PACKAGE-03": {
+      "allowed_lanes": ["local"],
+      "required_receipts": ["reviewed-github-and-registry-archives", "public-registry-index-and-docs", "committed-messaging-registry-lock", "isolated-cargo-cache", "mocked-publication-controls"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["chat-connector", "messaging"]
+    },
     "NATIVE-NOTICES-01": {
       "allowed_lanes": ["local"],
       "variant_build": true,

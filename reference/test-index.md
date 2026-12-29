@@ -9,8 +9,8 @@ x-soulsteads-path: "reference/test-index.md"
 
 # Test index
 
-These 310 cases pair 1,632 actions with individual expected results.
-The full plan needs 501 separate [run records](../docs/24-recording-a-run.md).
+These 311 cases pair 1,640 actions with individual expected results.
+The full plan needs 502 separate [run records](../docs/24-recording-a-run.md).
 Record each named variant separately. The dash indicates one record for the case.
 An asterisk next to the method indicates an explicit human gate.
 
@@ -327,6 +327,7 @@ An asterisk next to the method indicates an explicit human gate.
 | HARN-TTY-QUEST-02 | [Keep full-screen question controls bound to their pending attempt](../tests/HARN-TTY-QUEST-02.md) | Harness | P0 | cli | 4 | synthetic |
 | HARN-HANDOFF-01 | [Transfer reviewed session text without leaking local paths](../tests/HARN-HANDOFF-01.md) | Harness | P0 | cli&#42; | 8 | standard, symlinked |
 | CHAT-PACKAGE-02 | [Verify the GitHub SDK release and anonymous registry qualification](../tests/CHAT-PACKAGE-02.md) | Chat Connector | P0 | cli | 7 | first-release |
+| CHAT-PACKAGE-03 | [Verify the compact registry SDK and a locked Messaging consumer](../tests/CHAT-PACKAGE-03.md) | Chat Connector, Agent Messaging | P0 | cli | 8 | local |
 | NATIVE-NOTICES-01 | [Confirm the right license text reaches each native package](../tests/NATIVE-NOTICES-01.md) | Forge, Gateway, Manager, Agent Messaging, Model Router, Workboard | P0 | cli | 5 | forge, gateway, manager, messaging, router, workboard |
 
 ## Pass criteria
