@@ -1128,7 +1128,7 @@
       "allowed_lanes": ["local"],
       "required_receipts": ["reviewed-crate-digest", "native-run-and-attempt", "github-release-record", "qualification-only-run"],
       "required_roles": ["operator", "reviewer"],
-      "required_build_keys": ["chat-connector", "native-aggregate"]
+      "required_build_keys": ["chat-connector", "native-aggregate", "qualification-workflow"]
     },
     "NATIVE-NOTICES-01": {
       "allowed_lanes": ["local"],
