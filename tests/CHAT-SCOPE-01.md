@@ -41,13 +41,13 @@ Source: [journeys/30-chat-routing-and-settings.md](../journeys/30-chat-routing-a
 
 ### Preconditions / fixtures
 
-- Prepare the valid references, canonical room A and control for the selected provider from the table. Save only fixture connection details. Keep the connector disabled except where a running device is required.
+- Prepare the valid references, canonical room A and controls for the selected provider from the table. Use a second operation counter on a fixture redirect target and a different host or configured prefix where applicable. Save only fixture connection details. Keep the connector disabled except where a running device is required.
 - Use a sandboxed browser on the direct loopback Workspace. Instrument provider reads, membership changes, outbound posts and configuration writes.
 
 ### Steps
 
 1. Open a normal chat and follow **Chat options → Manage chat apps**. Configure the selected app and enter the canonical room ID. Choose **Resolve chat**.
-2. Resolve each valid link in the table separately. For an alias or invitation, inspect the fixture lookup and the selected account.
+2. Resolve each valid link in the table separately. For an alias or invitation, inspect the fixture lookup and the selected account. For a numeric link with a message or topic suffix, record the resulting room and any omitted suffix.
 3. Cancel the first selection. Resolve again, add A to the draft, resolve the same room a second way and review the list.
 4. Save the scoped connector settings. Reload Configuration and read the stopped manifest privately.
 5. Run `soulsteads-messaging workspace configure resolve-chat APP --json` on the same authorized host, supplying the link on private stdin. Compare with the saved selection.
@@ -56,7 +56,7 @@ Source: [journeys/30-chat-routing-and-settings.md](../journeys/30-chat-routing-a
 ### Expected results
 
 1. The picker shows the matching ID for this app. The saved room list, membership and prompt count have not changed.
-2. Each supported reference yields exactly the intended ID. Provider lookups use the saved connection. Directly encoded IDs require no external service.
+2. Each supported reference yields exactly the intended room ID. Provider lookups use the saved connection and expected origin or prefix. Directly encoded IDs require no external service. A message or topic suffix does not become a room permission.
 3. Cancel leaves the draft unchanged. Adding the same room never leaves duplicate effective permissions or adds room B.
 4. The expected provider field contains the canonical selection. No invitation text, URL or additional room persists. The saved sender list and enabled state are unchanged.
 5. The output names the same field and ID. Resolution alone never mutates the configuration or sends a message.
@@ -65,6 +65,7 @@ Source: [journeys/30-chat-routing-and-settings.md](../journeys/30-chat-routing-a
 ### Negative / recovery cases
 
 - Resolve the control reference and a malformed link. The picker explains why the room is unknown without retaining the link. Existing room A stays intact.
+- Send a fixture redirect, a lookalike host, user information in the URL, an encoded path separator and an oversized response. Verify that the redirect target sees zero requests and that no credential leaves the selected connection. For Matrix, verify that a foreign `via` hint cannot add a request. For Mattermost, verify the prefix and team mismatch independently.
 - Simulate an unavailable lookup, restore the fixture and retry once. Only the successful response can be added.
 - Start Discord with unrestricted conversations. Adding a resolved channel turns off **Allow any channel and direct messages** in the draft. Discard restores the original scope. Repeat and save to restrict admission to A. Entering A manually must have the same effect.
 - Start Slack with one-to-one DMs disabled. Adding a resolved `D` ID narrows only the DM list. The DM switch stays off, the group list stays intact and an unapproved sender still cannot reach the agent.

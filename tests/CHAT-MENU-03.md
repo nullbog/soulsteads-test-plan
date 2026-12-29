@@ -50,13 +50,13 @@ Source: [journeys/30-chat-routing-and-settings.md](../journeys/30-chat-routing-a
 | Slack | Private Block Kit buttons with Socket Mode interactivity in a permitted thread and explicitly selected direct conversation. | Reuse an action with the wrong installation, message timestamp or thread root. |
 | Discord | Open the registered `/messaging_approvals` in the original allowed conversation and inspect the private reply. | Use another guild, a sibling thread, a different registered command ID or an old private message. |
 | Matrix | Use typed decisions first. Allow reaction decisions separately and use the indicated reactions on the exact notice. | Use the same reaction on another event, in a different thread or with the reaction option disabled. |
-| Mattermost | Open the documented private approval picker in the original team and thread using the configured native command receiver. | Change the team, thread root or origin post. A direct message without a verifiable team cannot use that receiver. |
-| WhatsApp | Quote the original approval preview from the linked account's self-chat and send the indicated decision. | Use a bare reply, quote a different message or reply from a group or another account. |
+| Mattermost | Open `/messaging_model approval` in the original team and thread. Submit the provider-authenticated action context from the private slash response. | Change the team, thread root, requester or one-time context, or omit the private proxy authentication. The provider assigns the ephemeral post ID after the response. A direct message without a verifiable team cannot use this receiver. |
+| WhatsApp | Quote the exact original preview in the linked account's self-chat and send `APPROVE ONCE` or `DENY`. Enable `whatsapp.nativeApprovals` separately to test ✅ and ❌ on that preview. | Use an unquoted reply, quote or react to another message, change the account or chat, replay an offline event, remove a reaction, or react while the reaction option is disabled. |
 
 ### Steps
 
 1. With a fresh account open Configuration, select the connector and inspect Advanced settings. Send one approval-required operation before enabling approvals. Try to enable sharing using only an integration access key.
-2. As owner, enable tool approvals. Check the review acknowledgement, edit another sharing setting, reconfirm, save, reopen and restart. Keep file previews off. Request a file operation and a supported one-time command separately.
+2. As owner, enable tool approvals. Check the review acknowledgement, edit another sharing setting, reconfirm, save, reopen and restart. Keep file previews off. Request a file operation and a supported one-time command separately. For Matrix and WhatsApp verify the typed or quoted decision path before enabling reaction approvals for a separate request.
 3. Inspect the command preview through the selected native surface. Check where the preview, requester, working directory, literal command, expiry and choices appear. Compare them with the actual pending operation and recipient list.
 4. While the request is waiting, exercise the provider-specific negative controls. Try the second user in the original room, the original user in a sibling conversation and an unrelated settings menu selection.
 5. Deny the original request. Attempt to approve the same preview afterward. Observe the resulting ACP decision, execution counter, chat acknowledgement and active controls.
@@ -69,7 +69,7 @@ Source: [journeys/30-chat-routing-and-settings.md](../journeys/30-chat-routing-a
 
 1. Sharing starts off. No menu, approval or tool invocation occurs. An integration key cannot enable approval authority or persist an owner-only change.
 2. Editing the draft invalidates earlier consent. The confirmed settings survive reopening. The file request is declined without exposing its text. A supported command reaches a pending state and the tool count stays zero.
-3. The preview identifies one complete operation and the supported one-time outcomes. Private reviews reveal no command or proposed content in a public notice. Shared reviews match the owner warning. No permanent grant is offered.
+3. The preview identifies one complete operation and the supported one-time outcomes. Private reviews reveal no command or proposed content in a public notice. Shared reviews match the owner warning. No permanent grant is offered. The provider-specific receipt resolves to the exact requester, conversation and pending operation.
 4. The original request remains available. All unrelated events produce zero approval decisions, zero tool executions and no new inference request. Controls for changing backend settings cannot approve a tool.
 5. Exactly one rejection or protocol cancellation reaches the client. No tool executes. Reusing the stale preview cannot reverse the outcome. A decision acknowledgement refers only to the request.
 6. Exactly one allowed operation runs once. The second operation remains pending until separately denied. Neither a replay nor a conflicting click produces another tool call.
@@ -82,6 +82,7 @@ Source: [journeys/30-chat-routing-and-settings.md](../journeys/30-chat-routing-a
 - Offer only permanent options, duplicate option IDs, a misleading extra field, an oversized preview, a credential-shaped fixture string or a changed executable. No ambiguous or unreviewable operation may be approved. Use a fresh valid request to verify recovery.
 - Lose the acknowledgement after a valid decision. Replay the delivery event and compare file bytes and tool counts. A missing client acknowledgement never justifies execution twice.
 - In an encrypted Matrix room verify the metadata warning before opting in. Disable reactions and use the documented typed alternative on a new request.
+- For WhatsApp, disable only reaction approvals and request a new operation. A reaction produces no decision. An exact quoted reply from the same linked account still records one decision. Verify that the selector for a numbered settings choice cannot decide an approval even when both menus are present.
 
 ### Pass criteria
 
