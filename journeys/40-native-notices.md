@@ -1,0 +1,90 @@
+---
+type: "Test Journey"
+title: "Native package dependency notices"
+description: "Check pinned macOS framework notices and compare Linux package contents for six Rust products."
+tags: ["soulsteads", "test-plan", "journeys", "native-packages"]
+timestamp: "2026-12-29T12:00:00Z"
+x-soulsteads-path: "journeys/40-native-notices.md"
+---
+
+# Native package dependency notices
+
+Run each product separately. Use its release workflow’s toolchain and feature selection. Keep results for each CPU architecture separate. A local dependency graph check cannot prove that a program runs on a Mac.
+
+| Variant | Production collector | Focused tests under `tests/` |
+| --- | --- | --- |
+| forge | `scripts/build-release-bundle.sh` | `test_release_assets.py` |
+| gateway | `scripts/cargo-release-notices.py` with `third_party/cargo-notices` | `test_platform_projections.py` |
+| manager | `scripts/cargo-release-notices.py` with `licenses/cargo` | `test_collect_release.py` |
+| messaging | `scripts/build-release-bundle.sh` with the pinned Chat Connector | `test_release_assets.py` |
+| router | `scripts/build-release-bundle.sh` | `test_release_notices.py` |
+| workboard | `scripts/package_native_bundle.py` | `test_release_assets.py` and `scripts/test_native_bundle.py` |
+
+## NATIVE-NOTICES-01: Confirm the right license text reaches each native package
+
+**User job:** Distribute a working package with verifiable dependency notices even when a registry archive omits the upstream license file.
+
+**Products:** Forge, Gateway, Manager, Agent Messaging, Model Router, Workboard
+
+**Role:** Local packaging operator and independent artifact reviewer.
+
+**Human gate:** false
+
+**Automation class:** cli
+
+**Severity:** P0
+
+**Variants:** forge, gateway, manager, messaging, router, workboard
+
+### Preconditions / fixtures
+
+- Obtain the candidate and its pre-fix baseline with identical Cargo inputs for the selected product. Preserve their commits, toolchain, feature flags and lock digests. Use disposable output directories and a copy of the verified upstream source notice.
+- Prepare the official registry archives of `objc2-core-foundation` and `objc2-system-configuration` at 0.3.2. Record the exact upstream revision and repository paths from their published Cargo metadata. Use read-only access to the relevant hosted jobs or controlled native hosts. Never modify a shared registry cache.
+
+### Steps
+
+1. Run the selected product’s focused packaging tests with `python3 -B -m unittest discover -s tests -p FILE`. For Workboard also run `python3 -B scripts/test_native_bundle.py`. Generate locked target metadata and any required normal and build dependency trees using its production release recipe.
+2. Compare the two registry archives with Cargo.lock and their embedded source records. Run the original and updated notice collectors on the same graphs for `x86_64-apple-darwin` and `aarch64-apple-darwin`. Inspect each output index, original notice bytes and provenance.
+3. In separate disposable fixtures alter one archive checksum, the VCS path, and one byte of the supplemental license in turn. Omit the license while retaining its origin record. Try an unrecognized dependency with no notice and then restore the intact inputs.
+4. Run both collectors for `x86_64-unknown-linux-gnu` and `aarch64-unknown-linux-gnu`. Compare sorted relative paths and file digests against the baseline for each target. For Messaging include `CONNECTOR-SOURCE.json` in the comparison.
+5. Inspect both native macOS build results at the candidate commit or an independently verified identical tree. Extract each archive separately, check its architecture, run its documented native smoke command and compare the bundled notices with the reviewed bytes.
+
+### Expected results
+
+1. The tests pass. Each graph matches the intended product, release features and architecture. All dependency versions remain locked. No test-only package or dependency from another target is silently added.
+2. Both old Apple collectors reproduce the missing notice. The new bundles carry the two complete upstream license texts, including the Apple SDK caveat. Origin records identify the correct archives, checksums, upstream revision and framework paths. Each index accurately describes its packaged files.
+3. Each inconsistent or missing input blocks qualification. A declaration or origin alone cannot replace the license. The clean inputs succeed after restoration, and shared cache contents remain unchanged.
+4. Each Linux notice tree and index matches its own baseline byte for byte. Messaging retains its exact reviewed Connector revision, source tree and notice checksums.
+5. Both native jobs succeed. Each executable matches the selected CPU and passes its native smoke check. The extracted license and origin files agree with the verified target-specific records.
+
+### Negative / recovery cases
+
+- Compare an archive from another run or revision. Reject an unrelated artifact even if its filename matches. If a supplemental notice changes, review the exact upstream version before recomputing any expected digest.
+
+### Pass criteria
+
+- Both native Apple packages and both Linux notice comparisons pass, each negative control is rejected and the reviewed source is unchanged.
+
+### Fail criteria
+
+- An archive is missing a required notice, its origin is inaccurate, changed material is accepted, a target unexpectedly changes another target’s output, or a native build or smoke check fails.
+
+### Blocked criteria
+
+- Record pending runners, absent matching artifacts, missing locked inputs or an unavailable target as blocked. Keep successful local comparisons as partial evidence.
+
+### Evidence
+
+- Product and source identities, toolchain, target-specific dependency counts, digest comparisons, negative control outcomes, native workflow URLs, attempts and binary checks. Notice provenance establishes which text was included. Record any separate legal review independently.
+
+### Cleanup
+
+- Remove only disposable source copies, extracted packages and test outputs. Leave the registry, release assets, original archives and shared caches untouched.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:

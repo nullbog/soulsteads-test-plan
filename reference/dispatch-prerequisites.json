@@ -1130,6 +1130,13 @@
       "required_roles": ["operator", "reviewer"],
       "required_build_keys": ["chat-connector", "native-aggregate"]
     },
+    "NATIVE-NOTICES-01": {
+      "allowed_lanes": ["local"],
+      "variant_build": true,
+      "required_receipts": ["locked-target-graphs", "registry-archives-and-license", "linux-notice-baselines", "native-mac-artifacts"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["toolchain"]
+    },
     "MSG-PRIVATE-01": {
       "allowed_lanes": [
         "local"

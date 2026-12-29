@@ -161,6 +161,22 @@ class ReadinessTests(unittest.TestCase):
                 self.assertFalse(result['dispatchable'])
                 self.assertIn('matching passed fixture receipt missing: ' + key, result['blocked'])
 
+    def test_native_notice_evidence_is_product_specific(self):
+        case = 'NATIVE-NOTICES-01'
+        for variant in ('forge', 'gateway', 'manager', 'messaging', 'router', 'workboard'):
+            with self.subTest(variant=variant):
+                scope = self.scoped_fixture(case, variant)
+                receipts = self.scoped_receipts(case, scope)
+                missing = assess(self.cases[case], self.contract, scope, receipts)
+                self.assertIn('requested variant has no matching product build', missing['blocked'])
+                scope['builds'][variant] = 'reviewed-build'
+                receipts = self.scoped_receipts(case, scope)
+                self.assertTrue(assess(self.cases[case], self.contract, scope, receipts)['dispatchable'])
+                mac = next(record for record in receipts if record['name'] == 'native-mac-artifacts')
+                mac['scope']['variant'] = 'different-product'
+                result = assess(self.cases[case], self.contract, scope, receipts)
+                self.assertIn('matching passed fixture receipt missing: native-mac-artifacts', result['blocked'])
+
     def scoped_fixture(self, case, variant, lane='local'):
         rule = self.contract['cases'][case]
         scope = self.scope(lane=lane)
