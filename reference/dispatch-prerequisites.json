@@ -774,6 +774,56 @@
       ],
       "variant_is_lane": true,
       "lane_build": true
+    },
+    "CHAT-MENU-03": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "provider-event-fixture",
+        "two-conversation-scopes",
+        "approval-receipt",
+        "held-turn",
+        "disposable-workspace",
+        "tool-attempt-counter"
+      ],
+      "required_roles": [
+        "owner",
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "chat-connector",
+        "harness",
+        "adapter"
+      ]
+    },
+    "MSG-NATIVE-04": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "approved-local-model",
+        "private-telegram-fixture",
+        "disposable-workspace",
+        "tool-attempt-counter"
+      ],
+      "required_roles": [
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "harness",
+        "model-runtime",
+        "chat-connector"
+      ],
+      "variant_model": {
+        "qwen4": "qwen4",
+        "qwen38": "qwen38",
+        "halogen-qwen3-8-flash-next": "halogen-qwen3.8-flash-next"
+      }
     }
   }
 }
