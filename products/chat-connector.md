@@ -9,6 +9,8 @@ x-soulsteads-path: "products/chat-connector.md"
 
 # Chat Connector
 
+The [GitHub release qualification](../tests/CHAT-PACKAGE-02.md) and [registry, documentation and Messaging consumer verification](../tests/CHAT-PACKAGE-03.md) are separate checks of distinct v0.3.0 archives.
+
 Developer library/fixture for chat providers.
 
 
