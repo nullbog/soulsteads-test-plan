@@ -9,8 +9,8 @@ x-soulsteads-path: "reference/test-index.md"
 
 # Test index
 
-These 274 cases pair 1,434 actions with individual expected results.
-The full plan needs 431 separate [run records](../docs/24-recording-a-run.md).
+These 278 cases pair 1,458 actions with individual expected results.
+The full plan needs 439 separate [run records](../docs/24-recording-a-run.md).
 Record each named variant separately. The dash indicates one record for the case.
 An asterisk next to the method indicates an explicit human gate.
 
@@ -292,6 +292,10 @@ An asterisk next to the method indicates an explicit human gate.
 | HARN-LIVE-06 | [Stash a private draft and review an editor change before sending](../tests/HARN-LIVE-06.md) | Harness | P1 | cli | 5 | qwen4, qwen38, halogen-qwen3-8-flash-next |
 | HARN-LIVE-07 | [Inspect and reverse an approved batch by conversation turn](../tests/HARN-LIVE-07.md) | Harness | P0 | cli&#42; | 6 | qwen4, qwen38, halogen-qwen3-8-flash-next |
 | CHAT-MENU-04 | [Inspect usage and compact only the attached session](../tests/CHAT-MENU-04.md) | Agent Messaging, Chat Connector, ACP, Harness | P1 | chat | 8 | telegram, slack, discord, matrix, mattermost, whatsapp |
+| HARN-BG-01 | [Detach, observe and retrieve a native task](../tests/HARN-BG-01.md) | Harness | P1 | cli&#42; | 6 | local, provider |
+| HARN-BG-02 | [Bind approval, correction and interruption to the active run](../tests/HARN-BG-02.md) | Harness | P0 | cli&#42; | 6 | local, provider |
+| HARN-BG-03 | [Bound summary budgets and provider limits](../tests/HARN-BG-03.md) | Harness | P1 | cli&#42; | 6 | local, provider |
+| HARN-BG-04 | [Preserve a corrected nine-link task across checkpoints](../tests/HARN-BG-04.md) | Harness | P1 | cli&#42; | 6 | local, provider |
 
 ## Pass criteria
 

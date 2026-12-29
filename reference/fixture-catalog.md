@@ -29,6 +29,7 @@ x-soulsteads-path: "reference/fixture-catalog.md"
 | Engine and isolated volumes | [Installation](../journeys/31-container-installation.md) | Actual architecture, source revisions, image digest, private data, stopped backup, distinct restore destination |
 | Browser and API client | [Browser controls](../journeys/32-web-ui-controls.md) | Existing session and anonymous control, real persisted action, working API during opt-out, no extra owner; separate product logins and private fixtures on distinct loopback ports for session isolation |
 | Local model and editor | [Harness](../journeys/33-harness-workflows.md) | Served model and runtime, approved isolated workspace, journal, exact bytes, no early inference |
+| Native background and long-session model | [Harness background](../journeys/35-harness-background.md) | Approved destination and budget, isolated home, held permission and request controls, independent effect counters, bounded provider peer, nine-link fixture and checkpoint evidence |
 
 The [fixture requirements](dispatch-prerequisites.json) list exact role, build and receipt names by case. Use [run records](../docs/24-recording-a-run.md) to separate real devices and provider accounts from emulation and protocol fixtures.
 
