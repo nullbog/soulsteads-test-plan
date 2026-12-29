@@ -25,7 +25,7 @@ x-soulsteads-path: "reference/fixture-catalog.md"
 | Session usage and context maintenance | [Attached usage and compaction](../tests/CHAT-MENU-04.md) | Known and partial usage counts, preserved original history, exactly one eligible compaction and same-session recovery |
 | Enrolled owner | [Update sign-in](../tests/MSG-SETTINGS-03.md) | Separate browser sessions, recovery key, prior transcript and durable storage |
 | Existing owner Workspace | [Ordinary settings](../tests/MSG-SETTINGS-01.md) | Same onboarding controls, approved directory, write-only settings, cancelled draft, separate existing and new chats |
-| Native agent workspace | [Review file access](../tests/MSG-NATIVE-02.md) | Exact grant boundaries, marker absent from prompt, request count, changed and unchanged files after decisions |
+| Native agent workspace | [Review file access](../tests/MSG-NATIVE-02.md) | Exact grant boundaries, marker absent from prompt, request count, changed and unchanged files after decisions; generated reviewed-file mode and downgrade; held active turn and scoped correction |
 | Engine and isolated volumes | [Installation](../journeys/31-container-installation.md) | Actual architecture, source revisions, image digest, private data, stopped backup, distinct restore destination |
 | Browser and API client | [Browser controls](../journeys/32-web-ui-controls.md) | Existing session and anonymous control, real persisted action, working API during opt-out, no extra owner; separate product logins and private fixtures on distinct loopback ports for session isolation |
 | Local model and editor | [Harness](../journeys/33-harness-workflows.md) | Served model and runtime, approved isolated workspace, journal, exact bytes, no early inference |

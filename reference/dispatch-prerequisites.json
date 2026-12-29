@@ -974,6 +974,89 @@
         "model-runtime"
       ],
       "variant_is_lane": true
+    },
+    "MSG-NATIVE-05": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "approved-local-model",
+        "owner-session",
+        "generated-profile",
+        "reviewed-file-baseline",
+        "independent-tool-counter"
+      ],
+      "required_roles": [
+        "owner",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "harness",
+        "model-runtime"
+      ]
+    },
+    "MSG-NATIVE-06": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "approved-local-model",
+        "owner-session",
+        "steering-capability",
+        "held-turn",
+        "independent-effect-counter"
+      ],
+      "required_roles": [
+        "owner",
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "harness",
+        "model-runtime"
+      ]
+    },
+    "MSG-SETTINGS-04": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "owner-session",
+        "approved-provider-presets",
+        "approved-directory-choices",
+        "two-browser-sessions"
+      ],
+      "required_roles": [
+        "owner",
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "harness",
+        "model-runtime"
+      ]
+    },
+    "WEB-MODE-07": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "fresh-private-workspace",
+        "synthetic-connector",
+        "private-owner-enrollment",
+        "listener-observation"
+      ],
+      "required_roles": [
+        "operator",
+        "owner"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "chat-connector"
+      ]
     }
   }
 }

@@ -9,8 +9,8 @@ x-soulsteads-path: "reference/test-index.md"
 
 # Test index
 
-These 278 cases pair 1,458 actions with individual expected results.
-The full plan needs 439 separate [run records](../docs/24-recording-a-run.md).
+These 282 cases pair 1,482 actions with individual expected results.
+The full plan needs 447 separate [run records](../docs/24-recording-a-run.md).
 Record each named variant separately. The dash indicates one record for the case.
 An asterisk next to the method indicates an explicit human gate.
 
@@ -268,6 +268,9 @@ An asterisk next to the method indicates an explicit human gate.
 | MSG-NATIVE-03 | [Bridge local Mattermost events to a real native model](../tests/MSG-NATIVE-03.md) | Agent Messaging, Harness, Chat Connector | P0 | chat | 4 | qwen4, qwen38, halogen-qwen3-8-flash-next |
 | CHAT-MENU-03 | [Decide a tool request in its original chat](../tests/CHAT-MENU-03.md) | Agent Messaging, Chat Connector, ACP, Harness | P0 | chat | 9 | telegram, slack, discord, matrix, mattermost, whatsapp |
 | MSG-NATIVE-04 | [Verify a chat approval against a real local model](../tests/MSG-NATIVE-04.md) | Agent Messaging, Harness, Chat Connector, ACP | P0 | chat | 4 | qwen4, qwen38, halogen-qwen3-8-flash-next |
+| MSG-NATIVE-05 | [Manage reviewed native file tasks from normal settings](../tests/MSG-NATIVE-05.md) | Agent Messaging, Harness | P0 | browser&#42; | 6 | linux, macos |
+| MSG-NATIVE-06 | [Correct an active native turn from Workspace](../tests/MSG-NATIVE-06.md) | Agent Messaging, Harness | P1 | browser&#42; | 6 | linux, macos |
+| MSG-SETTINGS-04 | [Review native provider and directory boundaries after first use](../tests/MSG-SETTINGS-04.md) | Agent Messaging, Harness | P1 | browser&#42; | 6 | generated, host-managed |
 | IMAGE-DOCKER-01 | [Build, operate and replace each standalone image on Docker](../tests/IMAGE-DOCKER-01.md) | ACP, Agent Computer, Agent Forge, Agent Gateway, Harness, Agent Home, Agent Manager, Agent Messaging, Agent Skillstore, Agent Workboard, Chat Connector, Model Router | P0 | cli | 6 | acp, computer, forge, gateway, harness, home, manager, messaging, skillstore, workboard, chat-connector, router |
 | IMAGE-PODMAN-01 | [Build, operate and replace each standalone image on rootless Podman](../tests/IMAGE-PODMAN-01.md) | ACP, Agent Computer, Agent Forge, Agent Gateway, Harness, Agent Home, Agent Manager, Agent Messaging, Agent Skillstore, Agent Workboard, Chat Connector, Model Router | P0 | cli | 6 | acp, computer, forge, gateway, harness, home, manager, messaging, skillstore, workboard, chat-connector, router |
 | IMAGE-MSG-01 | [Qualify each packaged Messaging client and preserve a usable Workspace](../tests/IMAGE-MSG-01.md) | Agent Messaging, Harness, Chat Connector | P0 | browser | 5 | docker-runtime, docker-harnesses, docker-harnesses-current, docker-harnesses-with-soulsteads, podman-runtime, podman-harnesses, podman-harnesses-current, podman-harnesses-with-soulsteads |
@@ -284,6 +287,7 @@ An asterisk next to the method indicates an explicit human gate.
 | WEB-MODE-04 | [Real browser action in each service](../tests/WEB-MODE-04.md) | Workboard, Skillstore, Forge, Gateway, Model Router | P1 | browser | 6 | workboard, skillstore, skillstore-python, forge, gateway, router |
 | WEB-MODE-05 | [Real action in Workspace, Manager and local viewers](../tests/WEB-MODE-05.md) | Messaging, Chat Connector, Agent Manager, Agent Computer | P1 | browser | 6 | messaging, chat-connector, manager, computer |
 | WEB-MODE-06 | [Isolate concurrent product browser sessions](../tests/WEB-MODE-06.md) | Workboard, Skillstore, Forge, Gateway, Model Router, Messaging | P0 | browser | 6 | chromium, webkit |
+| WEB-MODE-07 | [Prepare a first Messaging installation without a browser listener](../tests/WEB-MODE-07.md) | Agent Messaging, Chat Connector | P1 | journey | 6 | flag, environment |
 | HARN-LIVE-01 | [Investigate in Plan and apply one approved change in Build](../tests/HARN-LIVE-01.md) | Harness | P1 | api&#42; | 5 | qwen4, qwen38, halogen-qwen3-8-flash-next |
 | HARN-LIVE-02 | [Select declared reasoning effort from an editor](../tests/HARN-LIVE-02.md) | Harness | P2 | api | 5 | qwen4, qwen38, halogen-qwen3-8-flash-next |
 | HARN-LIVE-03 | [Apply, undo and redo one reviewed edit](../tests/HARN-LIVE-03.md) | Harness | P1 | cli&#42; | 6 | qwen4, qwen38, halogen-qwen3-8-flash-next |

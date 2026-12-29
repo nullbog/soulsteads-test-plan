@@ -1136,3 +1136,218 @@ and private server URL out of the report.
 - [ ] Blocked
 - Evidence:
 - Notes:
+
+## MSG-NATIVE-05: Manage reviewed native file tasks from normal settings
+
+**User job:** Enable individually reviewed native file operations after first use, decide each request, and return to chat-only access without losing the existing conversation.
+
+**Products:** Agent Messaging, Harness
+
+**Role:** Enrolled Workspace owner and independent reviewer of disposable file operations.
+
+**Human gate:** true (the owner reviews the destination, file access and each exact permitted operation).
+
+**Automation class:** browser
+
+**Severity:** P0
+
+**Variants:** linux, macos
+
+### Preconditions / fixtures
+
+- Use the exact target builds on the selected supported OS, a completed owner-enrolled direct Workspace with an existing chat-only generated native Harness profile, its original transcript, an explicitly approved local model endpoint and private synthetic files. Keep a separate integration-key session and anonymous browser. Record the model and build identities, original profile, file digests and independent model/tool counters.
+- Allow only the dedicated disposable files directory. Prepare a marker file, an absent output file, an editable file and an untouched control. Use the current `tests/fixtures/browser-native-harness-approvals.mjs` generated-profile lane as applicable; a scripted ACP fixture can test refusals but does not establish a real-model result.
+
+### Steps
+
+1. Sign in as owner in the ordinary chat and open **Configuration → Model and endpoint → Correct model or API key**. Inspect the current task access and cancel a draft change.
+2. Select **Longer tasks with file review**. Attempt to save without the explicit file-review confirmation; switch away and back and inspect the confirmation. Submit unsupported tool or mode fields and an integration-key or anonymous save as separate negative controls.
+3. Confirm the reviewed-file choice and the replacement/restart acknowledgement, then save. Inspect the staged profile, original chat and request counter; restart and explicitly start a new model chat.
+4. In Plan, request a read of the marker and inspect the complete preview before approving once. In Build, deny a proposed write and cancel a separate pending write, then review and approve one exact write, one single edit and a two-fragment edit on the disposable files.
+5. Verify the actual file bytes and independent tool records after each decision. Retry an already consumed decision and inspect the untouched control. Verify unavailable shell, plugin and MCP operations are not granted by this generated profile.
+6. Return to ordinary Configuration and stage a **Chat only** replacement, acknowledging the restart and new-chat boundary. Restart, start a new chat and inspect its effective tools and retained old conversation.
+
+### Expected results
+
+1. The owner can reach task access without repeating onboarding; the existing profile is chat-only and cancel changes neither the saved profile nor transcript.
+2. Reviewed-file access cannot be saved without its explicit confirmation; changing the selection clears the confirmation. Unsupported fields or modes and unauthorized sessions cannot grant tools or alter the manifest.
+3. The new generated profile is bound to the approved endpoint and dedicated directory, lists only `read_file`, `write_file`, `edit_file` and `edit_files` with ask decisions, and enables supported steering. Its current limits are one hour per turn, 64 model turns, 96 tool calls, 400,000 reported session tokens, 32,768 context bytes, a 16,384-byte automatic checkpoint threshold and 4,096 summary output tokens; missing usage can stop further admission. Saving contacts no model. The original chat remains bound to its prior profile and history; the staged change needs restart and an explicit new chat.
+4. Plan permits the individually approved read but does not perform a write. The denial and cancelled pending request cause no write. Each supported approved operation presents its complete bounded target and arguments or exact edit preview and needs its own decision.
+5. Readback and attempt records agree: only each explicitly approved operation affects its intended file; denial, cancellation, replay and the untouched control cause no change. Batch edits replace files individually with local recovery; they are not assumed atomic. The profile does not grant shell commands, plugins, MCP or linked profiles, and ordinary generated file review does not enable general approval for unrelated clients or operations.
+6. The replacement starts a new chat with no file tools; no extra file authority carries over. The previous conversation and profile history remain available under their original binding, and no old decision authorizes a new operation.
+
+### Negative / recovery cases
+
+- Refuse an incomplete, oversized or wrong-target preview and a changed or stale selection; retry only after a fresh exact review. Do not expand the workspace or grant extra tools to make a case pass.
+- Generated native profiles target Linux and macOS. Record an unsupported platform or absent compatible Harness build as blocked; do not infer parity from another OS or an existing host-managed profile.
+
+### Pass criteria
+
+- Normal owner settings stage, apply and downgrade the reviewed profile with each exact operation independently decided and durable file effects verified.
+
+### Fail criteria
+
+- Unconfirmed or unauthorized access grants file tools, an incomplete preview is approved, a denied or cancelled operation changes files, a decision is reusable, or downgrade silently moves history or retains tools in the new chat.
+
+### Blocked criteria
+
+- The selected OS, owner session, compatible exact builds, approved real local model, controlled test directory or reviewer is unavailable.
+
+### Evidence
+
+- Build and OS identities, sanitized UI states and decisions, profile tool and limit summary, exact operation counts, before/after digests and conversation identifiers. Never retain keys, real file contents or private paths.
+
+### Cleanup
+
+- Stop only fixture processes, remove disposable profiles and files, and revoke synthetic credentials after retaining sanitized evidence.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## MSG-NATIVE-06: Correct an active native turn from Workspace
+
+**User job:** Send a scoped correction to an active native Harness turn without starting a second turn or authorizing a pending file request.
+
+**Products:** Agent Messaging, Harness
+
+**Role:** Enrolled owner, local fixture operator and independent reviewer.
+
+**Human gate:** true (review any exact file request independently of the correction).
+
+**Automation class:** browser
+
+**Severity:** P1
+
+**Variants:** linux, macos
+
+### Preconditions / fixtures
+
+- Use an enrolled direct Workspace and compatible native Harness profile that advertises steering, with an approved local model and private disposable state. Prepare a controlled relay or ACP fixture to hold a specific active turn and independent counters for requests, approvals and effects; record actual-model and fixture observations separately.
+- Prepare two separate conversations, a bounded synthetic correction and a harmless file proposal held for review. Do not contact external providers or place real file data in the model input.
+
+### Steps
+
+1. Start one native turn and hold it at a controlled boundary. Verify the correction form or `/steer` entry is available only for the selected active supported turn.
+2. Submit one correction and inspect the receipt, correction ID, active conversation and ordinary prompt counter. Verify the UI's reported state before the model resumes.
+3. While an exact file proposal is pending, inspect its preview and queue a correction that changes the desired action. Deny the original proposal, then allow the active run to reach a later eligible boundary.
+4. Compare the follow-up journal or controlled provider input and actual file effects. Check whether the correction was injected, remained undelivered or could not be confirmed, and compare that to the UI receipt.
+5. Submit a blank, oversized or invalid correction and attempt one on a different, completed, cancelled or unsupported turn. Exercise a lost acknowledgement without automatically resending.
+6. Restart or reopen the conversation and inspect the retained transcript and actual outcome. Repeat a bounded real-model turn on the selected OS and record its result separately from the controlled protocol fixture.
+
+### Expected results
+
+1. The control is tied to the selected active eligible Harness turn and is unavailable when the session is inactive, unsupported, cancelled or not safely readable.
+2. An accepted correction reports **queued** with its ID and explicitly does not claim it was applied. It does not dispatch an extra ordinary prompt or modify another conversation.
+3. A correction does not change or approve the already pending tool request. Denial keeps that operation from running; any later operation needs its own exact review.
+4. A queued receipt is distinguished from later evidence of injection or nondelivery. Actual effects and follow-up state match the independently observed run; no reply or UI receipt alone proves application.
+5. Invalid, stale, cross-conversation and unsupported submissions do not enter another run. An unconfirmed response is shown honestly and is not retried automatically.
+6. The same history and documented outcome remain visible without inventing a correction after restart. The real-model turn and deterministic timing controls have separate evidence.
+
+### Negative / recovery cases
+
+- Check the 8 KiB UTF-8 limit and unsupported control characters. If the turn settles before confirmation, inspect the current turn and journal before deciding whether to submit a new instruction.
+
+### Pass criteria
+
+- Scope, queued-versus-applied distinction, pending approval boundary, invalid controls and actual outcome are independently verified.
+
+### Fail criteria
+
+- A correction reaches the wrong turn, queued is represented as applied, an existing request is silently approved or changed, or an unconfirmed correction is automatically replayed.
+
+### Blocked criteria
+
+- The selected OS, exact compatible builds, supported steering capability, isolated held turn, real local model or required reviewer is unavailable.
+
+### Evidence
+
+- Build, OS and model identity, redacted turn and correction IDs, UI receipt, follow-up observation, request counters and file digests; no raw correction, private path or credential.
+
+### Cleanup
+
+- Stop only the test turns and relay, revoke disposable access and remove their isolated state after evidence is saved.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## MSG-SETTINGS-04: Review native provider and directory boundaries after first use
+
+**User job:** Change an eligible native provider choice or agent directory from ordinary settings without silently rebinding an existing conversation.
+
+**Products:** Agent Messaging, Harness
+
+**Role:** Enrolled owner, host fixture operator and independent reviewer.
+
+**Human gate:** true (review the exact host-approved endpoint and directory before applying).
+
+**Automation class:** browser
+
+**Severity:** P1
+
+**Variants:** generated, host-managed
+
+### Preconditions / fixtures
+
+- Prepare separate generated and host-managed native profiles, an existing completed chat and distinct host-approved local model destinations and directory choices where supported. Record identities, original bindings, request counters, an unavailable directory and a second browser with an older revision. No arbitrary host path or external provider is needed.
+- For `generated`, use the reviewed replacement flow pinned to its approved endpoint. For `host-managed`, enroll distinct reviewed presets and directory labels through the documented host configuration. Where the generated profile has a host-managed directory, use a separate eligible directory fixture for steps 3–5 and identify it separately; do not assume both forms expose the same editor.
+
+### Steps
+
+1. Sign in after onboarding, open **Configuration → Model and endpoint** and inspect the selected model, destination, available choice and existing chat binding.
+2. For the selected profile variant, cancel a model/preset edit, then choose a different eligible reviewed model or host-approved preset and save through its native flow. Inspect the original chat and provider request counters before restart.
+3. Open **Agent directory**, select a different approved label and review its detected type and confirmation when required. Cancel once, then save the supported choice.
+4. Attempt an arbitrary or unavailable directory, stale revision, changed host approval and integration-key model-credential action as independent negative controls.
+5. Restart and explicitly open a new chat. Send one synthetic prompt and inspect the actual endpoint/model and working directory using independent fixture markers.
+6. Reopen the original chat and inspect its recorded binding and transcript. Restore the original reviewed selection if a new conversation cannot resume the prior binding.
+
+### Expected results
+
+1. Normal settings distinguish the generated pinned profile from a host-managed preset list and expose only the eligible choices.
+2. Cancel causes no change. Save stages only an approved choice and does not contact a provider. An existing conversation remains attached to its original profile or endpoint; generated profiles cannot silently select an unreviewed endpoint.
+3. The chosen directory must be host-approved; an unconfirmed detected type needs explicit confirmation. Saving reports restart requirements without browsing arbitrary filesystem paths or relocating old transcripts.
+4. Invalid, unavailable, stale or no-longer-approved choices and unauthorized credential actions do not mutate the saved configuration or broaden authority.
+5. The new chat uses the reviewed endpoint/model and directory only when the selected build supports that combination; an actual response and backend working-directory marker, not the saved badge, establish it.
+6. Original history remains intact and bound to its prior configuration; a mismatch is surfaced with recovery or a new chat rather than silently rebinding the old session.
+
+### Negative / recovery cases
+
+- Remove an approved fixture directory after staging and verify the documented refusal or recovery rather than granting a replacement path. Restore only the disposable original configuration.
+- For a generated profile whose directory is host-managed, record that restriction and test a separate eligible directory choice rather than assuming a browser can change it.
+
+### Pass criteria
+
+- The actual variant's permitted provider and directory controls preserve approval, revision and existing-session boundaries across restart.
+
+### Fail criteria
+
+- The browser writes an unapproved destination or arbitrary path, stale state overwrites a newer save, a private credential is returned, or an old chat is silently rebound.
+
+### Blocked criteria
+
+- A variant lacks the supported editor, approved presets or directory choices, compatible model, owner session or independent fixture marker. An advertised missing control is a target failure.
+
+### Evidence
+
+- Profile/build identities, sanitized configuration and revision outcomes, masked UI captures, request counts and old/new binding digests; no keys, real addresses or private paths.
+
+### Cleanup
+
+- Restore only the disposable baseline, stop fixture services and remove temporary sessions, credentials and directories.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
