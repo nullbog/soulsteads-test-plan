@@ -1104,6 +1104,65 @@
         "messaging",
         "chat-connector"
       ]
+    },
+    "CHAT-PACKAGE-01": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "locked-connector-source",
+        "reviewed-crate-digest",
+        "committed-messaging-consumer",
+        "synthetic-provider-fixtures"
+      ],
+      "required_roles": [
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "chat-connector",
+        "messaging"
+      ]
+    },
+    "MSG-PRIVATE-01": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "owner-session",
+        "approved-private-model-endpoint",
+        "independent-keyless-peer",
+        "existing-native-conversation"
+      ],
+      "required_roles": [
+        "owner",
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "harness",
+        "model-runtime"
+      ]
+    },
+    "CHAT-MENU-05": {
+      "allowed_lanes": [
+        "local"
+      ],
+      "required_receipts": [
+        "provider-session-controls",
+        "isolated-scoped-sessions",
+        "held-turn-and-capabilities"
+      ],
+      "required_roles": [
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "chat-connector",
+        "harness"
+      ]
     }
   }
 }

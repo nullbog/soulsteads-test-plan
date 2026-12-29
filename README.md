@@ -77,6 +77,7 @@ Start with the [test index](reference/test-index.md) to find the product, severi
 - [Web UI defaults, opt-outs and user actions](journeys/32-web-ui-controls.md)
 - [Harness workflows on real local models](journeys/33-harness-workflows.md)
 - [Native background work and reviewed goals on local and hosted models](journeys/35-harness-background.md)
+- [Connector package and reviewed private model setup](journeys/36-connector-package-private-model.md)
 
 ## Product test pages
 

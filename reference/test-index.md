@@ -9,8 +9,8 @@ x-soulsteads-path: "reference/test-index.md"
 
 # Test index
 
-These 287 cases pair 1,511 actions with individual expected results.
-The full plan needs 457 separate [run records](../docs/24-recording-a-run.md).
+These 290 cases pair 1,529 actions with individual expected results.
+The full plan needs 467 separate [run records](../docs/24-recording-a-run.md).
 Record each named variant separately. The dash indicates one record for the case.
 An asterisk next to the method indicates an explicit human gate.
 
@@ -298,6 +298,7 @@ An asterisk next to the method indicates an explicit human gate.
 | HARN-LIVE-06 | [Stash a private draft and review an editor change before sending](../tests/HARN-LIVE-06.md) | Harness | P1 | cli | 5 | qwen4, qwen38, halogen-qwen3-8-flash-next |
 | HARN-LIVE-07 | [Inspect and reverse an approved batch by conversation turn](../tests/HARN-LIVE-07.md) | Harness | P0 | cli&#42; | 6 | qwen4, qwen38, halogen-qwen3-8-flash-next |
 | CHAT-MENU-04 | [Inspect usage and compact only the attached session](../tests/CHAT-MENU-04.md) | Agent Messaging, Chat Connector, ACP, Harness | P1 | chat | 8 | telegram, slack, discord, matrix, mattermost, whatsapp |
+| CHAT-MENU-05 | [Use scoped native session actions safely](../tests/CHAT-MENU-05.md) | Agent Messaging, Chat Connector, ACP, Harness | P0 | chat | 6 | telegram, slack, discord, matrix, mattermost, whatsapp |
 | HARN-BG-01 | [Detach, observe and retrieve a native task](../tests/HARN-BG-01.md) | Harness | P1 | cli&#42; | 6 | local, provider |
 | HARN-BG-02 | [Bind approval, correction and interruption to the active run](../tests/HARN-BG-02.md) | Harness | P0 | cli&#42; | 6 | local, provider |
 | HARN-BG-03 | [Bound summary budgets and provider limits](../tests/HARN-BG-03.md) | Harness | P1 | cli&#42; | 6 | local, provider |
@@ -305,6 +306,8 @@ An asterisk next to the method indicates an explicit human gate.
 | HARN-GOAL-01 | [Review an enrolled goal worker and recover authority changes](../tests/HARN-GOAL-01.md) | Harness, Agent Workboard | P0 | cli&#42; | 6 | local, provider |
 | HARN-GOAL-02 | [Charge clean in-run goal checkpoints against the original limits](../tests/HARN-GOAL-02.md) | Harness, Agent Workboard | P0 | cli&#42; | 6 | local, provider |
 | HARN-BG-05 | [Answer an opted-in operator question through standalone container exec](../tests/HARN-BG-05.md) | Harness | P0 | cli&#42; | 5 | docker, podman |
+| CHAT-PACKAGE-01 | [Qualify the source crate with the real Messaging consumer](../tests/CHAT-PACKAGE-01.md) | Chat Connector, Agent Messaging | P0 | cli | 6 | local |
+| MSG-PRIVATE-01 | [Review and activate a keyless private model server](../tests/MSG-PRIVATE-01.md) | Agent Messaging, Harness | P0 | browser&#42; | 6 | rfc1918, cgnat, ula |
 
 ## Pass criteria
 

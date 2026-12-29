@@ -37,6 +37,10 @@ x-soulsteads-path: "reference/fixture-catalog.md"
 
 The [fixture requirements](dispatch-prerequisites.json) list exact role, build and receipt names by case. Use [run records](../docs/24-recording-a-run.md) to separate real devices and provider accounts from emulation and protocol fixtures.
 
+## Package and private model fixtures
+
+[Connector package qualification](../tests/CHAT-PACKAGE-01.md) needs exact source commits, a reviewed archive digest, locked dependencies and the committed Messaging consumer. A CI workflow definition alone is not an observed CI run. [Private model setup](../tests/MSG-PRIVATE-01.md) needs a specifically approved address, keyless independently instrumented peer and existing profile; the offline browser fixture proves only its simulated checks. [Scoped native controls](../tests/CHAT-MENU-05.md) need two distinct chat/session scopes, a held turn, capability advertisements and separate actor identities.
+
 ## Chat controls and installed clients
 
 Start with [CHAT-MENU-02](../tests/CHAT-MENU-02.md). Set `SOULSTEADS_CHAT_TEST_CONFIGS` to a private JSON file mapping backend names to the corresponding Messaging `acp.backends` entries for disposable clients. Run the selected fixture from the Messaging checkout.
