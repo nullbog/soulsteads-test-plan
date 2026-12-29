@@ -42,7 +42,8 @@ Source: [journeys/34-chat-session-commands.md](../journeys/34-chat-session-comma
 ### Preconditions / fixtures
 
 - Use the selected synthetic provider, two isolated conversations and threads, two independently identified authorized actors plus a denied actor. Attach an instrumented compatible Harness session with a controllably held turn and another session with reduced capabilities; record its live command advertisement and exact provider entry points.
-- Provision Discord's optional command IDs and the verified app or other provider-specific native prerequisites where needed. Use Slack's addressed thread `!session` or direct `!cancel`, `!usage`, `!compact`; Discord's provisioned `/messaging_cancel`, `/messaging_usage`, `/messaging_compact`; Mattermost's `/messaging_model cancel`, `usage`, `compact`; Matrix's `!session` reaction or `!pick`; WhatsApp's linked self-chat `!session`; and Telegram's documented `/cancel`, `/usage`, `/compact` text controls. Record unavailable optional features rather than assuming all entry points exist.
+- Provision Discord's optional command IDs and the verified app or other native prerequisites where needed. For Slack, use addressed thread `!session`, `!cancel`, `!usage`, or `!compact`, optional slash commands with an exact same-channel message link, or the **Session** message shortcut. For Mattermost, use `/messaging_model cancel`, `usage`, or `compact`, or the individually registered argument-free aliases. Apply the same thread and actor checks to each entry point. [Slack linked controls](../tests/CHAT-SLACK-01.md) · [Mattermost registrations](../tests/CHAT-MM-01.md)
+- Use Discord's registered `/messaging_cancel`, `/messaging_usage`, or `/messaging_compact`, Matrix's `!session` reaction or `!pick`, WhatsApp's linked self-chat `!session`, or Telegram's `/cancel`, `/usage`, and `/compact` text controls. Record which optional entries were provisioned and reached the receiver.
 
 ### Steps
 

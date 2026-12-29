@@ -1163,6 +1163,74 @@
         "chat-connector",
         "harness"
       ]
+    },
+    "CHAT-SLACK-01": {
+      "allowed_lanes": ["local"],
+      "required_receipts": ["verified-socket-mode-app", "scoped-threads-and-requesters", "held-session-controls", "independent-no-egress-counter"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["messaging", "chat-connector", "harness"]
+    },
+    "CHAT-MM-01": {
+      "allowed_lanes": ["local"],
+      "required_receipts": ["legacy-registration-baseline", "selected-alias-registration-set", "private-proxy-and-team-scope", "independent-backend-counters"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["messaging", "chat-connector", "harness"]
+    },
+    "MSG-DISCORD-01": {
+      "allowed_lanes": ["local"],
+      "required_receipts": ["enrolled-owner-browser", "connector-revision-and-legacy-access", "scoped-binding-import-fixture", "synthetic-discord-gateway"],
+      "required_roles": ["owner", "reviewer"],
+      "required_build_keys": ["messaging", "chat-connector", "browser"]
+    },
+    "MSG-SLACK-01": {
+      "allowed_lanes": ["local"],
+      "required_receipts": ["enrolled-owner-browser", "verified-synthetic-provider-scopes", "approved-local-model-route", "independent-session-and-approval-counters"],
+      "required_roles": ["owner", "operator", "reviewer"],
+      "required_build_keys": ["messaging", "chat-connector", "harness", "model-runtime", "browser"],
+      "variant_model": {"qwen38":"qwen38"}
+    },
+    "HARN-WORK-01": {
+      "allowed_lanes": ["local"],
+      "required_receipts": ["isolated-harness-home", "exact-project-journals", "held-waits-and-stale-receipts", "offline-request-and-state-counter"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["harness"]
+    },
+    "SUITE-WORK-01": {
+      "allowed_lanes": ["docker", "podman"],
+      "required_receipts": ["dedicated-engine", "fixed-background-project-volume", "both-background-profiles", "stopped-state-and-router-negative"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["suite", "harness"],
+      "variant_is_lane": true,
+      "lane_build": true
+    },
+    "HARN-EDIT-01": {
+      "allowed_lanes": ["local"],
+      "required_receipts": ["private-project-and-recovery-home", "approved-local-model-route", "mixed-edit-and-creation-fixtures", "stale-and-partial-outcome-controls"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["harness", "acp-client", "model-runtime"],
+      "variant_model": {"qwen38":"qwen38"}
+    },
+    "HARN-ACP-QUEST-01": {
+      "allowed_lanes": ["local"],
+      "required_receipts": ["approved-local-model-route", "form-and-legacy-acp-clients", "protected-profile-and-workspace", "held-cancellation-and-independent-approval"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["harness", "acp-client", "model-runtime"],
+      "variant_model": {"qwen38":"qwen38"}
+    },
+    "MSG-QUEST-01": {
+      "allowed_lanes": ["local"],
+      "required_receipts": ["enrolled-owner-browser", "approved-local-model-route", "generated-question-and-fallback-profiles", "independent-question-and-file-approval", "stale-and-unauthorized-browser"],
+      "required_roles": ["owner", "operator", "reviewer"],
+      "required_build_keys": ["messaging", "harness", "model-runtime", "browser"],
+      "variant_model": {"qwen38":"qwen38"}
+    },
+    "SUITE-BG-01": {
+      "allowed_lanes": ["docker", "podman"],
+      "required_receipts": ["dedicated-engine", "approved-local-chat-route", "private-background-workspace", "held-review-correction-and-question", "stopped-restore-target", "independent-request-and-effect-counters"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["suite", "harness", "model-router", "model-runtime"],
+      "variant_is_lane": true,
+      "lane_build": true
     }
   }
 }

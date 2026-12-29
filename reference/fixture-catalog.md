@@ -37,6 +37,20 @@ x-soulsteads-path: "reference/fixture-catalog.md"
 
 The [fixture requirements](dispatch-prerequisites.json) list exact role, build and receipt names by case. Use [run records](../docs/24-recording-a-run.md) to separate real devices and provider accounts from emulation and protocol fixtures.
 
+## Scoped chat and Harness fixtures
+
+| Fixture | Cases | Must prove |
+| --- | --- | --- |
+| Verified Socket Mode threads | [Slack links and shortcuts](../tests/CHAT-SLACK-01.md), [Slack native models](../tests/MSG-SLACK-01.md) | Same-channel permalink or shortcut to the actual root, another active thread, excluded actor, private responses and independent request counts |
+| Mattermost registrations and proxy | [Mattermost legacy and aliases](../tests/CHAT-MM-01.md) | Original two triggers, selected optional aliases with separate tokens, exact team/root/actor, unauthorized and repeated callbacks |
+| Existing owner browser and provider fixture | [Discord binding import](../tests/MSG-DISCORD-01.md), [Slack settings](../tests/MSG-SLACK-01.md) | Normal connector settings, stale and legacy writes, exact saved values, restart, and separately observed synthetic interactions |
+| Exact-project work and saved suite volume | [Harness work](../tests/HARN-WORK-01.md), [suite work](../tests/SUITE-WORK-01.md) | Active, waiting, stopped and stale evidence, another project, unchanged journals, limits, and an initialized isolated volume for Router-free inspection |
+| Mixed file batch with competing destinations | [Reviewed creation](../tests/HARN-EDIT-01.md) | Original and absent paths, owned parent, exact review, refusal of occupied or substituted paths, partial receipt and separate reversal |
+| Numbered ACP and Workspace questions | [ACP questions](../tests/HARN-ACP-QUEST-01.md), [owner questions](../tests/MSG-QUEST-01.md) | Opted-in and unsupported clients/profiles, exact local model, held and stale replies, select and decline, independent preview and file permission |
+| Suite worker control and restore | [Detached suite work](../tests/SUITE-BG-01.md) | Dedicated engine, saved default and opted-in profile, held review/correction/question, exact receipts and separate stopped restore target |
+
+The suite inspection and detached work cases require evidence scoped to the selected engine and volume. A receipt for a synthetic callback, browser save, model request or container startup covers its own observation. Use the approved real local model receipt for the applicable `qwen38` variant.
+
 ## Package and private model fixtures
 
 [Connector package qualification](../tests/CHAT-PACKAGE-01.md) needs exact source commits, a reviewed archive digest, locked dependencies and the committed Messaging consumer. A CI workflow definition alone is not an observed CI run. [Private model setup](../tests/MSG-PRIVATE-01.md) needs a specifically approved address, keyless independently instrumented peer and existing profile; the offline browser fixture proves only its simulated checks. [Scoped native controls](../tests/CHAT-MENU-05.md) need two distinct chat/session scopes, a held turn, capability advertisements and separate actor identities.

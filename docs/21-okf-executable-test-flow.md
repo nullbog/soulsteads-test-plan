@@ -63,6 +63,8 @@ The graph determines ordering, not whether an environment is capable of executin
 
 The engine-specific suite cases in journey 31 require receipts for the matching engine and the appropriate stopped restore target. Journey 35 records local and hosted goal-work variants independently and requires approval for the selected destination and budget. A local receipt cannot establish readiness for the hosted lane.
 
+Journey 37 requires the selected chat entry point, actual connector settings, and exact engine or served model where applicable. A synthetic transport receipt can establish private routing or callback behavior. A separate authorized model receipt establishes inference. Suite work and detached recovery require the selected engine's build identity and volume-specific evidence. [Scoped chat and Harness cases](../journeys/37-scoped-chat-and-harness-work.md)
+
 Use the metadata-only reference check.
 
 ```bash
