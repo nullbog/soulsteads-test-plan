@@ -42,7 +42,7 @@ Use isolated accounts, processes, homes, workspaces and volumes. Record the exac
 ### Preconditions / fixtures
 
 - Use an isolated verified Socket Mode app fixture with the `commands` scope, Interactivity, an explicitly allowlisted `C` channel, and thread isolation on. Enable Slack private thread menus. Use two threads in the same channel with distinct active session IDs, a sibling channel, an allowed requester, a second member and a denied member.
-- Provide an instrumented adapter with setting readback, supported and unsupported actions, one held turn and separate request and effect counts. The fixture must record every outbound request, including whether Messaging follows a message permalink or supplied response URL.
+- Provide an instrumented adapter with setting readback, supported and unsupported actions, one held turn and separate request and effect counts. Record Socket Mode acknowledgements and each outbound method in order. Let the configured Slack Web API fixture delay or change its `chat.getPermalink` response. Count any access to a pasted link or supplied response URL separately.
 
 ### Steps
 
@@ -51,6 +51,7 @@ Use isolated accounts, processes, homes, workspaces and volumes. Record the exac
 3. From the selected private menu open one advertised setting, apply a choice, and reopen the matching readout in A and B. Replay the action and try the same menu as the other member.
 4. In the linked-slash variant try `/messaging_usage`, `/messaging_compact` and `/messaging_cancel` against A with its exact link. In the shortcut variant use **Session** for the advertised controls. Hold the requester’s turn, attempt cancellation as the other member, and then request cancellation as the owning member.
 5. Repeat with missing and malformed links, a different workspace or channel link, conflicting shortcut coordinates, an empty thread, a missing capability, and a replayed Socket Mode envelope. Try `/messaging_help` without a link, then send one ordinary addressed message.
+6. For a linked command, hold the canonical lookup for a reply in A, then return the matching permalink. Repeat with B’s root in the same channel, a different reply, a failed lookup and a pasted link that claims B’s root for A’s reply. For a shortcut, disable the lookup endpoint and open the controls on A’s reply.
 
 ### Expected results
 
@@ -59,11 +60,12 @@ Use isolated accounts, processes, homes, workspaces and volumes. Record the exac
 3. The accepted setting is applied once to A and confirmed by its backend. B keeps its own selection and session. A different requester or replay cannot reuse the action.
 4. Usage reads A’s advertised data without model inference. Compaction runs only when offered and only after one deliberate action. Cancellation targets only the owner’s held turn. Any acknowledgement is a stop request until the fixture confirms settlement.
 5. Invalid, unauthorized, empty and unsupported controls cause zero inappropriate backend operations and never fall back to a recent thread. The read-only help works without a thread, and the subsequent addressed message follows ordinary delivery.
+6. Socket Mode acknowledges first. Linked commands use the verified installation’s `chat.getPermalink` with the channel and reply timestamp. No action runs while waiting. Only a matching workspace, channel, message and root can reach A. A failed or mismatched lookup sends a private error without a thread ID and changes neither session. The shortcut uses the verified message directly with zero permalink lookups.
 
 ### Negative / recovery cases
 
 - For a legacy help-only registration, verify private help still works and unregistered controls do not masquerade as provider commands. Include an unverified app, a disabled native option, and an excluded DM or externally shared channel.
-- Verify neither a response-supplied destination nor a permalink is fetched to resolve a target. If a state change is unconfirmed, inspect A before trying a fresh control.
+- Verify that neither the pasted URL nor the response URL receives a request. Denied actors and malformed commands must trigger zero canonical lookups. If a state change is unconfirmed, inspect A before trying a fresh control.
 
 ### Pass criteria
 
@@ -79,7 +81,7 @@ Use isolated accounts, processes, homes, workspaces and volumes. Record the exac
 
 ### Evidence
 
-- Exact Agent Messaging, Chat Connector and Harness revisions, selected variant, synthetic envelope and action names, masked actor/thread/session IDs, target resolution and readback counts. Provider replay evidence applies to the synthetic transport.
+- Exact Agent Messaging, Chat Connector and Harness revisions, selected variant, synthetic envelope and action names, masked actor/thread/session IDs, acknowledgement order, API method counts, private error destination, target resolution and readback counts. Provider replay evidence applies to the synthetic transport.
 
 ### Cleanup
 

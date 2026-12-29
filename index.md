@@ -23,6 +23,7 @@ license: "Apache-2.0"
 - [Connector package and reviewed private models](journeys/36-connector-package-private-model.md)
 - [Scoped native chat controls and recoverable Harness work](journeys/37-scoped-chat-and-harness-work.md)
 - [Harness route checks, named children and recoverable controls](journeys/38-harness-route-and-recoverable-controls.md)
+- [Chat Connector release and crates.io qualification](journeys/39-connector-release.md)
 - [Record and review a test run](docs/24-recording-a-run.md)
 
 ## Pass criteria

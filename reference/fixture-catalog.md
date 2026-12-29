@@ -41,7 +41,7 @@ The [fixture requirements](dispatch-prerequisites.json) list exact role, build a
 
 | Fixture | Cases | Must prove |
 | --- | --- | --- |
-| Verified Socket Mode threads | [Slack links and shortcuts](../tests/CHAT-SLACK-01.md), [Slack native models](../tests/MSG-SLACK-01.md) | Same-channel permalink or shortcut to the actual root, another active thread, excluded actor, private responses and independent request counts |
+| Verified Socket Mode threads | [Slack links and shortcuts](../tests/CHAT-SLACK-01.md), [Slack native models](../tests/MSG-SLACK-01.md) | Acknowledgement order, held canonical lookup, same-channel reply and root mismatch, shortcut with zero lookups, excluded actor, private responses and independent request counts |
 | Mattermost registrations and proxy | [Mattermost legacy and aliases](../tests/CHAT-MM-01.md) | Original two triggers, selected optional aliases with separate tokens, exact team/root/actor, unauthorized and repeated callbacks |
 | Existing owner browser and provider fixture | [Discord binding import](../tests/MSG-DISCORD-01.md), [Slack settings](../tests/MSG-SLACK-01.md) | Normal connector settings, stale and legacy writes, exact saved values, restart, and separately observed synthetic interactions |
 | Exact-project work and saved suite volume | [Harness work](../tests/HARN-WORK-01.md), [suite work](../tests/SUITE-WORK-01.md) | Active, waiting, stopped and stale evidence, another project, unchanged journals, limits, and an initialized isolated volume for Router-free inspection |
@@ -56,6 +56,8 @@ The [fixture requirements](dispatch-prerequisites.json) list exact role, build a
 The suite inspection and detached work cases require evidence scoped to the selected engine and volume. A receipt for a synthetic callback, browser save, model request or container startup covers its own observation. Use the approved real local model receipt for the applicable `qwen38` variant.
 
 ## Package and private model fixtures
+
+[Release verification](../tests/CHAT-PACKAGE-02.md) uses read-only access to the exact native run and attempt, aggregate ZIP, release attachments and qualification-only run. Keep the crate digest, ZIP digest and GitHub release ID separate. No test uses a registry upload token.
 
 [Connector package qualification](../tests/CHAT-PACKAGE-01.md) needs exact source commits, a reviewed archive digest, locked dependencies and the committed Messaging consumer. A CI workflow definition alone is not an observed CI run. [Private model setup](../tests/MSG-PRIVATE-01.md) needs a specifically approved address, keyless independently instrumented peer and existing profile; the offline browser fixture proves only its simulated checks. [Scoped native controls](../tests/CHAT-MENU-05.md) need two distinct chat/session scopes, a held turn, capability advertisements and separate actor identities.
 

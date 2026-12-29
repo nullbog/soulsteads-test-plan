@@ -1124,6 +1124,12 @@
         "messaging"
       ]
     },
+    "CHAT-PACKAGE-02": {
+      "allowed_lanes": ["local"],
+      "required_receipts": ["reviewed-crate-digest", "native-run-and-attempt", "github-release-record", "qualification-only-run"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["chat-connector", "native-aggregate"]
+    },
     "MSG-PRIVATE-01": {
       "allowed_lanes": [
         "local"
@@ -1166,7 +1172,7 @@
     },
     "CHAT-SLACK-01": {
       "allowed_lanes": ["local"],
-      "required_receipts": ["verified-socket-mode-app", "scoped-threads-and-requesters", "held-session-controls", "independent-no-egress-counter"],
+      "required_receipts": ["verified-socket-mode-app", "scoped-threads-and-requesters", "held-session-controls", "canonical-permalink-fixture", "independent-no-egress-counter"],
       "required_roles": ["operator", "reviewer"],
       "required_build_keys": ["messaging", "chat-connector", "harness"]
     },

@@ -26,7 +26,7 @@ Test sender admission independently with another fixture identity.
 | Slack | Saved workspace channel, group DM and one-to-one DM links, message URLs and canonical IDs | `C` and `G` IDs in `allowedChannels`, `D` IDs in `allowedDirectMessages` | A workspace join link has no channel, and a different workspace cannot supply one |
 | Discord | Channel link, thread link, provider-confirmed guild invite with one accessible message channel | Exact `allowedChannels` ID for that channel or thread | Guild-only, unsupported or inaccessible channel invitations, or a DM URL with no supported guild scope |
 | Matrix | Room ID, `matrix.to`, Element, `matrix:` link and alias on the configured homeserver | Stable `allowedRooms` ID. A copied alias uses the configured homeserver. | Unresolved alias or invalid room reference. A `via` hint cannot change the destination used for lookup. |
-| Mattermost | Channel URL and post permalink from the configured server, including a server under a path prefix | Channel ID in `allowedChannels` confirmed for the referenced team | A team invitation, a link on another server or prefix, or a permalink with the wrong team |
+| Mattermost | Channel URL and post permalink from the configured server, including a server under a path prefix. Include direct and group-direct posts. | Exact `allowedChannels` ID from the post and channel records. Team channels also require the matching team. | Team invitation, different server or prefix, incorrect channel ID or a team channel under the wrong team |
 | WhatsApp | Phone link from `wa.me`, canonical linked-device address and an ordinary group invitation on its active linked device | Canonical chat address in `allowedChats` | An opaque contact short link, community parent, hidden or suspended group, or a group invitation without its matching device |
 
 Provider inventories contain only what the saved connection can read. An exact
@@ -84,6 +84,7 @@ and private server URL out of the report.
 - Simulate an unavailable lookup, restore the fixture and retry once. Only the successful response can be added.
 - Start Discord with unrestricted conversations. Adding a resolved channel turns off **Allow any channel and direct messages** in the draft. Discard restores the original scope. Repeat and save to restrict admission to A. Entering A manually must have the same effect.
 - Start Slack with one-to-one DMs disabled. Adding a resolved `D` ID narrows only the DM list. The DM switch stays off, the group list stays intact and an unapproved sender still cannot reach the agent.
+- For Mattermost, resolve separate post links to a direct channel (`D`) and a group-direct channel (`G`) with an empty `team_id`. Each selects its matching channel without a team lookup. Neither link qualifies for a team-scoped thread command. Reject a direct channel with a nonempty team, a missing team field, a team channel with an empty team or a post whose channel ID disagrees with the returned channel.
 
 ### Pass criteria
 
@@ -156,6 +157,7 @@ and private server URL out of the report.
 
 - Run `cargo test --locked --test wire_api_replay` for its covered transports and the applicable Matrix or WhatsApp integration suites separately. Record unsupported fixture capabilities explicitly.
 - For a legacy standalone WhatsApp store, verify private migration on a dedicated owned copy. A mixed directory, linked file or group-writable folder must be refused without altering unrelated files.
+- Hold a linked WhatsApp text callback while delivering an approval reaction. Confirm both callbacks enter before requesting shutdown. Hold both until cancelled and record when each is dropped. Both must settle before the device reports `Stopped`. A late callback from the old device must cause no prompt, approval or send, including after restart.
 
 ### Pass criteria
 
