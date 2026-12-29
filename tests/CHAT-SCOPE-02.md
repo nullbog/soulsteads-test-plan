@@ -66,6 +66,7 @@ Source: [journeys/30-chat-routing-and-settings.md](../journeys/30-chat-routing-a
 
 - Run `cargo test --locked --test wire_api_replay` for its covered transports and the applicable Matrix or WhatsApp integration suites separately. Record unsupported fixture capabilities explicitly.
 - For a legacy standalone WhatsApp store, verify private migration on a dedicated owned copy. A mixed directory, linked file or group-writable folder must be refused without altering unrelated files.
+- Hold a linked WhatsApp text callback while delivering an approval reaction. Confirm both callbacks enter before requesting shutdown. Hold both until cancelled and record when each is dropped. Both must settle before the device reports `Stopped`. A late callback from the old device must cause no prompt, approval or send, including after restart.
 
 ### Pass criteria
 

@@ -31,6 +31,7 @@ x-soulsteads-path: "reference/traceability-matrix.md"
 | Continue configuring an existing installation | [Regular settings](../tests/MSG-SETTINGS-01.md), [add native Harness](../tests/MSG-SETTINGS-02.md), [sign-in changes](../tests/MSG-SETTINGS-03.md) | Retained history, approved directory and session transitions |
 | Confirm end-to-end delivery | [Real provider checks](../tests/CHAT-SCOPE-04.md), [real model behind a simulated transport](../tests/MSG-NATIVE-03.md) | Record provider authorization separately from model inference evidence |
 | Qualify the distributable SDK and actual consumer | [Connector package and Messaging](../tests/CHAT-PACKAGE-01.md) | Exact archive digest, locked consumer and dry-run evidence |
+| Verify the released SDK before registry publication | [Release evidence](../tests/CHAT-PACKAGE-02.md) | Tagged source, four native targets, seven checksums, published assets and skipped upload jobs |
 | Connect a reviewed keyless private model | [Private model setup](../tests/MSG-PRIVATE-01.md) | Approved address class, no-key peer observation and profile isolation |
 | Control the intended native chat session | [Scoped native actions](../tests/CHAT-MENU-05.md) | Actor, session and one-use outcomes with independent counters |
 | Target the exact Slack or Mattermost thread | [Slack links and shortcuts](../tests/CHAT-SLACK-01.md), [Mattermost legacy and aliases](../tests/CHAT-MM-01.md) | Verified installation or private proxy, thread root, requester and independent counts |

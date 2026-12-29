@@ -9,8 +9,8 @@ x-soulsteads-path: "reference/test-index.md"
 
 # Test index
 
-These 307 cases pair 1,609 actions with individual expected results.
-The full plan needs 492 separate [run records](../docs/24-recording-a-run.md).
+These 308 cases pair 1,616 actions with individual expected results.
+The full plan needs 493 separate [run records](../docs/24-recording-a-run.md).
 Record each named variant separately. The dash indicates one record for the case.
 An asterisk next to the method indicates an explicit human gate.
 
@@ -308,7 +308,7 @@ An asterisk next to the method indicates an explicit human gate.
 | HARN-BG-05 | [Answer an opted-in operator question through standalone container exec](../tests/HARN-BG-05.md) | Harness | P0 | cli&#42; | 5 | docker, podman |
 | CHAT-PACKAGE-01 | [Qualify the source crate with the real Messaging consumer](../tests/CHAT-PACKAGE-01.md) | Chat Connector, Agent Messaging | P0 | cli | 6 | local |
 | MSG-PRIVATE-01 | [Review and activate a keyless private model server](../tests/MSG-PRIVATE-01.md) | Agent Messaging, Harness | P0 | browser&#42; | 6 | rfc1918, cgnat, ula |
-| CHAT-SLACK-01 | [Open the exact Slack thread from a linked slash command or shortcut](../tests/CHAT-SLACK-01.md) | Agent Messaging, Chat Connector, Harness | P0 | chat | 5 | linked-slash, message-shortcut |
+| CHAT-SLACK-01 | [Open the exact Slack thread from a linked slash command or shortcut](../tests/CHAT-SLACK-01.md) | Agent Messaging, Chat Connector, Harness | P0 | chat | 6 | linked-slash, message-shortcut |
 | CHAT-MM-01 | [Preserve legacy Mattermost controls alongside optional aliases](../tests/CHAT-MM-01.md) | Agent Messaging, Chat Connector, Harness | P0 | chat | 5 | legacy, aliases |
 | MSG-DISCORD-01 | [Import Discord native command bindings from ordinary owner settings](../tests/MSG-DISCORD-01.md) | Agent Messaging, Chat Connector | P1 | browser | 5 | local |
 | MSG-SLACK-01 | [Enable Slack native model menus through normal Workspace settings](../tests/MSG-SLACK-01.md) | Agent Messaging, Chat Connector, Harness | P1 | browser&#42; | 5 | qwen38 |
@@ -325,6 +325,7 @@ An asterisk next to the method indicates an explicit human gate.
 | HARN-ACP-REMOVE-01 | [Recover an ACP session after an authorized idle removal](../tests/HARN-ACP-REMOVE-01.md) | Harness, ACP | P0 | cli | 4 | synthetic |
 | HARN-TTY-QUEST-01 | [Answer a numbered full-screen question with separate file approval](../tests/HARN-TTY-QUEST-01.md) | Harness | P0 | cli | 4 | qwen38, qwen4, halogen-qwen3-8-flash-next |
 | HARN-TTY-QUEST-02 | [Keep full-screen question controls bound to their pending attempt](../tests/HARN-TTY-QUEST-02.md) | Harness | P0 | cli | 4 | synthetic |
+| CHAT-PACKAGE-02 | [Verify the GitHub SDK release and anonymous registry qualification](../tests/CHAT-PACKAGE-02.md) | Chat Connector | P0 | cli | 6 | first-release |
 
 ## Pass criteria
 

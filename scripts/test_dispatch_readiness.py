@@ -147,6 +147,20 @@ class ReadinessTests(unittest.TestCase):
                     without_approval = [record for record in records if record['kind'] != 'human-gate']
                     self.assertFalse(assess(self.cases[case], self.contract, scope, without_approval)['dispatchable'])
 
+    def test_release_needs_its_own_native_attempt_and_qualification_receipts(self):
+        case = 'CHAT-PACKAGE-02'
+        scope = self.scoped_fixture(case, 'first-release')
+        receipts = self.scoped_receipts(case, scope)
+        self.assertTrue(assess(self.cases[case], self.contract, scope, receipts)['dispatchable'])
+        for key in ('native-run-and-attempt', 'github-release-record', 'qualification-only-run'):
+            with self.subTest(receipt=key):
+                other = copy.deepcopy(receipts)
+                stale = next(record for record in other if record['name'] == key)
+                stale['scope']['builds']['native-aggregate'] = 'different-attempt'
+                result = assess(self.cases[case], self.contract, scope, other)
+                self.assertFalse(result['dispatchable'])
+                self.assertIn('matching passed fixture receipt missing: ' + key, result['blocked'])
+
     def scoped_fixture(self, case, variant, lane='local'):
         rule = self.contract['cases'][case]
         scope = self.scope(lane=lane)

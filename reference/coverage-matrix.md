@@ -51,6 +51,7 @@ For exact per-product first-use requirements, supported surfaces, and observed e
 | Locked Connector package and keyless private model setup | [36](../journeys/36-connector-package-private-model.md) | Messaging, Chat Connector, Harness |
 | Slack links and shortcuts, Mattermost aliases and legacy, Discord and Slack owner settings, scoped work, mixed file edits, ACP and Workspace questions, and suite detached recovery | [37](../journeys/37-scoped-chat-and-harness-work.md) | Messaging, Chat Connector, ACP, Harness, Model Router and the suite |
 | Offline and live diagnostics, named child roles and progress, recoverable ACP removal, and full-screen questions | [38](../journeys/38-harness-route-and-recoverable-controls.md) | Harness and ACP |
+| Four-platform release and crates.io qualification without upload | [39](../journeys/39-connector-release.md) | Chat Connector |
 
 ## Pass criteria
 
