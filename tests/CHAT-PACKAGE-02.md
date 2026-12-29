@@ -7,7 +7,7 @@ timestamp: "2026-12-29T04:00:00Z"
 x-soulsteads-test-id: "CHAT-PACKAGE-02"
 x-soulsteads-source: "journeys/39-connector-release.md"
 x-soulsteads-phase: "39-connector-release"
-x-soulsteads-order: 308
+x-soulsteads-order: 309
 x-soulsteads-automation-class: "cli"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []

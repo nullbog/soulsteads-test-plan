@@ -999,6 +999,7 @@
       "allowed_lanes": ["local", "provider"],
       "required_receipts": ["approved-model-destination-and-budget", "private-enrolled-workboard-goal",
                             "independent-workboard-review", "held-goal-worker-review", "credential-and-profile-controls",
+                            "controlled-admission-and-workboard-restart",
                             "independent-effect-counter", "stopped-restore-target"],
       "required_roles": ["operator", "tool-reviewer", "workboard-reviewer"],
       "required_build_keys": ["harness", "workboard", "model-runtime"],
@@ -1201,6 +1202,12 @@
       "required_roles": ["owner", "operator", "reviewer"],
       "required_build_keys": ["messaging", "chat-connector", "harness", "model-runtime", "browser"],
       "variant_model": {"qwen38":"qwen38"}
+    },
+    "HARN-HANDOFF-01": {
+      "allowed_lanes": ["local"],
+      "required_receipts": ["separate-private-homes-and-output", "controlled-loopback-model-and-counters", "synthetic-path-and-privacy-markers", "selected-workspace-path-variant"],
+      "required_roles": ["operator", "reviewer"],
+      "required_build_keys": ["harness"]
     },
     "HARN-WORK-01": {
       "allowed_lanes": ["local"],
