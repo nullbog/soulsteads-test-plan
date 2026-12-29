@@ -9,8 +9,8 @@ x-soulsteads-path: "reference/test-index.md"
 
 # Test index
 
-These 308 cases pair 1,616 actions with individual expected results.
-The full plan needs 493 separate [run records](../docs/24-recording-a-run.md).
+These 309 cases pair 1,621 actions with individual expected results.
+The full plan needs 499 separate [run records](../docs/24-recording-a-run.md).
 Record each named variant separately. The dash indicates one record for the case.
 An asterisk next to the method indicates an explicit human gate.
 
@@ -326,6 +326,7 @@ An asterisk next to the method indicates an explicit human gate.
 | HARN-TTY-QUEST-01 | [Answer a numbered full-screen question with separate file approval](../tests/HARN-TTY-QUEST-01.md) | Harness | P0 | cli | 4 | qwen38, qwen4, halogen-qwen3-8-flash-next |
 | HARN-TTY-QUEST-02 | [Keep full-screen question controls bound to their pending attempt](../tests/HARN-TTY-QUEST-02.md) | Harness | P0 | cli | 4 | synthetic |
 | CHAT-PACKAGE-02 | [Verify the GitHub SDK release and anonymous registry qualification](../tests/CHAT-PACKAGE-02.md) | Chat Connector | P0 | cli | 6 | first-release |
+| NATIVE-NOTICES-01 | [Confirm the right license text reaches each native package](../tests/NATIVE-NOTICES-01.md) | Forge, Gateway, Manager, Agent Messaging, Model Router, Workboard | P0 | cli | 5 | forge, gateway, manager, messaging, router, workboard |
 
 ## Pass criteria
 

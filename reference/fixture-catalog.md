@@ -57,6 +57,8 @@ The suite inspection and detached work cases require evidence scoped to the sele
 
 ## Package and private model fixtures
 
+[Native package notices](../tests/NATIVE-NOTICES-01.md) require the selected product’s release toolchain, target-specific dependency graphs, verified upstream text and registry archives, Linux baseline notice trees and actual Apple artifacts. A simulated binary covers notice collection only.
+
 [Release verification](../tests/CHAT-PACKAGE-02.md) uses read-only access to the exact native run and attempt, aggregate ZIP, release attachments and qualification-only run. Keep the crate digest, ZIP digest and GitHub release ID separate. No test uses a registry upload token.
 
 [Connector package qualification](../tests/CHAT-PACKAGE-01.md) needs exact source commits, a reviewed archive digest, locked dependencies and the committed Messaging consumer. A CI workflow definition alone is not an observed CI run. [Private model setup](../tests/MSG-PRIVATE-01.md) needs a specifically approved address, keyless independently instrumented peer and existing profile; the offline browser fixture proves only its simulated checks. [Scoped native controls](../tests/CHAT-MENU-05.md) need two distinct chat/session scopes, a held turn, capability advertisements and separate actor identities.
