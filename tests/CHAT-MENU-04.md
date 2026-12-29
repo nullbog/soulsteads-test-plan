@@ -7,7 +7,7 @@ timestamp: "2026-12-29T04:00:00Z"
 x-soulsteads-test-id: "CHAT-MENU-04"
 x-soulsteads-source: "journeys/34-chat-session-commands.md"
 x-soulsteads-phase: "34-chat-session-commands"
-x-soulsteads-order: 274
+x-soulsteads-order: 278
 x-soulsteads-automation-class: "chat"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []
