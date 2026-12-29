@@ -9,8 +9,8 @@ x-soulsteads-path: "reference/test-index.md"
 
 # Test index
 
-These 265 cases pair 1,378 actions with individual expected results.
-The full plan needs 362 separate [run records](../docs/24-recording-a-run.md).
+These 269 cases pair 1,401 actions with individual expected results.
+The full plan needs 412 separate [run records](../docs/24-recording-a-run.md).
 Record each named variant separately. The dash indicates one record for the case.
 An asterisk next to the method indicates an explicit human gate.
 
@@ -257,8 +257,12 @@ An asterisk next to the method indicates an explicit human gate.
 | CHAT-SCOPE-02 | [Keep admission and delivery equivalent across the connector migration](../tests/CHAT-SCOPE-02.md) | Agent Messaging, Chat Connector | P0 | chat | 6 | telegram, slack, discord, matrix, mattermost, whatsapp |
 | CHAT-SCOPE-03 | [Choose explicit mentions or all allowed group messages](../tests/CHAT-SCOPE-03.md) | Agent Messaging, Chat Connector | P0 | chat | 6 | slack, discord |
 | CHAT-SCOPE-04 | [Authorize an actual provider round trip separately](../tests/CHAT-SCOPE-04.md) | Agent Messaging, Chat Connector | P0 | chat&#42; | 5 | telegram, slack, discord, matrix, mattermost, whatsapp |
+| CHAT-SCOPE-05 | [Browse channels from a saved account and select more than one](../tests/CHAT-SCOPE-05.md) | Agent Messaging, Chat Connector | P0 | browser | 6 | telegram, slack, discord, matrix, mattermost, whatsapp |
+| CHAT-MENU-01 | [Use a provider menu and verify the selected session](../tests/CHAT-MENU-01.md) | Agent Messaging, Chat Connector, Harness | P0 | chat | 6 | telegram, slack, discord, matrix, mattermost, whatsapp |
+| CHAT-MENU-02 | [Match chat commands to each connected backend](../tests/CHAT-MENU-02.md) | Agent Messaging, Chat Connector, ACP, Harness | P1 | chat | 5 | telegram-soulsteads, telegram-pi, telegram-opencode, telegram-codex, telegram-claude, telegram-copilot, slack-soulsteads, slack-pi, slack-opencode, slack-codex, slack-claude, slack-copilot, discord-soulsteads, discord-pi, discord-opencode, discord-codex, discord-claude, discord-copilot, matrix-soulsteads, matrix-pi, matrix-opencode, matrix-codex, matrix-claude, matrix-copilot, mattermost-soulsteads, mattermost-pi, mattermost-opencode, mattermost-codex, mattermost-claude, mattermost-copilot, whatsapp-soulsteads, whatsapp-pi, whatsapp-opencode, whatsapp-codex, whatsapp-claude, whatsapp-copilot |
 | MSG-SETTINGS-01 | [Reopen every onboarding setting from a signed-in chat](../tests/MSG-SETTINGS-01.md) | Agent Messaging, Chat Connector | P0 | browser | 6 | desktop, narrow-mobile |
 | MSG-SETTINGS-02 | [Add the first native Harness after choosing another backend](../tests/MSG-SETTINGS-02.md) | Agent Messaging, Harness | P0 | browser | 5 | pi, opencode, codex, claude |
+| MSG-SETTINGS-03 | [Change the owner sign-in without resetting the Workspace](../tests/MSG-SETTINGS-03.md) | Agent Messaging | P0 | browser | 6 | desktop, narrow-mobile |
 | MSG-NATIVE-01 | [Verify native first reply, correction and recall after replacement](../tests/MSG-NATIVE-01.md) | Agent Messaging, Harness | P0 | browser | 6 | qwen4, qwen38, halogen-qwen3-8-flash-next |
 | MSG-NATIVE-02 | [Review file access and in-session controls from the browser](../tests/MSG-NATIVE-02.md) | Agent Messaging, Harness | P0 | browser&#42; | 6 | qwen4, qwen38, halogen-qwen3-8-flash-next |
 | MSG-NATIVE-03 | [Bridge local Mattermost events to a real native model](../tests/MSG-NATIVE-03.md) | Agent Messaging, Harness, Chat Connector | P0 | chat | 4 | qwen4, qwen38, halogen-qwen3-8-flash-next |

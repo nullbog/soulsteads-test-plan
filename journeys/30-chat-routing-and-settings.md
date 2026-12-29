@@ -23,7 +23,7 @@ Test sender admission independently with another fixture identity.
 | Provider | Selection to exercise | What must be saved | Control that must not add a room |
 | --- | --- | --- | --- |
 | Telegram | Public chat name, public message link, private channel message link under `t.me/c/` and numeric ID | Numeric `allowedChats` ID, preserving its sign | A private join code cannot be resolved by the Bot API |
-| Slack | Saved workspace channel and message URLs and canonical channel ID | `allowedChannels` ID from that workspace | A workspace join link has no channel, and a different workspace cannot supply one |
+| Slack | Saved workspace channel, group DM and one-to-one DM links, message URLs and canonical IDs | `C` and `G` IDs in `allowedChannels`, `D` IDs in `allowedDirectMessages` | A workspace join link has no channel, and a different workspace cannot supply one |
 | Discord | Channel link, thread link, provider-confirmed guild invite with one accessible message channel | Exact `allowedChannels` ID for that channel or thread | Guild-only, unsupported or inaccessible channel invitations |
 | Matrix | Room ID, `matrix.to`, Element, `matrix:` link and alias on the configured homeserver | Stable `allowedRooms` ID from the selected server | Unresolved alias or invalid room reference |
 | Mattermost | Channel URL and post permalink from the configured server | Channel ID in `allowedChannels` | A team invitation or link on another server |
@@ -77,6 +77,8 @@ and private server URL out of the report.
 
 - Resolve the control reference and a malformed link. The picker explains why the room is unknown without retaining the link. Existing room A stays intact.
 - Simulate an unavailable lookup, restore the fixture and retry once. Only the successful response can be added.
+- Start Discord with unrestricted conversations. Adding a resolved channel turns off **Allow any channel and direct messages** in the draft. Discard restores the original scope. Repeat and save to restrict admission to A. Entering A manually must have the same effect.
+- Start Slack with one-to-one DMs disabled. Adding a resolved `D` ID narrows only the DM list. The DM switch stays off, the group list stays intact and an unapproved sender still cannot reach the agent.
 
 ### Pass criteria
 
@@ -220,6 +222,8 @@ and private server URL out of the report.
 ### Negative / recovery cases
 
 - Deliver the provider’s missing-event or missing-content scenario separately. Preserve safe admission, restore required test permissions, and repeat the unaddressed positive case.
+- With Slack DMs enabled, omit `allowedDirectMessages` to verify legacy sender admission. Restrict it to one `D` ID and repeat from a second DM. Only the selected DM may prompt. A restricted empty list denies both. Restore unrestricted DM rooms only after reviewing the change.
+- With Slack's explicit group mode selected, verify that changing a legacy reply flag cannot silently override the visible mode. Restore **Existing behavior** and verify the prior flag still works.
 
 ### Pass criteria
 
@@ -309,6 +313,233 @@ and private server URL out of the report.
 ### Cleanup
 
 - Stop the test consumer, remove the dedicated test grants and fixtures as authorized, and verify no copy is still connected.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## CHAT-SCOPE-05: Browse channels from a saved account and select more than one
+
+**User job:** Pick the exact conversations a bot should use without copying internal IDs or granting it new access.
+
+**Products:** Agent Messaging, Chat Connector
+
+**Role:** Enrolled owner and an operator of a disposable provider fixture.
+
+**Human gate:** false
+
+**Automation class:** browser
+
+**Severity:** P0
+
+**Variants:** telegram, slack, discord, matrix, mattermost, whatsapp
+
+### Preconditions / fixtures
+
+- Use a fresh 390×844 owner browser, an integration session and two separate fixture accounts. Include two eligible rooms with the same displayed name, a third manually selected ID, a denied room and one eligible sender. Instrument directory reads, membership changes, prompts and outbound messages independently.
+- For Slack, expose channel, group DM and direct-message memberships with independently controllable read scopes. For Discord include two servers, a hidden channel and a thread. For Matrix include a joined room with no readable name. For Mattermost include at least 26 active channels and one archived channel.
+- For Telegram feed the single running fixture consumer eligible, ignored and duplicate updates, then advance beyond one hour. For WhatsApp use an isolated linked-device capability with two participating groups and recheck without the capability. Do not contact a personal account.
+
+### Steps
+
+1. Open **Chat options → Manage chat apps** from an ordinary signed-in chat. Stage the account and verify the initial access state before asking for a list.
+2. Select **Browse channels** or Telegram’s **Browse recent chats**. Check the provider requests, account, exact IDs, room types and displayed names.
+3. Filter by part of a name, select the first matching room, clear the search and load a second page where available. Search by exact ID and add another room.
+4. Hide the list. Inspect the typed IDs and the saved configuration separately. Discard the draft, reopen the list and select the same pair again.
+5. Save and restart with the same state. Reopen the connector and replay the two chosen rooms, the original manual room, the excluded room and a denied sender in a chosen room.
+6. Run `workspace configure list-chats APP --json --pages 2` from the matching private host. For Telegram check the CLI explanation, then reopen **Browse recent chats** after restart.
+
+### Expected results
+
+1. No directory is read automatically. New unsaved credentials cannot query the previous account. Browsing becomes available after saving the required connection. The previous room and sender policies are unchanged.
+2. Slack separates `D` IDs from channels and group DMs. Discord distinguishes servers and omits hidden channels. Matrix can fall back to a joined ID. Mattermost omits archived entries. Telegram shows only recent admitted IDs and eligible group names, without a second poll. WhatsApp lists groups without querying participants or history.
+3. Search stays local to the loaded pages. Selection survives filtering and pagination. Duplicate names have distinct IDs. No form submission, accidental duplicate or horizontal scrolling occurs.
+4. The draft contains the original manual ID and both additions exactly once. No save has occurred. Discard restores the exact baseline. Repeating the selection produces the same draft.
+5. Canonical IDs alone are persisted. Only the three authorized rooms accept the eligible sender, subject to the existing reply policy. A denied sender remains excluded. No DM switch, account grant or connector enablement changed implicitly.
+6. CLI results agree with the eligible inventory in the requested pages and identify any partial result. Listing leaves the manifest unchanged. Telegram directs the owner to links or recent chats, and the previous process’s in-memory list is gone.
+
+### Negative / recovery cases
+
+- Request the directory from an integration session, with an old revision or using a continuation from a different agent, connector or signed-in browser. None returns a directory page. A fresh owner query recovers.
+- Remove a required read scope, delay the provider and try an unreachable server. Show a partial or unavailable result with the direct link or ID alternative. A failed read, expired continuation or hidden panel cannot replace the existing draft.
+- Verify that markup in a synthetic display name renders as text, no room name or provider token is copied to the manifest or general configuration response, and that signing out removes all visible entries.
+- In a scope where an empty list would admit all chats, uncheck the final saved room. The picker must explain the consequence and keep the restriction intact until a deliberate scope change.
+
+### Pass criteria
+
+- Explicit browsing, multi-select and discard are independent of approval, activation and delivery. All selected IDs survive save and restart without widening the audience.
+
+### Fail criteria
+
+- A hidden conversation is exposed, a page belongs to another account, a draft is silently lost, a denied event prompts the model or listing itself consumes an update, joins a room or sends a post.
+
+### Blocked criteria
+
+- The isolated provider cannot represent the selected account, identity, pages or active device. Record the missing capability and do not substitute another provider.
+
+### Evidence
+
+- Masked directory and draft screenshots, page sizes and initial and final ID digests, per-method read and write counts, CLI exit, restart result and admission matrix. Exclude raw names, cursors, credentials and invitation URLs.
+
+### Cleanup
+
+- Revoke disposable grants, close both browsers, stop the synthetic consumer and delete only the test volume and directory fixture.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## CHAT-MENU-01: Use a provider menu and verify the selected session
+
+**User job:** Find common commands in the chat app and change one supported option without touching another conversation.
+
+**Products:** Agent Messaging, Chat Connector, Harness
+
+**Role:** Local provider fixture operator and independent session reviewer.
+
+**Human gate:** false
+
+**Automation class:** chat
+
+**Severity:** P0
+
+**Variants:** telegram, slack, discord, matrix, mattermost, whatsapp
+
+### Preconditions / fixtures
+
+- Supply a local protocol fixture, two users, two conversation scopes and an attached native Harness session advertising two models, effort and Plan/Build. Keep separate counters for provider acknowledgments, menu messages, option changes, prompts and delivery.
+- Use the following surface for the selected app. Render controls with a provider fixture or isolated client. Verify the actual registration or setup artifacts used by that app, including existing operator configuration.
+
+| App | Entry point | Selection evidence |
+| --- | --- | --- |
+| Telegram | Private chat command list and `/commands` | Exact chat and language, inline keyboard, sender and callback receipt |
+| Slack | Configured `/messaging_commands` and addressed `!model` in the existing thread | Private response and thread-bound selection. A slash payload alone cannot select an inferred thread |
+| Discord | Provisioned guild commands including `/messaging_commands` and `/messaging_model` | Configured app, guild, command and channel or thread, private component result |
+| Matrix | Addressed `!commands` and `!model` in an eligible conversation | Numbered reaction on the offered event, typed choice alternative, no option name in the public reaction key |
+| Mattermost | Provisioned `/messaging_help` and `/messaging_model` in the original thread | Private dropdown, exact server and callback scope, status receipt |
+| WhatsApp | `!commands` and `!model` in the linked account’s self-chat | Numeric native reply quoting the menu message and a separate typed choice alternative |
+
+### Steps
+
+1. Start from an existing authorized session and open the command list. Compare visible actions with the configured provider surface and account’s permissions.
+2. Open the model picker, inspect the selected model and count, choose a different advertised option and request its current status.
+3. Ask for reasoning effort and then mode in the same conversation using the app’s supported menu or arguments. Choose a supported level and Plan, then read each value back.
+4. Repeat a completed selection and try a still-valid choice in the other user or room. Replay after expiry, replacement of the original session and restart.
+5. Simulate a failed menu delivery or a client that intercepts slash commands. Use the documented alternate input in a fresh eligible session, then send an ordinary message.
+6. Compare the two conversation records and all provider and backend counts. Inspect the owner’s previous command registrations and any existing language-specific customizations.
+
+### Expected results
+
+1. The provider-specific entry point is discoverable. Help accurately identifies available actions, required permissions and typed alternatives. It does not start a second session.
+2. A single accepted choice changes the first conversation once. The correct current ID is visible in its status. The action does not issue a model prompt.
+3. The chosen effort and Plan values are bound to the original session. Build remains available. Only a matching explicitly advertised choice can change its own setting.
+4. The other identity and conversation cannot use this receipt. A replay, stale menu or previous-process choice produces no further mutation or model request.
+5. The fallback identifies the intended session and presents actionable guidance. The permitted ordinary message still completes once. A failed menu does not cause repeated provider posts.
+6. Only selected live controls changed. The second session and unrelated operator registrations remain intact. No participant receives credentials, private menu data intended for someone else or a provider callback secret.
+
+### Negative / recovery cases
+
+- Offer a model list beyond the app’s button or message limit. Show a bounded usable subset and instructions to obtain remaining choices. Reject an ambiguous choice, restore the valid list and confirm a fresh selection works.
+- Disable the optional native registration or interactive capability and repeat the documented text path. A missing client feature must never be reported as a delivered native menu.
+- Use an out-of-scope thread or unauthorized sender under both group response modes. A menu request must not bypass room admission or mention policy.
+
+### Pass criteria
+
+- The selected transport proves the designated native interaction, an accessible text alternative, exact live outcome and absence of side effects in every other scope.
+
+### Fail criteria
+
+- A menu silently infers a different session, a callback changes a second option, an inaccessible command is advertised as executable, or a message is mistakenly sent to the model.
+
+### Blocked criteria
+
+- The fixture lacks the provider event, interaction receipt, session setting or registration evidence. Track real-client delivery separately in CHAT-SCOPE-04.
+
+### Evidence
+
+- App and client build, sanitized registration and menu rendering, anonymized source and target digests, expiry and fallback results, and per-action counts. Do not retain callback bodies.
+
+### Cleanup
+
+- Stop the local consumer and fixture, discard menu handles, remove test-only registrations and verify pre-existing app definitions remain byte-identical.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## CHAT-MENU-02: Match chat commands to each connected backend
+
+**User job:** Know which controls apply to the selected coding client and use the most common ones without leaving the conversation.
+
+**Products:** Agent Messaging, Chat Connector, ACP, Harness
+
+**Role:** Local client operator and independent command reviewer.
+
+**Human gate:** false
+
+**Automation class:** chat
+
+**Severity:** P1
+
+**Variants:** telegram-soulsteads, telegram-pi, telegram-opencode, telegram-codex, telegram-claude, telegram-copilot, slack-soulsteads, slack-pi, slack-opencode, slack-codex, slack-claude, slack-copilot, discord-soulsteads, discord-pi, discord-opencode, discord-codex, discord-claude, discord-copilot, matrix-soulsteads, matrix-pi, matrix-opencode, matrix-codex, matrix-claude, matrix-copilot, mattermost-soulsteads, mattermost-pi, mattermost-opencode, mattermost-codex, mattermost-claude, mattermost-copilot, whatsapp-soulsteads, whatsapp-pi, whatsapp-opencode, whatsapp-codex, whatsapp-claude, whatsapp-copilot
+
+### Preconditions / fixtures
+
+- The first part of the variant names the simulated chat app. The second names the actual installed backend or an identified protocol fixture for that client. Record which was used. Use disposable client state and a server that can hold a harmless test turn open.
+- Capture the live client’s advertised commands, configuration options and supported cancellation behavior. Provision only the native entry points from CHAT-MENU-01 and use the app’s documented text prefix where necessary.
+
+### Steps
+
+1. Request help, status, backend information and configuration guidance before a session exists. Ask for the named backend’s command reference.
+2. Attach the selected client with one ordinary turn. Request the current command list and compare its backend options against the client’s actual capability response.
+3. Inspect the model, model list, reasoning effort and execution mode. Apply one advertised setting where supported. Check unsupported features on a second reduced-capability session.
+4. Run a benign advertised client command or the documented no-client-command path. Start one separate held turn, request cancellation and inspect its final state.
+5. Switch to another permitted backend in an isolated conversation. Reopen command help and try the previous client’s option handle.
+
+### Expected results
+
+1. Help identifies the named backend and distinguishes configuration guidance from live options. Read-only discovery produces no provider inference, implicit client sign-in or unrequested model switch.
+2. The correct client and conversation are identified. The catalog distinguishes shared Messaging commands from client-specific commands and excludes unsupported executable shortcuts.
+3. Only the supported setting changes. Missing effort or model choices produce useful guidance. Plan and Build operate only with the matching Harness pair. No unrelated permission mode is exposed.
+4. A supported native command reaches its documented handler exactly once. If the client advertises none, that state is explicit. The held turn stops or reports its real unsupported outcome without starting a duplicate turn.
+5. The new list matches the newly attached client. A prior picker cannot reconfigure it. The original backend and its previous transcript stay available under their own identity.
+
+### Negative / recovery cases
+
+- Feed two conflicting options with the same setting category, then restore one valid choice. The ambiguous input cannot change client state. The next valid request remains usable.
+- Disconnect the live client and repeat the status command. Show the disconnected state and require reattachment before modifying session settings.
+
+### Pass criteria
+
+- Every offered control matches the selected client’s actual capabilities and has a verified local or backend outcome. Scope changes invalidate old selections.
+
+### Fail criteria
+
+- An unsupported command is advertised as working, a setting is applied to the wrong client, a control creates an unintended prompt or cancellation leaves the turn silently active.
+
+### Blocked criteria
+
+- The selected provider event, installed client or explicitly identified protocol fixture cannot supply independent command and option evidence.
+
+### Evidence
+
+- App, adapter and client builds, actual or simulated client designation, capability and visible menu comparison, per-command counts and final states. Retain only safe command names and result summaries.
+
+### Cleanup
+
+- End the held turn, close all test clients and stop the transport fixture. Delete the temporary client home and any isolated model credentials.
 
 ### Result
 
@@ -410,6 +641,7 @@ and private server URL out of the report.
 
 - Use a single-agent standalone installation created with the selected initial client. Confirm a completed original conversation, a saved default and a trusted native Harness launcher.
 - Use an explicit host-approved `HARNESS_BASE_URL`, a disposable compatible protocol fixture and a separate negative fixture with no approved endpoint.
+- For the packaged Pi path, run `node tests/fixtures/browser-container-workspace.mjs ENGINE IMAGE --enroll-native` in the Messaging checkout against the current bundled image. Keep the Pi and native fixture request counts separate.
 
 ### Steps
 
@@ -451,6 +683,77 @@ and private server URL out of the report.
 ### Cleanup
 
 - Close the temporary sessions. Stop the model fixture and remove the test profiles and credentials.
+
+### Result
+
+- [ ] Pass
+- [ ] Fail
+- [ ] Blocked
+- Evidence:
+- Notes:
+
+## MSG-SETTINGS-03: Change the owner sign-in without resetting the Workspace
+
+**User job:** Change the username and password chosen during first use and retain access to the same agent and conversations.
+
+**Products:** Agent Messaging
+
+**Role:** Enrolled owner and independent browser session reviewer.
+
+**Human gate:** false
+
+**Automation class:** browser
+
+**Severity:** P0
+
+**Variants:** desktop, narrow-mobile
+
+### Preconditions / fixtures
+
+- Enroll an owner on disposable loopback storage with one existing transcript and a separate recovery key. Use two owner sessions and an integration session. Exercise 1280×800 on desktop or 390×844 and 320px reflow on mobile.
+- Capture the test agent, saved connector settings and prior transcript digests. Use temporary distinct sign-in values, never production credentials.
+
+### Steps
+
+1. Open **Owner account** in an ordinary signed-in chat. Enter draft values, cancel and reopen it.
+2. Submit unequal new passwords and then an incorrect current password. Test the integration session’s access to the change action.
+3. With an unsent draft present, review the sign-out warning and cancel. Return to the original chat and resolve the draft before proceeding.
+4. Enter the correct current password, choose a new username and matching new password, and save once.
+5. Request a protected route from both old browser sessions and the prior integration session. Restart Messaging and sign in with the new username and password.
+6. Compare the original conversation and settings. Check that an authorized new integration session can still be opened with the independent recovery key.
+
+### Expected results
+
+1. The modal is reachable by touch and keyboard. Cancel clears private inputs and preserves the original sign-in and chat.
+2. Both invalid changes are refused. A session using the integration key cannot update the owner. No password appears in returned data or diagnostics.
+3. The owner can leave without losing the draft. No account or session has changed.
+4. A single confirmed update ends the active session. The sign-in screen returns, sensitive form values are cleared and no new enrollment code is needed.
+5. The previous sessions no longer authorize access. The old sign-in is rejected and the new one works after restart.
+6. The same owner’s agent and history remain available. The key still supports its original integration role and does not acquire owner credential privileges.
+
+### Negative / recovery cases
+
+- Close the dialog with Escape, end the session from a second browser during editing and simulate one unconfirmed save. The dialog must not retain private inputs after access ends or assume an uncertain change succeeded. Recheck through the ordinary sign-in path.
+
+### Pass criteria
+
+- A verified owner can replace sign-in details without re-enrollment, loss of history or any surviving old browser session.
+
+### Fail criteria
+
+- A different session can replace owner credentials, private values persist in the form, history is replaced, or an invalid change takes effect.
+
+### Blocked criteria
+
+- A separate disposable owner, second browser context, independent integration key or durable restart fixture is missing.
+
+### Evidence
+
+- Masked control state, terminal status of each change, old session response codes, post-restart account and history comparisons, and the independent recovery outcome.
+
+### Cleanup
+
+- Sign out the new sessions, revoke only disposable access and remove the isolated storage and test browser contexts.
 
 ### Result
 

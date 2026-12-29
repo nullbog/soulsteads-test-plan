@@ -65,6 +65,8 @@ Source: [journeys/30-chat-routing-and-settings.md](../journeys/30-chat-routing-a
 ### Negative / recovery cases
 
 - Deliver the provider’s missing-event or missing-content scenario separately. Preserve safe admission, restore required test permissions, and repeat the unaddressed positive case.
+- With Slack DMs enabled, omit `allowedDirectMessages` to verify legacy sender admission. Restrict it to one `D` ID and repeat from a second DM. Only the selected DM may prompt. A restricted empty list denies both. Restore unrestricted DM rooms only after reviewing the change.
+- With Slack's explicit group mode selected, verify that changing a legacy reply flag cannot silently override the visible mode. Restore **Existing behavior** and verify the prior flag still works.
 
 ### Pass criteria
 

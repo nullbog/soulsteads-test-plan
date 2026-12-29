@@ -66,6 +66,8 @@ Source: [journeys/30-chat-routing-and-settings.md](../journeys/30-chat-routing-a
 
 - Resolve the control reference and a malformed link. The picker explains why the room is unknown without retaining the link. Existing room A stays intact.
 - Simulate an unavailable lookup, restore the fixture and retry once. Only the successful response can be added.
+- Start Discord with unrestricted conversations. Adding a resolved channel turns off **Allow any channel and direct messages** in the draft. Discard restores the original scope. Repeat and save to restrict admission to A. Entering A manually must have the same effect.
+- Start Slack with one-to-one DMs disabled. Adding a resolved `D` ID narrows only the DM list. The DM switch stays off, the group list stays intact and an unapproved sender still cannot reach the agent.
 
 ### Pass criteria
 

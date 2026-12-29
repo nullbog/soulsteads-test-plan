@@ -7,7 +7,7 @@ timestamp: "2026-12-29T04:00:00Z"
 x-soulsteads-test-id: "SUITE-RUN-01"
 x-soulsteads-source: "journeys/31-container-installation.md"
 x-soulsteads-phase: "31-container-installation"
-x-soulsteads-order: 248
+x-soulsteads-order: 252
 x-soulsteads-automation-class: "cli"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []
