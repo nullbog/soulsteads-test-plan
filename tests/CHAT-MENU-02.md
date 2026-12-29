@@ -51,6 +51,7 @@ Source: [journeys/30-chat-routing-and-settings.md](../journeys/30-chat-routing-a
 3. Inspect the model, model list, reasoning effort and execution mode. Apply one advertised setting where supported. Check unsupported features on a second reduced-capability session.
 4. Run a benign advertised client command or the documented no-client-command path. For Harness usage and compaction also run CHAT-MENU-04. Start one separate held turn, request cancellation and inspect its final state.
 5. Switch to another permitted backend in an isolated conversation. Reopen command help and try the previous client’s option handle.
+6. Close the original client cleanly. Immediately reopen a fresh conversation with the same disposable client profile and request models, effort, mode and command help. For installed OpenCode 2 on Linux, repeat the Slack and Discord checks back to back with both the standalone and built-in adapters. Record each transport separately. Use no delay or automatic retry between sessions.
 
 ### Expected results
 
@@ -59,11 +60,13 @@ Source: [journeys/30-chat-routing-and-settings.md](../journeys/30-chat-routing-a
 3. Only the supported setting changes. Missing effort or model choices produce useful guidance. Plan and Build operate only with the matching Harness pair. No unrelated permission mode is exposed.
 4. A supported native command reaches its documented handler exactly once. If the client advertises none, that state is explicit. The held turn stops or reports its real unsupported outcome without starting a duplicate turn.
 5. The new list matches the newly attached client. A prior picker cannot reconfigure it. The original backend and its previous transcript stay available under their own identity.
+6. Shutdown stays within the configured deadline. The next session can use the profile without a database lock or a stale selection. Supported settings and capability guidance arrive in the new conversation. Read-only controls issue no model prompt, replay no action and leave the earlier transcript untouched.
 
 ### Negative / recovery cases
 
 - Feed two conflicting options with the same setting category, then restore one valid choice. The ambiguous input cannot change client state. The next valid request remains usable.
 - Disconnect the live client and repeat the status command. Show the disconnected state and require reattachment before modifying session settings.
+- Have a local ACP fixture reject a model during setup. The routed reply identifies the backend and setup failure promptly. A timeout, a second session creation attempt or a repeated user action fails the check. Restore the fixture and issue a new request explicitly.
 
 ### Pass criteria
 
@@ -79,7 +82,7 @@ Source: [journeys/30-chat-routing-and-settings.md](../journeys/30-chat-routing-a
 
 ### Evidence
 
-- App, adapter and client builds, actual or simulated client designation, capability and visible menu comparison, per-command counts and final states. Retain only safe command names and result summaries.
+- App, adapter and client builds, actual or simulated client designation, capability and visible menu comparison, per-command counts and final states. Record adapter entry point, paired session count, shutdown duration, reconnect outcomes and provider request count. Retain only safe command names and result summaries.
 
 ### Cleanup
 

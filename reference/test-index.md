@@ -9,7 +9,7 @@ x-soulsteads-path: "reference/test-index.md"
 
 # Test index
 
-These 311 cases pair 1,640 actions with individual expected results.
+These 311 cases pair 1,641 actions with individual expected results.
 The full plan needs 502 separate [run records](../docs/24-recording-a-run.md).
 Record each named variant separately. The dash indicates one record for the case.
 An asterisk next to the method indicates an explicit human gate.
@@ -259,7 +259,7 @@ An asterisk next to the method indicates an explicit human gate.
 | CHAT-SCOPE-04 | [Authorize an actual provider round trip separately](../tests/CHAT-SCOPE-04.md) | Agent Messaging, Chat Connector | P0 | chat&#42; | 5 | telegram, slack, discord, matrix, mattermost, whatsapp |
 | CHAT-SCOPE-05 | [Browse channels from a saved account and select more than one](../tests/CHAT-SCOPE-05.md) | Agent Messaging, Chat Connector | P0 | browser | 6 | telegram, slack, discord, matrix, mattermost, whatsapp |
 | CHAT-MENU-01 | [Use a provider menu and verify the selected session](../tests/CHAT-MENU-01.md) | Agent Messaging, Chat Connector, Harness | P0 | chat | 6 | telegram, slack, discord, matrix, mattermost, whatsapp |
-| CHAT-MENU-02 | [Match chat commands to each connected backend](../tests/CHAT-MENU-02.md) | Agent Messaging, Chat Connector, ACP, Harness | P1 | chat | 5 | telegram-soulsteads, telegram-pi, telegram-opencode, telegram-codex, telegram-claude, telegram-copilot, slack-soulsteads, slack-pi, slack-opencode, slack-codex, slack-claude, slack-copilot, discord-soulsteads, discord-pi, discord-opencode, discord-codex, discord-claude, discord-copilot, matrix-soulsteads, matrix-pi, matrix-opencode, matrix-codex, matrix-claude, matrix-copilot, mattermost-soulsteads, mattermost-pi, mattermost-opencode, mattermost-codex, mattermost-claude, mattermost-copilot, whatsapp-soulsteads, whatsapp-pi, whatsapp-opencode, whatsapp-codex, whatsapp-claude, whatsapp-copilot |
+| CHAT-MENU-02 | [Match chat commands to each connected backend](../tests/CHAT-MENU-02.md) | Agent Messaging, Chat Connector, ACP, Harness | P1 | chat | 6 | telegram-soulsteads, telegram-pi, telegram-opencode, telegram-codex, telegram-claude, telegram-copilot, slack-soulsteads, slack-pi, slack-opencode, slack-codex, slack-claude, slack-copilot, discord-soulsteads, discord-pi, discord-opencode, discord-codex, discord-claude, discord-copilot, matrix-soulsteads, matrix-pi, matrix-opencode, matrix-codex, matrix-claude, matrix-copilot, mattermost-soulsteads, mattermost-pi, mattermost-opencode, mattermost-codex, mattermost-claude, mattermost-copilot, whatsapp-soulsteads, whatsapp-pi, whatsapp-opencode, whatsapp-codex, whatsapp-claude, whatsapp-copilot |
 | MSG-SETTINGS-01 | [Reopen every onboarding setting from a signed-in chat](../tests/MSG-SETTINGS-01.md) | Agent Messaging, Chat Connector | P0 | browser | 6 | desktop, narrow-mobile |
 | MSG-SETTINGS-02 | [Add the first native Harness after choosing another backend](../tests/MSG-SETTINGS-02.md) | Agent Messaging, Harness | P0 | browser | 5 | pi, opencode, codex, claude |
 | MSG-SETTINGS-03 | [Change the owner sign-in without resetting the Workspace](../tests/MSG-SETTINGS-03.md) | Agent Messaging | P0 | browser | 6 | desktop, narrow-mobile |
