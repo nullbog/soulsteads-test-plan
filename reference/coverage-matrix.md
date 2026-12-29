@@ -43,8 +43,8 @@ For exact per-product first-use requirements, supported surfaces, and observed e
 | Docs/examples/support | 28 | Entire suite |
 | UI-first install, Tailscale, full Manager onboarding and real user tasks | [29](../journeys/29-ui-first-acceptance.md) | All supported web products; CLI/libraries separately |
 | Channel discovery, reply policy, provider menus, owner settings, later enrollment, native approval menus and verified file changes | [30](../journeys/30-chat-routing-and-settings.md) | Messaging, Chat Connector, ACP, Harness |
-| Product images, complete installation, independent skill review, replacement and restore | [31](../journeys/31-container-installation.md) | Twelve packaged products and the suite |
-| Disable and restore UI access, API continuity and actual browser tasks | [32](../journeys/32-web-ui-controls.md) | Service UIs, Manager and explicit viewer exceptions |
+| Product images, combined browser actions, independent skill review, replacement and restore | [31](../journeys/31-container-installation.md) | Twelve packaged products and the suite |
+| Disable and restore UI access, API continuity, browser tasks and cross-product session isolation | [32](../journeys/32-web-ui-controls.md) | Service UIs, Manager and explicit viewer exceptions |
 | Plan and Build, effort, turn history, undo and redo, statistics, terminal drafts and permissions | [33](../journeys/33-harness-workflows.md) | Harness, ACP and real local models |
 
 ## Pass criteria

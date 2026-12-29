@@ -824,6 +824,49 @@
         "qwen38": "qwen38",
         "halogen-qwen3-8-flash-next": "halogen-qwen3.8-flash-next"
       }
+    },
+    "WEB-MODE-06": {
+      "allowed_lanes": [
+        "local",
+        "docker",
+        "podman"
+      ],
+      "required_receipts": [
+        "two-product-sessions",
+        "private-product-state",
+        "anonymous-control",
+        "session-expiry"
+      ],
+      "required_roles": [
+        "owner",
+        "operator"
+      ],
+      "required_build_keys": [
+        "messaging",
+        "workboard"
+      ],
+      "min_builds": 2
+    },
+    "SUITE-RUN-07": {
+      "allowed_lanes": [
+        "docker",
+        "podman"
+      ],
+      "required_receipts": [
+        "dedicated-engine",
+        "private-owner-browser",
+        "private-volume",
+        "scoped-synthetic-key"
+      ],
+      "required_roles": [
+        "owner",
+        "operator"
+      ],
+      "required_build_keys": [
+        "suite"
+      ],
+      "variant_is_lane": true,
+      "lane_build": true
     }
   }
 }
