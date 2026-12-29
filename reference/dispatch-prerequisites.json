@@ -890,6 +890,90 @@
       ],
       "variant_is_lane": true,
       "lane_build": true
+    },
+    "HARN-BG-01": {
+      "allowed_lanes": [
+        "local",
+        "provider"
+      ],
+      "required_receipts": [
+        "approved-model-destination",
+        "private-harness-home",
+        "delay-control",
+        "journal-and-result"
+      ],
+      "required_roles": [
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "harness",
+        "model-runtime"
+      ],
+      "variant_is_lane": true
+    },
+    "HARN-BG-02": {
+      "allowed_lanes": [
+        "local",
+        "provider"
+      ],
+      "required_receipts": [
+        "approved-model-destination",
+        "held-approval",
+        "independent-effect-counter",
+        "interruption-recovery"
+      ],
+      "required_roles": [
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "harness",
+        "model-runtime"
+      ],
+      "variant_is_lane": true
+    },
+    "HARN-BG-03": {
+      "allowed_lanes": [
+        "local",
+        "provider"
+      ],
+      "required_receipts": [
+        "approved-model-destination",
+        "bounded-provider-fixture",
+        "eligible-history",
+        "checkpoint-and-usage"
+      ],
+      "required_roles": [
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "harness",
+        "model-runtime"
+      ],
+      "variant_is_lane": true
+    },
+    "HARN-BG-04": {
+      "allowed_lanes": [
+        "local",
+        "provider"
+      ],
+      "required_receipts": [
+        "approved-model-destination",
+        "nine-link-fixture",
+        "independent-tool-counts",
+        "checkpoint-and-correction"
+      ],
+      "required_roles": [
+        "operator",
+        "reviewer"
+      ],
+      "required_build_keys": [
+        "harness",
+        "model-runtime"
+      ],
+      "variant_is_lane": true
     }
   }
 }
