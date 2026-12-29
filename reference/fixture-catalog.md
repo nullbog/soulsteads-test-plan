@@ -31,6 +31,12 @@ x-soulsteads-path: "reference/fixture-catalog.md"
 
 The [fixture requirements](dispatch-prerequisites.json) list exact role, build and receipt names by case. Use [run records](../docs/24-recording-a-run.md) to separate real devices and provider accounts from emulation and protocol fixtures.
 
+## Chat controls and installed clients
+
+Start with [CHAT-MENU-02](../tests/CHAT-MENU-02.md). The Messaging `telegram_model_menu` integration test has an opt-in `installed_clients_use_the_private_telegram_controls` case. Provide `SOULSTEADS_CHAT_TEST_CONFIGS` as a private JSON file mapping backend names to the corresponding `acp.backends` entries for disposable clients. Run it with `cargo test --test telegram_model_menu installed_clients_use_the_private_telegram_controls -- --ignored --nocapture`. This uses the Telegram API wire fixture and actual client processes. It checks help, command discovery, model readout, and eligible mode and effort menus.
+
+Record the actual installed client or the identified ACP stand-in for each provider variant. A provider fixture against a stand-in establishes transport behavior. A direct client probe establishes the advertised capabilities. The paired record needs evidence from the same provider event and attached client. Record settings, approved harmless native commands, held-turn cancellation and previous-picker behavior separately. If an isolated client requires unavailable authentication, record the blocker and leave its live session steps pending.
+
 ## Pass criteria
 
 - Reference is complete, current with named tests, and links resolve.
