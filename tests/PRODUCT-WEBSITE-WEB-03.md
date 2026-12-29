@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["PRODUCT-WEBSITE-WEB-02"]
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
+x-soulsteads-products: ["Website", "Messaging", "Workboard"]
+x-soulsteads-role: "Mobile visitor opening a product quickstart"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -26,6 +30,12 @@ Depends on: [PRODUCT-WEBSITE-WEB-02](PRODUCT-WEBSITE-WEB-02.md)
 **User job:** Evaluate Soulsteads from phone.
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Website, Messaging, Workboard
+
+**Role:** Mobile visitor opening a product quickstart
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -52,6 +62,7 @@ Depends on: [PRODUCT-WEBSITE-WEB-02](PRODUCT-WEBSITE-WEB-02.md)
 
 ### Negative / recovery cases
 
+- Dismiss the menu at 320 px and reopen it by touch. The menu trigger is reachable again and both quickstart destinations still open in the intended order.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

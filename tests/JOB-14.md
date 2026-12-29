@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-13"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Manager", "Workboard", "Gateway", "Agent Home"]
+x-soulsteads-role: "Team owner managing separate human and agent fixture identities"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [JOB-13](JOB-13.md)
 **User job:** Grant and revoke access safely.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Manager, Workboard, Gateway, Agent Home
+
+**Role:** Team owner managing separate human and agent fixture identities
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

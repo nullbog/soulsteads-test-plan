@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["MGR-SETUP-11"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Agent Manager"]
+x-soulsteads-role: "Owner of a disposable maintenance fixture"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [MGR-SETUP-11](MGR-SETUP-11.md)
 **User job:** Maintain suite safely
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Agent Manager
+
+**Role:** Owner of a disposable maintenance fixture
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

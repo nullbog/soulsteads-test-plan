@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "chat"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["MSG-02"]
 x-soulsteads-evidence: ["transcript", "screenshot"]
+x-soulsteads-products: ["Messaging"]
+x-soulsteads-role: "Configuration operator choosing an agent backend and connector"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [MSG-02](MSG-02.md)
 **User job:** Connect Telegram/Slack/Discord/Matrix/Mattermost/WhatsApp/web.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Messaging
+
+**Role:** Configuration operator choosing an agent backend and connector
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 

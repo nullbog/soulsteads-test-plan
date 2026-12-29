@@ -9,6 +9,14 @@ x-soulsteads-path: "checklists/chat-integration-audit.md"
 
 # Chat integration audit
 
+Use [journey 30](../journeys/30-chat-routing-and-settings.md) and retain one result per provider.
+
+- [ ] Resolve a direct chat URL and invitation controls, verify canonical room ID after restart
+- [ ] Test Slack and Discord mention-only and all-message policy with excluded senders and rooms
+- [ ] Reopen all onboarding choices and verify approved agent directory from ordinary owner Configuration
+- [ ] Preserve original history while adding native Harness and changing backend
+- [ ] Keep synthetic delivery evidence separate from real-account authorization and delivery
+
 - [ ] Bot/app setup guided
 - [ ] Allowlist/identity boundary
 - [ ] Channel/thread/project mapping

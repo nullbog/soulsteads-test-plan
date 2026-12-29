@@ -21,6 +21,12 @@ Alias, route eligibility, capacity, operator dashboard.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Model Router, Harness
+
+**Role:** Router operator qualifying a tool-capable agent alias
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual Model Router and compatible Harness at exact builds, two benign local deterministic fixture endpoints or supported configurable capability fixture; no paid provider credentials. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
@@ -86,6 +92,12 @@ Alias, route eligibility, capacity, operator dashboard.
 **User job:** Operate Router without exposing inference access.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Model Router
+
+**Role:** Dashboard owner and separately scoped inference caller
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

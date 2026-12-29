@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-09"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Workboard", "Harness", "Gateway"]
+x-soulsteads-role: "Incident evidence collector and owner authorizing remediation"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [JOB-09](JOB-09.md)
 **User job:** Collect incident evidence and approve safe remediation.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Workboard, Harness, Gateway
+
+**Role:** Incident evidence collector and owner authorizing remediation
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

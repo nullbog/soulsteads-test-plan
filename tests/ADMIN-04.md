@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["ADMIN-03"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Manager", "Gateway", "Forge", "Workboard"]
+x-soulsteads-role: "Authorized audit exporter and reviewer"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [ADMIN-03](ADMIN-03.md)
 **User job:** Answer who approved what
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Manager, Gateway, Forge, Workboard
+
+**Role:** Authorized audit exporter and reviewer
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -48,6 +58,7 @@ Depends on: [ADMIN-03](ADMIN-03.md)
 
 ### Negative / recovery cases
 
+- Export a time range with no events, then include one known fixture action. Only the second report contains the matching redacted event and timestamp.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

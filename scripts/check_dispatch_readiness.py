@@ -9,24 +9,50 @@ ROOT = Path(__file__).resolve().parents[1]
 SCOPE_FIELDS = ('run_id', 'fixture_id', 'baseline', 'builds', 'lane', 'roles', 'device')
 
 
+def read_json(path):
+    """Reject duplicate keys instead of silently accepting the last decision."""
+    def unique(pairs):
+        record = {}
+        for key, value in pairs:
+            if key in record:
+                raise ValueError(f'duplicate JSON field {key}')
+            record[key] = value
+        return record
+    return json.loads(path.read_text(), object_pairs_hook=unique)
+
+
 def nonempty(value):
     return isinstance(value, str) and bool(value.strip())
 
 
 def identity_map(value):
-    return isinstance(value, dict) and bool(value) and all(nonempty(k) and nonempty(v) for k, v in value.items())
+    return (isinstance(value, dict) and bool(value)
+            and all(nonempty(k) and nonempty(v) and k.strip() == k and v.strip() == v
+                    for k, v in value.items()))
 
 
 def scope_valid(scope):
     return (isinstance(scope, dict) and all(k in scope for k in SCOPE_FIELDS)
             and all(nonempty(scope[k]) for k in ('run_id', 'fixture_id', 'baseline', 'lane', 'device'))
+            and ('variant' not in scope or nonempty(scope['variant']))
+            and ('model' not in scope or nonempty(scope['model']))
             and identity_map(scope['builds']) and identity_map(scope['roles']))
+
+
+def required_receipts(case, rule):
+    yield 'preflight', case['test_id'], ('pass',)
+    if case.get('human_gate'):
+        yield 'human-gate', case['test_id'], ('approved',)
+    for dep in case.get('depends_on', []):
+        yield 'ordering-result', dep, ('pass', 'waived')
+    for name in rule.get('required_receipts', []):
+        yield 'fixture', name, ('pass',)
 
 
 def matching(receipt, scope):
     if not isinstance(receipt, dict) or not scope_valid(receipt.get('scope')):
         return False
-    if any(receipt['scope'][k] != scope[k] for k in SCOPE_FIELDS):
+    if receipt['scope'] != scope:
         return False
     evidence = receipt.get('evidence')
     return isinstance(evidence, list) and bool(evidence) and all(nonempty(link) for link in evidence)
@@ -46,6 +72,27 @@ def assess(case, contract, scope, receipts):
         return {'test_id': tid, 'dispatchable': False, 'blocked': ['receipts must be a list of reviewed records']}
     rule = contract['cases'].get(tid, {})
     blocked = []
+    if case.get('fixture_requirements', {}) != rule:
+        blocked.append('case fixture requirements have changed')
+    if case.get('variants'):
+        variant = scope.get('variant', '')
+        if not rule:
+            blocked.append('missing fixture rule for variant case')
+        if variant not in case['variants']:
+            blocked.append('an exact named variant is required')
+        if rule.get('variant_build') and variant not in scope['builds']:
+            blocked.append('requested variant has no matching product build')
+        if rule.get('variant_is_lane') and variant != scope['lane']:
+            blocked.append('variant must match the selected lane')
+        if rule.get('variant_lane_prefix') and not variant.startswith(scope['lane'] + '-'):
+            blocked.append('packaged variant must match the selected engine')
+        if rule.get('variant_model') and (not scope.get('model') or
+                                         scope['model'] != rule['variant_model'].get(variant)):
+            blocked.append('variant requires its exact served model ID')
+    elif 'variant' in scope:
+        blocked.append('case has no named variants')
+    if rule.get('lane_build') and scope['lane'] not in scope['builds']:
+        blocked.append('missing build identity for selected engine')
     if rule.get('allowed_lanes') and scope['lane'] not in rule['allowed_lanes']:
         blocked.append('requested lane does not cover this case; record local observations separately')
     if rule.get('physical_phone_required') and scope['device'] != 'physical-phone':
@@ -55,7 +102,7 @@ def assess(case, contract, scope, receipts):
     roles = rule.get('required_roles', [])
     if any(r not in scope['roles'] for r in roles):
         blocked.append('required fixture roles missing')
-    elif len({scope['roles'][r] for r in roles}) != len(roles):
+    elif len({scope['roles'][r].casefold() for r in roles}) != len(roles):
         blocked.append('required fixture roles must be independently identified')
 
     def has(kind, name, allowed_statuses):
@@ -65,21 +112,19 @@ def assess(case, contract, scope, receipts):
         # must be reconciled by the reviewer, not silently choose an older pass.
         records = [r for r in receipts if isinstance(r, dict) and r.get('kind') == kind
                    and r.get('name') == name and scope_valid(r.get('scope'))
-                   and all(r['scope'][k] == scope[k] for k in SCOPE_FIELDS)]
+                   and r['scope'] == scope]
         return (len(records) == 1 and matching(records[0], scope)
                 and records[0].get('status') in allowed_statuses
                 and nonempty(records[0].get('reviewed_by')))
 
-    if not has('preflight', tid, {'pass'}):
-        blocked.append('case-specific fixture preflight missing')
-    if case.get('human_gate') and not has('human-gate', tid, {'approved'}):
-        blocked.append('required human decision missing')
-    for dep in case.get('depends_on', []):
-        if not has('ordering-result', dep, {'pass', 'waived'}):
-            blocked.append(f'ordering prerequisite {dep} missing')
-    for req in rule.get('required_receipts', []):
-        if not has('fixture', req, {'pass'}):
-            blocked.append(f'matching passed fixture receipt missing: {req}')
+    for kind, name, statuses in required_receipts(case, rule):
+        if not has(kind, name, statuses):
+            blocked.append({
+                'preflight': 'case-specific fixture preflight missing',
+                'human-gate': 'required human decision missing',
+                'ordering-result': f'ordering prerequisite {name} missing',
+                'fixture': f'matching passed fixture receipt missing: {name}',
+            }[kind])
     return {'test_id': tid, 'dispatchable': not blocked, 'blocked': blocked}
 
 
@@ -89,14 +134,17 @@ def main():
     parser.add_argument('request', type=Path, help='one exact case request and reviewed fixture receipt JSON')
     args = parser.parse_args()
     try:
-        manifest = json.loads(args.manifest.read_text())
-        request = json.loads(args.request.read_text())
-        contract = json.loads((ROOT / 'reference/dispatch-prerequisites.json').read_text())
+        manifest = read_json(args.manifest)
+        request = read_json(args.request)
+        contract = read_json(ROOT / 'reference/dispatch-prerequisites.json')
         if not isinstance(request, dict) or not nonempty(request.get('test_id')):
             raise ValueError('missing test_id')
         cases = [x for x in manifest['tests'] if x['test_id'] == request['test_id']]
         if len(cases) != 1:
             raise ValueError('test ID must resolve to exactly one manifest entry')
+        from plan import cases as current_cases
+        if cases[0] != current_cases()[request['test_id']][0]:
+            raise ValueError('stale case or execution metadata, rebuild the test manifest')
         decision = assess(cases[0], contract, request.get('scope'), request.get('receipts'))
     except (OSError, ValueError, TypeError, KeyError) as error:
         print(json.dumps({'dispatchable': False, 'blocked': [f'invalid readiness input: {error}']}))

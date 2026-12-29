@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["SEC-02"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Gateway", "Forge", "Messaging"]
+x-soulsteads-role: "Operator and authorized approver"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [SEC-02](SEC-02.md)
 **User job:** Ensure approval is exact, one-use, and time-bound
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Gateway, Forge, Messaging
+
+**Role:** Operator and authorized approver
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -46,6 +56,7 @@ Depends on: [SEC-02](SEC-02.md)
 
 ### Negative / recovery cases
 
+- Let an unsigned fixture decision expire. A later approval for a fresh request applies only to its own ID, leaving the old request expired.
 - Observe ordinary documented decision status and the test fixture’s expected one-use/expiry outcomes; use official fixture validation or normal supported UI only, not custom replay construction or network/security probing. Preserve denial reason as evidence and stop on uncertainty. No real secrets, real actions, or attempts to bypass policy.
 
 ### Pass criteria

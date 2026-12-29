@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOURNEY-05"]
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
+x-soulsteads-products: ["All browser products"]
+x-soulsteads-role: "Signed-in owner on a narrow phone viewport"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [JOURNEY-05](JOURNEY-05.md)
 **User job:** Complete primary decisions from a phone.
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** All browser products
+
+**Role:** Signed-in owner on a narrow phone viewport
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -50,6 +60,7 @@ Depends on: [JOURNEY-05](JOURNEY-05.md)
 
 ### Negative / recovery cases
 
+- Open the keyboard while editing the longest field, then dismiss it. The draft remains intact and the primary action becomes reachable without a reload.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

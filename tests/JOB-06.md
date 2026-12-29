@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-05"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Gateway", "Forge", "Harness"]
+x-soulsteads-role: "Workload owner issuing a scoped grant and worker using the fixture route"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [JOB-05](JOB-05.md)
 **User job:** Let agent act externally within bounds.
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Gateway, Forge, Harness
+
+**Role:** Workload owner issuing a scoped grant and worker using the fixture route
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -50,6 +60,7 @@ Depends on: [JOB-05](JOB-05.md)
 
 ### Negative / recovery cases
 
+- Cancel the displayed review of a pending local mock operation and reopen that exact request. It still awaits a decision, and the fixture has no receipt for it.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

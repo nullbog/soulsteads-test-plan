@@ -9,7 +9,9 @@ x-soulsteads-path: "docs/05-evidence-and-reporting.md"
 
 # Evidence and reporting
 
-For every test capture screenshot before/after, URL, role, viewport, exact success/error copy, console errors, reload result, completion time, sign-ins, keys copied, and CLI escapes.
+Use [one run record per case and named variant](24-recording-a-run.md). Capture the exact observed value beside each expected value. Link evidence for the negative control, recovery, each pass and failure condition, and cleanup. Check for unresolved blockers and unreported variants before writing a review decision.
+
+For browser tests capture redacted screenshots before and after, URL, role, viewport, exact success/error copy, console errors, reload result, completion time, sign-ins, keys copied, and CLI escapes.
 
 Suggested evidence names:
 

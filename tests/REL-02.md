@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["REL-01"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Harness", "Model Router", "Messaging"]
+x-soulsteads-role: "Chat owner and fixture model operator"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [REL-01](REL-01.md)
 **User job:** Recover from model timeout/tool error
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Harness, Model Router, Messaging
+
+**Role:** Chat owner and fixture model operator
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -48,6 +58,7 @@ Depends on: [REL-01](REL-01.md)
 
 ### Negative / recovery cases
 
+- Return one provider timeout and then a known answer. The first turn retains a truthful failed or interrupted status and a user retry produces one new reply.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

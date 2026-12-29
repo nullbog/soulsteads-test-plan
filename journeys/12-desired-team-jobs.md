@@ -17,6 +17,12 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Messaging, Harness
+
+**Role:** Private workspace user with an existing coding agent
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Disposable released and source Messaging lanes, exact build/document revision, private test Workspace and deterministic local backend reading one harmless fixture file with a unique marker. No external provider identity.
@@ -76,6 +82,12 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Workboard, Harness
+
+**Role:** Project owner, assigned worker and independent reviewer
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual Workboard disposable team project, owner, worker, independent reviewer, benign local checklist file; supported identities and integration only.
@@ -101,6 +113,7 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 
 ### Negative / recovery cases
 
+- Return one fixture submission because its artifact digest differs from the actual file. The Workboard history retains the requested correction and keeps completion unavailable until the reviewer accepts corrected evidence.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -142,6 +155,12 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 **User job:** Review PRs with scoped permissions and evidence.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Workboard, Harness, Skillstore, Gateway
+
+**Role:** Assigned review worker and human owner approving an external comment
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -206,6 +225,12 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Workboard, Skillstore, Forge, Gateway
+
+**Role:** Release owner, checklist worker and approval operator
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Dedicated private Forge database, reviewed checklist, Workboard release-preparation issue and local Gateway mock-read fixture for a harmless sample product; operator identity and expected go/no-go criteria agreed before run. No tag, upload or release.
@@ -266,6 +291,12 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Workboard, Harness, Gateway
+
+**Role:** Triage worker and independent issue owner or reviewer
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Synthetic local issue tracker/Workboard fixture with three benign issues including one duplicate symptom and harmless reproducible UI error. No real external issue actions.
@@ -291,6 +322,7 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 
 ### Negative / recovery cases
 
+- Have the owner reject the fixture's duplicate recommendation after seeing its evidence reference. The issue stays open and the audit distinguishes the rejected proposal from any sent response or applied label.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -333,6 +365,12 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Gateway, Forge, Harness
+
+**Role:** Workload owner issuing a scoped grant and worker using the fixture route
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Owner-approved local benign Gateway fixture only; synthetic provider target and worker scope, no real external account or side effect.
@@ -358,6 +396,7 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 
 ### Negative / recovery cases
 
+- Cancel the displayed review of a pending local mock operation and reopen that exact request. It still awaits a decision, and the fixture has no receipt for it.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -399,6 +438,12 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 **User job:** Review, version, install, and rollback team skills.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Skillstore, Agent Home, Harness
+
+**Role:** Skill author, independent reviewer and Home operator
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -458,6 +503,12 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Forge, Workboard
+
+**Role:** Schedule operator and assigned failure owner
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual Forge with dedicated empty private PostgreSQL and benign repeatable report workflow; supported timezone, expected next-due instant and local controllable failure fixture.
@@ -515,6 +566,12 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 **User job:** Draft customer replies safely.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Workboard, Harness, Gateway
+
+**Role:** Support worker drafting a reply and human owner approving delivery
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -574,6 +631,12 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Workboard, Harness, Gateway
+
+**Role:** Incident evidence collector and owner authorizing remediation
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Fabricated incident in disposable local service, mock alert, known local status/log fixture, independent operator and harmless local remediation approved individually. No production infrastructure.
@@ -631,6 +694,12 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 **User job:** Detect drift and propose reviewed fix.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Forge, Workboard, Harness, Gateway
+
+**Role:** Scheduled drift worker and independent patch reviewer
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -690,6 +759,12 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Agent Computer, Harness
+
+**Role:** Workspace operator and owner controlling the report viewer
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual supported Computer workspace with isolated rootless engine and harmless input/report data; record CLI/service builds and real guest viewer availability separately from local file persistence.
@@ -747,6 +822,12 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 **User job:** See and fix suite health from Manager.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Manager, Workboard, Messaging, Forge, Gateway, Skillstore, Model Router
+
+**Role:** Fleet operator repairing and opening enrolled services
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -807,6 +888,12 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Manager, Workboard, Gateway, Agent Home
+
+**Role:** Team owner managing separate human and agent fixture identities
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Separate disposable owner/team-member/agent identities, supported local role/project assignment and one harmless checklist issue; never real owner keys or teammates.
@@ -864,6 +951,12 @@ Acceptance tests for how Soulsteads should work when a team uses it for real job
 **User job:** Upgrade without losing team state.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Workboard, Forge, Skillstore, Agent Home, Gateway, Manager
+
+**Role:** Backup and release operator responsible for retained fixture state
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

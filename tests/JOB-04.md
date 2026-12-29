@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-03"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Workboard", "Skillstore", "Forge", "Gateway"]
+x-soulsteads-role: "Release owner, checklist worker and approval operator"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [JOB-03](JOB-03.md)
 **User job:** Prepare release with checklist, workflow, approvals, blockers.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Workboard, Skillstore, Forge, Gateway
+
+**Role:** Release owner, checklist worker and approval operator
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

@@ -21,6 +21,12 @@ Reviewed versioned skills, provenance, install receipts.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Skillstore
+
+**Role:** Worker submitting a package and independent reviewer finding it
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual stable Skillstore and optional separate Rust preview, disposable registry, worker/reviewer identity, harmless synthetic release-checklist package with version/digest. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
@@ -86,6 +92,12 @@ Reviewed versioned skills, provenance, install receipts.
 **User job:** Adopt reviewed skill safely.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Skillstore, Agent Home, Workboard
+
+**Role:** Reviewer approving a release and worker adopting it
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

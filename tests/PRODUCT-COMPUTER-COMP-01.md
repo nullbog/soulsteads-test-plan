@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Agent Computer"]
+x-soulsteads-role: "Linux operator qualifying prerequisites on a disposable host"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Source: [products/computer.md](../products/computer.md)
 **User job:** Start persistent agent workspace.
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Agent Computer
+
+**Role:** Linux operator qualifying prerequisites on a disposable host
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -50,6 +60,7 @@ Source: [products/computer.md](../products/computer.md)
 
 ### Negative / recovery cases
 
+- Run doctor on the designated fixture with no supported engine. It identifies the missing runtime before workspace creation. After restoring the documented engine and preloading the approved image, require both a healthy doctor result and successful file readback.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

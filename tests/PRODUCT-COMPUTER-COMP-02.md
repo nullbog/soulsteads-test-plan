@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["PRODUCT-COMPUTER-COMP-01"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Agent Computer"]
+x-soulsteads-role: "Workspace operator and viewer owner verifying handback"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -26,6 +30,12 @@ Depends on: [PRODUCT-COMPUTER-COMP-01](PRODUCT-COMPUTER-COMP-01.md)
 **User job:** Agent creates report; human retrieves tomorrow.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Agent Computer
+
+**Role:** Workspace operator and viewer owner verifying handback
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

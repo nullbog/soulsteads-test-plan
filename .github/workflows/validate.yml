@@ -18,4 +18,4 @@ jobs:
           python3 -B scripts/validate_test_graph.py
           python3 -B -m unittest discover -s scripts
           python3 -B scripts/generate_okf_tests.py
-          git diff --exit-code -- tests
+          git diff --exit-code -- tests reference/test-index.md

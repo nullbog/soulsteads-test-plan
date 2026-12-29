@@ -21,6 +21,12 @@ Shared projects, issues, claims, evidence, review, Done.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Workboard
+
+**Role:** Team project owner registering worker and reviewer identities
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Fresh actual Workboard isolated board, owner setup mode documented for exact build, TEAM project, Launch sprint and separate fixture worker/reviewer accounts. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
@@ -86,6 +92,12 @@ Shared projects, issues, claims, evidence, review, Done.
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Workboard
+
+**Role:** Issue author and assigned worker on the fixture board
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual Workboard disposable project, sprint and supported role fixture; issue titled QA release checklist, one short observable acceptance criterion. Independently run the named product in its own isolated state using its actual documented entrypoint, not a previous composite journey result.
@@ -113,6 +125,7 @@ Shared projects, issues, claims, evidence, review, Done.
 
 ### Negative / recovery cases
 
+- Close the required-field warning, correct the missing criterion and save once. The corrected draft produces one board card, with the earlier entered description still present in its detail.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -158,6 +171,12 @@ Shared projects, issues, claims, evidence, review, Done.
 **User job:** Complete shared job with independent review.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Workboard
+
+**Role:** Issue owner, assigned worker and independent reviewer
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -234,6 +253,12 @@ Shared projects, issues, claims, evidence, review, Done.
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Workboard
+
+**Role:** Assigned submitter and independent evidence reviewer
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual isolated Workboard issue In progress; fixture worker role and harmless evidence file with known digest. Independently run the named product in its own isolated state using its actual documented entrypoint, not a previous composite journey result.
@@ -261,6 +286,7 @@ Shared projects, issues, claims, evidence, review, Done.
 
 ### Negative / recovery cases
 
+- If a blank extra row triggers validation, remove that row and resubmit once. The saved record contains exactly the original filled reference and summary and advances to the reviewer.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -306,6 +332,12 @@ Shared projects, issues, claims, evidence, review, Done.
 **User job:** Scan many issues and act from phone.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Workboard
+
+**Role:** Project member inspecting a populated desktop or mobile board
+
+**Severity:** P2
 
 ### Preconditions / fixtures
 

@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["DOC-DETAIL-01"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["All products exposing diagnostics"]
+x-soulsteads-role: "User correcting an invalid fixture setting"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [DOC-DETAIL-01](DOC-DETAIL-01.md)
 **User job:** Recover from failures
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** All products exposing diagnostics
+
+**Role:** User correcting an invalid fixture setting
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -48,6 +58,7 @@ Depends on: [DOC-DETAIL-01](DOC-DETAIL-01.md)
 
 ### Negative / recovery cases
 
+- Correct only the field named in the diagnostic. The next check succeeds without discarding unrelated saved values or revealing secret input.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

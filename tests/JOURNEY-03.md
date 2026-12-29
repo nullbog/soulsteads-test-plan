@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["FORGE-03"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Forge", "Gateway", "Workboard"]
+x-soulsteads-role: "Schedule operator, approval owner and issue evidence reviewer"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [FORGE-03](FORGE-03.md)
 **User job:** Run scheduled readiness with approval and evidence.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Forge, Gateway, Workboard
+
+**Role:** Schedule operator, approval owner and issue evidence reviewer
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

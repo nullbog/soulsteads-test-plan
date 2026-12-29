@@ -19,6 +19,12 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Workboard, Messaging, Harness, Home
+
+**Role:** Team owner, assigned worker and independent reviewer
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Disposable exact-build Home/Router/Harness/Messaging/Workboard/Manager lanes, local deterministic backend and harmless synthetic release checklist issue, distinct worker/reviewer roles; no publishing.
@@ -48,6 +54,7 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 ### Negative / recovery cases
 
+- Return the fixture issue once. The review reason remains visible to the worker, and the first submission cannot be mistaken for acceptance.
 - Have reviewer request a concrete local revision, preserve first submission/evidence and then verify resubmission and approval. Restart relevant fixture service and reopen same issue; record any manual reconciliation as friction or failure against claimed integration.
 
 ### Pass criteria
@@ -87,6 +94,12 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Skillstore, Home, Workboard, Harness
+
+**Role:** Skill author, reviewer and worker
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual local Skillstore, disposable Home and Workboard fixture with separate author/worker/reviewer, benign checklist skill versions with recorded digests and deterministic local runtime.
@@ -110,6 +123,7 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 ### Negative / recovery cases
 
+- Leave the candidate revision pending. The worker keeps using the earlier approved digest until a new approval is recorded.
 - Submit a second fixture version with one missing required field and observe ordinary validation; retain approved version for successful task, reconcile evidence version/digest against reviewer’s view. If rollback supported, verify previous version separately.
 
 ### Pass criteria
@@ -147,6 +161,12 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Manager and the selected application
+
+**Role:** Host operator and application owner
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Dedicated isolated full suite fixtures with seeded issue, chat transcript and harmless local run/pending mock decision. All failures scoped to owned disposable services and documented operations.
@@ -172,6 +192,7 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 ### Negative / recovery cases
 
+- Stop the selected disposable service, refresh Manager and try the native action. An unavailable status must replace success until the same fixture responds again.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -214,6 +235,12 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Website and release catalog
+
+**Role:** Release reviewer and first-time adopter
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Exact published release packages, separate exact current source builds and public catalog/website at recorded timestamp; same benign JOURNEY-01 task and fixtures per lane.
@@ -239,6 +266,7 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 ### Negative / recovery cases
 
+- Check a source-only feature against the published asset. A missing control is recorded as a version difference and cannot count as released functionality.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -281,6 +309,12 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** All browser products
+
+**Role:** Signed-in owner on a narrow phone viewport
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual signed-in test dashboards and harmless fixture task, emulated 390x844 plus 411x814 folded/749x654 unfolded and physical phone if approved.
@@ -306,6 +340,7 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 ### Negative / recovery cases
 
+- Open the keyboard while editing the longest field, then dismiss it. The draft remains intact and the primary action becomes reachable without a reload.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -348,6 +383,12 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** All credential-bearing products
+
+**Role:** Owner and redacted evidence reviewer
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Isolated, owner-approved test instances; temporary nonproduction credential labels, test-only Vault, harmless Gateway decision, and private Computer viewer where supported. Capture blank fields only.
@@ -371,6 +412,7 @@ Cross-product journeys, accessibility, mobile, security UX, and release truth.
 
 ### Negative / recovery cases
 
+- Cancel entry of a synthetic secret. Reopening the editor and the exported diagnostics must show no trace of its value or claim a successful connection.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

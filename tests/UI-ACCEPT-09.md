@@ -12,8 +12,11 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Messaging", "Harness and/or supported Hermes/OpenClaw", "Model Router where configured"]
+x-soulsteads-role: "Single owner; desktop and mobile."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-09: Messaging web chat, command picker and continuity

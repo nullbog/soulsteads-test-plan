@@ -19,6 +19,12 @@ Worker key → Gateway policy → approval queue → exact resubmit → audit.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Gateway
+
+**Role:** Gateway owner issuing a scoped worker key
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Dedicated disposable Gateway state and a harmless local stub, no external provider, production data or real credentials; exact build and documented initial enrollment, policy and temporary worker setup. Worker scope intentionally limited to the fixture.
@@ -79,6 +85,12 @@ Worker key → Gateway policy → approval queue → exact resubmit → audit.
 **User job:** Approve one external action safely.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Gateway
+
+**Role:** Authorized operator reviewing the exact pending mock request
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -146,6 +158,12 @@ Worker key → Gateway policy → approval queue → exact resubmit → audit.
 **User job:** Recover from unsafe or failed operation.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Gateway
+
+**Role:** Owner operating the normal lifecycle of fixture requests and keys
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

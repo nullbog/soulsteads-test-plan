@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["FEATURE-01"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Website and live product"]
+x-soulsteads-role: "Prospective adopter following a demo"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [FEATURE-01](FEATURE-01.md)
 **User job:** Reproduce demo job
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Website and live product
+
+**Role:** Prospective adopter following a demo
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -50,6 +60,7 @@ Depends on: [FEATURE-01](FEATURE-01.md)
 
 ### Negative / recovery cases
 
+- Repeat a populated demo action on an empty fixture. The first-use path explains how to create the prerequisite and never shows demo objects as live records.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

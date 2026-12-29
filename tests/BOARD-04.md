@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["BOARD-03"]
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
+x-soulsteads-products: ["Workboard"]
+x-soulsteads-role: "Assigned submitter and independent evidence reviewer"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [BOARD-03](BOARD-03.md)
 **User job:** Submit evidence without losing work.
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Workboard
+
+**Role:** Assigned submitter and independent evidence reviewer
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -50,6 +60,7 @@ Depends on: [BOARD-03](BOARD-03.md)
 
 ### Negative / recovery cases
 
+- If a blank extra row triggers validation, remove that row and resubmit once. The saved record contains exactly the original filled reference and summary and advances to the reviewer.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

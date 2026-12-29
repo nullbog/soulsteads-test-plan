@@ -15,6 +15,12 @@ x-soulsteads-path: "journeys/28-docs-examples-and-support.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** All product guides and CLIs
+
+**Role:** New operator using a clean shell
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Exact public README/quickstart and corresponding release artifact or separately labeled source checkout; fresh supported disposable machine for each chosen product.
@@ -38,6 +44,7 @@ x-soulsteads-path: "journeys/28-docs-examples-and-support.md"
 
 ### Negative / recovery cases
 
+- Run the example without one required tool. The documented prerequisite resolves that failure and the example then reaches its stated checkpoint.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -80,6 +87,12 @@ x-soulsteads-path: "journeys/28-docs-examples-and-support.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** All products exposing diagnostics
+
+**Role:** User correcting an invalid fixture setting
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Disposable supported builds and normal invalid field/missing prerequisite/unavailable local service fixtures; no real password or provider account required.
@@ -103,6 +116,7 @@ x-soulsteads-path: "journeys/28-docs-examples-and-support.md"
 
 ### Negative / recovery cases
 
+- Correct only the field named in the diagnostic. The next check succeeds without discarding unrelated saved values or revealing secret input.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -145,6 +159,12 @@ x-soulsteads-path: "journeys/28-docs-examples-and-support.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** All products with support diagnostics
+
+**Role:** Fixture owner and separate support reader
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Known benign local failure, documented support/diagnostics commands or UI, disposable fake account and fixture correlation ID; local issue-template draft only.
@@ -168,6 +188,7 @@ x-soulsteads-path: "journeys/28-docs-examples-and-support.md"
 
 ### Negative / recovery cases
 
+- Exclude a sensitive attachment from the handoff. The support reader can still identify the relevant build and failure from the redacted evidence.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -210,6 +231,12 @@ x-soulsteads-path: "journeys/28-docs-examples-and-support.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Product under migration, release documentation
+
+**Role:** Operator with backup and destination fixture
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Isolated copy of synthetic Hermes/OpenClaw/manual home with harmless configuration and skill examples, exact supported Home/Harness/Manager builds; no live credentials/history.
@@ -233,6 +260,7 @@ x-soulsteads-path: "journeys/28-docs-examples-and-support.md"
 
 ### Negative / recovery cases
 
+- Pause before cutover to inspect an incompatible fixture. The documented recovery step leaves the prior installation launchable and its stored artifact intact.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

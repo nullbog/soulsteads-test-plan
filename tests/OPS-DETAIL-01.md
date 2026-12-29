@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Manager", "Workboard", "Forge", "Skillstore", "Agent Home", "Gateway", "Messaging"]
+x-soulsteads-role: "Release operator comparing exact old and new builds against retained test data"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -22,6 +26,12 @@ Source: [journeys/26-upgrade-backup-observability.md](../journeys/26-upgrade-bac
 **User job:** Upgrade without fear
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Manager, Workboard, Forge, Skillstore, Agent Home, Gateway, Messaging
+
+**Role:** Release operator comparing exact old and new builds against retained test data
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -44,6 +54,7 @@ Source: [journeys/26-upgrade-backup-observability.md](../journeys/26-upgrade-bac
 
 ### Negative / recovery cases
 
+- For a disposable unsupported upgrade fixture, confirm the documented refusal before continuing. Read back the seeded object in the original build and record whether the supported recovery path preserves it.
 - Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.
 
 ### Pass criteria

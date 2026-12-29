@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
+x-soulsteads-products: ["Manager", "Workboard and applicable native UIs"]
+x-soulsteads-role: "Observer of seeded long-content records"
+x-soulsteads-severity: "P2"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Source: [journeys/27-detailed-ui-state-matrix.md](../journeys/27-detailed-ui-sta
 **Role / build:** Fixture owner/authorized role using actual running product, not mock; compare exact release/source and recorded viewport. Human approval for any real external account or consequential test operation.
 
 **Human gate:** false (any real account, network change or consequential fixture mutation still requires explicit approval).
+
+**Products:** Manager, Workboard and applicable native UIs
+
+**Role:** Observer of seeded long-content records
+
+**Severity:** P2
 
 ### Preconditions / fixtures
 
@@ -49,6 +59,7 @@ Source: [journeys/27-detailed-ui-state-matrix.md](../journeys/27-detailed-ui-sta
 
 ### Negative / recovery cases
 
+- Search a nonexistent term and clear it; the known long record returns with the same ID and accessible action.
 - Use the invalid, empty, disconnected or canceled fixture case above; record its ordinary UI feedback and then restore the fixture. No real service/credential mutation or permission expansion.
 - Where the selected build lacks the desired action, retain supported baseline evidence and report a target feature gap rather than inventing a pass.
 

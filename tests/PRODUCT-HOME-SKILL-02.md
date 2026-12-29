@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["PRODUCT-HOME-HOME-01"]
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
+x-soulsteads-products: ["Skillstore", "Agent Home", "Workboard"]
+x-soulsteads-role: "Reviewer approving a release and worker adopting it"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -26,6 +30,12 @@ Depends on: [PRODUCT-HOME-HOME-01](PRODUCT-HOME-HOME-01.md)
 **User job:** Adopt reviewed skill safely.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Skillstore, Agent Home, Workboard
+
+**Role:** Reviewer approving a release and worker adopting it
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

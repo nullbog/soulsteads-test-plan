@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["MGR-SETUP-09"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Agent Manager"]
+x-soulsteads-role: "Owner resuming a disposable setup"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [MGR-SETUP-09](MGR-SETUP-09.md)
 **User job:** Recover setup interruptions
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Agent Manager
+
+**Role:** Owner resuming a disposable setup
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -49,6 +59,7 @@ Depends on: [MGR-SETUP-09](MGR-SETUP-09.md)
 
 ### Negative / recovery cases
 
+- Interrupt after one approved receipt; resuming identifies the completed action and does not apply it twice.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

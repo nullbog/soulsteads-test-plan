@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Workboard", "Messaging", "Harness", "Home"]
+x-soulsteads-role: "Team owner, assigned worker and independent reviewer"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -22,6 +26,12 @@ Source: [journeys/10-recovery-privacy-and-release-truth.md](../journeys/10-recov
 **User job:** Team completes release checklist with agents.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Workboard, Messaging, Harness, Home
+
+**Role:** Team owner, assigned worker and independent reviewer
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -52,6 +62,7 @@ Source: [journeys/10-recovery-privacy-and-release-truth.md](../journeys/10-recov
 
 ### Negative / recovery cases
 
+- Return the fixture issue once. The review reason remains visible to the worker, and the first submission cannot be mistaken for acceptance.
 - Have reviewer request a concrete local revision, preserve first submission/evidence and then verify resubmission and approval. Restart relevant fixture service and reopen same issue; record any manual reconciliation as friction or failure against claimed integration.
 
 ### Pass criteria

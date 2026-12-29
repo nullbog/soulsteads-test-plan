@@ -15,6 +15,12 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Harness, Test Plan
+
+**Role:** Test Plan repository maintainer checking the generated inventory
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Clean checkout of the exact plan SHA, Python version, generated tests and manifest output directory; no agent execution required.
@@ -38,6 +44,7 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 
 ### Negative / recovery cases
 
+- Omit one generated concept from a scratch comparison inventory and verify the missing case ID is named by the completeness check. Regenerate and verify the source ID resolves again exactly once.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -80,6 +87,12 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Harness
+
+**Role:** Fixture owner and separate worker and read-only reviewer
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Disposable Harness configurations for coordinator, worker, browser operator and reviewer; local fixture workspace, harmless read/write files and independent role identities. No real credentials.
@@ -103,6 +116,7 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 
 ### Negative / recovery cases
 
+- Close the worker attachment and reopen only the reviewer profile against the same fixture evidence. Capability display still omits mutation grants and the prior worker receipt remains inspectable.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -145,6 +159,12 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Harness, Test Plan
+
+**Role:** Executor recording results and independent reviewer inspecting linked artifacts
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Exact plan SHA, isolated run directory, test runner session, local CLI/API fixtures and a disposable live browser UI; one case of each automation class.
@@ -168,6 +188,7 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 
 ### Negative / recovery cases
 
+- Use a disposable result record pointing to a missing log for one selected execution lane. Review marks that case blocked or failed with the missing reference named, while the other three results retain their own evidence.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -210,6 +231,12 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Harness, Manager, Workboard, Messaging
+
+**Role:** UI executor with a fixture owner identity and supported browser lane
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual running disposable Manager, Workboard and Messaging web applications at recorded builds with local browser operator and authorized accounts; synthetic fixture data only.
@@ -233,6 +260,7 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 
 ### Negative / recovery cases
 
+- Remove the local provider from the disposable Messaging fixture before its browser lane. The browser evidence shows the unavailable reply prerequisite, the case is blocked, and working Manager and Workboard lanes retain their separate results.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -275,6 +303,12 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Harness, Test Plan
+
+**Role:** Owner making fixture decisions and executor recording effects
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Local mock approval workflow representing install, external message or destructive action; missing local model/database/container prerequisites in separate isolated setups; no real external action.
@@ -298,6 +332,7 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 
 ### Negative / recovery cases
 
+- Decline the exact local mock action, reload its recorded result and verify no synthetic receipt. Use a fresh request for the separate approved lane and compare its one receipt to that request's ID.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -340,6 +375,12 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Harness, Test Plan
+
+**Role:** Worker submitting evidence and independently identified read-only reviewer
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Worker and separate authorized read-only reviewer; one real local fixture result with complete evidence and one deliberately incomplete evidence packet.
@@ -363,6 +404,7 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 
 ### Negative / recovery cases
 
+- Provide an otherwise complete packet with a missing artifact reference. The reviewer names the missing item and preserves the rejection history when genuine evidence is added for a later decision.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -405,6 +447,12 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Harness, Test Plan
+
+**Role:** Release reviewer reconciling the manifest and individual results
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Local run batches with deterministic fixture outcomes: pass, fail, blocked, skipped/not run and known baseline finding, each tied to named test IDs.
@@ -428,6 +476,7 @@ x-soulsteads-path: "journeys/24-harness-test-runner.md"
 
 ### Negative / recovery cases
 
+- Duplicate one result in a scratch report input and omit another required case. The report comparison identifies both IDs and keeps release qualification pending until the results reconcile.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

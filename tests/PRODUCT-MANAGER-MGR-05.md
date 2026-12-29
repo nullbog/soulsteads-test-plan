@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["PRODUCT-MANAGER-MGR-04"]
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
+x-soulsteads-products: ["Manager"]
+x-soulsteads-role: "Local owner inspecting software, MCP enrollment and Vault setup"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -26,6 +30,12 @@ Depends on: [PRODUCT-MANAGER-MGR-04](PRODUCT-MANAGER-MGR-04.md)
 **User job:** Install/check tools and store secrets safely.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Manager
+
+**Role:** Local owner inspecting software, MCP enrollment and Vault setup
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 

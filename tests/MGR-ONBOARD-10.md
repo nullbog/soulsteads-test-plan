@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["MGR-ONBOARD-09"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Agent Manager", "Vault"]
+x-soulsteads-role: "Local package operator and fixture Vault owner"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [MGR-ONBOARD-09](MGR-ONBOARD-09.md)
 **User job:** Install/browse software and store credentials safely
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Agent Manager, Vault
+
+**Role:** Local package operator and fixture Vault owner
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -49,6 +59,7 @@ Depends on: [MGR-ONBOARD-09](MGR-ONBOARD-09.md)
 
 ### Negative / recovery cases
 
+- Cancel a staged package preview and verify no installation receipt or binary change; locked Vault must not expose the dummy secret.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

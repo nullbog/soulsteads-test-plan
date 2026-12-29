@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["GATE-01"]
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
+x-soulsteads-products: ["Gateway"]
+x-soulsteads-role: "Authorized operator reviewing the exact pending mock request"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [GATE-01](GATE-01.md)
 **User job:** Approve one external action safely.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Gateway
+
+**Role:** Authorized operator reviewing the exact pending mock request
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

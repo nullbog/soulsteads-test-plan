@@ -9,6 +9,15 @@ x-soulsteads-path: "templates/result-summary.md"
 
 # Result summary
 
+Generate the [run summary](../docs/24-recording-a-run.md) and reconcile it with this decision. Include the exact selected case list whenever the report is a subset.
+
+- Run identifier, baseline and plan revision
+- Assigned reviewer and reviewed evidence folder
+- Planned cases and variants, with pending and unreported counts by severity
+- Blockers with named owners, required fixtures and next steps
+- Distinct engine, browser, model, account and device lanes
+- Prior defects, retest links and remaining scope
+
 - Run date:
 - Tester:
 - Release/main commit:

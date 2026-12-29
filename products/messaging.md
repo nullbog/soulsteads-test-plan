@@ -21,6 +21,12 @@ Private Workspace/chat access to backend agents.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Messaging, Harness
+
+**Role:** Signed-in agent user in a private fixture workspace
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual Messaging Private Workspace exact published or source/dev build, owner login, capable fixture Harness or supported backend, harmless project README and deterministic reply. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
@@ -87,6 +93,12 @@ Private Workspace/chat access to backend agents.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Messaging, Harness
+
+**Role:** Agent user acting as the fixture approval owner
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual Messaging with bounded long-running local model fixture and supported cancel UI; optional separate benign approval on local mock fixture with explicit owner consent. Run this standalone product variant independently and record its own fixture, role, exact result and evidence; no composite-result substitution.
@@ -150,6 +162,12 @@ Private Workspace/chat access to backend agents.
 **User job:** Connect Telegram/Slack/Discord/Matrix/Mattermost/WhatsApp/web.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Messaging
+
+**Role:** Configuration operator choosing an agent backend and connector
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 

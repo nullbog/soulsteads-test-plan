@@ -19,6 +19,12 @@ Manager registration, health truth, native app handoff, Software/MCP/Vault.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Manager
+
+**Role:** First-time local Manager owner setting up a team service
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual Manager fresh disposable state and supported local install, only local console enrolled; distinguish published v0.2.0 Access key vs newer source enrollment.
@@ -81,6 +87,12 @@ Manager registration, health truth, native app handoff, Software/MCP/Vault.
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Manager
+
+**Role:** Owner generating and checking a fixture resource policy
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual Manager source/release (distinguish legacy Setup vs newer Software), owned disposable local host, component kind test matrix, no real service mutation.
@@ -106,6 +118,7 @@ Manager registration, health truth, native app handoff, Software/MCP/Vault.
 
 ### Negative / recovery cases
 
+- Supply a documented invalid app URL in the preview, record the named field error and cancel. The Machines inventory still shows the same resource IDs as the pre-preview baseline.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -147,6 +160,12 @@ Manager registration, health truth, native app handoff, Software/MCP/Vault.
 **User job:** Know what is reachable, observed, controlled, needs setup.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Manager
+
+**Role:** Operator observing health across the enrolled fixture services
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -210,6 +229,12 @@ Manager registration, health truth, native app handoff, Software/MCP/Vault.
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Manager, Workboard, Messaging, Forge, Gateway, Skillstore, Model Router
+
+**Role:** Manager owner opening a registered native app with its documented account
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Local and authorized optional remote test Manager, real supported native apps registered with known host/product URLs and disposable independent accounts.
@@ -235,6 +260,7 @@ Manager registration, health truth, native app handoff, Software/MCP/Vault.
 
 ### Negative / recovery cases
 
+- Stop one disposable native service and try its documented launch. Record the unavailable result for that app, then restore it and confirm the same registered entry reaches its native sign-in screen.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -276,6 +302,12 @@ Manager registration, health truth, native app handoff, Software/MCP/Vault.
 **User job:** Install/check tools and store secrets safely.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Manager
+
+**Role:** Local owner inspecting software, MCP enrollment and Vault setup
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 

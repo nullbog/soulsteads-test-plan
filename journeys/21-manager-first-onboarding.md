@@ -15,6 +15,12 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Website, Agent Manager
+
+**Role:** First-time fixture owner and unprompted tester
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - New tester, public umbrella site/repository and Manager README at recorded public URLs; no coaching.
@@ -39,6 +45,7 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 ### Negative / recovery cases
 
+- If the tester chooses the wrong product, record the misleading page location and whether the documented link lets them recover without coaching.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -81,6 +88,12 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Manager
+
+**Role:** Host owner using separate disposable install fixtures
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Fresh supported Linux account and supported macOS desktop fixture; current public install guide, exact release manifest and CLI path.
@@ -105,6 +118,7 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 ### Negative / recovery cases
 
+- Run CLI-only installation separately and verify that its receipt does not claim a running service or ready console.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -146,6 +160,12 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Manager
+
+**Role:** Host owner on supported and intentionally unsupported fixtures
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Clean supported normal user session, unsupported arch/glibc or absent user service manager fixture, occupied test port; simulate safely in isolated hosts.
@@ -170,6 +190,7 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 ### Negative / recovery cases
 
+- Use an unavailable user service manager; preflight names the blocker and leaves no unexpected service, then the documented alternative can be tried.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -211,6 +232,12 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Manager
+
+**Role:** Host owner and first console operator
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Fresh ordinary test user on supported release platform, no installed Manager, approved public script and release digests.
@@ -235,6 +262,7 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 ### Negative / recovery cases
 
+- Interrupt the disposable installation before the success receipt; do not count a zero pipeline status as installation, and inspect any reported partial state.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -276,6 +304,12 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Manager
+
+**Role:** First-owner fixture operator
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Fresh exact source build supporting owner enrollment; separate published legacy-key lane; disposable host-only code and existing account fixture.
@@ -300,6 +334,7 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 ### Negative / recovery cases
 
+- Submit an expired or replayed fixture enrollment proof; it is rejected without replacing the owner, and a fresh supported proof can complete pending setup.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -340,6 +375,12 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 **User job:** Sign in to older install
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Agent Manager
+
+**Role:** Owner of a legacy access-key fixture
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -401,6 +442,12 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Manager
+
+**Role:** First-time signed-in owner
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Just-installed version appropriate signed-in console with only local resource, no remote enrollments.
@@ -425,6 +472,7 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 ### Negative / recovery cases
 
+- Cancel the first-tool preview and return to Overview; the original local console and empty inventory remain unchanged.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -466,6 +514,12 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Manager, Workboard
+
+**Role:** Manager owner and Workboard owner
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual Workboard on local fixture with dedicated test data and version-correct Manager build; known app URL and service state.
@@ -490,6 +544,7 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 ### Negative / recovery cases
 
+- Cancel the Workboard registration preview; no new Manager resource appears, and an approved retry names the same intended service.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -531,6 +586,12 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Manager
+
+**Role:** Owner of local and second synthetic machine fixtures
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Two authorized disposable hosts with known addresses and one locally enrolled Hermes/OpenClaw profile; supported SSH host identity and scoped fixture role.
@@ -555,6 +616,7 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 ### Negative / recovery cases
 
+- Disconnect the authorized test host; its record becomes stale or unavailable and returns under the same identity after reconnection.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -596,6 +658,12 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Manager, Vault
+
+**Role:** Local package operator and fixture Vault owner
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual source Manager with supported Software staged archive fixture; public release legacy lane separately, dedicated test Vault account and dummy credential.
@@ -620,6 +688,7 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 ### Negative / recovery cases
 
+- Cancel a staged package preview and verify no installation receipt or binary change; locked Vault must not expose the dummy secret.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -661,6 +730,12 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Manager
+
+**Role:** Authorized remote fixture owner and separate nonmember tester
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Two authorized test devices in disposable tailnet, actual Manager loopback console, valid product-supported private tunnel or exact HTTPS origin lane; no real tailnet changes.
@@ -685,6 +760,7 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 ### Negative / recovery cases
 
+- Disconnect the approved private route and verify the console is unavailable on that route; restore it without publishing the listener.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -726,6 +802,12 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Manager
+
+**Role:** Owner of a disposable upgrade and backup fixture
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Disposable prior-release Manager with a benign profile and local credential/state, documented supported upgrade/backup/remove paths; exact old/new release receipts.
@@ -750,6 +832,7 @@ x-soulsteads-path: "journeys/21-manager-first-onboarding.md"
 
 ### Negative / recovery cases
 
+- Attempt an unsupported upgrade only on the fixture; refusal preserves the prior state and identifies the supported recovery route.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

@@ -21,6 +21,12 @@ Discovery and catalog truth.
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Website
+
+**Role:** Prospective team owner or evaluator
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Unaided unfamiliar human tester; public website exact URL and date; no coaching or source checkout. Independently run the named product in its own isolated state using its actual documented entrypoint, not a previous composite journey result.
@@ -46,6 +52,7 @@ Discovery and catalog truth.
 
 ### Negative / recovery cases
 
+- In the labeled-preview fixture, follow the first agent or shared-review link and record whether the preview label appears before the tester would try the install. Classify an unlabeled unavailable feature against the surrounding claim.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -93,6 +100,12 @@ Discovery and catalog truth.
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Website, Workboard
+
+**Role:** Prospective adopter comparing product entry points
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Public website, exact date/revision when available, released READMEs and known build lanes; tasks chat, shared work, approval, skills, scheduling, and fleet. Independently run the named product in its own isolated state using its actual documented entrypoint, not a previous composite journey result.
@@ -120,6 +133,7 @@ Discovery and catalog truth.
 
 ### Negative / recovery cases
 
+- On the release with a read-only board, follow the chosen card and attempt the ordinary documented first edit. Compare the controls to the linked release claim and record an edit advertised only by source as a mismatch.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -166,6 +180,12 @@ Discovery and catalog truth.
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Website, Messaging, Workboard
+
+**Role:** Mobile visitor opening a product quickstart
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual public website, emulated 390x844 and 320x640 mobile browsers; physical phone lane if authorized. Independently run the named product in its own isolated state using its actual documented entrypoint, not a previous composite journey result.
@@ -191,6 +211,7 @@ Discovery and catalog truth.
 
 ### Negative / recovery cases
 
+- Dismiss the menu at 320 px and reopen it by touch. The menu trigger is reachable again and both quickstart destinations still open in the intended order.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

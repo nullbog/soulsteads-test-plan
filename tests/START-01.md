@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["WEB-03"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Website", "Manager", "Harness", "Messaging", "Workboard"]
+x-soulsteads-role: "First-time operator on a supported clean host"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [WEB-03](WEB-03.md)
 **User job:** Install one wedge without choosing between contradictory commands.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Website, Manager, Harness, Messaging, Workboard
+
+**Role:** First-time operator on a supported clean host
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

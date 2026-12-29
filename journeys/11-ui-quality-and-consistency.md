@@ -17,6 +17,12 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Workboard, Forge, Skillstore, Gateway, Manager
+
+**Role:** Keyboard-only owner or operator using the required fixture role for each app
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual Workboard/Gateway/Forge/Skillstore/Manager test fixtures, browser keyboard only, approved harmless local decisions and forms.
@@ -42,6 +48,7 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 
 ### Negative / recovery cases
 
+- Open a fixture review confirmation by keyboard and dismiss it with Escape after resizing. The action remains unapplied, focus returns to its trigger, and the same dialog can be opened without a pointer.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -84,6 +91,12 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Messaging, Forge, Gateway
+
+**Role:** Screen-reader user with the required fixture role
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual supported UI and available real screen reader/assistive technology; separate browser accessibility tree as supplementary evidence, not equivalent.
@@ -109,6 +122,7 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 
 ### Negative / recovery cases
 
+- Trigger invalid input in one labeled field, then navigate back to it by keyboard. The screen reader announces the specific correction, and the next successful fixture action clears that error and announces its completed state.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -150,6 +164,12 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 **User job:** Tell whether there is no data, no match, still loading, stale data, or a broken connection.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Manager, Workboard, Messaging, Forge, Gateway, Skillstore, Model Router
+
+**Role:** Signed-in fixture user comparing console states
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -213,6 +233,12 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Manager, Forge, Gateway, Model Router, Skillstore, Workboard
+
+**Role:** Console owner locating primary actions and attention queues
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Exact running web UIs for Manager, Forge, Gateway, Router, Skillstore and Workboard with known harmless team task and operator-approved role; empty and seeded states, desktop and narrower viewport if available.
@@ -275,6 +301,12 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Website, Manager, Workboard, Messaging, Forge, Gateway, Skillstore, Model Router
+
+**Role:** Adopter comparing public evidence with an exact released or source build
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual public website/README screenshot or demo, exact released build and current source separately, identical fixture role and job.
@@ -300,6 +332,7 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 
 ### Negative / recovery cases
 
+- Choose a screenshot that shows an editable control absent on the tested release. Confirm the release's actual behavior and record whether the adoption page visibly labels that screenshot as source, preview, or historical.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -342,6 +375,12 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Manager, Workboard, Forge, Gateway, Model Router, Skillstore
+
+**Role:** First-time team owner interpreting product language
+
+**Severity:** P2
+
 ### Preconditions / fixtures
 
 - Unfamiliar tester plus actual supported console fixtures; operator terminology list from exact build, known user role/job.
@@ -367,6 +406,7 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 
 ### Negative / recovery cases
 
+- On a fixture with a stale observation, ask the tester to distinguish it from a stopped native service before following the repair link. Record whether visible definitions support the distinction and the link reaches the correct next action.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -409,6 +449,12 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Workboard, Forge, Gateway, Manager, Skillstore
+
+**Role:** Operator finding an exact record in populated lists
+
+**Severity:** P2
+
 ### Preconditions / fixtures
 
 - Actual seeded disposable app fixtures, 100+ harmless rows where supported, long Unicode titles/IDs/URLs and known target records.
@@ -434,6 +480,7 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 
 ### Negative / recovery cases
 
+- Apply a filter that excludes the known long record. The empty view offers a visible reset, and clearing the filter returns the record with its original stable ID and status.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -476,6 +523,12 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Manager, Workboard, Forge, Gateway, Skillstore
+
+**Role:** Keyboard user checking supported display and motion settings
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual fixture UI, supported theme(s), OS forced-colors/high contrast and reduced-motion, known status and dialog states.
@@ -501,6 +554,7 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 
 ### Negative / recovery cases
 
+- Enable the supported forced-colors or reduced-motion mode and open the same fixture dialog at 200% zoom. Verify the focused control remains identifiable and Cancel produces no fixture action.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -543,6 +597,12 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Workboard, Manager, Forge, Gateway
+
+**Role:** Operator comparing event time, observed freshness, and pending expiry
+
+**Severity:** P2
+
 ### Preconditions / fixtures
 
 - Actual signed-in test dashboards, known fixture timestamps and synthetic near-term schedule/pending local decision; UTC/local zone recorded.
@@ -568,6 +628,7 @@ These tests cover the UI-specific checks from the December 24, 2026 web UI revie
 
 ### Negative / recovery cases
 
+- Freeze observation updates while the fixture event remains readable. Compare its unchanged event timestamp with the increasing age of the last observation, then refresh and verify only the freshness reading advances.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

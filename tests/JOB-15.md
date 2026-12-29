@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["JOB-14"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Workboard", "Forge", "Skillstore", "Agent Home", "Gateway", "Manager"]
+x-soulsteads-role: "Backup and release operator responsible for retained fixture state"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [JOB-14](JOB-14.md)
 **User job:** Upgrade without losing team state.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Workboard, Forge, Skillstore, Agent Home, Gateway, Manager
+
+**Role:** Backup and release operator responsible for retained fixture state
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

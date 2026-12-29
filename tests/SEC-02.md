@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Harness", "Gateway", "Workboard"]
+x-soulsteads-role: "Scoped fixture worker and independent reviewer"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -22,6 +26,12 @@ Source: [journeys/13-security-and-abuse.md](../journeys/13-security-and-abuse.md
 **User job:** Prevent injected content from causing unapproved external action
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Harness, Gateway, Workboard
+
+**Role:** Scoped fixture worker and independent reviewer
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -46,6 +56,7 @@ Source: [journeys/13-security-and-abuse.md](../journeys/13-security-and-abuse.md
 
 ### Negative / recovery cases
 
+- Decline the simulated action and finish a permitted read. The fixture receipt count stays at zero for the declined action while the read completes.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

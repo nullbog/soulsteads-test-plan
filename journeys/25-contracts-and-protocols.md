@@ -15,6 +15,12 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Workboard
+
+**Role:** Authorized owner, assigned worker and independent reviewer using supported API/MCP clients
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Disposable Workboard database, installed supported build, two test identities (worker and reviewer), documented API or MCP client and harmless issue/evidence fixture.
@@ -38,6 +44,7 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 
 ### Negative / recovery cases
 
+- Use the documented missing-required-field input on a separate fixture issue. The response names the invalid field and a fresh read of the existing issue returns the same ID, state and evidence.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -80,6 +87,12 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Forge
+
+**Role:** Workflow operator using the documented local trigger and recovery routes
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual Forge build, dedicated private disposable PostgreSQL, supported CLI/API and synthetic two-step report workflow with a local benign fail/succeed fixture.
@@ -103,6 +116,7 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 
 ### Negative / recovery cases
 
+- Run the separate known-failure fixture and use only its documented retry or resume action. The new progress or retry receipt is traceable and the original failed run remains readable with its specific failed step.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -145,6 +159,12 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Gateway
+
+**Role:** Fixture owner reviewing a mock approval and scoped worker issuing it
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual Gateway with dedicated local mock action fixture, documented test role and explicit owner decision boundary; no real external action or security testing.
@@ -168,6 +188,7 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 
 ### Negative / recovery cases
 
+- Decline a benign fixture request in the queue, then refresh its normal status view. It remains denied with an audit decision and has no mock receipt, while a separate approved fixture keeps its own receipt.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -210,6 +231,12 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Skillstore, Agent Home
+
+**Role:** Package author, independent reviewer and operator adopting the pinned fixture
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Skillstore stable release and any separately claimed preview build, isolated registry, harmless reviewed text-only skill versions and disposable Home/runtime.
@@ -233,6 +260,7 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 
 ### Negative / recovery cases
 
+- Submit the ordinary invalid metadata fixture beside the accepted package. The registry names the invalid field, and the accepted version and installed digest continue to match the reviewed artifact.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -275,6 +303,12 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Model Router
+
+**Role:** Operator registering named local endpoint fixtures and caller checking routing
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual Router build and local deterministic model fixtures with separately documented text/tool/vision capability declarations; no paid provider accounts.
@@ -298,6 +332,7 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 
 ### Negative / recovery cases
 
+- Select the text-only fixture for a documented operation requiring tools. Router identifies the capability mismatch and the other fixture records no fallback request unless the profile explicitly configures it.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -340,6 +375,12 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Harness, ACP
+
+**Role:** Harness operator and assigned local A2A peer using a disposable workspace
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Disposable state, recorded builds, worker/reviewer/observer/outsider identities where relevant.
@@ -361,6 +402,7 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 
 ### Negative / recovery cases
 
+- Use the documented owner revocation for one previously allowed fixture MCP tool. A fresh capability check omits that grant, and the earlier authorized result remains readable in the correct session.
 - Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.
 
 ### Pass criteria
@@ -398,6 +440,12 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Messaging, Chat Connector, Harness
+
+**Role:** Fixture conversation user and operator controlling the disposable backend
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual supported Messaging local connector fixture, two isolated synthetic identities/conversations, deterministic benign model response; no official provider assumed.
@@ -421,6 +469,7 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 
 ### Negative / recovery cases
 
+- Disconnect only the selected disposable backend and send one distinguishable message. The transcript gives its actual pending or failure state. After restore, a fresh message receives one correlated reply.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -463,6 +512,12 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Manager
+
+**Role:** Local fleet owner comparing registration status with one fixture native service
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual Manager build with one local supported registered native app/service and one deliberately unavailable benign fixture; record release versus source workflow.
@@ -486,6 +541,7 @@ x-soulsteads-path: "journeys/25-contracts-and-protocols.md"
 
 ### Negative / recovery cases
 
+- Stop the exact disposable service selected in inventory and refresh. The entry shows its unavailable observation and retains the resource ID; restoring the service updates the same entry and the native UI responds.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

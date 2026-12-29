@@ -15,6 +15,12 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Manager
+
+**Role:** First-time Manager owner
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - New owner on actual released or source Manager, fresh console and documented available job templates.
@@ -39,6 +45,7 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 
 ### Negative / recovery cases
 
+- Cancel the selected job before approval; no policy or installation appears and the chooser remains usable.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -80,6 +87,12 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Manager
+
+**Role:** Local owner reviewing synthetic discovery findings
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Local disposable host with known test fixtures: one supported agent CLI, one enrolled service, one missing component and one explicit fixture profile.
@@ -104,6 +117,7 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 
 ### Negative / recovery cases
 
+- Skip one discovery proposal and refresh; its resource is not enrolled and no service or credential changes occur.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -145,6 +159,12 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Manager
+
+**Role:** Owner staging approved fixture packages
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Source build supporting pinned local stage installation; public v0.2.0 baseline recorded, per-product approved exact release assets and platform.
@@ -169,6 +189,7 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 
 ### Negative / recovery cases
 
+- Cancel the staged package preview; the intended path and receipt remain absent before an independently approved retry.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -210,6 +231,12 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Manager
+
+**Role:** Policy owner on a disposable machine
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Disposable existing machine and component config; use supported job wizard and one benign intentionally invalid input.
@@ -234,6 +261,7 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 
 ### Negative / recovery cases
 
+- Enter an invalid fixture port or path; validation identifies the field and the original policy remains intact.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -274,6 +302,12 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 **User job:** Set up Messaging/backend/chat app
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Agent Manager, Messaging
+
+**Role:** Workspace owner and synthetic chat sender
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -335,6 +369,12 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Manager, Workboard
+
+**Role:** Manager owner, fixture worker and independent reviewer
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Local actual Workboard fixture, supported Manager registration, owner/worker/independent reviewer and one benign checklist task.
@@ -359,6 +399,7 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 
 ### Negative / recovery cases
 
+- Attempt an issue transition without its required evidence or role; the issue remains in its prior state until the correct fixture action succeeds.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -400,6 +441,12 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Manager, Gateway
+
+**Role:** Policy owner and scoped fixture workload operator
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Local benign mock service and approved fixture Gateway configuration, explicit owner and scoped test worker; no external writes.
@@ -424,6 +471,7 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 
 ### Negative / recovery cases
 
+- Deny or cancel a synthetic pending action; its downstream fixture has no effect and the decision is recorded when supported.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -465,6 +513,12 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Manager, Skillstore, Agent Home, Forge, Model Router
+
+**Role:** Fixture package reviewer, workflow operator and Router owner
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual supported Skillstore registry/Home, Forge dedicated PostgreSQL fixture and Router local model fixture; exact versions/maturity.
@@ -489,6 +543,7 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 
 ### Negative / recovery cases
 
+- Attempt to use an unreviewed fixture skill or unreachable backend; the native product reports its actual blocker rather than a ready result.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -530,6 +585,12 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Manager, Workboard, Forge
+
+**Role:** Fixture worker and independent reviewer
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Synthetic local project and one harmless release-checklist/triage/docs checker recipe; no actual GitHub actions.
@@ -554,6 +615,7 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 
 ### Negative / recovery cases
 
+- Cause the planned validation failure; the owner and reason remain visible until the corrected rerun produces actual evidence.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -595,6 +657,12 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Manager
+
+**Role:** Owner resuming a disposable setup
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Setup wizard fixture with one validated preview, one staged package receipt and one known failing local service.
@@ -619,6 +687,7 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 
 ### Negative / recovery cases
 
+- Interrupt after one approved receipt; resuming identifies the completed action and does not apply it twice.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -660,6 +729,12 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Agent Manager, Workboard, Gateway, Forge
+
+**Role:** Operator of synthetic attention items
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Benign fixture pending review, harmless failed workflow and known stale reporting host; supported Manager aggregation/documented native routes.
@@ -684,6 +759,7 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 
 ### Negative / recovery cases
 
+- Leave one fixture item unresolved after resolving another; its native status and any supported Manager link remain identifiable.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -724,6 +800,12 @@ x-soulsteads-path: "journeys/22-manager-guided-setup.md"
 **User job:** Maintain suite safely
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Agent Manager
+
+**Role:** Owner of a disposable maintenance fixture
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

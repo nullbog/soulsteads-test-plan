@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["MGR-01"]
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log", "observed-result"]
+x-soulsteads-products: ["Manager"]
+x-soulsteads-role: "Owner generating and checking a fixture resource policy"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [MGR-01](MGR-01.md)
 **User job:** Register components without hand-editing invalid TOML.
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Manager
+
+**Role:** Owner generating and checking a fixture resource policy
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -50,6 +60,7 @@ Depends on: [MGR-01](MGR-01.md)
 
 ### Negative / recovery cases
 
+- Supply a documented invalid app URL in the preview, record the named field error and cancel. The Machines inventory still shows the same resource IDs as the pre-preview baseline.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

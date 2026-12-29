@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["MGR-SETUP-10"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Agent Manager", "Workboard", "Gateway", "Forge"]
+x-soulsteads-role: "Operator of synthetic attention items"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [MGR-SETUP-10](MGR-SETUP-10.md)
 **User job:** Operate after setup
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Agent Manager, Workboard, Gateway, Forge
+
+**Role:** Operator of synthetic attention items
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -49,6 +59,7 @@ Depends on: [MGR-SETUP-10](MGR-SETUP-10.md)
 
 ### Negative / recovery cases
 
+- Leave one fixture item unresolved after resolving another; its native status and any supported Manager link remain identifiable.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

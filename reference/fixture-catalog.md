@@ -18,6 +18,14 @@ x-soulsteads-path: "reference/fixture-catalog.md"
 | Gateway routes | Approval/upstream | Auto, approval, deny, expiry, 502 category |
 | Manager policy cases | Health/setup | Reachable, missing path, wrong port, unsupported kind |
 | Long-content seed | Scale/UI | Overflow, search, filters, mobile |
+| Six provider fixtures | [Chat routing](../journeys/30-chat-routing-and-settings.md) | Authorized sender and room, distinct excluded sender and room, event replay, typed mention and delivery counts |
+| Existing owner Workspace | [Ordinary settings](../tests/MSG-SETTINGS-01.md) | Same onboarding controls, approved directory, write-only settings, cancelled draft, separate existing and new chats |
+| Native agent workspace | [Review file access](../tests/MSG-NATIVE-02.md) | Exact grant boundaries, marker absent from prompt, request count, changed and unchanged files after decisions |
+| Engine and isolated volumes | [Installation](../journeys/31-container-installation.md) | Actual architecture, source revisions, image digest, private data, stopped backup, distinct restore destination |
+| Browser and API client | [Browser controls](../journeys/32-web-ui-controls.md) | Existing session and anonymous control, real persisted action, working API during opt-out, no extra owner |
+| Local model and editor | [Harness](../journeys/33-harness-workflows.md) | Served model and runtime, approved isolated workspace, journal, exact bytes, no early inference |
+
+The [fixture requirements](dispatch-prerequisites.json) list exact role, build and receipt names by case. Use [run records](../docs/24-recording-a-run.md) to separate real devices and provider accounts from emulation and protocol fixtures.
 
 ## Pass criteria
 

@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["HARNESS-RUN-02"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Harness", "Test Plan"]
+x-soulsteads-role: "Executor recording results and independent reviewer inspecting linked artifacts"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [HARNESS-RUN-02](HARNESS-RUN-02.md)
 **User job:** Prove each result
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Harness, Test Plan
+
+**Role:** Executor recording results and independent reviewer inspecting linked artifacts
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -48,6 +58,7 @@ Depends on: [HARNESS-RUN-02](HARNESS-RUN-02.md)
 
 ### Negative / recovery cases
 
+- Use a disposable result record pointing to a missing log for one selected execution lane. Review marks that case blocked or failed with the missing reference named, while the other three results retain their own evidence.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

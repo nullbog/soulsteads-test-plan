@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: ["OPS-DETAIL-05"]
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Manager", "Workboard", "Messaging", "Forge", "Gateway", "Skillstore", "Agent Home"]
+x-soulsteads-role: "Data owner reviewing a scoped export and disposable deletion"
+x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [OPS-DETAIL-05](OPS-DETAIL-05.md)
 **User job:** Control team data
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Manager, Workboard, Messaging, Forge, Gateway, Skillstore, Agent Home
+
+**Role:** Data owner reviewing a scoped export and disposable deletion
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 
@@ -48,6 +58,7 @@ Depends on: [OPS-DETAIL-05](OPS-DETAIL-05.md)
 
 ### Negative / recovery cases
 
+- Cancel the deletion preview for the selected fixture and reopen its ordinary view. The record and historical references remain accessible, and a separate approved deletion later affects only its named target.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

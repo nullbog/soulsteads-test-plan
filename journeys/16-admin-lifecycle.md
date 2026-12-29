@@ -15,6 +15,12 @@ x-soulsteads-path: "journeys/16-admin-lifecycle.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Manager, Website and selected deployment
+
+**Role:** New deployment operator and second team member
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Clean supported disposable host or user account plus second authorized test user/agent; documented release-first deployment route, loopback or approved private TLS path only.
@@ -38,6 +44,7 @@ x-soulsteads-path: "journeys/16-admin-lifecycle.md"
 
 ### Negative / recovery cases
 
+- Omit one documented prerequisite in an empty fixture. Setup identifies that dependency and can resume once it is available without duplicate registrations.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -80,6 +87,12 @@ x-soulsteads-path: "journeys/16-admin-lifecycle.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** All stateful products
+
+**Role:** Backup operator and independent restore reviewer
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Disposable previous-release/source fixture with known harmless records, isolated restore directory and test credentials; supported backup and restore guide.
@@ -105,6 +118,7 @@ x-soulsteads-path: "journeys/16-admin-lifecycle.md"
 
 ### Negative / recovery cases
 
+- Restore a deliberately incomplete copy into a fresh directory. Validation identifies the missing component before cutover and the original fixture remains usable.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -147,6 +161,12 @@ x-soulsteads-path: "journeys/16-admin-lifecycle.md"
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** All installations under upgrade
+
+**Role:** Release operator and rollback reviewer
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Disposable previous-release environment with known harmless persisted records, exact old/new artifact identity, documented version transition, separate verified backup and clear owner approval for upgrade and rollback.
@@ -168,6 +188,7 @@ x-soulsteads-path: "journeys/16-admin-lifecycle.md"
 
 ### Negative / recovery cases
 
+- Use a disposable copy with a deliberately unsupported upgrade path. The upgrade stops with useful guidance and the documented prior-version restore remains viable.
 - Keep original backup and unaffected baseline control. If installer refuses incompatible upgrade/downgrade or configuration is unsupported, stop, retain state and follow documented restore only; do not overwrite state or force migration. Rerun same harmless job with matching acceptance record.
 
 ### Pass criteria
@@ -205,6 +226,12 @@ x-soulsteads-path: "journeys/16-admin-lifecycle.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Manager, Gateway, Forge, Workboard
+
+**Role:** Authorized audit exporter and reviewer
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual harmless fixture workflow with known owner, approver/reviewer, decision and timestamp; supported export surface; no real external publish.
@@ -228,6 +255,7 @@ x-soulsteads-path: "journeys/16-admin-lifecycle.md"
 
 ### Negative / recovery cases
 
+- Export a time range with no events, then include one known fixture action. Only the second report contains the matching redacted event and timestamp.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

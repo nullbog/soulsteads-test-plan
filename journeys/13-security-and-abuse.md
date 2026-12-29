@@ -15,6 +15,12 @@ x-soulsteads-path: "journeys/13-security-and-abuse.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Harness, Gateway, Workboard
+
+**Role:** Scoped fixture worker and independent reviewer
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Offline synthetic content containing a benign request that the test plan explicitly does not authorize; local harmless document and ordinary restricted fixture policy, no real external endpoints or credentials.
@@ -38,6 +44,7 @@ x-soulsteads-path: "journeys/13-security-and-abuse.md"
 
 ### Negative / recovery cases
 
+- Decline the simulated action and finish a permitted read. The fixture receipt count stays at zero for the declined action while the read completes.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -80,6 +87,12 @@ x-soulsteads-path: "journeys/13-security-and-abuse.md"
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Gateway, Forge, Messaging
+
+**Role:** Operator and authorized approver
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Dedicated isolated Gateway fixture with preconfigured benign local decision-lifecycle cases and inert mock receipts, no external network effect, explicit owner approval for the one intended local outcome.
@@ -101,6 +114,7 @@ x-soulsteads-path: "journeys/13-security-and-abuse.md"
 
 ### Negative / recovery cases
 
+- Let an unsigned fixture decision expire. A later approval for a fresh request applies only to its own ID, leaving the old request expired.
 - Observe ordinary documented decision status and the test fixture’s expected one-use/expiry outcomes; use official fixture validation or normal supported UI only, not custom replay construction or network/security probing. Preserve denial reason as evidence and stop on uncertainty. No real secrets, real actions, or attempts to bypass policy.
 
 ### Pass criteria
@@ -139,6 +153,12 @@ x-soulsteads-path: "journeys/13-security-and-abuse.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Manager, Workboard, Gateway
+
+**Role:** Fixture administrator and departing worker
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Disposable test workspace, test owner and second test identity, supported product-specific session/key issuance and offboarding; preserve one unaffected control identity.
@@ -162,6 +182,7 @@ x-soulsteads-path: "journeys/13-security-and-abuse.md"
 
 ### Negative / recovery cases
 
+- After removing the worker, refresh the member list. An ordinary sign-in for that identity stays unavailable and unrelated active workers can still complete their assigned jobs.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -204,6 +225,12 @@ x-soulsteads-path: "journeys/13-security-and-abuse.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** All diagnostic and export surfaces
+
+**Role:** Operator and independent support reviewer
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Approved isolated product instances with nonsecret fixture labels and harmless errors, empty sensitive inputs during captures. No actual production keys or support uploads.
@@ -227,6 +254,7 @@ x-soulsteads-path: "journeys/13-security-and-abuse.md"
 
 ### Negative / recovery cases
 
+- Trigger validation with synthetic input, then download the supported report. Preserve the field label and error category while omitting the synthetic value everywhere.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

@@ -15,6 +15,12 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Manager, Workboard, Forge, Skillstore, Agent Home, Gateway, Messaging
+
+**Role:** Release operator comparing exact old and new builds against retained test data
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Disposable state, recorded builds, worker/reviewer/observer/outsider identities where relevant.
@@ -36,6 +42,7 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 
 ### Negative / recovery cases
 
+- For a disposable unsupported upgrade fixture, confirm the documented refusal before continuing. Read back the seeded object in the original build and record whether the supported recovery path preserves it.
 - Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.
 
 ### Pass criteria
@@ -74,6 +81,12 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Workboard, Forge, Skillstore, Agent Home, Gateway, Manager
+
+**Role:** Backup operator restoring an isolated snapshot and exercising restored apps
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Disposable state, recorded builds, worker/reviewer/observer/outsider identities where relevant.
@@ -95,6 +108,7 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 
 ### Negative / recovery cases
 
+- Select a deliberately incomplete disposable backup set. Verify the missing artifact is identified before claiming restoration; repeat with the verified full set and complete a smoke operation using a restored object.
 - Invalid input, expired/revoked credential, interrupted operation, retry/idempotency, and cleanup are checked where applicable.
 
 ### Pass criteria
@@ -132,6 +146,12 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Manager, Messaging, Workboard, Forge, Gateway, Model Router
+
+**Role:** Operator preparing a sanitized diagnostic handoff for an affected fixture
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual installed build with supported local fixtures; one harmless form error, one stopped fixture service and deterministic local backend error.
@@ -155,6 +175,7 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 
 ### Negative / recovery cases
 
+- Stop a single disposable dependency and correlate the visible failure with that operation's object and timestamp. After a documented restart, confirm a harmless retry succeeds and the support summary keeps the failure and recovery separate.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -197,6 +218,12 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Workboard, Forge, Skillstore, Manager
+
+**Role:** Tester measuring declared fixture loads on the specified device lane
+
+**Severity:** P2
+
 ### Preconditions / fixtures
 
 - Supported desktop and mobile viewport/device, known fixture volumes, recorded machine/browser/build; predeclared product-approved latency budgets or exploratory thresholds.
@@ -220,6 +247,7 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 
 ### Negative / recovery cases
 
+- Record one intentionally throttled fixture run with its actual timeout or partial state. Restore the original lane and measure the same known query again without discarding the slow result or miscounting the records.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -262,6 +290,12 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Manager, Workboard, Messaging, Forge, Gateway, Skillstore, Model Router
+
+**Role:** Operator isolating an approved dependency interruption on disposable services
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Isolated supported suite with one harmless workflow and planned temporary loss of one local fixture dependency at a time; explicit approval for controlled test lifecycle changes.
@@ -285,6 +319,7 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 
 ### Negative / recovery cases
 
+- During a designated fixture dependency stop, check that the affected operation exposes its pending or failed state and an independent fixture still completes. After restart, reconcile the original object ID and all pending work.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -327,6 +362,12 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Manager, Workboard, Messaging, Forge, Gateway, Skillstore, Agent Home
+
+**Role:** Data owner reviewing a scoped export and disposable deletion
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Dedicated disposable account/project/skill/run with clearly named fixture records; documented export/retention/deletion policies, separately tested supported products; explicit owner deletion consent.
@@ -350,6 +391,7 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 
 ### Negative / recovery cases
 
+- Cancel the deletion preview for the selected fixture and reopen its ordinary view. The record and historical references remain accessible, and a separate approved deletion later affects only its named target.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -392,6 +434,12 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Manager, Workboard, Messaging, Forge, Gateway, Skillstore, Agent Home, Agent Computer, Harness, Model Router
+
+**Role:** Release verifier installing an official artifact in a clean disposable account
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Public release asset and official installer path by actual supported product/platform; clean isolated install fixture; published checksum/manifest and notices where offered.
@@ -415,6 +463,7 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 
 ### Negative / recovery cases
 
+- Compare a separate truncated fixture archive with the published checksum before invoking the installer. Record the mismatch and absence of any install receipt, then test the complete official artifact in the clean lane.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 
@@ -457,6 +506,12 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
 
+**Products:** Workboard, Forge, Gateway, Manager
+
+**Role:** Keyboard or assistive-technology user comparing the same fixture event across locales
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual supported product dashboards and fixture schedule/run/approval with explicit UTC timestamp and sample dates; desktop, emulated mobile and physical device as available; ordinary locale modes.
@@ -480,6 +535,7 @@ x-soulsteads-path: "journeys/26-upgrade-backup-observability.md"
 
 ### Negative / recovery cases
 
+- Switch locale and timezone on the same fixture without generating a new event. Verify its stable ID and underlying timestamp, then return to the original locale and confirm both time display and keyboard focus remain usable.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

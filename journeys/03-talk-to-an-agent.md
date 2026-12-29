@@ -19,6 +19,12 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Messaging, Harness
+
+**Role:** Signed-in agent user in a private fixture workspace
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual Messaging Private Workspace exact published or source/dev build, owner login, capable fixture Harness or supported backend, harmless project README and deterministic reply.
@@ -83,6 +89,12 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Messaging, Harness
+
+**Role:** Agent user acting as the fixture approval owner
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual Messaging with bounded long-running local model fixture and supported cancel UI; optional separate benign approval on local mock fixture with explicit owner consent.
@@ -145,6 +157,12 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Messaging
+
+**Role:** Configuration operator choosing an agent backend and connector
+
+**Severity:** P1
+
 ### Preconditions / fixtures
 
 - Actual Messaging current build and disposable config, one dedicated approved provider test account only if real connector lane authorized; inspect all advertised connector states including limited ones.
@@ -205,6 +223,12 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 **User job:** Developer verifies chat provider behavior.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Chat Connector
+
+**Role:** Developer or operator running the local connector fixture
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -270,6 +294,12 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** ACP, Harness
+
+**Role:** Editor client operator for a disposable granted workspace
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual documented ACP client and compatible Harness or other supported ACP peer in a disposable granted project; exact versions/commit, harmless fixture README, local test profile with no production credentials.
@@ -330,6 +360,12 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 **User job:** Run agent and review what happened.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Harness, Model Router
+
+**Role:** Agent operator reviewing a run and its goal evidence
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -394,6 +430,12 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
 
+**Products:** Model Router, Harness
+
+**Role:** Router operator qualifying a tool-capable agent alias
+
+**Severity:** P0
+
 ### Preconditions / fixtures
 
 - Actual Model Router and compatible Harness at exact builds, two benign local deterministic fixture endpoints or supported configurable capability fixture; no paid provider credentials.
@@ -457,6 +499,12 @@ Website → Messaging → ACP/backend → Harness → Router → Model.
 **User job:** Operate Router without exposing inference access.
 
 **Human gate:** true (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Model Router
+
+**Role:** Dashboard owner and separately scoped inference caller
+
+**Severity:** P0
 
 ### Preconditions / fixtures
 

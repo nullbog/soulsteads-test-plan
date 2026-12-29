@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: ["HARNESS-RUN-03"]
 x-soulsteads-evidence: ["screenshot", "dom-snapshot", "console-log"]
+x-soulsteads-products: ["Harness", "Manager", "Workboard", "Messaging"]
+x-soulsteads-role: "UI executor with a fixture owner identity and supported browser lane"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Depends on: [HARNESS-RUN-03](HARNESS-RUN-03.md)
 **User job:** Drive live UIs
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Harness, Manager, Workboard, Messaging
+
+**Role:** UI executor with a fixture owner identity and supported browser lane
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -48,6 +58,7 @@ Depends on: [HARNESS-RUN-03](HARNESS-RUN-03.md)
 
 ### Negative / recovery cases
 
+- Remove the local provider from the disposable Messaging fixture before its browser lane. The browser evidence shows the unavailable reply prerequisite, the case is blocked, and working Manager and Workboard lanes retain their separate results.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

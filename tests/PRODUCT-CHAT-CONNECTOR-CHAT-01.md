@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "cli"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["terminal", "log", "observed-result"]
+x-soulsteads-products: ["Chat Connector"]
+x-soulsteads-role: "Developer or operator running the local connector fixture"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Source: [products/chat-connector.md](../products/chat-connector.md)
 **User job:** Developer verifies chat provider behavior.
 
 **Human gate:** false (real accounts, host/network changes or external and consequential actions always require explicit approval).
+
+**Products:** Chat Connector
+
+**Role:** Developer or operator running the local connector fixture
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 

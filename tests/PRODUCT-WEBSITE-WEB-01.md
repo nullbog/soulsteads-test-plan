@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "human"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["url", "screenshot", "tester-observation"]
+x-soulsteads-products: ["Website"]
+x-soulsteads-role: "Prospective team owner or evaluator"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -24,6 +28,12 @@ Source: [products/website.md](../products/website.md)
 **User job:** A team lead decides whether Soulsteads fits their problem.
 
 **Human gate:** true (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Website
+
+**Role:** Prospective team owner or evaluator
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -50,6 +60,7 @@ Source: [products/website.md](../products/website.md)
 
 ### Negative / recovery cases
 
+- In the labeled-preview fixture, follow the first agent or shared-review link and record whether the preview label appears before the tester would try the install. Classify an unlabeled unavailable feature against the surrounding claim.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

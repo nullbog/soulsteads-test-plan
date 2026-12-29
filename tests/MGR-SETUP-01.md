@@ -12,6 +12,10 @@ x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: false
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["log", "screenshot", "observed-result"]
+x-soulsteads-products: ["Agent Manager"]
+x-soulsteads-role: "First-time Manager owner"
+x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
 x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
@@ -22,6 +26,12 @@ Source: [journeys/22-manager-guided-setup.md](../journeys/22-manager-guided-setu
 **User job:** Choose outcome before products
 
 **Human gate:** false (external accounts, network/host changes and consequential actions always require explicit authorization; only benign disposable fixtures).
+
+**Products:** Agent Manager
+
+**Role:** First-time Manager owner
+
+**Severity:** P1
 
 ### Preconditions / fixtures
 
@@ -47,6 +57,7 @@ Source: [journeys/22-manager-guided-setup.md](../journeys/22-manager-guided-setu
 
 ### Negative / recovery cases
 
+- Cancel the selected job before approval; no policy or installation appears and the chooser remains usable.
 - Use only the named ordinary error, unsupported case, cancel, invalid input or controlled fixture interruption. Verify the actual reason/outcome and restore fixture through documented supported steps. Do not loosen authentication, sandbox, trust or permissions to obtain a pass.
 - Keep released, exact source, synthetic and real-device lanes separate; a missing desired feature is a target failure, an unavailable prerequisite is blocked.
 

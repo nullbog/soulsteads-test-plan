@@ -11,6 +11,8 @@ x-soulsteads-path: "README.md"
 
 A user-journey test plan for the full Soulsteads suite: how the products interrelate, how teams actually use them, and the pass/fail criteria for discovery, first entry, identity, shared work, reviewed skills, scheduled workflows, sensitive approvals, operations, recovery, accessibility, mobile, and release truth.
 
+Start with the [test index](reference/test-index.md) to find the product, severity and required variants for a user job. Each numbered step has a corresponding expected result. [Record and review a test run](docs/24-recording-a-run.md) to capture actual values, missing prerequisites and independent evidence.
+
 ## Start here
 
 1. [Overview](docs/00-overview.md)
@@ -37,6 +39,7 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 22. [OKF executable test flow](docs/21-okf-executable-test-flow.md)
 23. [Detailed test quality standard](docs/22-detailed-test-quality-standard.md)
 24. [Per-product acceptance matrix and evidence gates](docs/23-product-ui-acceptance-matrix.md)
+25. [Record and review a test run](docs/24-recording-a-run.md)
 
 ## User journeys
 
@@ -69,6 +72,10 @@ A user-journey test plan for the full Soulsteads suite: how the products interre
 - [Detailed UI state matrix](journeys/27-detailed-ui-state-matrix.md)
 - [Docs examples and support](journeys/28-docs-examples-and-support.md)
 - **[UI-first acceptance: curl, Tailscale, Manager and real product jobs](journeys/29-ui-first-acceptance.md)**
+- [Chat links, reply policy, ordinary settings and native Harness](journeys/30-chat-routing-and-settings.md)
+- [Standalone images, bundled clients and the single-container suite](journeys/31-container-installation.md)
+- [Web UI defaults, opt-outs and user actions](journeys/32-web-ui-controls.md)
+- [Harness workflows on real local models](journeys/33-harness-workflows.md)
 
 ## Product test pages
 
