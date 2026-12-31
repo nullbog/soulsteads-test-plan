@@ -10,6 +10,7 @@ import secrets
 import shutil
 import socket
 import subprocess
+import sys
 import tempfile
 
 
@@ -28,8 +29,7 @@ def ensure(condition, label):
 
 
 def local_port():
-    # Let the OS select a loopback port. A collision after closing this socket
-    # fails startup, never causes connection to an existing database.
+    # Only called inside the new network namespace, with no host listeners.
     with socket.socket() as sock:
         sock.bind((HOST, 0))
         return sock.getsockname()[1]
@@ -158,6 +158,15 @@ class Fixture:
                 f"AND m.principal='{principal}' AND m.generation={generation} AND m.active) "
                 'RETURNING revision;')
 
+    def require_revoked_context_denied(self, schema, role, revision, phase, db=DATABASE):
+        # The revision matches the existing row, so CAS cannot mask missing
+        # membership checks. At revocation, G2 also matches generation but is inactive.
+        for generation in (1, 2):
+            ensure(self.sql(role, self.scoped_read(schema, 'A', 'alice', generation), db=db) == '',
+                   f'{schema} G{generation} read denied {phase}')
+            update = self.scoped_update(schema, 'A', 'alice', generation, revision, 'stale fixture write')
+            ensure(self.sql(role, update, db=db) == '', f'{schema} G{generation} write denied {phase}')
+
     def qualify(self):
         for schema, role in PRODUCTS.items():
             other = next(s for s in PRODUCTS if s != schema)
@@ -176,10 +185,10 @@ class Fixture:
                 results = list(workers.map(lambda value: self.sql(role, self.scoped_update(schema, 'A', 'alice', 1, 1, value)),
                                            ['winner 1', 'winner 2']))
             ensure(sorted(results) == ['', '2'], f'{schema} competing revision writes produce one successor')
-            self.sql(ADMIN, f"UPDATE {schema}.membership SET active=false,generation=2 WHERE workspace='A' AND principal='alice';")
-            ensure(self.sql(role, self.scoped_read(schema, 'A', 'alice', 1)) == '', f'{schema} stale context denied after revocation')
-            ensure(self.sql(role, self.scoped_update(schema, 'A', 'alice', 1, 2, 'not allowed')) == '',
-                   f'{schema} stale write denied after revocation')
+            revoked = self.sql(ADMIN, f'UPDATE {schema}.membership SET active=false,generation=2 '
+                               "WHERE workspace='A' AND principal='alice' RETURNING generation,active;")
+            ensure(revoked == '2|f', f'{schema} revocation establishes inactive G2')
+            self.require_revoked_context_denied(schema, role, 2, 'after revocation')
             ensure(self.sql(role, self.scoped_read(schema, 'B', 'bob', 1)) == 'B fixture', f'{schema} B unchanged after A revocation')
             # Rollback control: no acknowledged update after rollback.
             self.sql(ADMIN, f"BEGIN; UPDATE {schema}.item SET content='uncommitted' WHERE workspace='B'; ROLLBACK;")
@@ -190,12 +199,7 @@ class Fixture:
             # G1 was admitted; G2 was the revoked generation. Explicit host
             # re-enrollment publishes a newer G3. Neither old context returns.
             self.sql(ADMIN, f"UPDATE {schema}.membership SET active=true,generation=3 WHERE workspace='A' AND principal='alice' AND generation=2 AND NOT active;")
-            ensure(self.sql(role, self.scoped_read(schema, 'A', 'alice', 1)) == '',
-                   f'{schema} G1 denied after explicit re-enrollment')
-            ensure(self.sql(role, self.scoped_read(schema, 'A', 'alice', 2)) == '',
-                   f'{schema} G2 revoked generation denied after re-enrollment')
-            ensure(self.sql(role, self.scoped_update(schema, 'A', 'alice', 1, 2, 'stale pending authority')) == '',
-                   f'{schema} old G1 pending write cannot resume after re-enrollment')
+            self.require_revoked_context_denied(schema, role, 2, 'after re-enrollment')
             ensure(self.sql(role, self.scoped_read(schema, 'A', 'alice', 3)) in ('winner 1', 'winner 2'),
                    f'{schema} fresh G3 sees the existing result explicitly')
             ensure(self.sql(role, self.scoped_update(schema, 'A', 'alice', 3, 2, 'fresh G3 fixture')) == '3',
@@ -215,14 +219,12 @@ class Fixture:
         self.start_server()
         ensure(self.snapshot(DATABASE) == expected, 'restart preserves fixture membership and revisions')
         for schema, role in PRODUCTS.items():
-            ensure(self.sql(role, self.scoped_read(schema, 'A', 'alice', 1)) == '',
-                   f'{schema} restart retains G1 revocation')
-            ensure(self.sql(role, self.scoped_read(schema, 'A', 'alice', 2)) == '',
-                   f'{schema} restart denies revoked G2')
+            self.require_revoked_context_denied(schema, role, 3, 'after restart')
             ensure(self.sql(role, self.scoped_read(schema, 'A', 'alice', 3)) == 'fresh G3 fixture',
                    f'{schema} restart preserves fresh G3 positive control')
             ensure(self.sql(role, self.scoped_read(schema, 'B', 'bob', 1)) == 'B fixture',
                    f'{schema} restart keeps B positive control')
+        ensure(self.snapshot(DATABASE) == expected, 'restart denial checks leave fixture state unchanged')
 
     def restore(self):
         expected = self.snapshot(DATABASE)
@@ -236,15 +238,35 @@ class Fixture:
         ensure(self.snapshot(RESTORED) == expected, 'restored fixture metadata and revisions exact')
         for schema, role in PRODUCTS.items():
             other = next(s for s in PRODUCTS if s != schema)
-            self.denied(role, f'SELECT content FROM {other}.item;', f'{schema} restored schema boundary', db=RESTORED)
-            ensure(self.sql(role, self.scoped_read(schema, 'A', 'alice', 1), db=RESTORED) == '',
-                   f'{schema} restored G1 revocation retained')
-            ensure(self.sql(role, self.scoped_read(schema, 'A', 'alice', 2), db=RESTORED) == '',
-                   f'{schema} restored revoked G2 denied')
+            self.denied(role, f'SELECT content FROM {other}.item;', f'{schema} restored cross-schema read refused', db=RESTORED)
+            self.denied(role, f"UPDATE {other}.item SET content='not allowed';", f'{schema} restored cross-schema write refused', db=RESTORED)
+            self.require_revoked_context_denied(schema, role, 3, 'after restore', db=RESTORED)
             ensure(self.sql(role, self.scoped_read(schema, 'A', 'alice', 3), db=RESTORED) == 'fresh G3 fixture',
                    f'{schema} restored fresh G3 positive control')
             ensure(self.sql(role, self.scoped_read(schema, 'B', 'bob', 1), db=RESTORED) == 'B fixture',
                    f'{schema} restored B positive control')
+        ensure(self.snapshot(RESTORED) == expected, 'restored denial checks leave fixture state unchanged')
+
+
+def qualify_isolated(bin_dir, share):
+    os.umask(0o077)
+    directory = Path(tempfile.mkdtemp(prefix='soulsteads-pg-contract-'))
+    fixture = None
+    try:
+        fixture = Fixture(bin_dir, share, directory)
+        fixture.start()
+        fixture.bootstrap()
+        fixture.qualify()
+        fixture.reenroll()
+        fixture.restart()
+        fixture.restore()
+    finally:
+        # A constructor failure launches nothing. Once startup is attempted,
+        # keep the private directory unless shutdown has been confirmed.
+        if fixture is not None:
+            fixture.stop()
+        shutil.rmtree(directory)
+    print('PASS: disposable PostgreSQL authority contract fixture and confirmed teardown', flush=True)
 
 
 def main():
@@ -259,24 +281,21 @@ def main():
     share = args.share_dir.resolve(strict=True) if args.share_dir else None
     if any(not (bin_dir / tool).is_file() or not os.access(bin_dir / tool, os.X_OK) for tool in TOOLS):
         parser.error('required PostgreSQL executables unavailable')
-    os.umask(0o077)
-    # New private temporary directory; no existing PGDATA or external database
-    # configuration is read. All clients use a fresh loopback cluster explicitly.
-    directory = Path(tempfile.mkdtemp(prefix='soulsteads-pg-contract-'))
-    fixture = Fixture(bin_dir, share, directory)
-    try:
-        fixture.start()
-        fixture.bootstrap()
-        fixture.qualify()
-        fixture.reenroll()
-        fixture.restart()
-        fixture.restore()
-    finally:
-        # Never remove the cluster directory unless shutdown is confirmed.
-        # A timed-out or failed stop leaves only our private fixture for recovery.
-        fixture.stop()
-        shutil.rmtree(directory)
-    print('PASS: disposable PostgreSQL authority contract fixture and confirmed teardown', flush=True)
+    bwrap = shutil.which('bwrap')
+    if not bwrap:
+        parser.error('blocked: Bubblewrap (bwrap) is required for a private network namespace')
+    # No direct execution fallback or public child-mode flag. A failed
+    # namespace launch cannot allocate a cluster or send a connection.
+    child = ('import runpy, sys; from pathlib import Path; '
+             'runpy.run_path(sys.argv[1])["qualify_isolated"]('
+             'Path(sys.argv[2]), Path(sys.argv[3]) if sys.argv[3] else None)')
+    result = subprocess.run([bwrap, '--unshare-net', '--unshare-pid', '--die-with-parent',
+                             '--new-session', '--bind', '/', '/', '--proc', '/proc', '--dev', '/dev', '--',
+                             sys.executable, '-IB', '-c', child, str(Path(__file__).resolve()),
+                             str(bin_dir), str(share) if share else ''], check=False)
+    if result.returncode:
+        parser.exit(result.returncode if result.returncode > 0 else 128 - result.returncode,
+                    'Fixture did not complete; there is no non-isolated fallback.\n')
 
 
 if __name__ == '__main__':
