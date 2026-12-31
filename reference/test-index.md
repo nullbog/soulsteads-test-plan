@@ -10,7 +10,7 @@ x-soulsteads-path: "reference/test-index.md"
 # Test index
 
 These 345 cases pair 1,782 actions with individual expected results.
-The full plan needs 538 separate [run records](../docs/24-recording-a-run.md).
+The full plan needs 540 separate [run records](../docs/24-recording-a-run.md).
 Record each named variant separately. The dash indicates one record for the case.
 An asterisk next to the method indicates an explicit human gate.
 
@@ -361,7 +361,7 @@ An asterisk next to the method indicates an explicit human gate.
 | UI-ACCEPT-49 | [Multiuser — Multiuser readiness, backup and evidence gate](../tests/UI-ACCEPT-49.md) | Suite acceptance across all qualified products | P0 | human&#42; | 4 | — |
 | UI-ACCEPT-50 | [Multiuser — Forge Plugins inherit job and workspace grants](../tests/UI-ACCEPT-50.md) | Forge Plugins and Agent Forge | P0 | journey&#42; | 4 | — |
 | UI-ACCEPT-51 | [Multiuser — Invitation expiry, duplicate redemption and last-owner safeguards](../tests/UI-ACCEPT-51.md) | All named-account workspace products | P0 | journey&#42; | 4 | — |
-| UI-ACCEPT-52 | [Personal assistant continues a task after the browser closes](../tests/UI-ACCEPT-52.md) | Agent Messaging, Agent Harness, Agent Workboard; optional Agent Manager. | P0 | journey&#42; | 5 | — |
+| UI-ACCEPT-52 | [Personal assistant continues a task after the browser closes](../tests/UI-ACCEPT-52.md) | Agent Messaging, Agent Harness, Agent Workboard; optional Agent Manager. | P0 | journey&#42; | 5 | personal-sqlite, team-sqlite, team-postgresql |
 | UI-ACCEPT-53 | [Revoked grants stay revoked across reinvitation and restart](../tests/UI-ACCEPT-53.md) | All products with named identity, queued work, approvals, schedules, notifications, or delegated authority; Messaging, Workboard, Harness, Forge, Gateway and Manager coordination first. | P0 | journey&#42; | 5 | — |
 
 ## Pass criteria

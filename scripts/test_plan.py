@@ -46,6 +46,19 @@ class PlanTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "duplicate test ID"):
                 cases(root)
 
+    def test_personal_continuity_summary_accounts_for_each_backend_lane(self):
+        from run_record import summary
+
+        tid = "UI-ACCEPT-52"
+        case = cases()[tid][0]
+        report = summary({tid: case}, {}, [])
+        self.assertEqual(report["missing"], [
+            {"test_id": tid, "variant": "personal-sqlite"},
+            {"test_id": tid, "variant": "team-postgresql"},
+            {"test_id": tid, "variant": "team-sqlite"},
+        ])
+        self.assertFalse(report["complete_pass"])
+
     def test_legacy_gates_and_order(self):
         entries = cases()
         self.assertGreaterEqual(len(entries), 235)

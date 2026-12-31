@@ -38,20 +38,20 @@ Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptanc
 ### Preconditions / fixtures
 
 - Follow the [multiuser fixture and deployment matrix](../docs/24-multiuser-conformance.md); record exact released artifact or source SHA, supported interface, storage backend and schema, environment, role/principal/workspace and case-preflight receipt.
-- Fresh WA owner A and shared workspace WS with A/B membership; disposable invitation tokens/expiry window and simultaneous clients. Verify actual supported membership API; do not use invented endpoints.
+- A owns the fresh invitation target WA; B starts without membership. Use separate fresh targets with no recipient membership for the expired, revoked and wrong-role controls. Use only documented membership operations and two independent fixture clients.
 - Primary observation surface: Actual human membership administration UI and supported service endpoints. Use the actual documented operation for this exact build; never invent UI labels, CLI options or routes. If an asserted target capability is absent, mark its lane blocked until implemented; if advertised supported, absence is a failure.
 
 ### Steps
 
 1. A creates an unused invitation for B with explicit scope and expiration. Record its grant and audit baseline without retaining the proof in evidence.
-2. From two separate fixture clients for B, concurrently redeem the same unused invitation, then read back grants and audit as A. Separately redeem a different expired invitation and a different revoked invitation; check membership and audit after each refusal.
+2. From two independent fixture clients for B, concurrently redeem the same unused invitation; read grants and audit as A. On independent fixtures, try an expired invite, a revoked invite and redemption for a role different from the invitation grant using the supported membership interface. Read membership and audit after each control.
 3. Attempt to remove or demote the final owner in WA, including concurrent authorized owner-role changes in a fixture with two owners; observe one consistent allowed outcome or refusal.
 4. Restart and inspect membership list/audit, test B's correct login and forbidden scope; keep owner recovery documented without leaking proof.
 
 ### Expected results
 
 1. The unused invitation is scoped to the intended workspace, role and expiration.
-2. Exactly one concurrent redemption yields one membership and audit grant; expired and revoked invitations separately yield no membership or grant.
+2. Exactly one concurrent redemption yields one membership and audit grant. Expired and revoked invitations grant nothing. The wrong-role control produces no unauthorized role, extra membership or extra grant. If the documented interface redeems the invited role instead, verify only that exact role and one corresponding grant.
 3. The final owner remains; concurrent owner-role transitions do not leave the workspace ownerless.
 4. Restart preserves the admitted membership and audit, B authenticates only within its grant, and no invitation proof is exposed.
 
