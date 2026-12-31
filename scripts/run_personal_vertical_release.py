@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run one isolated Linux fixture with exact public release executables.
+"""Download pinned public release archives and run one isolated Linux API fixture.
 No credentials, installers, release mutations, or real providers are used.
 """
 import argparse
@@ -10,6 +10,7 @@ import os
 import pathlib
 import shutil
 import signal
+import stat
 import platform
 import subprocess
 import sys
@@ -20,6 +21,31 @@ import time
 PR_SET_CHILD_SUBREAPER = 36
 
 PINS = {
+    # Linux artifact pins. Accepting a reviewed checksum list does not qualify newly listed assets.
+    "new_messaging": (
+        "soulsteads-agent-messaging", "v0.9.0",
+        "soulsteads-agent-messaging-v0.9.0-linux-x86_64.tar.gz",
+        "58ed6668c4432ede44462e527ecc854e823b6fc607985a32320ae16bd2f9f864",
+        "af454f067ee6dc6fec596051bb3129aca8e4c3052eaeae5c3801417a1e72107c",
+        "soulsteads-agent-messaging-linux-x86_64/soulsteads-messaging",
+        "e832e4fe3905c57cb26abb1c34a6823b8d384730b8ff7fdcfeaa46e09eba6058",
+    ),
+    "new_harness": (
+        "soulsteads-agent-harness", "v0.4.0",
+        "soulsteads-harness-0.4.0-linux-amd64.tar.gz",
+        "c579803381f60a145895a0c5a21be277967d4f7c8c70e4a53f81c173a32074af",
+        "7364515353f278f14425a47d27c2b92c95e71b95b27eec505955ee2f9e655b75",
+        "soulsteads-harness",
+        "dbe89a3e41cf2662e98c33c41f8f53e67732fa884ab79a359a7bd5f0229b68a5",
+    ),
+    "new_workboard": (
+        "soulsteads-agent-workboard", "v0.6.0",
+        "soulsteads-agent-workboard-linux-x86_64.tar.gz",
+        "b5ca3f9f8487669062c929d933a1afba04391a289fea71fb3358efb4d2564850",
+        "802e76d7a4851a5f19561423d3a8ec3d5b2773b030ce387ecb99d9883563aa27",
+        "soulsteads-agent-workboard-linux-x86_64/soulsteads-workboard",
+        "1a42d6f9d261cc35b2b6d31c5d258827081daf031dc85be07f9b6a46ab0ef7d8",
+    ),
     "0.7.0": (
         "soulsteads-agent-messaging", "v0.7.0",
         "soulsteads-agent-messaging-v0.7.0-linux-x86_64.tar.gz",
@@ -62,32 +88,61 @@ PINS = {
     ),
 }
 
+# Removing the single added macOS checksum row reproduces the original published
+# Harness manifest byte for byte. Linux archive and member pins are unchanged.
+ADDITIONAL_MANIFEST_PINS = {
+    "new_harness": ("61102690b8b20765b160c5a9f77c14a842b0e6a8e5a7930176fe4f4fa840d970",),
+}
+
 def sha(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 def download(url, output, expected, env):
     # No ~/.curlrc, credentials, plaintext HTTP redirects, arbitrary URLs or provider requests.
-    subprocess.run(["curl", "-q", "--fail", "--silent", "--location",
+    subprocess.run(["curl", "-q", "--fail", "--silent", "--show-error", "--location",
                     "--proto", "=https", "--proto-redir", "=https",
                     "--max-time", "180", "--output", str(output), url],
                    env=env, check=True, timeout=190)
-    if sha(output) != expected:
+    if sha(output) not in expected:
         raise ValueError("downloaded bytes do not match release pin")
 
-def materialize(root, key, name, env):
+def copy_pinned(source, output, expected):
+    # Explicit read-only pre-acquisition input; still verify the copied bytes.
+    # Never follow a supplied symlink or open a stream/device as an archive.
+    fd = os.open(source, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, "rb") as stream:
+        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+            raise ValueError("pre-acquired input must be a regular file")
+        with output.open("xb") as destination:
+            shutil.copyfileobj(stream, destination, 1024 * 1024)
+    if sha(output) not in expected:
+        raise ValueError("pre-acquired bytes do not match release pin")
+
+
+def materialize(root, key, name, env, archive_dir=None):
     repo, tag, filename, sums_sha, archive_sha, member_name, binary_sha = PINS[key]
     folder = root / name
     folder.mkdir(mode=0o700)
     base = f"https://github.com/soulsteads/{repo}/releases/download/{tag}/"
     sums = folder / "SHA256SUMS"
     archive = folder / filename
-    download(base + "SHA256SUMS", sums, sums_sha, env)
+    manifest_pins = (sums_sha, *ADDITIONAL_MANIFEST_PINS.get(key, ()))
+    source = archive_dir / name if archive_dir is not None else None
+    if source is not None and (source.is_symlink() or not source.is_dir()):
+        raise ValueError("pre-acquired product directory must be a real directory")
+    if source is None:
+        download(base + "SHA256SUMS", sums, manifest_pins, env)
+    else:
+        copy_pinned(source / "SHA256SUMS", sums, manifest_pins)
     matches = [line.split()[0] for line in sums.read_text().splitlines()
                if len(line.split()) == 2 and line.split()[1].lstrip("*") == filename]
     if matches != [archive_sha]:
         raise ValueError("pinned published SHA256SUMS does not identify exact archive")
-    download(base + filename, archive, archive_sha, env)
+    if source is None:
+        download(base + filename, archive, (archive_sha,), env)
+    else:
+        copy_pinned(source / filename, archive, (archive_sha,))
     binary = folder / pathlib.PurePosixPath(member_name).name
     with tarfile.open(archive, "r:gz") as source:
         members = [m for m in source.getmembers() if m.name == member_name]
@@ -100,7 +155,7 @@ def materialize(root, key, name, env):
         raise ValueError("executable SHA-256 does not match release pin")
     binary.chmod(0o700)
     print(json.dumps({"verified_archive": filename, "archive_sha256": archive_sha,
-                      "binary_sha256": binary_sha, "sha256sums_sha256": sums_sha}), flush=True)
+                      "binary_sha256": binary_sha, "sha256sums_sha256": sha(sums)}), flush=True)
     return binary
 
 def reap_fixture_children():
@@ -180,20 +235,40 @@ def run_fixture(command, env, timeout=360, grace=10, *, stdout=None, cancelled=l
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--messaging-version", choices=("0.7.0", "0.8.0"), required=True)
+    parser.add_argument("--messaging-version", choices=("0.7.0", "0.8.0"))
     parser.add_argument('--harness-version', choices=('0.3.0','0.2.0'), default='0.3.0')
-    parser.add_argument('--client', choices=('http','browser'), default='http')
+    parser.add_argument('--new-release-lane', choices=('eager-reviewed','deferred-refusal'))
+    parser.add_argument('--archive-dir', type=pathlib.Path, help='Explicit pre-acquired files in messaging/harness/workboard subdirs; exact pinned bytes only')
     parser.add_argument('--executables-dir', type=pathlib.Path,
                         help='Trusted directory with the three preverified release executables; no download')
+    parser.add_argument('--client', choices=('http','browser'), default='http')
+    parser.add_argument('--chrome', type=pathlib.Path, help='Exact preinstalled Chrome executable for new eager-reviewed browser lane')
     args = parser.parse_args()
+    if args.executables_dir is not None and args.archive_dir is not None:
+        parser.error('--executables-dir cannot be combined with --archive-dir')
+    if args.archive_dir is not None:
+        if not args.new_release_lane or args.archive_dir.is_symlink() or not args.archive_dir.is_dir():
+            parser.error('--archive-dir requires a new-release lane and a real directory')
+        args.archive_dir = args.archive_dir.resolve(strict=True)
+    if bool(args.new_release_lane) == bool(args.messaging_version):
+        parser.error('Choose exactly one historical Messaging version or new-release lane')
+    if args.new_release_lane and (args.harness_version != '0.3.0' or (args.new_release_lane == 'deferred-refusal' and args.client != 'http')):
+        parser.error('New-release lanes use their own exact pins; deferred refusal uses HTTP only')
+    if bool(args.chrome) != bool(args.new_release_lane == 'eager-reviewed' and args.client == 'browser'):
+        parser.error('--chrome is required only for new eager-reviewed browser lane')
+    if args.chrome is not None:
+        args.chrome = args.chrome.resolve(strict=True)
     if args.harness_version == '0.2.0' and (args.messaging_version != '0.7.0' or args.client != 'http'):
         parser.error('Harness v0.2.0 is admitted only in the distinct Messaging v0.7.0 Manager-catalog HTTP control')
     if sys.version_info < (3, 11) or platform.system() != "Linux" or platform.machine() != "x86_64":
         raise SystemExit("Requires Linux x86_64 and Python 3.11+")
     print(json.dumps({"runner": platform.platform(), "libc": platform.libc_ver(),
-                      "python": platform.python_version(), "lane": args.messaging_version,
-                      "harness_version": args.harness_version,
-                      "client": args.client}), flush=True)
+                      "python": platform.python_version(), "lane": args.new_release_lane or args.messaging_version,
+                      "harness_version": "0.4.0" if args.new_release_lane else args.harness_version,
+                      "client": args.client,
+                      "acquisition": ("preverified_executables" if args.executables_dir is not None else
+                                      "preacquired_checksum_verified" if args.archive_dir is not None else
+                                      "clean_https_download")}), flush=True)
     cancelled = False
 
     def cancel(_number, _frame):
@@ -236,17 +311,22 @@ def qualify(args, cancelled):
         env = {"PATH": "/usr/bin:/bin", "HOME": str(home), "LANG": "C.UTF-8",
                "TMPDIR": str(root), "PYTHONDONTWRITEBYTECODE": "1"}
         if args.executables_dir is None:
-            msg = materialize(root, args.messaging_version, "messaging", env)
-            har = materialize(root, "harness_catalog" if args.harness_version == "0.2.0" else "harness", "harness", env)
-            wb = materialize(root, "workboard", "workboard", env)
+            msg = materialize(root, "new_messaging" if args.new_release_lane else args.messaging_version, "messaging", env, args.archive_dir)
+            har = materialize(root, "new_harness" if args.new_release_lane else ("harness_catalog" if args.harness_version == "0.2.0" else "harness"), "harness", env, args.archive_dir)
+            wb = materialize(root, "new_workboard" if args.new_release_lane else "workboard", "workboard", env, args.archive_dir)
         else:
             source = args.executables_dir.resolve(strict=True)
             msg, har, wb = (source / f'soulsteads-{p}' for p in ('messaging', 'harness', 'workboard'))
         command = [sys.executable, str(pathlib.Path(__file__).with_name("qualify_personal_vertical.py")),
-                   "--messaging-version", args.messaging_version, "--harness-version", args.harness_version,
                    "--client", args.client,
                    "--messaging", str(msg), "--harness", str(har), "--workboard", str(wb)]
-        if args.client == 'browser':
+        if args.new_release_lane:
+            command += ['--new-release-lane', args.new_release_lane]
+        else:
+            command += ['--messaging-version', args.messaging_version, '--harness-version', args.harness_version]
+        if args.client == 'browser' and args.new_release_lane:
+            command += ['--chrome', str(args.chrome)]
+        elif args.client == 'browser':
             chrome = shutil.which('google-chrome') or shutil.which('chromium')
             driver = shutil.which('chromedriver')
             if not (chrome and driver):

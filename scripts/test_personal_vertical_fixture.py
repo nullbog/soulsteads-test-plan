@@ -178,12 +178,16 @@ class Staging(tempfile.TemporaryDirectory):
         fail()
 wrapper.tempfile.TemporaryDirectory = Staging
 """)
-                result = subprocess.run(self.synthetic_wrapper(Path(tmp), "print('success')", setup),
+                program = "import json; print(json.dumps({'result': 'EXPECTED_REFUSAL'}))"
+                result = subprocess.run(self.synthetic_wrapper(Path(tmp), program, setup),
                                         capture_output=True, text=True, timeout=10)
                 self.assertEqual(result.returncode, 1)
                 self.assertEqual(result.stderr, '')
-                self.assertEqual(json.loads(result.stdout.splitlines()[-1]),
-                                 {'result': 'FAIL', 'reason': 'qualification failed'})
+                records = [json.loads(line) for line in result.stdout.splitlines()]
+                self.assertEqual(len(records), 2, records)
+                self.assertEqual(records[0]['lane'], '0.7.0')
+                self.assertNotIn('result', records[0])
+                self.assertEqual(records[1], {'result': 'FAIL', 'reason': 'qualification failed'})
 
     def test_sigterm_stops_and_reaps_independently_sessioned_descendant(self):
         with tempfile.TemporaryDirectory() as tmp:
