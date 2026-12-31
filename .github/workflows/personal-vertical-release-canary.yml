@@ -7,6 +7,8 @@ on:
       - "scripts/qualify_personal_vertical.py"
       - "scripts/run_personal_vertical_release.py"
       - "scripts/personal_vertical_browser.py"
+      - "scripts/personal_vertical_fixture.py"
+      - "scripts/test_personal_vertical_fixture.py"
 permissions:
   contents: read
 jobs:

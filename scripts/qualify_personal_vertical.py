@@ -6,7 +6,8 @@ HTTP is the default; browser is a separately qualified lane. No external provide
 external notification, or multiuser claim.
 """
 from personal_vertical_browser import BrowserDriver, BrowserUnavailable
-import argparse, platform, hashlib, http.client, http.server, json, os, pathlib, secrets, socket, subprocess, tempfile, threading, time, urllib.parse
+from personal_vertical_fixture import cleanup_fixture, goal_matches
+import argparse, platform, hashlib, http.client, http.server, json, os, pathlib, secrets, signal, socket, subprocess, sys, tempfile, threading, time, urllib.parse
 if not __debug__:
     raise SystemExit("Do not run with Python optimization: fixture assertions are required")
 if platform.system() != "Linux" or platform.machine() != "x86_64":
@@ -105,7 +106,10 @@ def wait_for(fn,label,timeout=25):
 intentional_stops=set()
 provider_steps=[]; errors=[]; client_closed=threading.Event(); provider_arrived=threading.Event(); fixture_aborted=threading.Event()
 browser=None; browser_versions=None; browser_phase=None
-provider=None
+provider=None; provider_thread=None
+def cancelled(signum, _frame):
+    raise SystemExit(128 + signum)
+signal.signal(signal.SIGTERM, cancelled)
 fixture_phase='verify exact binary versions'
 try:
     for product, (version, binary_digest) in pins.items():
@@ -168,7 +172,8 @@ try:
                 errors.append(safe(e)[:800]);self.send_error(500,'Controlled provider fixture assertion failed')
     fixture_phase="configure loopback provider and Harness"
     provider=http.server.ThreadingHTTPServer(('127.0.0.1',0),Provider)
-    threading.Thread(target=provider.serve_forever,daemon=True).start()
+    provider_thread=threading.Thread(target=provider.serve_forever,daemon=True)
+    provider_thread.start()
     model_origin=f'http://127.0.0.1:{provider.server_port}/v1'
     cfg=root/'agent.toml'
     cfg.write_text(f'''[agent]
@@ -270,7 +275,7 @@ workboard_execute = "allow"
         return json.loads(run([har,'--config',cfg,'--home',root/'harness-state','goal-status',session,'--format','json'],extra))
     def waiting():
         g=goal()
-        return g if 'awaiting_review' in json.dumps(g) else None
+        return g if goal_matches(g, session, 'waiting', 'independent_review') else None
     fixture_phase="Harness waiting for independent review"
     try: waiting_status=wait_for(waiting,'Harness waiting for independent review',35)
     except RuntimeError as e:
@@ -310,7 +315,7 @@ workboard_execute = "allow"
         saved=wait_for(complete,'one completed Messaging result',30)
     saved_turn=saved['turns'][0]; assert saved_turn['id']==accepted['id']
     assert saved_turn['conversation']==accepted['conversation']
-    final_goal=goal();assert 'verified' in json.dumps(final_goal),safe(final_goal)
+    assert goal_matches(goal(), session, 'verified'), 'selected Harness goal is not verified'
     assert provider_steps==['write_file','discover_board','submit_board','assistant_final'],provider_steps
     assert not errors,errors
     records=[json.loads(l) for l in journal.read_text().splitlines()]
@@ -341,7 +346,7 @@ workboard_execute = "allow"
     assert len(provider_steps)==4
     # Output only fixture IDs/evidence summaries, never keys or raw provider data.
     result={'qualification_lane':qualification_lane,'messaging_release_lane':'stable_control' if options.messaging_version=='0.7.0' else 'prerelease_canary','release':{name:{'version':pin[0],'binary_sha256':pin[1]} for name,pin in pins.items()},'client':'actual Chrome tab admission and closure before first provider response; fresh profile sign-in and visible transcript' if options.client=='browser' else 'actual authenticated HTTP; original connection closed before first provider response; no browser','browser_versions':browser_versions,'turn_id':accepted['id'],'conversation_id':accepted['conversation'],'harness_session':session,'workboard_issue':'QA-1','review_submission_id':submission,'workboard_state':issue()['state'],'artifact_sha256':digest,'workboard_artifact_manifest_verified':True,'harness_goal_verification':'verified','provider_steps':provider_steps,'actual_file_writes':writes,'result_count':1,'unauthenticated_status':unauth,'idle_messaging_restart_readback':True,'volatile_turn_fields_changed':sorted(delta),'goal_projection_clears_on_restart':True,'reviewer':'separately key-authenticated Workboard reviewer; no model reviewer','not_qualified':['Manager receipt installation/configuration']+(['actual browser closure'] if options.client=='http' else [])+['physical phone or foldable','named multiuser','external completion delivery','background persistence across live service/ACP loss','Manager status','PostgreSQL']}
-    print(json.dumps(result,indent=2))
+
 except BrowserUnavailable:
     print(json.dumps({'result':'BLOCKED','reason':'preinstalled Chrome/ChromeDriver unavailable or normal sandboxed launch failed'}))
     raise SystemExit(78)
@@ -354,10 +359,16 @@ except Exception as e:
                       "webdriver_last_error": browser.last_error if browser else None}))
     raise SystemExit(1)
 finally:
-    if not client_closed.is_set():fixture_aborted.set()
-    client_closed.set()
-    if browser:browser.close()
-    for p in reversed(procs):stop(p)
-    if provider:provider.shutdown();provider.server_close()
-    for l in logs:l.close()
-    fixture.cleanup()
+    # A wrapper timeout can arrive during teardown; don't skip later actions.
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+    cleanup_errors = cleanup_fixture(
+        client_closed, fixture_aborted, browser, procs, stop,
+        provider.shutdown if provider_thread and provider_thread.is_alive() else None,
+        provider.server_close if provider else None, logs, fixture.cleanup,
+    )
+    if cleanup_errors:
+        print(json.dumps({'result': 'FAIL', 'cleanup_failed': cleanup_errors}))
+        if sys.exc_info()[0] is None:
+            raise SystemExit(1)
+
+print(json.dumps(result,indent=2))

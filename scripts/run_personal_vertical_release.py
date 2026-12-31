@@ -3,16 +3,21 @@
 No credentials, installers, release mutations, or real providers are used.
 """
 import argparse
+import ctypes
 import hashlib
 import json
 import os
 import pathlib
 import shutil
+import signal
 import platform
 import subprocess
 import sys
 import tarfile
 import tempfile
+import time
+
+PR_SET_CHILD_SUBREAPER = 36
 
 PINS = {
     "0.7.0": (
@@ -98,6 +103,65 @@ def materialize(root, key, name, env):
                       "binary_sha256": binary_sha, "sha256sums_sha256": sums_sha}), flush=True)
     return binary
 
+def reap_fixture_children():
+    # Messaging's ACP child and Harness's stdio MCP child use independent
+    # groups. Subreaper adoption finds descendants regardless of group/session,
+    # without signalling anything outside this wrapper's child tree.
+    deadline = time.monotonic() + 10
+    children = pathlib.Path('/proc/thread-self/children')
+    while True:
+        try:
+            pid, _ = os.waitpid(-1, os.WNOHANG)
+        except ChildProcessError:
+            return
+        if pid:
+            continue
+        for child in children.read_text().split():
+            # A listed direct child retains its PID until this thread reaps it.
+            try:
+                os.kill(int(child), signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        if time.monotonic() >= deadline:
+            raise RuntimeError('could not reap all owned fixture processes')
+        time.sleep(0.025)
+
+
+def run_fixture(command, env, timeout=360, grace=10):
+    # The single-threaded wrapper must exclusively own its children here.
+    try:
+        os.waitid(os.P_ALL, 0, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+    except ChildProcessError:
+        pass
+    else:
+        raise RuntimeError('fixture supervisor already has children')
+    libc = ctypes.CDLL(None, use_errno=True)
+    if libc.prctl(PR_SET_CHILD_SUBREAPER, 1, 0, 0, 0) != 0:
+        code = ctypes.get_errno()
+        raise OSError(code, os.strerror(code))
+    # Fail before launching if procfs cannot enumerate adopted children.
+    pathlib.Path('/proc/thread-self/children').read_text()
+    process = None
+    try:
+        process = subprocess.Popen(command, env=env, start_new_session=True)
+        try:
+            return process.wait(timeout=timeout)
+        except (subprocess.TimeoutExpired, KeyboardInterrupt):
+            process.terminate()
+            try:
+                process.wait(timeout=grace)
+            except subprocess.TimeoutExpired:
+                pass
+            raise
+    finally:
+        try:
+            if process is not None and process.poll() is None:
+                process.kill()
+                process.wait(timeout=5)
+        finally:
+            reap_fixture_children()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--messaging-version", choices=("0.7.0", "0.8.0"), required=True)
@@ -133,8 +197,12 @@ def main():
                 print(json.dumps({'result':'BLOCKED','reason':'preinstalled Chrome or ChromeDriver is absent'}))
                 raise SystemExit(78)
             command += ['--chrome', chrome, '--chromedriver', driver]
-        completed = subprocess.run(command, env=env, timeout=360)
-        raise SystemExit(completed.returncode)
+        try:
+            status = run_fixture(command, env)
+        except subprocess.TimeoutExpired:
+            print(json.dumps({'result': 'FAIL', 'reason': 'qualification timed out'}))
+            raise SystemExit(124)
+        raise SystemExit(status)
 
 if __name__ == "__main__":
     main()
