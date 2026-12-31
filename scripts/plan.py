@@ -128,7 +128,9 @@ def parse_case(tid, title, body, source, order, previous, fixtures):
         else:
             timestamp = "2026-12-29T04:00:00Z"
             phase = source.stem
-            variants = [v.strip() for v in field(body, "Variants").split(",")]
+        declared_variants = field(body, "Variants")
+        if declared_variants or not tid.startswith("UI-ACCEPT-"):
+            variants = [v.strip() for v in declared_variants.split(",")]
             if len(set(variants)) != len(variants) or any(not re.fullmatch(r"[a-z0-9-]+", v) for v in variants):
                 raise ValueError("supply distinct, named test variants")
     elif tid.startswith("UI-ACCEPT-") or re.match(r"^(?:[3-9]\d|\d{3,})-", source.name):

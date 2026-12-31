@@ -1,0 +1,17 @@
+{
+  "source_commits": {
+    "soulsteads/soulsteads": "2a708ea1ef1e6a13affd3d19641e7c563c85c512",
+    "soulsteads/soulsteads-acp": "6837a8aaf8b34f87523612d8c8cb2ef8de58b78e",
+    "soulsteads/soulsteads-agent-computer": "6b183cbd950b662df1cec78a8162532ff918fc00",
+    "soulsteads/soulsteads-agent-forge": "f10fad150aef1a01b49a3ae4dde4721b686d5b33",
+    "soulsteads/soulsteads-agent-gateway": "55c682bebf94f1a68c326278af118e11cf6c89fa",
+    "soulsteads/soulsteads-agent-harness": "f800aacbf3d3c95870bd0415aeedfb1adaf54bd9",
+    "soulsteads/soulsteads-agent-home": "92fe69f84c0045f853dfc55868492442003203d9",
+    "soulsteads/soulsteads-agent-manager": "bcfbaba8c3eed21721e676bce6bbe9f9dc8c7a11",
+    "soulsteads/soulsteads-agent-messaging": "ad72543b10b751de97546dc7a0fd88c50ac462b7",
+    "soulsteads/soulsteads-agent-skillstore": "d7f83c5b1ce7a54afb6b13469d55453d3ab1ffbc",
+    "soulsteads/soulsteads-agent-workboard": "9c721f8a611f61799db65e9b073be6e493b1a700",
+    "soulsteads/soulsteads-chat-connector": "a10f3b70d9b36fb76d5abb0713f310c49cd614e7",
+    "soulsteads/soulsteads-model-router": "cacafd2832f7e3f8dcfc28d0d3183d1b639a7b41"
+  }
+}

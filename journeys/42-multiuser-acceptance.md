@@ -2121,20 +2121,20 @@ Follow the [multiuser fixture and deployment matrix](../docs/24-multiuser-confor
 ### Preconditions / fixtures
 
 - Follow the [multiuser fixture and deployment matrix](../docs/24-multiuser-conformance.md); record exact released artifact or source SHA, supported interface, storage backend and schema, environment, role/principal/workspace and case-preflight receipt.
-- Fresh WA owner A and shared workspace WS with A/B membership; disposable invitation tokens/expiry window and simultaneous clients. Verify actual supported membership API; do not use invented endpoints.
+- A owns the fresh invitation target WA; B starts without membership. Use separate fresh targets with no recipient membership for the expired, revoked and wrong-role controls. Use only documented membership operations and two independent fixture clients.
 - Primary observation surface: Actual human membership administration UI and supported service endpoints. Use the actual documented operation for this exact build; never invent UI labels, CLI options or routes. If an asserted target capability is absent, mark its lane blocked until implemented; if advertised supported, absence is a failure.
 
 ### Steps
 
 1. A creates an unused invitation for B with explicit scope and expiration. Record its grant and audit baseline without retaining the proof in evidence.
-2. From two separate fixture clients for B, concurrently redeem the same unused invitation, then read back grants and audit as A. Separately redeem a different expired invitation and a different revoked invitation; check membership and audit after each refusal.
+2. From two independent fixture clients for B, concurrently redeem the same unused invitation; read grants and audit as A. On independent fixtures, try an expired invite, a revoked invite and redemption for a role different from the invitation grant using the supported membership interface. Read membership and audit after each control.
 3. Attempt to remove or demote the final owner in WA, including concurrent authorized owner-role changes in a fixture with two owners; observe one consistent allowed outcome or refusal.
 4. Restart and inspect membership list/audit, test B's correct login and forbidden scope; keep owner recovery documented without leaking proof.
 
 ### Expected results
 
 1. The unused invitation is scoped to the intended workspace, role and expiration.
-2. Exactly one concurrent redemption yields one membership and audit grant; expired and revoked invitations separately yield no membership or grant.
+2. Exactly one concurrent redemption yields one membership and audit grant. Expired and revoked invitations grant nothing. The wrong-role control produces no unauthorized role, extra membership or extra grant. If the documented interface redeems the invited role instead, verify only that exact role and one corresponding grant.
 3. The final owner remains; concurrent owner-role transitions do not leave the workspace ownerless.
 4. Restart preserves the admitted membership and audit, B authenticates only within its grant, and no invitation proof is exposed.
 
@@ -2190,6 +2190,8 @@ Follow the [multiuser fixture and deployment matrix](../docs/24-multiuser-confor
 
 **Severity:** P0
 
+**Variants:** personal-sqlite, team-sqlite, team-postgresql
+
 ### Preconditions / fixtures
 
 - Follow the [multiuser fixture and deployment matrix](../docs/24-multiuser-conformance.md). Record exact installed Messaging, Harness, Workboard and optional Manager build/version, actual documented supported integration, worker identity, workspace/task IDs, expected artifact and independent evidence acceptance criteria. Fresh supported personal setup uses separate, private product SQLite state wherever supported, no external DB configured, no Manager prerequisite. Harness keeps its native files/journals under its approved worker; do not invent automatic integration or durable features that are not implemented.
@@ -2198,17 +2200,17 @@ Follow the [multiuser fixture and deployment matrix](../docs/24-multiuser-confor
 
 ### Steps
 
-1. Start the personal setup as documented. A signs into Messaging, sends the one bounded synthetic task, and sees the actual assigned/accepted status. Read back the approved Harness task/run ID and Workboard issue/assigned actor using supported interfaces. Verify no mandatory Manager or remote DB was started.
+1. Start a disposable fixture for the selected documented variant. For `personal-sqlite` verify default private SQLite and no required Manager or remote DB. For `team-sqlite` verify scoped team membership and SQLite. For `team-postgresql` verify team membership and the explicitly configured PostgreSQL server, product role and schema without SQLite fallback. A signs into Messaging, submits one bounded synthetic task and reads back the admitted Harness run and Workboard item/assignee.
 2. Close only A's browser tab/session (not the backend or browser process hosting the test service). Observe the actual Harness worker continues and produces the expected artifact and journal/receipt. Verify the Workboard worker posts the task's evidence against the same issue/revision; count one actual artifact/effect, not a promised result.
-3. An independent authorized reviewer checks the artifact against the criteria, records its decision in Workboard, and authorizes only the intended completion disposition. A returns in a clean browser and opens the same saved conversation/task; check the exact result and evidence link, not a duplicate task. If supported, verify the single authorized local completion notification is associated with that exact result and recipient, including a controlled ambiguous delivery outcome.
+3. An independent authorized reviewer checks the artifact and records only the intended completion decision. A returns in a clean browser and opens the same saved conversation/task. If notifications are supported, verify the expected result and recipient in a successful local delivery, and exercise ambiguous delivery separately. Record unsupported delivery as blocked, not as a successful notification.
 4. Separately, if Manager reports this feature on the tested build, open its authorized view as A and check actual run stage, authoritative status source and last-check timestamp, without treating Manager as execution owner or a dependency. Try B's authorized own status and then known A task/evidence/notification fixture IDs as B, including supported direct read/stream surfaces; verify denial and no foreign content or notification.
-5. Interrupt or restart the disposable service at the documented safe checkpoint and reopen the exact task. Inspect Workboard receipt, Harness state and notification delivery evidence; if delivery is uncertain, record unknown and verify the documented recovery does not silently replay the task or re-send an unconfirmed completion. Keep already committed effects unchanged. Run separately for personal SQLite, qualified team SQLite and qualified team PostgreSQL. Start a distinct run ID and retain a separate summary per lane; a pass in one lane does not qualify the others.
+5. Restart the disposable service at the documented safe checkpoint and reopen the exact task. Inspect Workboard receipt, Harness state and notification evidence; unknown delivery must not silently replay or resend. Record each variant separately with its own fixture and matching lane. One qualification summary uses a common run ID and consistent build baseline; use separate reports for different builds.
 
 ### Expected results
 
-1. The accepted task is tied to exact Harness and Workboard IDs and assigned actor; personal SQLite needs neither Manager nor a remote database.
+1. The accepted task is tied to the exact Harness and Workboard IDs and assignee. Personal SQLite uses no required Manager or remote database; team SQLite preserves the team scope in SQLite; team PostgreSQL uses its explicitly selected role and schema without fallback.
 2. The actual browser closes before completion, and the same run produces one artifact and one Workboard evidence submission for the recorded issue revision.
-3. An independent reviewer records the exact decision and the returning owner sees one matching scoped result; optional notifications have at most one bound receipt with truthful uncertainty.
+3. An independent reviewer records the exact decision and the returning owner sees one matching scoped result. A supported delivery positive control produces exactly one notice and receipt for the expected recipient and result. An independent ambiguous control remains explicitly unknown without a silent resend.
 4. Optional Manager status reports source/stage/check time without becoming an execution dependency; B’s own control succeeds and A’s scoped data stays hidden.
 5. The recovered run, receipt and committed effect are unchanged; ambiguous delivery is not automatically retried and each deployment scope produces a separate run record.
 
@@ -2222,7 +2224,7 @@ Follow the [multiuser fixture and deployment matrix](../docs/24-multiuser-confor
 
 - Fresh personal path works with qualified default SQLite products and no required Manager or external database server; actual A task is admitted once and continues after browser closure.
 - Workboard issue, Harness run and produced artifact are corresponding authoritative records; independently authorized reviewer observes actual evidence and records one exact outcome.
-- A reconnects to the same task/result; optional completion is addressed to the authorized recipient at most once, or explicitly unknown without silent replay. B cannot read or receive foreign task, evidence or notification.
+- A reconnects to the same task/result. A supported delivery positive control yields exactly one authorized notice and receipt; an independent ambiguous delivery stays unknown without silent replay. B cannot read or receive foreign task, evidence or notification.
 - Optional Manager status matches actual run stage, source and check timestamp, distinguishes stale/unavailable, and is not required for task continuation. Team/PG and remote/device lanes only count if independently executed and qualified.
 - Actual positive and negative observations must belong to this exact build/roles/fixture/backend; blocked support is not a pass.
 

@@ -45,6 +45,13 @@
       ],
       "min_builds": 4
     },
+    "UI-ACCEPT-52": {
+      "allowed_lanes": ["personal-sqlite", "team-sqlite", "team-postgresql"],
+      "required_receipts": ["documented-backend-and-private-fixture", "controlled-browser-close-and-delivery"],
+      "required_roles": ["owner", "worker", "reviewer", "unrelated-owner"],
+      "required_build_keys": ["messaging", "harness", "workboard"],
+      "variant_is_lane": true
+    },
     "WEB-MODE-01": {
       "allowed_lanes": [
         "local",
