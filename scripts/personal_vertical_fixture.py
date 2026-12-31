@@ -1,5 +1,38 @@
 """Goal-status evidence and teardown for the personal vertical fixture."""
 
+import http.server
+import threading
+
+
+class ProviderServer(http.server.ThreadingHTTPServer):
+    # server_close joins all request threads before evidence can be published.
+    daemon_threads = False
+
+    def __init__(self, address, handler):
+        self._lock = threading.Lock()
+        self._request_count = 0
+        super().__init__(address, handler)
+
+    def record_admission(self):
+        with self._lock:
+            self._request_count += 1
+
+    @property
+    def request_count(self):
+        with self._lock:
+            return self._request_count
+
+
+class ProviderHandler(http.server.BaseHTTPRequestHandler):
+    timeout = 5
+
+    def log_message(self, *_):
+        pass
+
+    def do_POST(self):
+        self.server.record_admission()
+        self.handle_provider_post()
+
 
 def goal_matches(snapshot, session, disposition, disposition_reason=None):
     # Harness v0.2.0/v0.3.0 `goal-status --format json` (src/main.rs and

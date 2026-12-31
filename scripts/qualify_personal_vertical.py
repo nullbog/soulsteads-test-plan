@@ -6,7 +6,7 @@ HTTP is the default; browser is a separately qualified lane. No external provide
 external notification, or multiuser claim.
 """
 from personal_vertical_browser import BrowserDriver, BrowserUnavailable
-from personal_vertical_fixture import cleanup_fixture, goal_matches
+from personal_vertical_fixture import ProviderHandler, ProviderServer, cleanup_fixture, goal_matches
 import argparse, platform, hashlib, http.client, http.server, json, os, pathlib, secrets, signal, socket, subprocess, sys, tempfile, threading, time, urllib.parse
 if not __debug__:
     raise SystemExit("Do not run with Python optimization: fixture assertions are required")
@@ -137,9 +137,8 @@ try:
         return {'model':'fixture','choices':[{'message':{'role':'assistant',**message},'finish_reason':'tool_calls' if 'tool_calls' in message else 'stop'}]}
     def toolcall(name,id,args):
         return response({'content':None,'tool_calls':[{'id':id,'type':'function','function':{'name':name,'arguments':json.dumps(args)}}]})
-    class Provider(http.server.BaseHTTPRequestHandler):
-        def log_message(self,*_):pass
-        def do_POST(self):
+    class Provider(ProviderHandler):
+        def handle_provider_post(self):
             try:
                 assert self.path=='/v1/chat/completions',self.path
                 b=json.loads(self.rfile.read(int(self.headers['Content-Length'])))
@@ -171,7 +170,7 @@ try:
             except Exception as e:
                 errors.append(safe(e)[:800]);self.send_error(500,'Controlled provider fixture assertion failed')
     fixture_phase="configure loopback provider and Harness"
-    provider=http.server.ThreadingHTTPServer(('127.0.0.1',0),Provider)
+    provider=ProviderServer(('127.0.0.1',0),Provider)
     provider_thread=threading.Thread(target=provider.serve_forever,daemon=True)
     provider_thread.start()
     model_origin=f'http://127.0.0.1:{provider.server_port}/v1'
@@ -380,4 +379,9 @@ finally:
         if sys.exc_info()[0] is None:
             raise SystemExit(1)
 
+if provider.request_count != 4 or errors:
+    print(json.dumps({'result': 'FAIL', 'reason': 'unexpected settled provider request count or failure',
+                      'provider_request_count': provider.request_count}))
+    raise SystemExit(1)
+result['provider_request_count'] = provider.request_count
 print(json.dumps(result,indent=2))
