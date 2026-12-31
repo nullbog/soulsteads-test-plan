@@ -11,7 +11,7 @@ x-soulsteads-path: "docs/24-multiuser-conformance.md"
 
 > **Target contract, not shipped support.** This plan implements acceptance criteria for the proposed [multiuser RFC, exact draft 2a708ea1](https://github.com/soulsteads/soulsteads/blob/2a708ea1ef1e6a13affd3d19641e7c563c85c512/docs/MULTIUSER.md). The user selected SQLite as the out-of-the-box default wherever qualified. No product was executed for the preparation of this plan. A passing design, schema or static test does not establish multiuser readiness.
 
-Use the [UI-first acceptance journey](../journeys/29-ui-first-acceptance.md) cases UI-ACCEPT-22 through UI-ACCEPT-53. Each is an independent executable case concept with an explicit human gate, existing preflight, and pass/fail/blocked result. Do not substitute direct SQL checks for the user journey. Run the actual browser, CLI, API, MCP or worker surface that the exact build advertises. Where multiple surfaces exist, prove the common authorization decision on all applicable surfaces; a missing UI route does not prove an API is protected.
+Use the [multiuser acceptance journey](../journeys/42-multiuser-acceptance.md) cases UI-ACCEPT-22 through UI-ACCEPT-53. Each is an independent executable case concept with an explicit human gate, existing preflight, and pass/fail/blocked result. Do not substitute direct SQL checks for the user journey. Run the actual browser, CLI, API, MCP or worker surface that the exact build advertises. Where multiple surfaces exist, prove the common authorization decision on all applicable surfaces; a missing UI route does not prove an API is protected.
 
 ## Test fixtures and identity matrix
 

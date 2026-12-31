@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-45."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-45"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 259
+x-soulsteads-order: 337
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Soulsteads ACP"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-45: Multiuser — ACP trusted client and remote profile separation
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** ACP trusted client and remote profile separation without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. In authenticated network lane, use A scoped credential/profile and B independently; attempt B opening A workspace/session/profile or permission request through documented API; verify refusal before native turn.
 3. Disconnect during harmless pending turn; inspect uncertain result, ensure client does not replay automatically, independently test cancellation and scope where supported.
 4. Revoke or close credential/profile through supported mechanism, reconnect and verify no foreign session state; retain local library behavior without Manager or DB.
+
+### Expected results
+
+1. The trusted client records its own executable/workspace, session and positive marker.
+2. In the authenticated network lane, wrong-profile/workspace/session use is refused before a native turn.
+3. Disconnect leaves a truthful uncertain or terminal disposition; no automatic replay is observed and supported cancel affects only the exact session.
+4. Revoked credentials expose no foreign state on reconnect; the local SDK control remains available without a new service or DB.
 
 ### Negative / recovery cases
 

@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-25."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-25"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 239
+x-soulsteads-order: 317
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["All products with resource API/UI"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-25: Multiuser — Deny cross-workspace reads, lists, filters and streams
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Deny cross-workspace reads, lists, filters and streams without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. B searches for A marker, queries known exact A fixture ID through documented API and uses A deep link; try list/filter/pagination cursor from A only as authorized test fixture.
 3. B requests supported export/attachment/stream, audit and status views for A fixture and compares denied result to own resource success; reconnect any live stream.
 4. Repeat after switching to shared workspace and after B membership revocation; inspect response text/counts/cursors/suggestions and service diagnostics for other tenant markers.
+
+### Expected results
+
+1. A’s allowed search, page, detail, export and stream each return the same authorized fixture marker on supported surfaces.
+2. B receives the documented denial or own-scope result without A’s marker, foreign ID metadata or usable A cursor.
+3. On supported surfaces B can retrieve its own result but receives no A payload after denial or stream reconnect.
+4. Switching and revocation reveal no foreign marker in response metadata, counts, cursors, hints or exposed diagnostics.
 
 ### Negative / recovery cases
 

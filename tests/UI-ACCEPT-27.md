@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-27."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-27"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 241
+x-soulsteads-order: 319
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Human sessions and workload tokens"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-27: Multiuser — Session, service credential and membership revocation
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Session, service credential and membership revocation without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. Revoke B membership, then G credential, from authorized owner; use already-open B page/token, G connection and fresh request; inspect stream or pending job behavior.
 3. Rotate or revoke one scoped credential as documented; verify old token fails, new scoped token works, unrelated A and M identities remain valid.
 4. Restart service; verify revocation persists, old sessions follow documented lifetime and cannot resurrect removed scope; inspect unknown in-flight outcome rather than replay.
+
+### Expected results
+
+1. Both A sessions work; B and G each complete their intended own-scope positive control.
+2. Existing B and G access no longer starts new work or yields fresh scoped data after revocation; accepted in-flight work has a recorded disposition.
+3. The old credential fails, its replacement succeeds only within its grant, and A and M still pass their own controls.
+4. Restart preserves the revocation and documented session lifetime; an unknown effect is not replayed.
 
 ### Negative / recovery cases
 

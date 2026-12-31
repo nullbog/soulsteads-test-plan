@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-29."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-29"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 243
+x-soulsteads-order: 321
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Products supporting both SQLite and PostgreSQL; Workboard/Messaging first"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-29: Multiuser — Backend equivalence, pooled scope and concurrent transactions
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Backend equivalence, pooled scope and concurrent transactions without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. Race two authorized same-resource claim/write/review operations at same revision using independent clients; record winner and loser and re-read exact state.
 3. Interleave A/B requests over reused connection pool where supported; observe tenant scope on success, error and cancellation; repeat with both accounts same display names.
 4. Restart each backend with preserved state, rerun conflict and denial, verify no double admission, stale lock or permission fallback.
+
+### Expected results
+
+1. The normalized authorized values and denied outcomes match per backend across all the exercised interfaces.
+2. Exactly one client commits a successor at the contested revision; readback records one transition.
+3. Pooled requests and error/cancellation responses remain tied to the authenticated fixture identity, including when names match.
+4. After each backend restarts, stored state is unchanged and the repeated race and scope controls still yield one winner and no foreign access.
 
 ### Negative / recovery cases
 

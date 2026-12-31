@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-34."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-34"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 248
+x-soulsteads-order: 326
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Agent Messaging"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-34: Multiuser — Messaging cross-backend and queued turn authority
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Messaging cross-backend and queued turn authority without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. Use supported backend selection by WA owner; show ordinary selection does not disclose another conversation or context without explicit authorized transfer.
 3. Queue a harmless controlled turn, revoke sending principal mid-queue; attempt foreign cancel/retry/resume while own turn pending; compare provider call counters.
 4. Restart only idle or controlled interrupted fixture; verify queued job's documented disposition, no duplicate reply/automatic context re-export; inspect exact saved binding.
+
+### Expected results
+
+1. Each turn goes to its expected private binding despite identical backend labels.
+2. The authorized backend change records the selected route without disclosing or transferring unrelated conversation context.
+3. The revoked queued operation and foreign controls start no unauthorized provider call; each pending result is accounted for.
+4. The persisted binding and queue disposition match the documented recovery path, with no duplicate reply or context export.
 
 ### Negative / recovery cases
 

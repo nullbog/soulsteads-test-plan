@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-53."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-53"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 267
+x-soulsteads-order: 345
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["All products with named identity", "queued work", "approvals", "schedules", "notifications", "or delegated authority; Messaging", "Workboard", "Harness", "Forge", "Gateway and Manager coordination first."]
+x-soulsteads-role: "Workspace owner A, original service/agent principal G1, newly invited distinct principal G2 (may have identical display name), independent recipient R, unrelated workspace owner B. G1 and G2 use separate credentials, immutable principal IDs, grant revisions and scoped audience."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-53: Revoked grants stay revoked across reinvitation and restart
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Remove an agent or delegated principal with outstanding work, then invite a replacement without accidentally restoring the removed principal's authority or sending old results to the wrong recipient.
 
@@ -45,6 +48,14 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 3. Restart only the disposable owning service/worker with preserved state. Retry G1's old credential, approval, queued reference and notification through supported interfaces (including browser cached tab, direct read, stream or callback where applicable). Re-read pending queue and durable state as A; confirm old revoked principal remains invalid, and G2's fresh exact scope persists without inheriting G1's pending disposition.
 4. If A intentionally transfers a workspace-owned schedule or job, require an explicit new G2 execution grant and separately authorized recipient/delivery grant tied to target workspace, schedule revision and new execution identity. Show grant of execution alone cannot deliver to old recipient; show grant of recipient alone cannot execute. After both explicit grants, admit one new authorized occurrence/notification, inspect exact controlled effect/delivery counter, and verify no automatic replay of G1's earlier pending work or receipt.
 5. Compare committed mock effect and receipt before/after revocation, reinvitation, restart and transfer. It remains unchanged; the system must not claim revocation undoes a completed effect. Review unknown outcome explicitly before any retry and verify B's own access works without seeing WA status/receipt.
+
+### Expected results
+
+1. G1’s old authority initiates no new dispatch, approval or recipient delivery; pending or committed effects retain their recorded disposition.
+2. G2 has an independent principal and can perform only its freshly granted operation, with no inherited G1 or WB authority.
+3. After restart the original authority is still denied on each supported surface and only the new G2 grant survives.
+4. Execution-only and recipient-only grants each fail their complementary action; both together permit one genuinely new occurrence and delivery without replay.
+5. The committed receipt and effect remain unchanged; uncertain outcomes are explicitly reconciled and B sees only its authorized result.
 
 ### Negative / recovery cases
 

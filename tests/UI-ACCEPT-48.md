@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-48."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-48"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 262
+x-soulsteads-order: 340
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Optional Manager/identity-provider integration across participant products"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-48: Multiuser — Cross-product identity federation, independent service credentials
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Cross-product identity federation, independent service credentials without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. Use an A token/assertion intended for Product X at Product Y; use B display name equal to A; verify audience/subject and explicit linking rules refuse wrong identity.
 3. Grant A access to shared resource in Y only; check X roles unchanged, then revoke A membership in Y and observe logout/reconnect behavior.
 4. Restart one product or temporarily disconnect identity provider; observe explicit documented session/expiration policy, no automatic linking or silent admin fallback.
+
+### Expected results
+
+1. Independently mapped sign-in works for both products and preserves distinct roles and standalone login.
+2. Wrong-audience assertion and equal-label B identity authenticate no unintended subject or tenant.
+3. Only Y changes when the explicit grant is added or revoked, and Y’s reconnect follows its own scope.
+4. Restart or unavailable identity service follows the documented session/expiry policy without linking or admin fallback.
 
 ### Negative / recovery cases
 

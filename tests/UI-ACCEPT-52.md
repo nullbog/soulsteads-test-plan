@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-52."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-52"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 266
+x-soulsteads-order: 344
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Agent Messaging", "Agent Harness", "Agent Workboard; optional Agent Manager."]
+x-soulsteads-role: "Personal owner A, its explicitly assigned worker G-A, and an independent reviewer R-A scoped to the same approved workspace. Keep owner B with a separate workspace as a negative control; B does not receive results or monitor A's work."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-52: Personal assistant continues a task after the browser closes
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Ask for a harmless task from personal Messaging, close the browser, and come back to independently reviewed evidence and one completion result without needing a database server or a Manager console.
 
@@ -44,7 +47,15 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. Close only A's browser tab/session (not the backend or browser process hosting the test service). Observe the actual Harness worker continues and produces the expected artifact and journal/receipt. Verify the Workboard worker posts the task's evidence against the same issue/revision; count one actual artifact/effect, not a promised result.
 3. An independent authorized reviewer checks the artifact against the criteria, records its decision in Workboard, and authorizes only the intended completion disposition. A returns in a clean browser and opens the same saved conversation/task; check the exact result and evidence link, not a duplicate task. If supported, verify the single authorized local completion notification is associated with that exact result and recipient, including a controlled ambiguous delivery outcome.
 4. Separately, if Manager reports this feature on the tested build, open its authorized view as A and check actual run stage, authoritative status source and last-check timestamp, without treating Manager as execution owner or a dependency. Try B's authorized own status and then known A task/evidence/notification fixture IDs as B, including supported direct read/stream surfaces; verify denial and no foreign content or notification.
-5. Interrupt or restart the disposable service at the documented safe checkpoint and reopen the exact task. Inspect Workboard receipt, Harness state and notification delivery evidence; if delivery is uncertain, record unknown and verify the documented recovery does not silently replay the task or re-send an unconfirmed completion. Keep already committed effects unchanged. Repeat separately for qualified team/opt-in PostgreSQL modes; no team/PG qualification inferred from the personal SQLite lane.
+5. Interrupt or restart the disposable service at the documented safe checkpoint and reopen the exact task. Inspect Workboard receipt, Harness state and notification delivery evidence; if delivery is uncertain, record unknown and verify the documented recovery does not silently replay the task or re-send an unconfirmed completion. Keep already committed effects unchanged. Run separately for personal SQLite, qualified team SQLite and qualified team PostgreSQL. Start a distinct run ID and retain a separate summary per lane; a pass in one lane does not qualify the others.
+
+### Expected results
+
+1. The accepted task is tied to exact Harness and Workboard IDs and assigned actor; personal SQLite needs neither Manager nor a remote database.
+2. The actual browser closes before completion, and the same run produces one artifact and one Workboard evidence submission for the recorded issue revision.
+3. An independent reviewer records the exact decision and the returning owner sees one matching scoped result; optional notifications have at most one bound receipt with truthful uncertainty.
+4. Optional Manager status reports source/stage/check time without becoming an execution dependency; B’s own control succeeds and A’s scoped data stays hidden.
+5. The recovered run, receipt and committed effect are unchanged; ambiguous delivery is not automatically retried and each deployment scope produces a separate run record.
 
 ### Negative / recovery cases
 

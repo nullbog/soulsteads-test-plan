@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-31."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-31"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 245
+x-soulsteads-order: 323
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Manager", "Home", "Harness", "Computer", "Messaging workers"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-31: Multiuser — Distinct execution identities and filesystem boundary
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Distinct execution identities and filesystem boundary without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. A agent reads its allowed marker via approved tool; B agent reads its own; test explicit shared single-file grant if supported.
 3. Attempt only named denied foreign fixture path via normal supported capability, artifact read, job receipt and config export; inspect denial with no filesystem content returned.
 4. Revoke shared grant, stop/restart only disposable worker, verify neither A/B files nor native session/credential refs become visible to the other.
+
+### Expected results
+
+1. A and B are bound to the intended distinct OS/runtime identities and private mounted workspaces.
+2. Both workers retrieve only their authorized markers; a specifically shared marker is visible only through its named grant.
+3. The supported denied operations return no foreign file, artifact, receipt or configuration contents.
+4. Revocation survives worker restart and neither worker sees the other’s private files, sessions or credential references.
 
 ### Negative / recovery cases
 

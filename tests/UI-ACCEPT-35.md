@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-35."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-35"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 249
+x-soulsteads-order: 327
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Agent Manager"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-35: Multiuser — Manager named humans, machine identity and inventory visibility
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Manager named humans, machine identity and inventory visibility without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. Open Machines, storage/activity/status and search views for each owner; check same-name resources resolve correct immutable machine IDs.
 3. B uses known A machine/resource deep link/lookup through documented API; attempt read and harmless authorized mock mutation under B's own role; confirm cross-machine denied and A remains unchanged.
 4. Grant B read-only WS machine/resource; view shared inventory but refuse write; revoke B and observe list/detail/launch visibility removed, machine still enrolled and healthy.
+
+### Expected results
+
+1. Both sessions are independent and the enrolled test node matches the authorized identity and policy.
+2. Each account’s inventory resolves its own immutable machine IDs without conflating equal labels.
+3. B receives the documented denial for A’s fixture; A’s recorded machine state stays unchanged.
+4. Shared read-only access works without write permission; after revocation, the entries disappear from B’s permitted views without changing machine health.
 
 ### Negative / recovery cases
 

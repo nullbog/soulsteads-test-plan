@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-49."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "human"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-49"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 263
+x-soulsteads-order: 341
 x-soulsteads-automation-class: "human"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Suite acceptance across all qualified products"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-49: Multiuser — Multiuser readiness, backup and evidence gate
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Multiuser readiness, backup and evidence gate without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. Review SQLite default and each explicitly supported PostgreSQL backend separately, including per-product roles/schema, restart/concurrency/revocation and backup/restore.
 3. Review cross-file/credential/native execution isolation for real separate workers; treat same-UID fixtures as trusted-local only. Reject secret-containing evidence and unresolved unknown effects.
 4. Independent reviewer reconciles per-product UI/CLI/MCP/API/background evidence, blocked lanes and actual supported release matrix; approve only exact build/platform/role/backend tested.
+
+### Expected results
+
+1. The evidence set has per-product build and lane receipts for each exercised positive and negative surface.
+2. Each supported backend has distinct role, recovery, concurrency and revocation results, with unqualified backends marked blocked.
+3. Worker isolation is backed by actual runtime identity and boundary evidence; same-UID results, secret-containing artifacts and unknown effects do not certify isolation.
+4. The reviewer’s decision names only exact build/platform/role/backend combinations whose receipts support the claim.
 
 ### Negative / recovery cases
 

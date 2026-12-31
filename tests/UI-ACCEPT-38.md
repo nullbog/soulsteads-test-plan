@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-38."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-38"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 252
+x-soulsteads-order: 330
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Agent Skillstore"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-38: Multiuser — Skillstore catalogs, proposal and reviewer tenancy
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Skillstore catalogs, proposal and reviewer tenancy without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. B attempts WA review/download/install/audit via known fixture ID with no membership; compare positive own proposal operation; approve only explicitly shared reviewed skill in WS.
 3. Verify author cannot self-approve where independent policy applies, stale review after revision changes denied; retrieve approved package and digest in authorized Home/agent library.
 4. Revoke shared membership, retry download/install and inspect metadata/audit; restart registry and verify existing package access follows documented policy (installed file not magically revoked).
+
+### Expected results
+
+1. Each catalog lists only its own proposal and exact revision despite matching display identity.
+2. Foreign operations fail while the corresponding own operation and explicitly granted shared review succeed.
+3. Self-approval and stale approvals are refused; the retrieved authorized package matches the independently reviewed digest.
+4. Revocation prevents new scoped download/install where declared, audit survives restart and existing installed bytes are not falsely described as revoked.
 
 ### Negative / recovery cases
 

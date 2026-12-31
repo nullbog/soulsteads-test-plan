@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-32."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-32"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 246
+x-soulsteads-order: 324
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Agent Workboard"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-32: Multiuser — Workboard workspace claims, evidence and independent reviewer
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Workboard workspace claims, evidence and independent reviewer without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. G submits test-artifact/evidence receipt; independent B reviewer checks WS issue only, applies decision within grant; verify no self-review or foreign WA review.
 3. Race claim or submit with two permitted clients using same revision; inspect exactly one accepted state transition and no duplicate activity.
 4. Revoke worker/reviewer grant and attempt stale lease/receipt/action; restart then re-read own board state and event feed; negative foreign list/claim/review/export via supported API/MCP.
+
+### Expected results
+
+1. Each human sees their own board data and G claims only the assigned issue and exact revision.
+2. The tracked receipt matches the artifact; the decision is from an independent, scoped reviewer and no unauthorized review is recorded.
+3. The same-revision race records one accepted transition and no duplicate activity.
+4. Revoked leases cannot submit after restart, own board and events remain readable, and foreign board actions remain denied.
 
 ### Negative / recovery cases
 

@@ -9,8 +9,8 @@ x-soulsteads-path: "reference/test-index.md"
 
 # Test index
 
-These 313 cases pair 1,651 actions with individual expected results.
-The full plan needs 506 separate [run records](../docs/24-recording-a-run.md).
+These 345 cases pair 1,782 actions with individual expected results.
+The full plan needs 538 separate [run records](../docs/24-recording-a-run.md).
 Record each named variant separately. The dash indicates one record for the case.
 An asterisk next to the method indicates an explicit human gate.
 
@@ -331,6 +331,38 @@ An asterisk next to the method indicates an explicit human gate.
 | NATIVE-NOTICES-01 | [Confirm the right license text reaches each native package](../tests/NATIVE-NOTICES-01.md) | Forge, Gateway, Manager, Agent Messaging, Model Router, Workboard | P0 | cli | 5 | forge, gateway, manager, messaging, router, workboard |
 | ROUTER-SERVICE-01 | [Stage a private user service with a long temporary path](../tests/ROUTER-SERVICE-01.md) | Model Router | P1 | cli | 5 | linux, macos |
 | MSG-CONFIG-01 | [Check chat settings and diagnose invalid configuration privately](../tests/MSG-CONFIG-01.md) | Agent Messaging, Chat Connector | P0 | cli | 5 | default, reduced |
+| UI-ACCEPT-22 | [Multiuser — Standalone SQLite by default](../tests/UI-ACCEPT-22.md) | Every stateful product (Forge exception) | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-23 | [Multiuser — Bootstrap, invite and independent login](../tests/UI-ACCEPT-23.md) | All products with human account surface; Manager, Workboard, Messaging first | P0 | browser&#42; | 4 | — |
+| UI-ACCEPT-24 | [Multiuser — Workspace switch, shared membership and private resources](../tests/UI-ACCEPT-24.md) | Every workspace-capable product | P0 | browser&#42; | 4 | — |
+| UI-ACCEPT-25 | [Multiuser — Deny cross-workspace reads, lists, filters and streams](../tests/UI-ACCEPT-25.md) | All products with resource API/UI | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-26 | [Multiuser — Role and resource mutation boundaries](../tests/UI-ACCEPT-26.md) | Workspace-enabled products | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-27 | [Multiuser — Session, service credential and membership revocation](../tests/UI-ACCEPT-27.md) | Human sessions and workload tokens | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-28 | [Multiuser — PostgreSQL opt-in product roles and schema isolation](../tests/UI-ACCEPT-28.md) | Products with qualified PostgreSQL backend; Forge current hybrid separately | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-29 | [Multiuser — Backend equivalence, pooled scope and concurrent transactions](../tests/UI-ACCEPT-29.md) | Products supporting both SQLite and PostgreSQL; Workboard/Messaging first | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-30 | [Multiuser — Migration backup, restore and interrupted recovery](../tests/UI-ACCEPT-30.md) | All stateful products | P0 | journey&#42; | 5 | — |
+| UI-ACCEPT-31 | [Multiuser — Distinct execution identities and filesystem boundary](../tests/UI-ACCEPT-31.md) | Manager, Home, Harness, Computer, Messaging workers | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-32 | [Multiuser — Workboard workspace claims, evidence and independent reviewer](../tests/UI-ACCEPT-32.md) | Agent Workboard | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-33 | [Multiuser — Messaging private chats, explicit shared room and connector binding](../tests/UI-ACCEPT-33.md) | Agent Messaging | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-34 | [Multiuser — Messaging cross-backend and queued turn authority](../tests/UI-ACCEPT-34.md) | Agent Messaging | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-35 | [Multiuser — Manager named humans, machine identity and inventory visibility](../tests/UI-ACCEPT-35.md) | Agent Manager | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-36 | [Multiuser — Manager install and launch tickets bound to authorized actor](../tests/UI-ACCEPT-36.md) | Agent Manager | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-37 | [Multiuser — Manager Vault and host policy non-regression](../tests/UI-ACCEPT-37.md) | Agent Manager | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-38 | [Multiuser — Skillstore catalogs, proposal and reviewer tenancy](../tests/UI-ACCEPT-38.md) | Agent Skillstore | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-39 | [Multiuser — Forge workflow, schedule, approval and effect ownership](../tests/UI-ACCEPT-39.md) | Agent Forge | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-40 | [Multiuser — Router console and inference credential separation](../tests/UI-ACCEPT-40.md) | Model Router | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-41 | [Multiuser — Gateway scoped external-action approval and receipts](../tests/UI-ACCEPT-41.md) | Agent Gateway | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-42 | [Multiuser — Home private Git/profile, settings and credential bindings](../tests/UI-ACCEPT-42.md) | Agent Home | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-43 | [Multiuser — Harness run, session journal, evidence and worker fencing](../tests/UI-ACCEPT-43.md) | Agent Harness | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-44 | [Multiuser — Computer persistent volumes, artifact permissions and browser handoff](../tests/UI-ACCEPT-44.md) | Agent Computer | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-45 | [Multiuser — ACP trusted client and remote profile separation](../tests/UI-ACCEPT-45.md) | Soulsteads ACP | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-46 | [Multiuser — Chat Connector installation identity and provider fixture isolation](../tests/UI-ACCEPT-46.md) | Chat Connector | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-47 | [Multiuser — Website, setup documentation and release truth](../tests/UI-ACCEPT-47.md) | Website and all product entrypoints | P1 | browser&#42; | 4 | — |
+| UI-ACCEPT-48 | [Multiuser — Cross-product identity federation, independent service credentials](../tests/UI-ACCEPT-48.md) | Optional Manager/identity-provider integration across participant products | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-49 | [Multiuser — Multiuser readiness, backup and evidence gate](../tests/UI-ACCEPT-49.md) | Suite acceptance across all qualified products | P0 | human&#42; | 4 | — |
+| UI-ACCEPT-50 | [Multiuser — Forge Plugins inherit job and workspace grants](../tests/UI-ACCEPT-50.md) | Forge Plugins and Agent Forge | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-51 | [Multiuser — Invitation expiry, duplicate redemption and last-owner safeguards](../tests/UI-ACCEPT-51.md) | All named-account workspace products | P0 | journey&#42; | 4 | — |
+| UI-ACCEPT-52 | [Personal assistant continues a task after the browser closes](../tests/UI-ACCEPT-52.md) | Agent Messaging, Agent Harness, Agent Workboard; optional Agent Manager. | P0 | journey&#42; | 5 | — |
+| UI-ACCEPT-53 | [Revoked grants stay revoked across reinvitation and restart](../tests/UI-ACCEPT-53.md) | All products with named identity, queued work, approvals, schedules, notifications, or delegated authority; Messaging, Workboard, Harness, Forge, Gateway and Manager coordination first. | P0 | journey&#42; | 5 | — |
 
 ## Pass criteria
 

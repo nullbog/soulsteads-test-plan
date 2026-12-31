@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-30."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-30"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 244
+x-soulsteads-order: 322
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["All stateful products"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-30: Multiuser — Migration backup, restore and interrupted recovery
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Migration backup, restore and interrupted recovery without exposing or changing another user's resources.
 
@@ -46,6 +49,14 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 4. Try incompatible version or failed DB connection; verify no empty fallback, no cross-tenant export, prior backup unchanged; repeat query after supported recovery.
 
 5. **Workboard SQLite restore subcase (target, not a current capability):** use a separate, authorized local fixture with a scoped viewer, a named passive recipient and an independent mock inbox outside the backup. Create one authorized Done event held pending delivery; take the board/account/outbox snapshot while that event and grant are pending, before revocation and before the recipient records a notice. On the original fixture, deliver that event once while authorized, record its independent receipt and deliberately leave its acknowledgement unconfirmed using a documented fixture control. Revoke the viewer and old delivery grant, then stop the original sender before restoring to a new isolated target with the same logical project/task identifiers. Observe through the supported fixture interface whether the pre-restore proof and pending grant remain invalid and the prior notice is not replayed. If delivery outcome cannot be established, it must be Held (or the documented equivalent requiring reconciliation), not guessed. Authenticate and authorize new grants explicitly; produce one genuinely new Done event and verify exactly one new passive notice and the intended scoped read. Run ordinary restart as a separate positive control; verify the unrelated workspace remains untouched. No real recipients, live ACP turns or tool calls.
+
+### Expected results
+
+1. The approved backup has a verified schema version and digest tied to its exact authorized fixture.
+2. The isolated restore gives the recorded A/B rows, role grants and scopes; native credentials are not implicitly restored.
+3. Recovery reports the interrupted operation accurately and either resumes with verification or refuses without changing unrelated state.
+4. Unsupported schema or failed connection does not create a blank store or leak data; backup bytes match and the approved recovery restores the authorized result.
+5. The old proof and pending grant remain invalid, the original notice is not replayed, and uncertainty produces Held or the documented equivalent. One newly authorized Done event produces one new receipt; ordinary restart passes independently and unrelated workspace state is unchanged.
 
 ### Negative / recovery cases
 

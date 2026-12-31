@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-42."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-42"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 256
+x-soulsteads-order: 334
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Agent Home"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-42: Multiuser — Home private Git/profile, settings and credential bindings
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Home private Git/profile, settings and credential bindings without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. Plan/apply own settings update and inspect revision; attempt known foreign fixture Home/path via authorized managed interface where implemented, not arbitrary shell under owner's UID.
 3. Test scoped credential alias resolution using synthetic values without exposing them; export own portable definition, verify credentials/native sessions excluded; attempt B access to A catalog/file alias.
 4. Revoke explicit share and restart managed catalog or local profile launcher; verify private data/digests unchanged and no credential transfer across home or process.
+
+### Expected results
+
+1. Each private Home records its own identity, history and distinct configuration marker.
+2. The authorized revision advances only its own Home; the documented managed interface denies the foreign fixture.
+3. Export contains the authorized portable definition but no resolved secret or native session, and B cannot resolve A’s private alias.
+4. After revoking the share and restarting, private paths and digests retain their expected values without credential transfer.
 
 ### Negative / recovery cases
 
