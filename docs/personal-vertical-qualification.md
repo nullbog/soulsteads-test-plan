@@ -91,6 +91,154 @@ On December 26, 2026 the exact releases passed the controlled Linux run. Artifac
 
 The published [Messaging workspace guide](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/PRIVATE-WORKSPACE.md) describes the optional live goal projection. The published [Harness goal guide](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.3.0/docs/WORKBOARD-GOALS.md) explains the explicit goal setup; [its protocol guide](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.3.0/docs/PROTOCOLS.md) distinguishes loss of the ACP connection from loss of a browser client and describes explicit recovery. The [Workboard demo](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/demo.md) covers independent review and evidence.
 
+## December 28, 2026: separately pinned Linux release canary
+
+**This is not a stable-promotion decision.** These are the actual Linux x86_64
+publication snapshot artifacts for Messaging v0.9.0, Harness v0.4.0 and
+Workboard v0.6.0; their macOS release matrix is not qualified here. The
+runner pins each published partial `SHA256SUMS`, archive, and extracted
+executable independently; full download values are pinned in the release runner.
+The reviewed Harness checksum-list update adds one macOS row without changing
+any Linux archive or executable pin. The runner accepts both exact publications
+of that list; neither qualifies macOS. Unknown manifest changes remain refused.
+
+| Product | Version | Archive digest ID |
+|---|---|---|
+| Messaging | [v0.9.0](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.9.0) | `af454f067ee6` |
+| Harness | [v0.4.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.4.0) | `7364515353f2` |
+| Workboard | [v0.6.0](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.6.0) | `802e76d7a485` |
+
+Run from this repository in a disposable Linux x86_64 environment with Python
+3.11+ and curl, in two separate clean fixture homes:
+
+```bash
+python3 scripts/run_personal_vertical_release.py --new-release-lane deferred-refusal
+python3 scripts/run_personal_vertical_release.py --new-release-lane eager-reviewed
+```
+
+If the test host cannot resolve public GitHub from the deliberately clean
+download environment, pre-acquire the **same** official files through an
+approved normal HTTPS connection. Store each pinned `SHA256SUMS` and matching
+archive in the indicated subdirectory of an explicit private directory:
+
+- `messaging/`: `SHA256SUMS` and `soulsteads-agent-messaging-v0.9.0-linux-x86_64.tar.gz`
+- `harness/`: `SHA256SUMS` and `soulsteads-harness-0.4.0-linux-amd64.tar.gz`
+- `workboard/`: `SHA256SUMS` and `soulsteads-agent-workboard-linux-x86_64.tar.gz`
+
+```bash
+python3 scripts/run_personal_vertical_release.py --new-release-lane deferred-refusal --archive-dir /absolute/private/archive-directory
+python3 scripts/run_personal_vertical_release.py --new-release-lane eager-reviewed --archive-dir /absolute/private/archive-directory
+```
+
+This optional mode applies the same fixed manifest, archive-member and
+executable digest checks to private copies before any product runs. It never
+changes the input files, follows a final file symlink, inherits external
+proxy credentials or retries acquisition through another URL. In the local
+December 28 witness, clean direct HTTPS acquisition stopped at DNS; normal
+separate HTTPS pre-acquisition succeeded and both complete offline wrapper
+lanes passed their intended criteria. Altered manifest, altered archive and
+linked manifest controls were refused before running a product. This qualifies
+pre-acquired immutable release bytes, **not** the clean online downloader in
+this environment.
+
+The default admission limit and deferred selection budget are different.
+The exact released Workboard's MCP `tools/list` returned 35,930 compact
+UTF-8 schema bytes (41 operation variants). The Harness charges 36,450 bytes
+including qualified name, description and 128 bytes of overhead, beyond the
+separate 32,768-byte deferred-selection budget. The
+[Harness v0.4.0 Workboard goal guide](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.4.0/docs/WORKBOARD-GOALS.md#bind-a-writer-for-a-correction)
+explicitly documents the reviewed profile:
+
+- `mcp_max_schema_bytes = 65536` inside `[limits]` for admission.
+- `defer_tools = false` only on the explicitly configured Workboard MCP server.
+- Keep `default_approval = "deny"`, `tools.workboard_execute = "allow"` for
+  that specific writer server and its existing synthetic worker key; keep the
+  viewer and independent reviewer separate. No ordinary Harness default
+  changes, new grants, provider keys or automatic configuration.
+
+**Expected-refusal lane:** use the same explicit writer grant and intake
+limit, but leave on-demand selection at its default. After the synthetic
+provider sends its final response, a separate owner login reads the exact
+admitted conversation and turn until it is `interrupted` with no completed
+reply. That state alone is not proof of this refusal. The settled Harness
+journal must tie the exact schema-budget error to discovery and record the
+provider response followed by `blocked` / `goal_no_actionable_work` in the
+same run. The fixture expects three provider requests, one file write and
+one refused discovery. The scoped Workboard issue must retain its original
+revision, `in_progress` state and no submission or review in both the CLI
+and the authenticated viewer. This is **EXPECTED_REFUSAL**, not successful
+reviewed work or restart recovery.
+
+These new-release lanes are manual qualification, not jobs in the historical
+hosted canary. To run the refusal regressions in a disposable environment
+with the same three extracted, independently verified release executables:
+
+```bash
+PERSONAL_VERTICAL_RELEASE_BIN_DIR=/absolute/private/pinned-bin \
+  python3 -B -m unittest discover -s scripts -p test_deferred_refusal.py
+```
+
+The qualifier checks executable pins again. A deliberately unsent synthetic
+response must fail instead of producing a refusal receipt.
+
+**Eager-reviewed lane:** the owner explicitly configures the documented
+profile above. A real authenticated HTTP task closes its original sending
+connection before the first local model response. Exactly three model stages
+(write, submit, final response) complete, with one journaled write.
+The independent Workboard reviewer checks the exact artifact SHA-256
+`382e00a6e01e`;
+Workboard reaches Done and Harness verifies the goal. A fresh owner client
+gets the single admitted result, unauthorized access returns 401, and an idle
+Messaging restart preserves the durable turn without additional model calls.
+Only volatile activity availability changes and the live goal projection
+clears. Both exact fixture lanes were observed locally on December 28 using
+manually materialized and independently checksum-verified public archive
+bytes. The eager lane is **PASS**, deferred lane **EXPECTED_REFUSAL**.
+### Actual browser-close canary
+
+With Python Playwright and psutil installed, use the exact official
+[Chrome for Testing 159.0.8154.112 headless shell](https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-headless-shell-linux64.zip).
+Verify the ZIP against the full SHA-256 in the [browser pin manifest](../reference/personal-vertical-browser-pins.json) before extracting it in a private directory. The runner checks the pinned executable digest, reported version and its own processes’ command lines. Keep
+normal Chromium sandboxing enabled.
+
+```bash
+python3 scripts/run_personal_vertical_release.py --new-release-lane eager-reviewed --client browser --chrome /absolute/private/chrome-headless-shell --archive-dir /absolute/private/archive-directory
+```
+
+An earlier browser attempt was blocked because the headless shell does not
+implement the browser-command-line CDP method and the first independent check
+could not establish its process arguments. The separate December 28 normal
+Playwright launch with Chromium sandboxing enabled and exact executable
+process verification subsequently passed. Six own browser processes were
+checked; none contained the sandbox-disabling flags. The sending browser
+actually clicked Send, received HTTP 202, and closed its only tab before
+the first synthetic model response. After independent review, a fresh
+browser context signed in and displayed the exact submitted prompt and
+answer once. The same one-result durable idle restart assertions passed.
+Requests outside numeric local loopback were blocked. The full pre-acquired
+archive wrapper reproduced this browser lane. This is a local headless
+desktop browser result, not a new hosted workflow or physical phone test.
+Live ACP/service loss, external providers and deliveries, multiuser
+and PostgreSQL remain unqualified.
+
+Manager v0.3.0's actual local `remote-install-catalog` still selects Messaging
+v0.7.0, Harness v0.2.0 and Workboard v0.5.0. This new composition used exact
+manual release executables, not Manager receipt installation, and does not
+alter its catalog. Manager's [tagged manual Harness setup](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.3.0/docs/managed-software.md#use-the-installed-harness-v020)
+is an owner-operated read-only first-use path, not a Workboard goal
+configuration adapter. The historical Manager receipt lane and its four
+provider steps remain unchanged. A separate actual Manager v0.3.0 x86_64
+catalog and `stage-native-artifact` check on December 28 refused all three
+new checksum-verified archives before writing a staged file: Messaging and
+Harness expected their old version filenames; Workboard retained its common
+filename but refused the different reviewed size. No catalog/policy or service
+state changed. When a supported Manager catalog explicitly pins a complete
+new release set, retest the clean owner enrollment, review/install confirmations
+and all three immutable receipt paths before the eager-reviewed journey.
+A full public release alone does not change this compiled-in catalog. A later suite or Manager guide can point
+owners to the version-specific Harness goal instructions without broadening
+Manager's settings authority.
+
 ## Next implementation slice (proposal, not shipped)
 
 - Add an explicitly authorized durable job correlation record: admitted task, principal/workspace, Harness run/goal/session, Workboard issue and exact artifact/submission revision. Do not automatically provision identities, grant credentials, or retry an uncertain dispatch.
