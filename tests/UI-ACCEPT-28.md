@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-28."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-28"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 242
+x-soulsteads-order: 320
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Products with qualified PostgreSQL backend; Forge current hybrid separately"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-28: Multiuser — PostgreSQL opt-in product roles and schema isolation
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** PostgreSQL opt-in product roles and schema isolation without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. Exercise real authorized product read/write on each product, inspect schema ownership/grants using admin fixture.
 3. Using each runtime role, attempt only a harmless read of the other product's known synthetic table and unauthorized fixture schema create/write; expect denial with no mutation.
 4. Break product A's DB connection or supply invalid schema in a disposable config; confirm startup/readiness fails, no fallback SQLite/blank data, B stays available; restore approved config and re-read data.
+
+### Expected results
+
+1. Each service reports the exact opt-in DB, schema and version with separate runtime/migration roles.
+2. Real product reads and writes succeed for each role; the fixture admin records matching non-owner runtime grants.
+3. Both runtime identities receive permission denial on the foreign schema and restricted object writes; no object or row changes.
+4. Only A reports not ready; no fallback database appears, B stays usable, and A recovers its original data after restoring configuration.
 
 ### Negative / recovery cases
 

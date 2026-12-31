@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-23."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "browser"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-23"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 237
+x-soulsteads-order: 315
 x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["All products with human account surface; Manager", "Workboard", "Messaging first"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-23: Multiuser — Bootstrap, invite and independent login
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Bootstrap, invite and independent login without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. A invites B with the documented membership mechanism; B signs in in independent browser and creates/joins WB according to policy.
 3. Open each user's own resource and shared membership view; record which workspace is selected and who is signed in.
 4. Sign B out, verify A remains signed in; repeat bootstrap proof after use and confirm no new owner is created.
+
+### Expected results
+
+1. A can reload and sign in as the same stable principal in the initial workspace.
+2. B redeems the scoped invite in a separate session and receives the recorded WB membership or ownership, not A’s identity.
+3. Both own-resource reads resolve to the signed-in identity and selected workspace; the shared view exposes only the assigned membership.
+4. Signing out B leaves A authenticated; used bootstrap cannot create another owner.
 
 ### Negative / recovery cases
 

@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-44."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-44"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 258
+x-soulsteads-order: 336
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Agent Computer"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-44: Multiuser — Computer persistent volumes, artifact permissions and browser handoff
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Computer persistent volumes, artifact permissions and browser handoff without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. Grant A viewer browser and single artifact permissions; B tries A fixture file/receipt/status through managed path and own MCP, no exec grant; verify denial and own positive control.
 3. Where viewer qualified, A takes control of same tab, B cannot reuse viewer credential/epoch or send input; revoke handoff and test stale control rejected.
 4. Stop and restart each own workspace; confirm files survive and wrong-volume access denied; start one job with receipt and simulate disconnect; verify no duplicate job/effect on retry.
+
+### Expected results
+
+1. Each recorded workspace resolves to its own runtime/volume, status and unique file.
+2. A’s approved viewer and artifact paths work independently of exec; B’s foreign receipt, file and status are denied.
+3. A viewer transition works only at its current epoch and revoked control cannot send input.
+4. Restart restores each original volume only; uncertain disconnect recovery uses the exact receipt and creates no duplicate job.
 
 ### Negative / recovery cases
 

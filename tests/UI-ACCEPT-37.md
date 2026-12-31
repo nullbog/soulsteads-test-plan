@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-37."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-37"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 251
+x-soulsteads-order: 329
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Agent Manager"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-37: Multiuser — Manager Vault and host policy non-regression
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Manager Vault and host policy non-regression without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. Attempt cross-owner alias list/search/metadata, launch binding and SSH lease using documented UI/API with fixture IDs; verify denial and zero remote operation.
 3. Revoke grant/logout/lock A; verify leases expire/revoke as documented, B's own approved operation unaffected; do not infer rollback of completed actions.
 4. Restore standalone fixture or compare before/after Vault DB ciphertext metadata, host policy/pins and cache/lease state; no password/secret in evidence.
+
+### Expected results
+
+1. A’s synthetic Vault is usable; B sees only its own approved metadata and no plaintext is returned.
+2. Cross-owner metadata and launch requests are denied and the mock remote-effect counter stays unchanged.
+3. Revocation, logout or lock expires the intended lease without changing B’s authorized result or claiming rollback.
+4. Ciphertext metadata, policy pins and lease state match the expected fixture state with no secrets in the evidence.
 
 ### Negative / recovery cases
 

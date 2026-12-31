@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-39."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-39"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 253
+x-soulsteads-order: 331
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Agent Forge"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-39: Multiuser — Forge workflow, schedule, approval and effect ownership
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Forge workflow, schedule, approval and effect ownership without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. Authorize one mock approval step, use B's own capability to read/decide only intended resource; attempt A approval/run logs/schedule edit from B denied.
 3. Interrupt one controlled executor or lose response after mock effect; restart using same home/database, read durable receipt and unknown state; do not replay effect blindly.
 4. Revoke actor/grant then trigger own/foreign schedule or retry; compare controlled run/effect counts and observer visibility; distinguish missed schedule tick behavior.
+
+### Expected results
+
+1. Each workflow produces its own actor-bound run, steps and evidence without affecting the other workspace.
+2. Only the bound approval may progress; foreign logs, decisions and schedule edits remain unavailable.
+3. The same home reports the true durable receipt or unknown state after interruption, without an unapproved replay.
+4. A revoked grant cannot start a new run, observer views remain scoped, and the scheduler records missed ticks separately from effects.
 
 ### Negative / recovery cases
 

@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-47."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "browser"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-47"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 261
+x-soulsteads-order: 339
 x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Website and all product entrypoints"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P1"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-47: Multiuser — Website, setup documentation and release truth
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Website, setup documentation and release truth without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. Compare displayed account/SQLite/PostgreSQL claims with exact released artifact help, tagged guide, actual local positive control and source commit where preview.
 3. Check user can distinguish local same-UID trust vs strong multi-tenant execution and explicit shared workspace, database role/schema and no hidden mandatory Manager.
 4. On mobile and desktop follow the relevant setup step, inspect unsupported backend/version error or clearly marked target; verify no false recommendation to turn off authentication/TLS.
+
+### Expected results
+
+1. The site and linked setup docs identify each currently supported product/backend and clearly distinguish exceptions.
+2. Every public setup claim matches tagged help and observed local behavior or is visibly marked as target/preview.
+3. Instructions distinguish same-UID trust from isolated tenants and describe optional database and Manager prerequisites accurately.
+4. Mobile and desktop users reach the documented outcome or an explicit unsupported result without weakening authentication.
 
 ### Negative / recovery cases
 

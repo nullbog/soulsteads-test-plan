@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-51."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-51"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 265
+x-soulsteads-order: 343
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["All named-account workspace products"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-51: Multiuser — Invitation expiry, duplicate redemption and last-owner safeguards
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Invitation expiry, duplicate redemption and last-owner safeguards without exposing or changing another user's resources.
 
@@ -40,10 +43,17 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 
 ### Steps
 
-1. A creates invite for B with explicit scope/expiry; B redeems once in separate browser, record member principal and role.
-2. Repeat redemption with same proof or use an expired/revoked fixture invitation; attempt unintended workspace role and duplicate acceptance, verify no new grant.
+1. A creates an unused invitation for B with explicit scope and expiration. Record its grant and audit baseline without retaining the proof in evidence.
+2. From two separate fixture clients for B, concurrently redeem the same unused invitation, then read back grants and audit as A. Separately redeem a different expired invitation and a different revoked invitation; check membership and audit after each refusal.
 3. Attempt to remove or demote the final owner in WA, including concurrent authorized owner-role changes in a fixture with two owners; observe one consistent allowed outcome or refusal.
 4. Restart and inspect membership list/audit, test B's correct login and forbidden scope; keep owner recovery documented without leaking proof.
+
+### Expected results
+
+1. The unused invitation is scoped to the intended workspace, role and expiration.
+2. Exactly one concurrent redemption yields one membership and audit grant; expired and revoked invitations separately yield no membership or grant.
+3. The final owner remains; concurrent owner-role transitions do not leave the workspace ownerless.
+4. Restart preserves the admitted membership and audit, B authenticates only within its grant, and no invitation proof is exposed.
 
 ### Negative / recovery cases
 

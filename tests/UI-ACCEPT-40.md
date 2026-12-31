@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-40."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-40"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 254
+x-soulsteads-order: 332
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Model Router"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-40: Multiuser — Router console and inference credential separation
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Router console and inference credential separation without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. Use B inference key to access A target/console and attempt A alias bypass through virtual/shadow route; verify denial/no alternate backend dispatch; A own request still succeeds.
 3. Rotate/revoke B key, test stale request/session/affinity/usage and configured quota; verify A's key and quota unaffected, no provider fallback.
 4. Restart service and inspect policy revision, revoked key behavior, safe diagnostics export and auth state; shadow preview remains nonmutating.
+
+### Expected results
+
+1. Each scoped request yields its own controlled response and matching console/usage scope.
+2. The foreign request is refused before backend dispatch, while the authorized A control still runs.
+3. The revoked key cannot continue any old scope; A’s quota and route remain unchanged with no fallback calls.
+4. Restart preserves policy and revocation, exported diagnostics remain safe, and shadow preview writes no effect.
 
 ### Negative / recovery cases
 

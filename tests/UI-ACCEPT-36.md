@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-36."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-36"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 250
+x-soulsteads-order: 328
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Agent Manager"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-36: Multiuser — Manager install and launch tickets bound to authorized actor
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Manager install and launch tickets bound to authorized actor without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. Generate authorized fixture launch ticket or reviewed install preview, test B cannot see/redeem A ticket, confirm only owner and target with exact revision can use it.
 3. Change target/config revision or revoke A's capability before confirmation; verify stale ticket/decision refused, no write starts; positive control fresh own authorized operation.
 4. Read back actual fixture receipt/activity scoped to A; restart and re-fetch, ensure no replay and no cross-workspace receipt/history through UI/API.
+
+### Expected results
+
+1. Each preview binds the selected immutable node, candidate build and approval revision to its actual actor.
+2. Only the authorized actor and target can see and redeem the exact ticket or preview.
+3. Stale or revoked authorization starts no write; an independently authorized fresh preview works.
+4. The scoped receipt survives restart for A only, with no replay or cross-workspace history.
 
 ### Negative / recovery cases
 

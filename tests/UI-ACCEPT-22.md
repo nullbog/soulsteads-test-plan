@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-22."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-22"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 236
+x-soulsteads-order: 314
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Every stateful product (Forge exception)"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-22: Multiuser — Standalone SQLite by default
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Standalone SQLite by default without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. Complete first authorized operation, restart, reopen the same resource via real documented UI/CLI; inspect service-owned state and filesystem mode.
 3. Attempt a second product install under same private root; verify separate files and previous resource hashes unchanged.
 4. Stop unavailable external DB; explicitly choose PostgreSQL only in a supported isolated lane, verify default SQLite instance unaffected.
+
+### Expected results
+
+1. The declared standalone product selects SQLite and creates only its own configuration and state paths; the applicable exception is recorded separately.
+2. The same resource ID and content reopen after restart; recorded storage ownership and mode match the supported private setup.
+3. The second install has distinct state files and the first resource digest is unchanged.
+4. A missing PostgreSQL service does not affect an existing SQLite instance; a qualified opt-in reports the explicitly chosen backend.
 
 ### Negative / recovery cases
 

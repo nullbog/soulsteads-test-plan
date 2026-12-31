@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-50."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-50"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 264
+x-soulsteads-order: 342
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Forge Plugins and Agent Forge"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-50: Multiuser — Forge Plugins inherit job and workspace grants
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Forge Plugins inherit job and workspace grants without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. B views own plugin catalog and tries WA plugin/version/action through own worker grant, then runs an own allowed benign action; inspect actual plugin invocation counters.
 3. Change grant/config version or revoke A's plugin permission while a controlled job is queued; verify execution rechecks permission without granting raw credentials or host commands.
 4. Restart host with preserved plugin/receipt state; confirm no cross-workspace plugin output/receipt and no duplicate uncertain action.
+
+### Expected results
+
+1. Only the authorized WA fixture job invokes the pinned plugin release under the expected grant.
+2. B’s own control increments its counter; foreign plugin execution increments none.
+3. Queued work rechecks the changed grant or version before invocation; no raw credentials or host command privilege is added.
+4. Restart preserves authorized receipts and neither leaks output nor duplicates uncertain effects.
 
 ### Negative / recovery cases
 

@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-33."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-33"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 247
+x-soulsteads-order: 325
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Agent Messaging"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-33: Multiuser — Messaging private chats, explicit shared room and connector binding
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Messaging private chats, explicit shared room and connector binding without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. Share a WS chat/room explicitly; send through authorized fixture accounts, verify shared thread behavior and other private chats remain private.
 3. B attempts A chat/history/attachment/export/stream/cancel/resume and backend config from own session through documented UI/API; verify denied and no provider turn/delivery.
 4. Restart test service; reopen each own conversation, check marker and binding, verify no old-turn replay; revoke G installation or member and inspect subsequent delivery/authorization.
+
+### Expected results
+
+1. Both own chat replies contain their intended marker and the reported session bindings are distinct.
+2. Only the explicitly shared conversation is visible and usable by both allowed fixture accounts.
+3. No private payload, config data, mutation, provider invocation or foreign delivery is observed for B’s denied requests.
+4. Restart preserves each own chat and binding without replay; the revoked installation or member cannot deliver or receive new scoped work.
 
 ### Negative / recovery cases
 

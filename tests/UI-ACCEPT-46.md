@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-46."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-46"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 260
+x-soulsteads-order: 338
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Chat Connector"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-46: Multiuser — Chat Connector installation identity and provider fixture isolation
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Chat Connector installation identity and provider fixture isolation without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. Try a foreign installation's synthetic message callback/control/approval reference using ordinary fixture API under B identity; check no cross-installation dispatch or duplicate event.
 3. Rotate/revoke B binding or disconnect B consumer; replay only explicit duplicate synthetic event to its own approved lane; verify dedup and no unauthorized action.
 4. Restart hosting fixture with supported state and confirm A continues independently; no caller-supplied provider room alone establishes tenant membership.
+
+### Expected results
+
+1. Both acknowledgements and response events retain their own immutable installation identity.
+2. The foreign fixture event causes no cross-installation dispatch or effect.
+3. The revoked binding cannot act; the explicitly repeated authorized fixture event is recognized without a duplicate effect.
+4. After restart A remains independently usable, and no membership is inferred merely from a provider room label.
 
 ### Negative / recovery cases
 

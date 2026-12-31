@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-24."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "browser"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-24"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 238
+x-soulsteads-order: 316
 x-soulsteads-automation-class: "browser"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Every workspace-capable product"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-24: Multiuser — Workspace switch, shared membership and private resources
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Workspace switch, shared membership and private resources without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. Invite B into WS with narrow read/review grant; B sees only deliberately shared WS resources, not A-private WS resource or WA.
 3. Switch B between WS and WB; reload, browser back, deep link and cached navigation; verify exact selected workspace and resource IDs.
 4. Remove B from WS while open in separate browser; inspect view/readback after refresh and reconnect; verify A's resources remain intact.
+
+### Expected results
+
+1. WA and WB display equal labels but different resource IDs and each user opens only their own.
+2. B can open the explicitly shared WS object and has no A-private or WA content in its view.
+3. Back, reload, and deep links follow the effective workspace grant without substituting a same-name object.
+4. After removal, B cannot read the WS object through refresh or reconnect; A’s original IDs and values remain intact.
 
 ### Negative / recovery cases
 

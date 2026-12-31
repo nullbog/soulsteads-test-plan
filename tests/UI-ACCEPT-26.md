@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-26."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-26"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 240
+x-soulsteads-order: 318
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Workspace-enabled products"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-26: Multiuser — Role and resource mutation boundaries
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Role and resource mutation boundaries without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. B performs permitted action then attempts disallowed edit, deletion, invite/credential/config action and cross-workspace mutation using known synthetic IDs.
 3. G performs its one approved action; attempt a distinct human-only operation in same workspace and a target in WB.
 4. Read back durable state and audit actor/target/revision; change role from reviewer to read-only, confirm new attempts denied and no unauthorized changes occurred.
+
+### Expected results
+
+1. The stored grants identify only B’s named resource action and G’s single authorized mutation.
+2. B’s allowed operation succeeds and each disallowed write leaves its target at the original revision.
+3. Only G’s admitted operation changes state; human-only and WB operations record no effects.
+4. Audit links the allowed change to its actual actor and revision; read-only downgrade prevents another write and retains the allowed state.
 
 ### Negative / recovery cases
 

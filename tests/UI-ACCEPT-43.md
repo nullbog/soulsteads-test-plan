@@ -5,20 +5,23 @@ description: "Executable Soulsteads test case UI-ACCEPT-43."
 tags: ["soulsteads", "test-case", "ui-first-acceptance", "journey"]
 timestamp: "2026-12-24T23:15:00Z"
 x-soulsteads-test-id: "UI-ACCEPT-43"
-x-soulsteads-source: "journeys/29-ui-first-acceptance.md"
+x-soulsteads-source: "journeys/42-multiuser-acceptance.md"
 x-soulsteads-phase: "ui-first-acceptance"
-x-soulsteads-order: 257
+x-soulsteads-order: 335
 x-soulsteads-automation-class: "journey"
 x-soulsteads-human-gate: true
 x-soulsteads-depends-on: []
 x-soulsteads-evidence: ["screenshot", "observed-result", "build-provenance", "redacted-log"]
-x-soulsteads-result-schema: "templates/harness-test-task.md"
+x-soulsteads-products: ["Agent Harness"]
+x-soulsteads-role: "A and B as distinct authenticated humans, with separately scoped agent/service and machine principals where applicable. Use only the role needed for this case."
 x-soulsteads-severity: "P0"
+x-soulsteads-fixture-preflight-required: true
+x-soulsteads-result-schema: "templates/harness-test-task.md"
 ---
 
 # UI-ACCEPT-43: Multiuser — Harness run, session journal, evidence and worker fencing
 
-Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.md)
+Source: [journeys/42-multiuser-acceptance.md](../journeys/42-multiuser-acceptance.md)
 
 **User job:** Harness run, session journal, evidence and worker fencing without exposing or changing another user's resources.
 
@@ -44,6 +47,13 @@ Source: [journeys/29-ui-first-acceptance.md](../journeys/29-ui-first-acceptance.
 2. A delegates one scoped child/reviewer if qualified, B tries foreign session/watch/cancel/artifact/approval through managed and documented CLI/ACP route; verify no foreign output or model call.
 3. Hold controlled pending task, revoke agent assignment or cancel; compare worker fence/receipt behavior and actual applied effects; another reviewer cannot act as original author.
 4. Restart controlled worker, resume only exact own authorized session without duplicate effects; inspect unknown outcome before reexecution; shared artifact explicit and named.
+
+### Expected results
+
+1. Both journals identify the intended provider fixture, working directory, own artifact and distinct session.
+2. Only the authorized child is admitted; B receives no foreign content and starts no foreign model call.
+3. The authorization fence stops the pending effect where supported, and the independent reviewer cannot act as the original author.
+4. Only the exact admitted session resumes after restart, with no duplicate effect or unapproved shared artifact.
 
 ### Negative / recovery cases
 
