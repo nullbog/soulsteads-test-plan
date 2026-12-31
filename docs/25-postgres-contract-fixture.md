@@ -17,9 +17,10 @@ business contract at installed service/CLI/UI entrypoints.
 
 ## What it proves
 
-One fresh PostgreSQL cluster, bound only to loopback with SCRAM password
-verification, creates a synthetic database and two distinct schemas. Each
-schema has a different, non-owning and non-superuser runtime principal and
+One fresh PostgreSQL cluster creates a synthetic database and two distinct
+schemas. The server uses SCRAM password verification and listens only on
+loopback inside a private network namespace. Each schema has a different,
+non-owning and non-superuser runtime principal and
 contains memberships and revisioned records with identical IDs in workspaces
 A and B. The fixture explicitly applies workspace, principal, active grant and
 generation conditions to reads and compare-and-swap updates. It verifies:
@@ -29,16 +30,19 @@ generation conditions to reads and compare-and-swap updates. It verifies:
 - Application-scoped same-name isolation, unauthorized workspace writes affect
   no row, and runtime principals cannot modify membership or create objects.
 - Concurrent conditional revision writes accept one successor; a rollback
-  preserves the prior record. Revocation invalidates stale read/write context
-  on the next operation, while the other workspace stays unchanged.
+  preserves the prior record. Revocation denies stale G1 read/write context
+  and also denies G2 with a matching generation but inactive membership.
+  Denied writes use the current revision so a revision mismatch cannot hide
+  a missing membership check. The other workspace stays unchanged.
 - Explicit same-principal re-enrollment advances the revoked generation rather
   than reviving the first granted context: G1 was active, G2 revoked, G3 freshly
-  admitted. The old G1 pending write and G2 context remain denied; fresh G3
-  performs one bounded new revision while B stays unchanged. These checks hold
-  after restart and restore.
+  admitted. G1 and G2 reads and writes remain denied; fresh G3 performs one
+  bounded new revision while B stays unchanged.
 - Real cluster stop/start preserves exact ordered membership/record readback,
   revocation, and positive controls. `pg_dump` and `pg_restore` into a fresh
-  second database preserve the same rows and schema permission boundary.
+  second database preserve the same rows and schema read/write permissions.
+  Both stages retry denied G1/G2 writes at the current revision and verify the
+  exact snapshot again after the denial checks.
 - The exact newly created cluster identity is checked on every startup.
   Shutdown is confirmed before the private fixture directory is removed.
 
@@ -57,16 +61,18 @@ or cross-host disaster recovery. Loopback SCRAM is not production TLS proof.
 
 ## How to run
 
-Use a disposable Linux host or workspace and a trusted, matching PostgreSQL
-server/client toolchain. Run as an ordinary non-root user. No existing
-PostgreSQL service, DSN, account or production database is required. The
-script constructs a new cluster with a randomly selected loopback port,
-random fixture-only passwords and a private temporary directory. It accepts
-no database URL, existing data path, or remote host. It isolates client
-environment settings from those of the invoking shell. Do not supply real
-credentials, change host permissions or lower any sandbox/LSM controls to make
-this test succeed. A blocked local listener or unsupported platform is a
-**blocked** fixture, not a product failure.
+Use a disposable Linux host or workspace with Bubblewrap (`bwrap` on `PATH`)
+and a trusted, matching PostgreSQL server/client toolchain. Run as a non-root
+user. The script uses `bwrap --unshare-net --unshare-pid` before allocating a
+cluster or binding a port. Its clients and server share a new loopback that
+cannot reach host listeners. The workspace filesystem is still accessible;
+this is network and process isolation, not a filesystem sandbox.
+
+The script uses fixture-only passwords, a private temporary directory, and
+isolated client environment settings. It accepts no DSN, existing data path,
+or remote host. Missing Bubblewrap, blocked namespace creation or a blocked
+listener makes the fixture **blocked**; there is no non-isolated fallback.
+Do not supply real credentials or lower host security controls to run it.
 
 ```bash
 python3 scripts/qualify-postgres-tenancy-contract.py \
@@ -83,8 +89,8 @@ your own private fixture diagnostics if shutdown cannot be confirmed.
 
 ## Observed qualification
 
-On a disposable Linux environment, official Debian Trixie packages verified
-through signed package indices were downloaded and *extracted*, not installed
+Before private namespace enforcement was added, official Debian Trixie
+packages verified through signed package indices were *extracted*, not installed
 into the host. PostgreSQL 17.12 (`17.12-0+deb13u1`) initialized and ran as an
 ordinary user without system service changes. Two consecutive runs of the
 extended fixture each reported 69 PASS lines, including positive/negative scope checks,
@@ -98,8 +104,9 @@ future run. Do not upload credentials or the private temporary cluster.
 
 ## Pass criteria
 
-- The exact checked script starts only its disposable cluster and proves the
-  expected local listener; both schemas have distinct constrained principals.
+- The exact checked script starts only its disposable cluster inside a private
+  network namespace and proves the expected local listener; both schemas have
+  distinct constrained principals.
 - Both authorized A/B controls and unauthorized scope/role controls behave as
   documented. Revocation/re-enrollment, old pending-context refusal, new-generation
   positive control, transaction collision, rollback, restart and restore
