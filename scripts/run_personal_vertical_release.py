@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download pinned public release archives and run one isolated Linux API fixture.
+"""Run one isolated Linux fixture with exact public release executables.
 No credentials, installers, release mutations, or real providers are used.
 """
 import argparse
@@ -68,7 +68,7 @@ def sha(path):
 
 def download(url, output, expected, env):
     # No ~/.curlrc, credentials, plaintext HTTP redirects, arbitrary URLs or provider requests.
-    subprocess.run(["curl", "-q", "--fail", "--silent", "--show-error", "--location",
+    subprocess.run(["curl", "-q", "--fail", "--silent", "--location",
                     "--proto", "=https", "--proto-redir", "=https",
                     "--max-time", "180", "--output", str(output), url],
                    env=env, check=True, timeout=190)
@@ -127,7 +127,11 @@ def reap_fixture_children():
         time.sleep(0.025)
 
 
-def run_fixture(command, env, timeout=360, grace=10):
+class FixtureCancelled(Exception):
+    pass
+
+
+def run_fixture(command, env, timeout=360, grace=10, *, stdout=None, cancelled=lambda: False):
     # The single-threaded wrapper must exclusively own its children here.
     try:
         os.waitid(os.P_ALL, 0, os.WEXITED | os.WNOHANG | os.WNOWAIT)
@@ -141,12 +145,24 @@ def run_fixture(command, env, timeout=360, grace=10):
         raise OSError(code, os.strerror(code))
     # Fail before launching if procfs cannot enumerate adopted children.
     pathlib.Path('/proc/thread-self/children').read_text()
+    if cancelled():
+        raise FixtureCancelled
     process = None
     try:
-        process = subprocess.Popen(command, env=env, start_new_session=True)
+        process = subprocess.Popen(command, env=env, start_new_session=True,
+                                   stdout=stdout, stderr=subprocess.DEVNULL)
         try:
-            return process.wait(timeout=timeout)
-        except (subprocess.TimeoutExpired, KeyboardInterrupt):
+            deadline = time.monotonic() + timeout
+            while not cancelled():
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise subprocess.TimeoutExpired(command, timeout)
+                try:
+                    return process.wait(timeout=min(remaining, 0.1))
+                except subprocess.TimeoutExpired:
+                    continue
+            raise FixtureCancelled
+        except (subprocess.TimeoutExpired, KeyboardInterrupt, FixtureCancelled):
             process.terminate()
             try:
                 process.wait(timeout=grace)
@@ -167,6 +183,8 @@ def main():
     parser.add_argument("--messaging-version", choices=("0.7.0", "0.8.0"), required=True)
     parser.add_argument('--harness-version', choices=('0.3.0','0.2.0'), default='0.3.0')
     parser.add_argument('--client', choices=('http','browser'), default='http')
+    parser.add_argument('--executables-dir', type=pathlib.Path,
+                        help='Trusted directory with the three preverified release executables; no download')
     args = parser.parse_args()
     if args.harness_version == '0.2.0' and (args.messaging_version != '0.7.0' or args.client != 'http'):
         parser.error('Harness v0.2.0 is admitted only in the distinct Messaging v0.7.0 Manager-catalog HTTP control')
@@ -176,16 +194,54 @@ def main():
                       "python": platform.python_version(), "lane": args.messaging_version,
                       "harness_version": args.harness_version,
                       "client": args.client}), flush=True)
+    cancelled = False
+
+    def cancel(_number, _frame):
+        # Don't interrupt Popen before it records ownership or interrupt cleanup.
+        nonlocal cancelled
+        cancelled = True
+
+    previous = signal.signal(signal.SIGTERM, cancel)
+    try:
+        reason = 'qualification failed'
+        try:
+            status, output = qualify(args, lambda: cancelled)
+        except FixtureCancelled:
+            status = 128 + signal.SIGTERM
+        except KeyboardInterrupt:
+            status, reason = 130, 'qualification interrupted'
+        except subprocess.TimeoutExpired:
+            status, reason = 124, 'qualification timed out'
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, tarfile.TarError):
+            status = 1
+        if cancelled:
+            status, reason = 128 + signal.SIGTERM, 'qualification cancelled'
+        if status == 0:
+            sys.stdout.write(output)
+        elif status == 78:
+            print(json.dumps({'result': 'BLOCKED', 'reason': 'qualification prerequisites unavailable'}))
+        else:
+            print(json.dumps({'result': 'FAIL', 'reason': reason}))
+        raise SystemExit(status if status >= 0 else 128 - status)
+    finally:
+        signal.signal(signal.SIGTERM, previous)
+
+
+def qualify(args, cancelled):
     with tempfile.TemporaryDirectory(prefix="soulsteads-release-pins-") as directory:
         root = pathlib.Path(directory)
         root.chmod(0o700)
         home = root / "home"
         home.mkdir(mode=0o700)
         env = {"PATH": "/usr/bin:/bin", "HOME": str(home), "LANG": "C.UTF-8",
-               "TMPDIR": str(root)}
-        msg = materialize(root, args.messaging_version, "messaging", env)
-        har = materialize(root, "harness_catalog" if args.harness_version == "0.2.0" else "harness", "harness", env)
-        wb = materialize(root, "workboard", "workboard", env)
+               "TMPDIR": str(root), "PYTHONDONTWRITEBYTECODE": "1"}
+        if args.executables_dir is None:
+            msg = materialize(root, args.messaging_version, "messaging", env)
+            har = materialize(root, "harness_catalog" if args.harness_version == "0.2.0" else "harness", "harness", env)
+            wb = materialize(root, "workboard", "workboard", env)
+        else:
+            source = args.executables_dir.resolve(strict=True)
+            msg, har, wb = (source / f'soulsteads-{p}' for p in ('messaging', 'harness', 'workboard'))
         command = [sys.executable, str(pathlib.Path(__file__).with_name("qualify_personal_vertical.py")),
                    "--messaging-version", args.messaging_version, "--harness-version", args.harness_version,
                    "--client", args.client,
@@ -194,15 +250,16 @@ def main():
             chrome = shutil.which('google-chrome') or shutil.which('chromium')
             driver = shutil.which('chromedriver')
             if not (chrome and driver):
-                print(json.dumps({'result':'BLOCKED','reason':'preinstalled Chrome or ChromeDriver is absent'}))
-                raise SystemExit(78)
+                return 78, ''
             command += ['--chrome', chrome, '--chromedriver', driver]
-        try:
-            status = run_fixture(command, env)
-        except subprocess.TimeoutExpired:
-            print(json.dumps({'result': 'FAIL', 'reason': 'qualification timed out'}))
-            raise SystemExit(124)
-        raise SystemExit(status)
+        # An inherited pipe can stay open in a detached descendant. Spool to a
+        # file and read it only after the supervisor has reaped the whole tree.
+        with tempfile.TemporaryFile(dir=root) as spool:
+            status = run_fixture(command, env, stdout=spool, cancelled=cancelled)
+            if status:
+                return status, ''
+            spool.seek(0)
+            return status, spool.read().decode('utf-8')
 
 if __name__ == "__main__":
     main()

@@ -318,7 +318,8 @@ workboard_execute = "allow"
     assert goal_matches(goal(), session, 'verified'), 'selected Harness goal is not verified'
     assert provider_steps==['write_file','discover_board','submit_board','assistant_final'],provider_steps
     assert not errors,errors
-    records=[json.loads(l) for l in journal.read_text().splitlines()]
+    journal_before_restart=journal.read_bytes()
+    records=[json.loads(l) for l in journal_before_restart.splitlines()]
     writes=sum(r.get('kind')=='tool_attempt' and r.get('name')=='write_file' for r in records)
     assert writes==1,writes
     assert artifact.read_bytes()==expected
@@ -341,6 +342,14 @@ workboard_execute = "allow"
     delta={k for k in set(prior)|set(post) if prior.get(k)!=post.get(k)}
     assert delta <= {'activityAvailable'},delta
     assert {k:v for k,v in prior.items() if k!='activityAvailable'}=={k:v for k,v in post.items() if k!='activityAvailable'}
+    assert session_path()==journal,'Harness journal identity changed after restart'
+    journal_after_restart=journal.read_bytes()
+    records=[json.loads(l) for l in journal_after_restart.splitlines()]
+    writes=sum(r.get('kind')=='tool_attempt' and r.get('name')=='write_file' for r in records)
+    assert writes==1,'Harness write count changed after restart'
+    assert journal_after_restart==journal_before_restart,'Harness journal changed after restart'
+    assert artifact.read_bytes()==expected,'artifact changed after restart'
+    assert not errors,'provider request failed during idle restart'
     assert saved.get('goalStatus') is not None,'no live goal projection before restart'
     assert r.get('goalStatus') is None,'unexpected retained volatile goal status after restart'
     assert len(provider_steps)==4
