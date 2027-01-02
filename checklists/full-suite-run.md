@@ -18,6 +18,28 @@ x-soulsteads-path: "checklists/full-suite-run.md"
 
 **Pass:** No P0/P1 open; blocked items have named prerequisites. **Fail:** Any release-gate criterion fails.
 
+## First-use and recovery checks
+
+Repeat these checks on a clean install and the candidate. Use private local fixtures and keep the results with their build IDs. Record any missing dependency separately. These checks supplement the [indexed cases](../reference/test-index.md).
+
+### First workflow
+
+- [ ] In a new Forge home and empty test database, choose **Create workflow**. Type only the ID. Validate, create and run with no overrides. Confirm the first step finishes and its output matches the displayed default. Check the details page for stray text such as `null`.
+- [ ] Run the same definition with `{"topic":"January update"}`. Confirm the new run has that value and the first run still has its original output.
+- [ ] Import the release-readiness example with replacement off. Preview first. Try malformed parameter JSON, confirm there is no new run, correct it and compare the exact final report with the example.
+
+### Local chat
+
+- [ ] Start a setup-only Messaging workspace before issuing an owner code. If enrollment is required, check for a clear next command, issue the code in private and sign in. Keep codes and keys out of evidence.
+- [ ] Configure a 4,096-token alias on a local model. Select it through Harness in Messaging. Ask a short question without an explicit output cap. Confirm one provider dispatch, a completed reply and no stale waiting announcement. Record answer correctness separately.
+- [ ] Repeat directly with a 4,096-token output cap. Confirm the request is refused before inference. Do not change credentials.
+- [ ] Stop only the disposable Router. Send another prompt and wait for interruption. Check the transcript and accessible status. Restart Router and request a distinctive one-word reply. Reload and verify that it appears once without resending the failed turn.
+
+### Local speech
+
+- [ ] In Voice, install Whisper Tiny.En and Piper Lessac from **Models**. Check the active pair after a reload and play generated speech in **Playground**.
+- [ ] Save the generated WAV or use the documented speech API with the same text. Upload it through **Transcribe**. Compare the words with the original, record any substitutions and verify that the downloadable text matches the displayed transcript. Never use personal audio for this fixture.
+
 ## Pass criteria
 
 - Every required checklist item is checked with evidence linked.
