@@ -35,6 +35,20 @@ Repeat these checks on a clean install and the candidate. Use private local fixt
 - [ ] Repeat directly with a 4,096-token output cap. Confirm the request is refused before inference. Do not change credentials.
 - [ ] Stop only the disposable Router. Send another prompt and wait for interruption. Check the transcript and accessible status. Restart Router and request a distinctive one-word reply. Reload and verify that it appears once without resending the failed turn.
 
+### Reading and replying in Workspace
+
+- [ ] Fill a direct chat until the history scrolls. From the bottom, send another message. Confirm the whole last line of the answer appears as the working indicator disappears. Immediately type six lines without sending. Check the last reply stays visible. Scroll up, clear the draft and verify the same older message stays in view.
+- [ ] Repeat on a phone with the keyboard open. For browser emulation, resize from 390 × 844 to 390 × 520 and back. Record the browser, viewport and whether the keyboard was physical or simulated.
+
+For builds with owner channels, use two browser sessions signed in as the same disposable owner. Record the feature revision separately from the installed release.
+
+- [ ] Create a channel and add five local agents. Post a note containing a distinctive detail. Confirm no agent answers. Use the mention picker to ask one agent about the detail. Check its identity, the quoted request and the answer. Check that a direct chat with that agent does not contain the note.
+- [ ] Try one missing member and then five distinct members. Confirm one warning, a disabled Send button and no message request on Enter. Correct the draft to four distinct members and repeat one name. Send once. Expect exactly four attributed replies.
+- [ ] Start a quoted draft and switch channels. Change membership from the other session. Return and verify the draft and quote survive, with a chance to review the audience before sending.
+- [ ] While the phone shows the latest message and a six-line draft, post from the other session. Verify the new note stays visible. Scroll up, post again and check that reading position holds. Use **Jump to latest** even after the other session has read the replies.
+- [ ] Rename, archive, find and restore the channel. Verify the archived view prevents sends, earlier messages remain readable and the restored channel accepts a new note.
+- [ ] With a 4,096-token alias, repeat a short question after the estimated input passes 2,048 tokens but leaves room for an answer. Check the automatic output limit fits the remaining space. Repeat with an explicit limit that would exceed the window and check that no provider call occurs.
+
 ### Local speech
 
 - [ ] In Voice, install Whisper Tiny.En and Piper Lessac from **Models**. Check the active pair after a reload and play generated speech in **Playground**.
